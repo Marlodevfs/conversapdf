@@ -146,13 +146,13 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-10">
-        <nav className="mb-4 text-sm text-ink/70">
+        <nav className="mb-4 text-sm text-ink/80">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
           <span className="mx-2">›</span>
           <span>{c.guidesTitle}</span>
         </nav>
         <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.05] font-display font-extrabold tracking-display">{g.h1}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink/75">{g.intro}</p>
+        <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
 
         {g.sections.map((s) => (
           <section key={s.h} className="mt-8">
@@ -188,7 +188,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/75">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
             </details>
           ))}
         </div>
@@ -248,11 +248,11 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:pt-14">
-        <nav className="mb-4 text-sm text-ink/70">
+        <nav className="mb-4 text-sm text-ink/80">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
         </nav>
         <h1 className="max-w-[18ch] text-[clamp(2.35rem,5.2vw,4rem)] leading-[1.02] font-display font-extrabold tracking-display">{a.h1}</h1>
-        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/70">{a.intro}</p>
+        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/80">{a.intro}</p>
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-ink/80">
           {t.nav.toPdf}
           <Link href={`/${locale}#tool`} className="rounded-full border-2 border-leaf bg-leaf-light px-4 py-1 font-bold text-leaf-dark hover:bg-leaf hover:text-white">
@@ -282,7 +282,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/75">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
             </details>
           ))}
         </div>
