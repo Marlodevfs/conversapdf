@@ -16,8 +16,8 @@ const contact: Record<Locale, string> = {
 
 export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings }) {
   return (
-    <footer className="mt-16 border-t border-sand bg-surface text-ink">
-      <div className="mx-auto max-w-6xl px-5 py-14 text-sm text-ink/70">
+    <footer className="border-t border-sand bg-surface text-ink">
+      <div className="mx-auto max-w-6xl px-5 py-14 text-sm text-ink/80">
         <div className="mb-10 flex flex-col gap-4 border-b border-sand pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-4">
             <Logo className="text-xl text-ink" />
@@ -26,7 +26,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
             </Link>
           </div>
           <p className="text-base">
-            <span className="text-ink/70">{contact[locale]} </span>
+            <span className="text-ink/80">{contact[locale]} </span>
             <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4">
               {siteConfig.contact.email}
             </a>
@@ -36,20 +36,20 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
           <p className="mb-3 font-semibold text-ink">{guideChrome(locale).guidesTitle}</p>
           <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
             <li>
-              <Link href={`/${locale}/${analyzer(locale).slug}`} className="hover:text-ink">{analyzer(locale).label}</Link>
+              <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-1.5 hover:text-ink">{analyzer(locale).label}</Link>
             </li>
             {guidesFor(locale).map((g) => (
               <li key={g.key}>
-                <Link href={`/${locale}/${g.slug}`} className="hover:text-ink">{g.label}</Link>
+                <Link href={`/${locale}/${g.slug}`} className="inline-block py-1.5 hover:text-ink">{g.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <nav className="mb-4 flex flex-wrap gap-x-5 gap-y-2">
-          <Link href={`/${locale}/legal`} className="hover:text-ink">{t.footer.legal}</Link>
-          <Link href={`/${locale}/privacy`} className="hover:text-ink">{t.footer.privacy}</Link>
-          <Link href={`/${locale}/terms`} className="hover:text-ink">{t.footer.terms}</Link>
-          <Link href={`/${locale}/refund`} className="hover:text-ink">{t.footer.refund}</Link>
+          <Link href={`/${locale}/legal`} className="inline-block py-1.5 hover:text-ink">{t.footer.legal}</Link>
+          <Link href={`/${locale}/privacy`} className="inline-block py-1.5 hover:text-ink">{t.footer.privacy}</Link>
+          <Link href={`/${locale}/terms`} className="inline-block py-1.5 hover:text-ink">{t.footer.terms}</Link>
+          <Link href={`/${locale}/refund`} className="inline-block py-1.5 hover:text-ink">{t.footer.refund}</Link>
         </nav>
         <nav aria-label={t.footer.languages} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
           {locales.map((l) => (

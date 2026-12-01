@@ -13,6 +13,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   background-color: theme('colors.paper');
 }
 
@@ -33,6 +34,12 @@ h1, h2, h3 {
 :focus-visible {
   outline: 2px solid theme('colors.leaf.DEFAULT');
   outline-offset: 2px;
+}
+
+/* The file input is visually hidden: show the focus on its drop zone. */
+label:has(> input.sr-only:focus-visible) {
+  outline: 2px solid theme('colors.leaf.DEFAULT');
+  outline-offset: 3px;
 }
 
 /* A soft blue glow behind the sample document. */

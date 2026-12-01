@@ -45,7 +45,7 @@ export default async function LocaleLayout({
               <Logo className="text-lg sm:text-xl" />
             </Link>
             <div className="flex items-center gap-2 sm:gap-4 lg:gap-7">
-              <nav className="hidden gap-7 text-[15px] font-medium text-ink/75 lg:flex">
+              <nav className="hidden gap-7 text-[15px] font-medium text-ink/80 lg:flex">
                 <a href={`/${locale}#how`} className="hover:text-ink">{t.nav.how}</a>
                 <a href={`/${locale}#pricing`} className="hover:text-ink">{t.nav.pricing}</a>
                 <a href={`/${locale}#faq`} className="hover:text-ink">{t.nav.faq}</a>
