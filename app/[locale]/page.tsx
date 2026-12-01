@@ -12,6 +12,8 @@ import { analyzer } from '@/lib/analyzer/i18n';
 
 type Props = { params: Promise<{ locale: string }> };
 
+const priceFrom: Record<Locale, string> = { es: 'Desde', pt: 'A partir de', it: 'Da', fr: 'Dès', de: 'Ab', en: 'From' };
+
 const officialHelp: Record<Locale, string> = {
   es: 'Guía oficial de WhatsApp: cómo exportar el historial de chat (en inglés)',
   pt: 'Guia oficial do WhatsApp: como exportar o histórico de conversas (em inglês)',
@@ -99,8 +101,11 @@ export default async function Home({ params }: Props) {
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
+          <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
+            {priceFrom[locale]} {price.format(siteConfig.prices.text)} · {t.oneTime}
+          </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
-          <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/70 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+          <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
           <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
             <span className="flex gap-2">
@@ -128,7 +133,7 @@ export default async function Home({ params }: Props) {
       <section id="how" className="scroll-mt-20 border-y border-sand bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.howTitle}</h2>
-          <p className="mt-3 max-w-[60ch] text-ink/70">{t.howIntro}</p>
+          <p className="mt-3 max-w-[60ch] text-ink/80">{t.howIntro}</p>
           <div className="mt-10 grid gap-12 md:grid-cols-2">
             {[t.iphone, t.android].map((device) => (
               <div key={device.title}>
@@ -144,13 +149,13 @@ export default async function Home({ params }: Props) {
               </div>
             ))}
           </div>
-          <p className="mt-8 max-w-[60ch] text-ink/70">{t.howTip}</p>
+          <p className="mt-8 max-w-[60ch] text-ink/80">{t.howTip}</p>
           <p className="mt-3 text-sm">
             <a
               href="https://whatsapp.com/faq/en/android/23756533"
               target="_blank"
               rel="noopener"
-              className="font-medium text-leaf underline decoration-1 underline-offset-4 hover:text-leaf-dark"
+              className="inline-block py-2.5 font-medium text-leaf underline decoration-1 underline-offset-4 hover:text-leaf-dark"
             >
               {officialHelp[locale]}
             </a>
@@ -164,12 +169,12 @@ export default async function Home({ params }: Props) {
           {t.uses.map((u) => (
             <div key={u.title}>
               <h3 className="text-lg font-bold">{u.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink/70">{u.text}</p>
+              <p className="mt-2 leading-relaxed text-ink/80">{u.text}</p>
             </div>
           ))}
         </div>
         <p className="mt-10">
-          <Link href={`/${locale}/${analyzer(locale).slug}`} className="font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
+          <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {analyzer(locale).label}
           </Link>
         </p>
@@ -185,7 +190,7 @@ export default async function Home({ params }: Props) {
                 <div key={p.title}>
                   <Icon className="h-6 w-6 text-leaf" aria-hidden />
                   <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink/70">{p.text}</p>
+                  <p className="mt-2 leading-relaxed text-ink/80">{p.text}</p>
                 </div>
               );
             })}
@@ -195,7 +200,7 @@ export default async function Home({ params }: Props) {
 
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.pricingTitle}</h2>
-        <p className="mt-3 max-w-[60ch] text-ink/70">{t.pricingIntro}</p>
+        <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
         <div className="mt-10 grid items-stretch gap-4 md:grid-cols-3">
           {(['text', 'photos', 'proof'] as const).map((e) => {
             const featured = e === 'photos';
@@ -206,27 +211,33 @@ export default async function Home({ params }: Props) {
               >
                 <h3 className="text-lg font-bold">{t.plans[e].name}</h3>
                 <p className="mt-4 text-5xl tabular-nums font-display font-extrabold tracking-display">{price.format(siteConfig.prices[e])}</p>
-                <p className={`mt-1 text-sm ${'text-ink/70'}`}>{t.oneTime}</p>
-                <p className={`mt-5 ${featured ? 'text-ink/85' : 'text-ink/75'}`}>{t.plans[e].desc}</p>
-                <ul className="mt-5 space-y-2.5 text-sm">
+                <p className={`mt-1 text-sm ${'text-ink/80'}`}>{t.oneTime}</p>
+                <p className={`mt-5 ${featured ? 'text-ink/85' : 'text-ink/80'}`}>{t.plans[e].desc}</p>
+                <ul className="mb-6 mt-5 space-y-2.5 text-sm">
                   {t.plans[e].features.map((f) => (
                     <li key={f} className="flex gap-2.5">
                       <Check className={`mt-0.5 h-4 w-4 shrink-0 text-leaf`} aria-hidden /> {f}
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={`/${locale}#tool`}
+                  className="mt-auto inline-flex min-h-[44px] items-center justify-center rounded-full bg-leaf px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-leaf-dark"
+                >
+                  {t.nav.convert}
+                </a>
               </div>
             );
           })}
         </div>
-        <p className="mt-6 flex items-center gap-2 text-sm text-ink/70">
+        <p className="mt-6 flex items-center gap-2 text-sm text-ink/80">
           <Lock className="h-4 w-4" aria-hidden /> {t.hero.privacy}
         </p>
       </section>
 
       <section id="guides" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{guideChrome(locale).guidesTitle}</h2>
-        <p className="mt-3 max-w-[60ch] text-ink/70">{guideChrome(locale).guidesIntro}</p>
+        <p className="mt-3 max-w-[60ch] text-ink/80">{guideChrome(locale).guidesIntro}</p>
         <ul className="mt-8 grid border-t border-sand md:grid-cols-2 md:gap-x-12">
           {guidesFor(locale).map((g) => (
             <li key={g.key} className="border-b border-sand">
@@ -238,18 +249,27 @@ export default async function Home({ params }: Props) {
         </ul>
       </section>
 
-      <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-16">
+      <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.faqTitle}</h2>
-        <div className="mt-8 border-t border-sand">
+        <div className="mt-8 max-w-3xl border-t border-sand">
           {t.faqs.map((f) => (
             <details key={f.q} className="group border-b border-sand">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/75">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
             </details>
           ))}
+        </div>
+      </section>
+    
+      <section className="mx-auto max-w-6xl px-5 pb-16">
+        <div className="flex flex-col items-start gap-5 rounded-2xl border border-sand bg-surface p-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[40ch] text-lg font-semibold">{t.hero.privacy}</p>
+          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
+            {t.nav.convert}
+          </a>
         </div>
       </section>
     </>

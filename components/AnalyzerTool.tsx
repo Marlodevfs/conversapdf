@@ -115,7 +115,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
                 <Upload className="h-6 w-6 text-leaf" aria-hidden />
               </span>
               <span className="text-xl font-bold tracking-tight">{t.tool.drop}</span>
-              <span className="mt-1 text-sm text-ink/70">{t.tool.dropHint}</span>
+              <span className="mt-1 text-sm text-ink/80">{t.tool.dropHint}</span>
               <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.tool.choose}</span>
             </>
           )}
@@ -129,7 +129,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           />
         </label>
         )}
-        <p className="mt-5 flex items-center gap-2 text-xs text-ink/70">
+        <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
           <Lock className="h-3.5 w-3.5" aria-hidden /> {t.hero.privacy}
         </p>
       </div>
@@ -151,9 +151,9 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           [a.days, nf.format(stats.spanDays), a.since(df.format(stats.first))],
         ].map(([label, value, sub]) => (
           <div key={label} className="bg-surface p-6">
-            <p className="text-sm font-medium text-ink/70">{label}</p>
+            <p className="text-sm font-medium text-ink/80">{label}</p>
             <p className="mt-1 text-4xl tabular-nums font-display font-extrabold tracking-display">{value}</p>
-            {sub && <p className="mt-1 text-sm text-ink/70">{sub}</p>}
+            {sub && <p className="mt-1 text-sm text-ink/80">{sub}</p>}
           </div>
         ))}
       </div>
@@ -165,14 +165,14 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             <li key={p.name}>
               <div className="flex items-baseline justify-between gap-4">
                 <span className="truncate font-semibold">{p.name}</span>
-                <span className="shrink-0 tabular-nums text-ink/70">
+                <span className="shrink-0 tabular-nums text-ink/80">
                   <strong className="font-bold text-ink">{nf.format(p.messages)}</strong> ({pf.format(p.messages / stats.messages)})
                 </span>
               </div>
               <div className="mt-2 h-3 overflow-hidden rounded-full bg-paper">
                 <div className="h-full rounded-full bg-leaf" style={{ width: `${(p.messages / topAuthor) * 100}%` }} />
               </div>
-              <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink/70">
+              <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink/80">
                 <span>
                   <strong className="font-semibold text-ink">{nf.format(Math.round((p.words / Math.max(p.messages - p.media, 1)) * 10) / 10)}</strong> {a.wordsPerMessage}
                 </span>
@@ -192,7 +192,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        {stats.authors.length > MAX_AUTHORS && <p className="mt-4 text-sm text-ink/70">+ {stats.authors.length - MAX_AUTHORS}</p>}
+        {stats.authors.length > MAX_AUTHORS && <p className="mt-4 text-sm text-ink/80">+ {stats.authors.length - MAX_AUTHORS}</p>}
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
@@ -208,7 +208,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
               />
             ))}
           </div>
-          <div className="mt-2 flex justify-between text-xs tabular-nums text-ink/70" aria-hidden>
+          <div className="mt-2 flex justify-between text-xs tabular-nums text-ink/80" aria-hidden>
             <span>0h</span>
             <span>6h</span>
             <span>12h</span>
@@ -222,7 +222,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           <ul className="mt-5 space-y-2.5">
             {stats.byWeekday.map((n, i) => (
               <li key={i} className="flex items-center gap-3 text-sm">
-                <span className="w-10 shrink-0 capitalize text-ink/70">{weekdayNames[i]}</span>
+                <span className="w-10 shrink-0 capitalize text-ink/80">{weekdayNames[i]}</span>
                 <span className="h-3 flex-1 overflow-hidden rounded-full bg-paper">
                   <span
                     className={`block h-full rounded-full ${n === maxDay ? 'bg-leaf' : 'bg-leaf/25'}`}
@@ -248,7 +248,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-ink/70">{a.noEmojis}</p>
+          <p className="mt-3 text-ink/80">{a.noEmojis}</p>
         )}
       </section>
 
@@ -260,9 +260,9 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           [a.deleted, nf.format(stats.deleted), ''],
         ].map(([label, value, sub]) => (
           <div key={label} className="bg-surface p-5">
-            <p className="text-sm font-medium text-ink/70">{label}</p>
+            <p className="text-sm font-medium text-ink/80">{label}</p>
             <p className="mt-1 text-lg font-bold">{value}</p>
-            {sub && <p className="text-sm text-ink/70">{sub}</p>}
+            {sub && <p className="text-sm text-ink/80">{sub}</p>}
           </div>
         ))}
       </div>
@@ -270,14 +270,14 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       <section className="rounded-[20px] border border-leaf/20 bg-leaf-light p-4 sm:p-6">
         <div className="px-2 pb-5 pt-2">
           <h2 className="text-2xl font-display font-extrabold tracking-display sm:text-3xl">{a.ctaTitle}</h2>
-          <p className="mt-2 max-w-[60ch] text-ink/75">{a.ctaText}</p>
+          <p className="mt-2 max-w-[60ch] text-ink/80">{a.ctaText}</p>
         </div>
         <div className="text-ink">
           <ConverterTool key={chat.sha256} locale={locale} preloaded={chat} />
         </div>
       </section>
 
-      <button type="button" onClick={reset} className="text-sm font-medium text-ink/70 underline underline-offset-4 hover:text-ink">
+      <button type="button" onClick={reset} className="text-sm font-medium text-ink/80 underline underline-offset-4 hover:text-ink">
         {a.another}
       </button>
     </div>

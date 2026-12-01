@@ -27,8 +27,8 @@ export default {
       letterSpacing: { display: '-0.035em' },
       keyframes: {
         settle: {
-          '0%': { opacity: '0', transform: 'translateY(24px) rotate(0deg)' },
-          '100%': { opacity: '1', transform: 'translateY(0) rotate(2deg)' },
+          '0%': { opacity: '0', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         sweep: { '0%': { backgroundSize: '0% 100%' }, '100%': { backgroundSize: '100% 100%' } },
         breathe: {
