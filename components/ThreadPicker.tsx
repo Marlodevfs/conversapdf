@@ -59,7 +59,7 @@ function ThreadList({
   return (
     <div>
       <p className="text-lg font-bold">{t.threadsTitle}</p>
-      <p className="mt-1 text-sm text-ink/70">{t.threadsHint(threads.length)}</p>
+      <p className="mt-1 text-sm text-ink/80">{t.threadsHint(threads.length)}</p>
       {threads.length > 6 && (
         <label className="mt-4 flex items-center gap-2 rounded-lg border border-sand bg-paper/50 px-3 focus-within:border-leaf">
           <Search className="h-4 w-4 shrink-0 text-ink/50" aria-hidden />
@@ -86,7 +86,7 @@ function ThreadList({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{th.title}</span>
-                <span className="block text-xs text-ink/70">
+                <span className="block text-xs text-ink/80">
                   {t.threadsCount(th.count)}
                   {th.last ? ` · ${dateFmt.format(th.last)}` : ''}
                 </span>
@@ -95,7 +95,7 @@ function ThreadList({
           </li>
         ))}
       </ul>
-      <button type="button" onClick={onCancel} className="mt-4 text-sm font-medium text-ink/70 underline-offset-2 hover:underline">
+      <button type="button" onClick={onCancel} className="mt-4 text-sm font-medium text-ink/80 underline-offset-2 hover:underline">
         {t.threadsCancel}
       </button>
     </div>

@@ -23,7 +23,7 @@ export default function NotFound() {
           <LogoMark className="mx-auto h-14 w-14" />
           <p className="mt-6 text-6xl font-extrabold tracking-display text-leaf">404</p>
           <h1 className="mt-3 text-xl font-bold">This page does not exist</h1>
-          <p className="mt-1 text-ink/70">Cette page n’existe pas · Esta página no existe</p>
+          <p className="mt-1 text-ink/80">Cette page n’existe pas · Esta página no existe</p>
           <ul className="mt-8 flex flex-wrap justify-center gap-2">
             {homes.map((h) => (
               <li key={h.href}>
