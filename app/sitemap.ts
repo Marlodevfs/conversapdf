@@ -5,10 +5,11 @@ import { locales, siteConfig } from '@/config/site';
 import { legalSlugs } from '@/lib/i18n/legal';
 import { guideByKey, guideKeys } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
+import { screenStrings } from '@/lib/screens/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date of the last real content change: bump it when pages change.
-  const updated = new Date('2026-11-21');
+  const updated = new Date('2026-12-02');
   const alternates = (suffix: string) => ({
     languages: {
       ...Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}${suffix}`])),
@@ -46,6 +47,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           ...Object.fromEntries(locales.map((x) => [x, `${siteConfig.url}/${x}/${analyzer(x).slug}`])),
           'x-default': `${siteConfig.url}/en/${analyzer('en').slug}`,
+        },
+      },
+    })),
+    ...locales.map((l) => ({
+      url: `${siteConfig.url}/${l}/${screenStrings(l).slug}`,
+      lastModified: updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          ...Object.fromEntries(locales.map((x) => [x, `${siteConfig.url}/${x}/${screenStrings(x).slug}`])),
+          'x-default': `${siteConfig.url}/en/${screenStrings('en').slug}`,
         },
       },
     })),

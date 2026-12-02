@@ -9,6 +9,8 @@ import ConverterTool from '@/components/ConverterTool';
 import Link from 'next/link';
 import { guideByKey, guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
+import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import { ImageIcon } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -54,6 +56,8 @@ export default async function Home({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const t = ui(locale as Locale);
   const price = new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency });
+  const f = freeStrings(locale);
+  const sc = screenStrings(locale);
 
   const jsonLd = [
     {
@@ -68,12 +72,15 @@ export default async function Home({ params }: Props) {
       browserRequirements: 'Requires JavaScript. Works in any modern browser on iPhone, Android, Windows and Mac.',
       featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
       publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url, email: siteConfig.contact.email },
-      offers: (['text', 'photos', 'proof'] as const).map((e) => ({
-        '@type': 'Offer',
-        name: t.plans[e].name,
-        price: siteConfig.prices[e].toFixed(2),
-        priceCurrency: siteConfig.prices.currency,
-      })),
+      offers: [
+        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: siteConfig.prices.currency },
+        ...(['text', 'photos', 'proof'] as const).map((e) => ({
+          '@type': 'Offer',
+          name: t.plans[e].name,
+          price: siteConfig.prices[e].toFixed(2),
+          priceCurrency: siteConfig.prices.currency,
+        })),
+      ],
     },
     {
       '@context': 'https://schema.org',
@@ -102,13 +109,13 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
-            {priceFrom[locale]} {price.format(siteConfig.prices.text)} · {t.oneTime}
+            {f.badge(siteConfig.free.messages)} · {priceFrom[locale]} {price.format(siteConfig.prices.text)}
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
           <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
-            <span className="flex gap-2">
+            <span className="flex flex-wrap gap-2">
             {(['instagram', 'messenger'] as const).map((k) => (
               <a
                 key={k}
@@ -119,6 +126,13 @@ export default async function Home({ params }: Props) {
                 {k === 'instagram' ? 'Instagram' : 'Messenger'}
               </a>
             ))}
+              <a
+                href={`/${locale}/${sc.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
+              >
+                <ImageIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
+                {sc.chip}
+              </a>
             </span>
           </div>
           <div className="mt-6 sm:mt-9">
@@ -176,6 +190,10 @@ export default async function Home({ params }: Props) {
         <p className="mt-10">
           <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {analyzer(locale).label}
+          </Link>
+          <span className="mx-3 text-ink/40" aria-hidden>·</span>
+          <Link href={`/${locale}/${sc.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
+            {sc.label}
           </Link>
         </p>
       </section>
