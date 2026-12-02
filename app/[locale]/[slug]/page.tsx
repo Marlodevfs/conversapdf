@@ -194,7 +194,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
 
       <section className="mx-auto max-w-6xl px-5 py-8">
         <h2 className="mb-5 text-2xl font-bold">{c.toolTitle}</h2>
-        <ConverterTool locale={locale} />
+        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} />}
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-8">
