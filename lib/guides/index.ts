@@ -6,10 +6,12 @@ import { chromeFr, guidesFr } from './fr';
 import { chromeIt, guidesIt } from './it';
 import { chromePt, guidesPt } from './pt';
 import type { Guide, GuideChrome, GuideKey } from './types';
+import { extraGuides } from './extra';
 
 export * from './types';
 
-const all: Record<Locale, Guide[]> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn };
+const base: Record<Locale, Guide[]> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn };
+const all = Object.fromEntries(Object.entries(base).map(([l, g]) => [l, [...g, ...extraGuides[l as Locale]]])) as Record<Locale, Guide[]>;
 const chromes: Record<Locale, GuideChrome> = { es: chromeEs, pt: chromePt, it: chromeIt, fr: chromeFr, de: chromeDe, en: chromeEn };
 
 export const guidesFor = (locale: Locale) => all[locale];
