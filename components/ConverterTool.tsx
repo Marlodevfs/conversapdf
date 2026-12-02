@@ -11,6 +11,10 @@ import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
 import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
+import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import ScreenshotTool from './ScreenshotTool';
+
+const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
 type ErrorCode = keyof UiStrings['tool']['errors'];
@@ -100,6 +104,8 @@ async function buildPdf(opts: {
 
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
   const t = ui(locale);
+  const f = freeStrings(locale);
+  const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
   const [error, setError] = useState<ErrorCode | null>(null);
   const [chat, setChat] = useState<LoadedChat | null>(preloaded ?? null);
@@ -164,6 +170,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const reset = () => {
     setPhase('idle');
     setChat(null);
+    setShots(null);
     setError(null);
     setUnlocked(null);
     setDownloadUrl((old) => {
@@ -178,6 +185,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     const files = Array.from(list);
     if (files.length === 0) return;
     setError(null);
+    // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
+    if (files.every(isImage)) {
+      setShots(files);
+      return;
+    }
     if (files.reduce((sum, f) => sum + f.size, 0) > (isMobile() ? MAX_BYTES_MOBILE : MAX_BYTES)) return setError('too-big');
     setPhase('loading');
     try {
@@ -257,6 +269,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     setError(null);
     try {
       let granted = unlocked && RANK[unlocked] >= RANK[edition] ? unlocked : null;
+      if (!granted && isFree && edition !== 'proof') granted = edition;
       if (!granted) {
         // A payment already made for this chat (e.g. confirmed late by Polar) must never be charged twice.
         const known = readUnlocks()[chat.sha256];
@@ -296,6 +309,20 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const attachments = chat ? (chat.messages.map((m) => m.attachment).filter(Boolean) as string[]) : [];
   const photoCount = chat ? countPhotos(chat.media, attachments) : 0;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
+  /** Short chats: text and photos PDFs are free, no checkout. */
+  const isFree = chat != null && messageCount <= siteConfig.free.messages;
+  const freePlan = (e: Edition) => isFree && e !== 'proof';
+
+  if (shots) {
+    return (
+      <div id="tool" className="scroll-mt-24">
+        <p role="status" className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
+          {screenStrings(locale).switched}
+        </p>
+        <ScreenshotTool locale={locale} initialFiles={shots} onReset={reset} />
+      </div>
+    );
+  }
 
   return (
     <div id="tool" className="scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
@@ -428,7 +455,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           </div>
 
           {/* The free preview is the first step after loading: it is what convinces people to buy. */}
-          {!unlocked && (
+          {isFree && (
+            <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{f.freeNote(siteConfig.free.messages)}</p>
+          )}
+
+          {!unlocked && !isFree && (
             <button
               type="button"
               onClick={preview}
@@ -461,16 +492,16 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           )}
 
           <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
-          {!PAYMENTS_ENABLED && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
+          {!PAYMENTS_ENABLED && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
           <div className="grid gap-3 sm:grid-cols-3">
             {EDITIONS.map((e) => {
               const plan = t.plans[e];
-              const owned = unlocked != null && RANK[unlocked] >= RANK[e];
+              const owned = (unlocked != null && RANK[unlocked] >= RANK[e]) || freePlan(e);
               return (
                 <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'photos' ? 'border-2 border-leaf' : 'border border-sand'}`}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{price.format(siteConfig.prices[e])}</span>
+                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : price.format(siteConfig.prices[e])}</span>
                   </div>
                   <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
                   <button
@@ -480,7 +511,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                     className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
                   >
                     {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
-                    {t.tool.buy}
+                    {freePlan(e) ? f.download : t.tool.buy}
                   </button>
                 </div>
               );

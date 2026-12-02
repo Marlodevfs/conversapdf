@@ -25,4 +25,12 @@ export const siteConfig = {
   },
   /** Prices shown on the site. Must match the Polar prices. */
   prices: { text: 4.99, photos: 8.99, proof: 14.99, currency: 'EUR' },
+  /**
+   * Free tier, no account: a chat with at most this many messages gets the
+   * text and photos PDFs for free; a screenshot PDF is free up to this many
+   * screenshots. The evidence edition is always paid.
+   */
+  free: { messages: 100, screenshots: 5 },
+  /** Screenshots per PDF (phones run out of memory past this). */
+  maxScreenshots: 200,
 };

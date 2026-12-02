@@ -11,6 +11,7 @@ import { renderToFile } from '@react-pdf/renderer';
 import { parseChat } from '../lib/whatsapp/parse';
 import { ChatDocument, Edition } from '../lib/pdf/ChatDocument';
 import { registerPdfFonts } from '../lib/pdf/fonts';
+import { ScreenshotDocument, type ShotEdition } from '../lib/pdf/ScreenshotDocument';
 
 /** Minimal PNG encoder so the test needs no image library. */
 function makePng(width: number, height: number): string {
@@ -106,8 +107,41 @@ async function render(edition: Edition, preview = false) {
   console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
 }
 
+const tall = { src: makePng(390, 844), width: 390, height: 844 };
+const wide = { src: makePng(800, 450), width: 800, height: 450 };
+const shots = [tall, tall, tall, wide, tall].map((img, i) => ({
+  name: `Screenshot_2026-11-0${i + 1}-14-0${i}.png`,
+  date: Date.UTC(2026, 10, i + 1, 14, i),
+  size: 412_000 + i * 1000,
+  sha256: `${i}`.repeat(64),
+  img,
+}));
+
+async function renderShots(edition: ShotEdition, preview = false) {
+  const file = path.join(outDir, `screenshots-${edition}${preview ? '-preview' : ''}.pdf`);
+  await renderToFile(
+    <ScreenshotDocument
+      locale="fr"
+      edition={edition}
+      title="Messages avec le propriétaire"
+      shots={preview ? shots.slice(0, 2) : shots}
+      totalCount={shots.length}
+      setSha256={'a'.repeat(64)}
+      generatedAt={Date.UTC(2026, 11, 2, 10, 0)}
+      preview={preview}
+    />,
+    file
+  );
+  const size = fs.statSync(file).size;
+  assert.ok(size > 5000, `${file} looks empty`);
+  console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
+}
+
 (async () => {
   console.log('PDF rendering');
+  await renderShots('text');
+  await renderShots('proof');
+  await renderShots('text', true);
   await render('text');
   await render('photos');
   await render('proof');
