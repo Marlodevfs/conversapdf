@@ -106,7 +106,7 @@ const DATE_START = /^\s*(?:(\d{1,2})[/.\-](\d{1,2})(?:[/.\-](\d{4}|\d{2}))?|(\d{
  * markers are accepted.
  */
 const AMOUNT =
-  /(?<![\d.,/\-])([-+−–]\s?)?(\d{1,3}(?:[   .,]\d{3})+|\d+)[.,](\d{2})(?![\d])(\s?(?:€|EUR|eur|\$|£))?(\s?[-+−–](?![\d]))?(?:\s?(CR|DB|C|D)(?![A-Za-z]))?/g;
+  /(?<![\d.,/\-])(?:(?:€|EUR|\$|£)\s?)?([-+−–]\s?)?(\d{1,3}(?:[   .,'’]\d{3})+|\d+)[.,](\d{2})(?![\d])(\s?(?:€|EUR|eur|\$|£))?(\s?[-+−–](?![\d]))?(?:\s?(CR|DB|C|D|S|H)(?![A-Za-z]))?/g;
 
 interface Amount {
   value: number; // absolute
@@ -146,7 +146,7 @@ function flatten(line: Line): FlatLine {
 }
 
 function toNumber(intPart: string, dec: string): number {
-  return Number(`${intPart.replace(/[   .,]/g, '')}.${dec}`);
+  return Number(`${intPart.replace(/[   .,'’]/g, '')}.${dec}`);
 }
 
 function findAmounts(f: FlatLine, from: number): Amount[] {
@@ -161,12 +161,13 @@ function findAmounts(f: FlatLine, from: number): Amount[] {
     const lead = m[1]?.trim();
     const trail = m[5]?.trim();
     const mark = m[6];
-    if (lead === '-' || lead === '−' || lead === '–' || trail === '-' || trail === '−' || trail === '–' || mark === 'D' || mark === 'DB') sign = -1;
-    else if (lead === '+' || trail === '+' || mark === 'C' || mark === 'CR') sign = 1;
+    if (lead === '-' || lead === '−' || lead === '–' || trail === '-' || trail === '−' || trail === '–' || mark === 'D' || mark === 'DB' || mark === 'S') sign = -1;
+    else if (lead === '+' || trail === '+' || mark === 'C' || mark === 'CR' || mark === 'H') sign = 1;
     out.push({
       value: toNumber(m[2], m[3]),
       sign,
-      x0: f.xs[start] ?? 0,
+      // The number itself: a leading sign or currency may sit apart from it.
+      x0: f.xs[start + Math.max(0, m[0].indexOf(m[2]))] ?? 0,
       x1: f.xe[end - 1] ?? f.xe[f.xe.length - 1],
       start,
       end,
@@ -241,20 +242,20 @@ function readDate(text: string): Dated | null {
 // ---------------------------------------------------------------- filters
 
 const BALANCE_LINE =
-  /^(?:(?:ancien|nouveau|solde|total|report|sous[- ]total|nouvel|anc\.|nvx?)\b|(?:balance|brought forward|carried forward|opening|closing|total|subtotal|saldo|totale|riporto|saldo anterior|übertrag|kontostand|summe|gesamt|saldo alt|saldo neu|transport|à reporter|a reportar|a riportare)\b)/i;
+  /^(?:(?:ancien|nouveau|solde|total|report|sous[- ]total|nouvel|anc\.|nvx?)\b|saldovortrag|(?:balance|brought forward|carried forward|opening|closing|total|subtotal|saldo|totale|riporto|saldo anterior|übertrag|kontostand|summe|gesamt|saldo alt|saldo neu|transport|à reporter|a reportar|a riportare)\b)/i;
 
 const FOOTER_LINE =
   /(?:\bpage\s*\d+|\bpage\s*:?\s*\d+\s*(?:\/|sur|of|de)\s*\d+|\biban\b|\bbic\b|\bswift\b|\bsiren\b|\bsiret\b|\brcs\b|\bcapital\b|www\.|https?:|\bregistered\b|\bagr[ée]ment\b|\bm[ée]diateur\b|\bsoci[ée]t[ée]\s+(?:anonyme|g[ée]n[ée]rale)\b|\bseite\s*\d+|\bp[áa]gina\s*\d+|\bpagina\s*\d+|\bsuite\s+(?:au|page)|\bà suivre\b|\bsuivre\b|\bcontinued\b|\bweiter\b)/i;
 
 const HEADER_WORDS = {
-  debit: /^(?:ch[èe]ques?(?:\s+et\s+d[ée]bits?)?|d[ée]bits?|debit|d[ée]bit\s*\(?€|retraits?|sorties?|paid out|money out|withdrawals?|payments?|soll|belastung|lastschrift|cargos?|d[ée]bitos?|addebiti|uscite|saídas?|sa[ií]das?)\b/i,
-  credit: /^(?:d[ée]p[ôo]ts?(?:\s+et\s+cr[ée]dits?)?|cr[ée]dits?|credit|versements?|entr[ée]es?|paid in|money in|deposits?|receipts?|haben|gutschrift|abonos?|cr[ée]ditos?|accrediti|entrate|entradas?)\b/i,
+  debit: /^(?:ch[èe]ques?(?:\s+et\s+d[ée]bits?)?|d[ée]bits?|debit|debet|debe|dare|af|uitgaven|d[ée]bit\s*\(?€|retraits?|sorties?|paid out|money out|withdrawals?|payments?|soll|belastung|lastschrift|cargos?|d[ée]bitos?|addebiti|uscite|saídas?|sa[ií]das?)\b/i,
+  credit: /^(?:d[ée]p[ôo]ts?(?:\s+et\s+cr[ée]dits?)?|cr[ée]dits?|credit|haber|avere|bij|inkomsten|versements?|entr[ée]es?|paid in|money in|deposits?|receipts?|haben|gutschrift|abonos?|cr[ée]ditos?|accrediti|entrate|entradas?)\b/i,
   balance: /^(?:solde|balance|saldo|kontostand)\b/i,
 };
 
-const DATE_HEADER = /^(?:(?:post(?:ing)?|trans(?:action)?|value|booking|entry|posted)\s+)?date\b|^(?:fecha|datum|data)\b/i;
-const DESCRIPTION_HEADER = /^(?:merchant|payee|particulars|narrative|description|libell[ée]|d[ée]tails?|concept|concepto|descri[çc][ãa]o|descrizione|buchungstext|verwendungszweck|op[ée]ration|transaction|nature)\b/i;
-const AMOUNT_HEADER = /^[$€£]?\s*(?:montant|amount|importe|importo|betrag|valor|monto|entrant|argent|money|\/?\s*sortant|in\s*\/\s*out|mouvement)\b/i;
+const DATE_HEADER = /^(?:(?:post(?:ing)?|trans(?:action)?|value|booking|entry|posted)\s+)?date\b|^(?:fecha|datum|data|wertstellung|valuta|valuta\s+buchung|buchungstag|buchung|bokf[øo]ring|data\s+(?:valuta|operazione|contabile))\b/i;
+const DESCRIPTION_HEADER = /^(?:omschrijving|mededeling|boeking|merchant|payee|particulars|narrative|description|libell[ée]|d[ée]tails?|concept|concepto|descri[çc][ãa]o|descrizione|buchungstext|verwendungszweck|op[ée]ration|transaction|nature)\b/i;
+const AMOUNT_HEADER = /^[$€£]?\s*(?:montant|bedrag|amount|importe|importo|betrag|valor|monto|entrant|argent|money|\/?\s*sortant|in\s*\/\s*out|mouvement)\b/i;
 
 interface Header {
   /** Columns that also hold text of the label (counterparty, payee). */
@@ -290,7 +291,11 @@ function splitMergedHeader(cells: Cell[]): Cell[] {
 function readHeader(line: Line, all: Line[]): Header | 'other' | null {
   // A header line has no digit. Its cells may be spread over several lines
   // ("DATE" / "COMPTA", centred titles): read the block of header lines around it.
-  if (line.cells.some((c) => /\d/.test(c.text))) return null;
+  // (a title such as "Jahreskontoauszug 2024" may sit on the same line as Debit and Credit)
+  if (line.cells.some((c) => /\d/.test(c.text))) {
+    const t = line.cells.map((c) => c.text);
+    if (!(t.some((x) => HEADER_WORDS.debit.test(x)) && t.some((x) => HEADER_WORDS.credit.test(x)))) return null;
+  }
   const gapMax = Math.max(line.height * 1.8, 14);
   const at = all.indexOf(line);
   const block = [line];
@@ -435,7 +440,9 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
       if (dated) {
         const rest = flat.text.slice(dated.labelFrom);
         const labelOnly = clean(rest.replace(AMOUNT, ' '));
-        if (BALANCE_LINE.test(labelOnly)) {
+        // "Total Nb000727 Kalken" is a merchant, "Total des opérations" is a sum.
+        const merchantTotal = /^total(?:\s*$|\s+(?!(?:des|du|de|g[ée]n[ée]ral|mensuel|p[ée]riode|op[ée]rations|d[ée]bits?|cr[ée]dits?|mouvements?)\b)\S)/i.test(labelOnly);
+        if (!merchantTotal && BALANCE_LINE.test(labelOnly)) {
           current = null;
           continue;
         }
@@ -624,6 +631,12 @@ function classify(h: Header, x: number): 'd' | 'c' | 'm' | 'x' {
   // An amount that sits under a debit/credit/amount/balance title belongs to it,
   // whatever else (a watermark, another title) is near.
   const under = cols.filter((c) => c.named && x >= c.cell.x0 - 4 && x <= c.cell.x1 + 4);
+  if (!under.length) {
+    // An amount written inside the label ("... 6,99 EUR") is not a movement:
+    // it sits left of every amount column.
+    const named = cols.filter((c) => c.named).map((c) => c.cell.x0);
+    if (named.length && x < Math.min(...named) - 4) return 'x';
+  }
   const pool = under.length ? under : cols;
   let best = pool[0];
   for (const c of pool) if (Math.abs(center(c.cell) - x) < Math.abs(center(best.cell) - x)) best = c;

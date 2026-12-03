@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test:parser": "tsx scripts/test-parser.ts",
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
-    "test": "npm run test:parser && npm run test:pdf"
+    "test:statement": "tsx scripts/test-statement-unit.ts",
+    "test": "npm run test:parser && npm run test:statement && npm run test:pdf"
   },
   "engines": {
     "node": ">=20.19"

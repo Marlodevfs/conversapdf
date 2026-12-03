@@ -26,6 +26,9 @@ entirely in the browser. Live at https://conversapdf.com.
   `scripts/dump-statement.ts`). Regression: `scripts/bench-statement.sh <clone>` runs the
   MIT-licensed [Bankstatemently Open Benchmark](https://github.com/bankstatemently/bank-statement-parsing-benchmark)
   (synthetic statements) and compares transaction counts.
+  `scripts/bench-totals.ts <dir>` compares the sums with the "Total" line of each PDF (checked on the 166
+  statements of [algoan/fake-open-banking-data](https://github.com/algoan/fake-open-banking-data), MIT).
+  Synthetic unit cases (Swiss `1'234.56`, German `S`/`H`, month-name dates, signed column): `npm run test:statement`.
 - **Guides**: 8 SEO guides × 5 languages (`lib/guides`).
 - **Languages**: es, pt, it, fr, en (`lib/i18n`).
 
