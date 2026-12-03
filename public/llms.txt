@@ -1,0 +1,50 @@
+# ConversaPDF
+
+> ConversaPDF (conversapdf.com) converts exported chats into clean, paginated PDFs with names, dates, times and page numbers. Works with WhatsApp, Instagram, Messenger and screenshots from any messaging app. Everything is processed in the browser: the chat is never uploaded to a server. No account, no subscription.
+
+## What it does
+- WhatsApp chat to PDF (.zip or .txt export), with or without photos
+- Instagram DMs and Messenger chats to PDF (JSON export)
+- Chat screenshots from any app (SMS, iMessage, Telegram...) combined into one ordered, numbered PDF
+- Free WhatsApp chat analyzer (message stats)
+
+## Common uses
+Evidence for lawyers and court cases, rental or insurance disputes, harassment records, marketplace disputes, printing or keeping a conversation as a souvenir.
+
+## Pricing (one-time payment per chat)
+- Chats up to 100 messages: free (text and photos), no sign-up
+- Screenshots: free up to 5
+- Text PDF: 4.99 EUR
+- With photos: 8.99 EUR
+- Evidence PDF: 14.99 EUR (cover page with participants and period, SHA-256 fingerprint of the original file, times with seconds)
+
+## Privacy
+The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, Instagram, Messenger or Meta.
+
+## Languages
+English (/en), Español (/es), Português (/pt), Italiano (/it), Français (/fr), Deutsch (/de)
+
+## Main pages
+- [Home](https://conversapdf.com/en)
+- [Chat screenshots to PDF](https://conversapdf.com/en/screenshots-to-pdf)
+- [WhatsApp chat analyzer](https://conversapdf.com/en/whatsapp-chat-analyzer)
+
+## Guides
+- [Export a WhatsApp chat on iPhone](https://conversapdf.com/en/export-whatsapp-chat-iphone)
+- [Export a WhatsApp chat on Android](https://conversapdf.com/en/export-whatsapp-chat-android)
+- [Export a WhatsApp chat with photos](https://conversapdf.com/en/export-whatsapp-chat-with-photos)
+- [Use a WhatsApp chat as evidence](https://conversapdf.com/en/whatsapp-chat-as-evidence)
+- [Export a WhatsApp group chat](https://conversapdf.com/en/export-whatsapp-group-chat)
+- [Print a WhatsApp chat](https://conversapdf.com/en/print-whatsapp-chat)
+- [Open a WhatsApp _chat.txt file](https://conversapdf.com/en/open-whatsapp-chat-txt-file)
+- [Save a WhatsApp chat forever](https://conversapdf.com/en/save-whatsapp-chat)
+- [Instagram DMs to PDF](https://conversapdf.com/en/instagram-dm-to-pdf)
+- [Messenger chat to PDF](https://conversapdf.com/en/messenger-chat-to-pdf)
+- [Save text messages as PDF](https://conversapdf.com/en/text-messages-to-pdf)
+- [iMessage conversation to PDF](https://conversapdf.com/en/imessage-to-pdf)
+- [Telegram chat to PDF](https://conversapdf.com/en/telegram-chat-to-pdf)
+- [Keep evidence of harassing messages](https://conversapdf.com/en/harassment-messages-evidence)
+- [Marketplace dispute: prove the conversation](https://conversapdf.com/en/marketplace-dispute-chat-evidence)
+
+## Contact
+support@conversapdf.com
