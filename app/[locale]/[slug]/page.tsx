@@ -11,8 +11,6 @@ import AnalyzerTool from '@/components/AnalyzerTool';
 import { analyzer } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
 import { screenStrings } from '@/lib/screens/i18n';
-import StatementTool from '@/components/StatementTool';
-import { statementStrings } from '@/lib/statement/i18n';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -24,7 +22,6 @@ export function generateStaticParams() {
     ...guidesFor(locale).map((g) => ({ locale, slug: g.slug })),
     { locale, slug: analyzer(locale).slug },
     { locale, slug: screenStrings(locale).slug },
-    { locale, slug: statementStrings(locale).slug },
   ]);
 }
 
@@ -75,20 +72,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
     };
   }
-  if (slug === statementStrings(locale).slug) {
-    const a = statementStrings(locale);
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${statementStrings(l).slug}`]));
-    languages['x-default'] = `${siteConfig.url}/en/${statementStrings('en').slug}`;
-    const url = `${siteConfig.url}/${locale}/${a.slug}`;
-    const image = `${siteConfig.url}/${locale}/opengraph-image`;
-    return {
-      title: { absolute: a.metaTitle },
-      description: a.metaDescription,
-      alternates: { canonical: url, languages },
-      openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
-      twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
-    };
-  }
   const g = guideBySlug(locale, slug);
   if (!g) return {};
   const languages: Record<string, string> = Object.fromEntries(
@@ -119,7 +102,6 @@ export default async function SlugPage({ params }: Props) {
   if (isLegal(slug)) return <LegalArticle locale={locale} slug={slug} />;
   if (slug === analyzer(locale).slug) return <AnalyzerArticle locale={locale} />;
   if (slug === screenStrings(locale).slug) return <ScreenshotArticle locale={locale} />;
-  if (slug === statementStrings(locale).slug) return <StatementArticle locale={locale} />;
   const g = guideBySlug(locale, slug);
   if (!g) notFound();
   return <GuideArticle locale={locale} guide={g} />;
@@ -409,109 +391,6 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
         <p className="mt-8">
           <Link href={`/${locale}#tool`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {t.nav.convert} (WhatsApp, Instagram, Messenger)
-          </Link>
-        </p>
-      </article>
-
-      <section className="mx-auto max-w-3xl px-5 py-8">
-        <h2 className="text-2xl font-bold">{t.faqTitle}</h2>
-        <div className="mt-6 border-t border-sand">
-          {a.faqs.map((f) => (
-            <details key={f.q} className="group border-b border-sand">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
-
-function StatementArticle({ locale }: { locale: Locale }) {
-  const a = statementStrings(locale);
-  const c = guideChrome(locale);
-  const t = ui(locale);
-  const url = `${siteConfig.url}/${locale}/${a.slug}`;
-  const howTo = a.sections.find((x) => x.steps)!;
-  const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: a.h1,
-      url,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'Any',
-      inLanguage: locale,
-      description: a.metaDescription,
-      offers: [
-        { '@type': 'Offer', name: a.freeNote(siteConfig.free.statementRows), price: '0', priceCurrency: siteConfig.prices.currency },
-        { '@type': 'Offer', name: a.unlock('').replace(/\s*·\s*$/, ''), price: siteConfig.prices.statement.toFixed(2), priceCurrency: siteConfig.prices.currency },
-      ],
-      publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: howTo.h,
-      description: a.metaDescription,
-      inLanguage: locale,
-      step: howTo.steps!.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: c.breadcrumbHome, item: `${siteConfig.url}/${locale}` },
-        { '@type': 'ListItem', position: 2, name: a.h1, item: url },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    },
-  ];
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:pt-14">
-        <nav className="mb-4 text-sm text-ink/80">
-          <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
-        </nav>
-        <h1 className="max-w-[20ch] text-[clamp(2.15rem,5vw,3.6rem)] leading-[1.04] font-display font-extrabold tracking-display">{a.h1}</h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/80">{a.intro}</p>
-        <div className="mt-7 sm:mt-9">
-          <StatementTool locale={locale} />
-        </div>
-      </section>
-
-      <article className="mx-auto max-w-3xl px-5 py-8">
-        {a.sections.map((x) => (
-          <section key={x.h} className="mt-8 first:mt-0">
-            <h2 className="mb-3 text-2xl font-bold tracking-tight">{x.h}</h2>
-            {x.p?.map((p) => (
-              <p key={p} className="mb-3 text-ink/80">{p}</p>
-            ))}
-            {x.steps && (
-              <ol className="list-decimal space-y-2 pl-6 text-ink/80 marker:font-semibold marker:text-leaf">
-                {x.steps.map((s) => <li key={s}>{s}</li>)}
-              </ol>
-            )}
-            {x.bullets && (
-              <ul className="list-disc space-y-2 pl-6 text-ink/80 marker:text-leaf">
-                {x.bullets.map((s) => <li key={s}>{s}</li>)}
-              </ul>
-            )}
-          </section>
-        ))}
-        <p className="mt-10 max-w-[65ch] border-t border-sand pt-6 text-ink/80">
-          {a.bridge.text}{' '}
-          <Link href={`/${locale}#tool`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
-            {a.bridge.link}
           </Link>
         </p>
       </article>

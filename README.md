@@ -16,19 +16,6 @@ entirely in the browser. Live at https://conversapdf.com.
   unlock is remembered per conversation (SHA-256) on the device. Without Polar
   keys, local dev simulates the purchase and production hides paid downloads.
 - **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
-- **Bank statement to Excel/CSV** (`components/StatementTool.tsx`, `lib/statement/`): PDF.js
-  reads text items with X/Y (`read-pdf.ts`, worker bundled, no CDN), `parse.ts` rebuilds
-  lines, keeps dated operations with an amount, joins multi-line labels and splits
-  Debit/Credit (column headers, then sign, then X position, then keywords). SheetJS
-  (`export.ts`) writes .xlsx and CSV (UTF-8 BOM, `;`). First 10 rows free and editable,
-  full export paid per PDF (Polar product `POLAR_PRODUCT_STATEMENT`, price
-  `prices.statement`). Try a PDF: `npx tsx scripts/test-statement.ts file.pdf` (columns and cells of a page:
-  `scripts/dump-statement.ts`). Regression: `scripts/bench-statement.sh <clone>` runs the
-  MIT-licensed [Bankstatemently Open Benchmark](https://github.com/bankstatemently/bank-statement-parsing-benchmark)
-  (synthetic statements) and compares transaction counts.
-  `scripts/bench-totals.ts <dir>` compares the sums with the "Total" line of each PDF (checked on the 166
-  statements of [algoan/fake-open-banking-data](https://github.com/algoan/fake-open-banking-data), MIT).
-  Synthetic unit cases (Swiss `1'234.56`, German `S`/`H`, month-name dates, signed column): `npm run test:statement`.
 - **Guides**: 8 SEO guides × 5 languages (`lib/guides`).
 - **Languages**: es, pt, it, fr, en (`lib/i18n`).
 

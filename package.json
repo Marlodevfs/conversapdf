@@ -9,8 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test:parser": "tsx scripts/test-parser.ts",
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
-    "test:statement": "tsx scripts/test-statement-unit.ts",
-    "test": "npm run test:parser && npm run test:statement && npm run test:pdf"
+    "test": "npm run test:parser && npm run test:pdf"
   },
   "engines": {
     "node": ">=20.19"
@@ -22,10 +21,8 @@
     "fflate": "^0.8.3",
     "lucide-react": "^1.77.0",
     "next": "^15.5.29",
-    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
