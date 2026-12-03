@@ -7,7 +7,6 @@
 - Instagram DMs and Messenger chats to PDF (JSON export)
 - Chat screenshots from any app (SMS, iMessage, Telegram...) combined into one ordered, numbered PDF
 - Free WhatsApp chat analyzer (message stats)
-- Bank statement PDF to Excel (.xlsx) and CSV: date, description, debit, credit. Same local-only promise; first 10 transactions previewed free, full export 4.99 EUR per statement (free up to 10 transactions)
 
 ## Common uses
 Evidence for lawyers and court cases, rental or insurance disputes, harassment records, marketplace disputes, printing or keeping a conversation as a souvenir.
@@ -29,7 +28,6 @@ English (/en), Español (/es), Português (/pt), Italiano (/it), Français (/fr)
 - [Home](https://conversapdf.com/en)
 - [Chat screenshots to PDF](https://conversapdf.com/en/screenshots-to-pdf)
 - [WhatsApp chat analyzer](https://conversapdf.com/en/whatsapp-chat-analyzer)
-- [Bank statement PDF to Excel](https://conversapdf.com/en/bank-statement-pdf-to-excel)
 
 ## Guides
 - [Export a WhatsApp chat on iPhone](https://conversapdf.com/en/export-whatsapp-chat-iphone)

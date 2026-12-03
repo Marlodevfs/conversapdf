@@ -2,20 +2,20 @@
  * Polar checkout logic, platform-agnostic (used by the Cloudflare Pages
  * Functions in /functions). Plain REST, no SDK. Environment:
  *   POLAR_ACCESS_TOKEN     organization access token (checkouts:write, checkouts:read)
- *   POLAR_PRODUCT_TEXT / _PHOTOS / _PROOF / _STATEMENT   product IDs
+ *   POLAR_PRODUCT_TEXT / POLAR_PRODUCT_PHOTOS / POLAR_PRODUCT_PROOF   product IDs
  *   POLAR_SERVER           optional: "sandbox" to use sandbox.polar.sh
  * Relative imports only: this file is bundled by Wrangler, not Next.js.
  */
 import { siteConfig } from '../config/site';
 
-type Edition = 'text' | 'photos' | 'proof' | 'statement';
-export type PolarEnv = Partial<Record<'POLAR_ACCESS_TOKEN' | 'POLAR_PRODUCT_TEXT' | 'POLAR_PRODUCT_PHOTOS' | 'POLAR_PRODUCT_PROOF' | 'POLAR_PRODUCT_STATEMENT' | 'POLAR_SERVER', string>>;
+type Edition = 'text' | 'photos' | 'proof';
+export type PolarEnv = Partial<Record<'POLAR_ACCESS_TOKEN' | 'POLAR_PRODUCT_TEXT' | 'POLAR_PRODUCT_PHOTOS' | 'POLAR_PRODUCT_PROOF' | 'POLAR_SERVER', string>>;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 function productIds(env: PolarEnv): Record<Edition, string> {
-  return { text: env.POLAR_PRODUCT_TEXT || '', photos: env.POLAR_PRODUCT_PHOTOS || '', proof: env.POLAR_PRODUCT_PROOF || '', statement: env.POLAR_PRODUCT_STATEMENT || '' };
+  return { text: env.POLAR_PRODUCT_TEXT || '', photos: env.POLAR_PRODUCT_PHOTOS || '', proof: env.POLAR_PRODUCT_PROOF || '' };
 }
 
 async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
@@ -30,7 +30,7 @@ async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: str
   return (await res.json()) as T;
 }
 
-/** SHA-256 of the chat export (or bank statement PDF), in hex: a purchase only unlocks that file. */
+/** SHA-256 of the chat export, in hex: a purchase only unlocks that chat. */
 const SHA = /^[a-f0-9]{64}$/;
 
 /** POST { edition, locale, sha } -> { url, id } */

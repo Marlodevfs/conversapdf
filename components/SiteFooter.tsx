@@ -5,7 +5,6 @@ import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
 import { screenStrings } from '@/lib/screens/i18n';
-import { statementStrings, toolsNav } from '@/lib/statement/i18n';
 
 const contact: Record<Locale, string> = {
   es: '¿Una pregunta? Escríbenos:',
@@ -34,17 +33,6 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
             </a>
           </p>
         </div>
-        <nav aria-label={toolsNav(locale).title} className="mb-6">
-          <p className="mb-3 font-semibold text-ink">{toolsNav(locale).title}</p>
-          <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
-            <li>
-              <Link href={`/${locale}#tool`} className="inline-block py-1.5 hover:text-ink">{toolsNav(locale).chat}</Link>
-            </li>
-            <li>
-              <Link href={`/${locale}/${statementStrings(locale).slug}`} className="inline-block py-1.5 hover:text-ink">{toolsNav(locale).statement}</Link>
-            </li>
-          </ul>
-        </nav>
         <nav aria-label={guideChrome(locale).guidesTitle} className="mb-6">
           <p className="mb-3 font-semibold text-ink">{guideChrome(locale).guidesTitle}</p>
           <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
