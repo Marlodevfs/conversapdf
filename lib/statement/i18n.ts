@@ -29,6 +29,7 @@ export interface StatementStrings {
   totals: (debit: string, credit: string) => string;
   method: Record<ColumnMethod, string>;
   methodWarn: string;
+  ignoredNote: (n: number) => string;
   editHint: string;
   cols: { date: string; label: string; debit: string; credit: string };
   swap: string;
@@ -130,6 +131,7 @@ const fr: StatementStrings = {
     ''
   ),
   methodWarn: 'Vérifiez bien les colonnes avant d’exporter.',
+  ignoredNote: (n) => `${n} ligne${n > 1 ? 's' : ''} d’autres tableaux du PDF (détails, récapitulatifs de frais) ${n > 1 ? 'ont été ignorées' : 'a été ignorée'}, pour ne pas compter deux fois les mêmes opérations.`,
   editHint: 'Cliquez sur une cellule pour la corriger.',
   cols: { date: 'Date', label: 'Libellé', debit: 'Débit', credit: 'Crédit' },
   swap: 'Inverser débit et crédit',
@@ -222,6 +224,7 @@ const en: StatementStrings = {
     ''
   ),
   methodWarn: 'Check the columns carefully before exporting.',
+  ignoredNote: (n) => `${n} row${n > 1 ? 's' : ''} from other tables in the PDF (details, fee summaries) ${n > 1 ? 'were' : 'was'} left out, so operations are not counted twice.`,
   editHint: 'Click a cell to fix it.',
   cols: { date: 'Date', label: 'Description', debit: 'Debit', credit: 'Credit' },
   swap: 'Swap debit and credit',
@@ -314,6 +317,7 @@ const es: StatementStrings = {
     ''
   ),
   methodWarn: 'Revisa bien las columnas antes de exportar.',
+  ignoredNote: (n) => `Se ${n > 1 ? 'omitieron' : 'omitió'} ${n} línea${n > 1 ? 's' : ''} de otras tablas del PDF (detalles, resúmenes de comisiones) para no contar dos veces los mismos movimientos.`,
   editHint: 'Haz clic en una celda para corregirla.',
   cols: { date: 'Fecha', label: 'Concepto', debit: 'Cargo', credit: 'Abono' },
   swap: 'Invertir cargo y abono',
@@ -406,6 +410,7 @@ const pt: StatementStrings = {
     ''
   ),
   methodWarn: 'Confira bem as colunas antes de exportar.',
+  ignoredNote: (n) => `${n} linha${n > 1 ? 's' : ''} de outras tabelas do PDF (detalhes, resumos de tarifas) ${n > 1 ? 'foram ignoradas' : 'foi ignorada'}, para não contar duas vezes os mesmos movimentos.`,
   editHint: 'Clique numa célula para corrigi-la.',
   cols: { date: 'Data', label: 'Descrição', debit: 'Débito', credit: 'Crédito' },
   swap: 'Inverter débito e crédito',
@@ -498,6 +503,7 @@ const it: StatementStrings = {
     ''
   ),
   methodWarn: 'Controlla bene le colonne prima di esportare.',
+  ignoredNote: (n) => `${n} rig${n > 1 ? 'he' : 'a'} di altre tabelle del PDF (dettagli, riepiloghi di spese) ${n > 1 ? 'sono state ignorate' : 'è stata ignorata'}, per non contare due volte gli stessi movimenti.`,
   editHint: 'Fai clic su una cella per correggerla.',
   cols: { date: 'Data', label: 'Descrizione', debit: 'Addebito', credit: 'Accredito' },
   swap: 'Inverti addebito e accredito',
@@ -590,6 +596,7 @@ const de: StatementStrings = {
     ''
   ),
   methodWarn: 'Prüfe die Spalten vor dem Export genau.',
+  ignoredNote: (n) => `${n} Zeile${n > 1 ? 'n' : ''} aus anderen Tabellen des PDFs (Details, Gebührenübersichten) ${n > 1 ? 'wurden' : 'wurde'} ausgelassen, damit Buchungen nicht doppelt gezählt werden.`,
   editHint: 'Klicke auf eine Zelle, um sie zu korrigieren.',
   cols: { date: 'Datum', label: 'Buchungstext', debit: 'Soll', credit: 'Haben' },
   swap: 'Soll und Haben tauschen',

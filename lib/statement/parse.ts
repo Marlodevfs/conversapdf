@@ -39,6 +39,8 @@ export interface ParseResult {
   method: ColumnMethod;
   /** Lines that looked like operations but had no usable amount, or the opposite. */
   skipped: number;
+  /** Rows of other tables (SEPA details, fee summaries) left out because they repeat or differ from the main table. */
+  ignored: number;
 }
 
 export const DEFAULT_OPTIONS: ParseOptions = { yTolerance: 3 };
@@ -257,28 +259,33 @@ interface Header {
   y: number;
 }
 
-function readHeader(line: Line, all: Line[]): Header | null {
-  const h: Header = { amount: [], others: [], y: line.y };
-  for (const c of line.cells) {
-    if (HEADER_WORDS.debit.test(c.text)) h.debit ??= c;
-    else if (HEADER_WORDS.credit.test(c.text)) h.credit ??= c;
-    else if (HEADER_WORDS.balance.test(c.text)) h.balance ??= c;
-    else if (DATE_HEADER.test(c.text)) h.date ??= c;
-    else if (DESCRIPTION_HEADER.test(c.text)) h.description ??= c;
-    else if (AMOUNT_HEADER.test(c.text)) h.amount.push(c);
-    else h.others.push(c);
+function readHeader(line: Line, all: Line[]): Header | 'other' | null {
+  // A header line has no digit. Its cells may be spread over several lines
+  // ("DATE" / "COMPTA", centred titles): read the block of header lines around it.
+  if (line.cells.some((c) => /\d/.test(c.text))) return null;
+  const gapMax = Math.max(line.height * 1.8, 14);
+  const at = all.indexOf(line);
+  const block = [line];
+  const hasDigit = (o: Line) => o.cells.some((c) => /\d/.test(c.text));
+  for (let i = at - 1; i >= 0 && !hasDigit(all[i]) && block[0].y - all[i].y >= -gapMax && Math.abs(all[i].y - block[0].y) <= gapMax; i--) block.unshift(all[i]);
+  for (let i = at + 1; i < all.length && !hasDigit(all[i]) && Math.abs(block[block.length - 1].y - all[i].y) <= gapMax; i++) block.push(all[i]);
+  const h: Header = { amount: [], others: [], y: Math.min(...block.map((o) => o.y)) };
+  for (const o of block) {
+    for (const c of o.cells) {
+      if (HEADER_WORDS.debit.test(c.text)) h.debit ??= c;
+      else if (HEADER_WORDS.credit.test(c.text)) h.credit ??= c;
+      else if (HEADER_WORDS.balance.test(c.text)) h.balance ??= c;
+      else if (DATE_HEADER.test(c.text) && !h.date) h.date = c;
+      else if (DESCRIPTION_HEADER.test(c.text) && !h.description) h.description = c;
+      else if (AMOUNT_HEADER.test(c.text)) h.amount.push(c);
+      else h.others.push(c);
+    }
   }
   const split = !!(h.debit && h.credit);
   const signed = !!(h.date && (h.amount.length || h.balance) && !split);
-  if (!split && !signed) return null;
-  if (findAmounts(flatten(line), 0).length) return null;
-  // Headers wrapped on several lines ("Argent" / "entrant" / "/sortant"): collect the neighbours.
-  if (signed) {
-    for (const o of all) {
-      if (o === line || Math.abs(o.y - line.y) > Math.max(line.height * 2.8, 24)) continue;
-      if (o.cells.some((c) => /\d/.test(c.text))) continue;
-      for (const c of o.cells) (AMOUNT_HEADER.test(c.text) ? h.amount : h.others).push(c);
-    }
+  if (!split && !signed) {
+    // A table with a date column but no usable amount columns (details, summaries): not operations.
+    return h.date && (h.description || h.debit || h.credit || h.amount.length || h.balance) ? 'other' : null;
   }
   return h;
 }
@@ -300,6 +307,8 @@ interface RawOp {
   page: number;
   /** Header of the page this operation sits on. */
   header: Header | null;
+  /** Shape of its table: operations from a different table are left out. */
+  sig: string;
 }
 
 /** X range of the Description column: from its header to the next header cell. */
@@ -313,30 +322,46 @@ function labelZone(h: Header | null | undefined): [number, number] | null {
 
 /** Text of the cells inside the Description column (a cell that is only an amount does not count). */
 function zoneText(line: Line, zone: [number, number]): string {
-  return line.cells
-    .filter((c) => c.x0 >= zone[0] && c.x0 < zone[1])
-    .filter((c) => !new RegExp(`^${AMOUNT.source}$`).test(c.text))
-    .map((c) => c.text)
-    .join(' ');
+  // Further cells in the zone are other columns without a header (reference codes...).
+  const cell = line.cells.find((c) => c.x0 >= zone[0] && c.x0 < zone[1] && !new RegExp(`^${AMOUNT.source}$`).test(c.text));
+  return cell ? cell.text : '';
 }
 
-const clean = (s: string) => s.replace(/\t/g, ' ').replace(/\s+/g, ' ').trim();
+const clean = (s: string) =>
+  s
+    .replace(/\t/g, ' ')
+    .replace(/[\d.,]+\s?EUR\s+1\s+EURO\s*=\s*[\d.,]+/gi, ' ') // card payment conversion note
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT_OPTIONS): ParseResult {
   const raws: RawOp[] = [];
   let skipped = 0;
   const yearVotes = new Map<number, number>();
   let lastHeader: Header | null = null;
+  let open = true; // inside a table of operations
+  let closedByOther = false;
 
   pages.forEach((items, pageIndex) => {
     const lines = buildLines(items, pageIndex, opts.yTolerance);
     let current: RawOp | null = null;
     let pageHeader: Header | null = null;
+    open = !closedByOther;
 
     for (const line of lines) {
       const flat = flatten(line);
       const header = readHeader(line, lines);
+      if (header === 'other') {
+        open = false;
+        closedByOther = true;
+        pageHeader = null;
+        lastHeader = null;
+        current = null;
+        continue;
+      }
       if (header) {
+        open = true;
+        closedByOther = false;
         pageHeader = header;
         lastHeader = header;
         current = null;
@@ -347,7 +372,13 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
         if (validDay(Number(m[1]), Number(m[2]))) yearVotes.set(Number(m[3]), (yearVotes.get(Number(m[3])) || 0) + 1);
       }
 
-      let dated = readDate(flat.text);
+      // "TOTAL ..." with an amount ends the table (what follows is a summary).
+      if (/^\s*(?:total|totale|sous[- ]total|subtotal|summe|gesamt)\b/i.test(flat.text) && findAmounts(flat, 0).length) {
+        open = false;
+        current = null;
+        continue;
+      }
+      let dated = open ? readDate(flat.text) : null;
       const firstCell = line.cells[0];
       // With a known table header, an operation starts in the date column, below the header.
       const ref = pageHeader ?? lastHeader;
@@ -384,6 +415,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
           lineH: line.height,
           page: pageIndex,
           header: pageHeader ?? lastHeader,
+          sig: signature(pageHeader ?? lastHeader),
         };
         raws.push(current);
         continue;
@@ -424,8 +456,15 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
     return ok;
   });
 
-  const { operations, method } = splitColumns(kept);
-  return { operations: withYears(operations, yearVotes), method, skipped };
+  // Several table shapes: keep the main one (most rows), the others repeat or summarise it.
+  const groups = new Map<string, number>();
+  for (const r of kept) groups.set(r.sig, (groups.get(r.sig) || 0) + 1);
+  const main = Array.from(groups.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const mainOps = groups.size > 1 ? kept.filter((r) => r.sig === main) : kept;
+  const ignored = kept.length - mainOps.length;
+
+  const { operations, method } = splitColumns(mainOps);
+  return { operations: withYears(operations, yearVotes), method, skipped, ignored };
 }
 
 // ---------------------------------------------------------------- columns
@@ -505,6 +544,14 @@ function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod
 }
 
 const center = (c: Cell) => (c.x0 + c.x1) / 2;
+
+/** Rounded positions of the date, description and amount columns. */
+function signature(h: Header | null): string {
+  if (!h) return 'none';
+  const amount = h.amount[0] ?? h.debit;
+  const r = (n?: number) => (n == null ? '-' : Math.round(n / 25));
+  return `${r(h.date?.x0)}|${r(h.description?.x0)}|${r(amount && center(amount))}`;
+}
 
 /** Which column an amount falls in: debit, credit, one signed amount (m), or something to ignore (x). */
 function classify(h: Header, x: number): 'd' | 'c' | 'm' | 'x' {

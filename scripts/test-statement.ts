@@ -14,7 +14,7 @@ async function main() {
     const buf = readFileSync(file);
     const pages = await extractItems(pdfjs as any, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
     const r = parseStatement(pages);
-    console.log(`\n== ${file}  [${r.method}, skipped ${r.skipped}]`);
+    console.log(`\n== ${file}  [${r.method}, skipped ${r.skipped}, ignored ${r.ignored}]`);
     for (const o of r.operations) console.log(`${o.date}\t${o.label.padEnd(48)}\t${o.debit ?? ''}\t${o.credit ?? ''}`);
   }
 }
