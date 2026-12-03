@@ -22,7 +22,10 @@ entirely in the browser. Live at https://conversapdf.com.
   Debit/Credit (column headers, then sign, then X position, then keywords). SheetJS
   (`export.ts`) writes .xlsx and CSV (UTF-8 BOM, `;`). First 10 rows free and editable,
   full export paid per PDF (Polar product `POLAR_PRODUCT_STATEMENT`, price
-  `prices.statement`). Try a PDF: `npx tsx scripts/test-statement.ts file.pdf`.
+  `prices.statement`). Try a PDF: `npx tsx scripts/test-statement.ts file.pdf` (columns and cells of a page:
+  `scripts/dump-statement.ts`). Regression: `scripts/bench-statement.sh <clone>` runs the
+  MIT-licensed [Bankstatemently Open Benchmark](https://github.com/bankstatemently/bank-statement-parsing-benchmark)
+  (synthetic statements) and compares transaction counts.
 - **Guides**: 8 SEO guides × 5 languages (`lib/guides`).
 - **Languages**: es, pt, it, fr, en (`lib/i18n`).
 

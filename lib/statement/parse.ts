@@ -121,22 +121,28 @@ interface FlatLine {
   text: string;
   /** x of each character of `text`, interpolated inside a cell. */
   xs: number[];
+  /** Right edge of each character. */
+  xe: number[];
 }
 
 function flatten(line: Line): FlatLine {
   let text = '';
   const xs: number[] = [];
+  const xe: number[] = [];
   line.cells.forEach((c, i) => {
     if (i > 0) {
       text += SEP;
       xs.push(c.x0);
+      xe.push(c.x0);
     }
     const w = (c.x1 - c.x0) / Math.max(1, c.text.length);
-    for (let k = 0; k < c.text.length; k++) xs.push(c.x0 + k * w);
+    for (let k = 0; k < c.text.length; k++) {
+      xs.push(c.x0 + k * w);
+      xe.push(c.x0 + (k + 1) * w);
+    }
     text += c.text;
   });
-  xs.push(line.cells.length ? line.cells[line.cells.length - 1].x1 : 0);
-  return { text, xs };
+  return { text, xs, xe };
 }
 
 function toNumber(intPart: string, dec: string): number {
@@ -161,7 +167,7 @@ function findAmounts(f: FlatLine, from: number): Amount[] {
       value: toNumber(m[2], m[3]),
       sign,
       x0: f.xs[start] ?? 0,
-      x1: f.xs[Math.min(end, f.xs.length - 1)] ?? f.xs[f.xs.length - 1],
+      x1: f.xe[end - 1] ?? f.xe[f.xe.length - 1],
       start,
       end,
     });
@@ -170,6 +176,8 @@ function findAmounts(f: FlatLine, from: number): Amount[] {
 }
 
 interface Dated {
+  /** For numeric dates, d and m are the first and second numbers, in either order (see usOrder). */
+  numeric?: boolean;
   date: { d: number; m: number; y: number | null };
   /** Index in the flat text where the label starts (after one or two dates). */
   labelFrom: number;
@@ -181,7 +189,7 @@ const validDay = (d: number, m: number) => d >= 1 && d <= 31 && m >= 1 && m <= 1
 const MONTHS: Record<string, number> = {
   jan: 1, ene: 1, gen: 1, janv: 1, feb: 2, fev: 2, mar: 3, mrz: 3, avr: 4, apr: 4, abr: 4, mai: 5, may: 5, mag: 5,
   jun: 6, giu: 6, jul: 7, lug: 7, aou: 8, aug: 8, ago: 8, sep: 9, set: 9, oct: 10, okt: 10, ott: 10, out: 10,
-  nov: 11, dec: 12, dez: 12, dic: 12,
+  nov: 11, dec: 12, dez: 12, dic: 12, mei: 5, mrt: 3,
 };
 
 function monthNumber(word: string): number | null {
@@ -191,7 +199,7 @@ function monthNumber(word: string): number | null {
 }
 
 /** "8 janv. 2026", "08 March 2026", "Mar 8, 2026". */
-const TEXT_DATE = /^\s*(?:(\d{1,2})(?:er)?\.?\s+([A-Za-zÀ-ÿ]{3,9})\.?,?\s+(\d{4})|([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4}))(?!\d)/;
+const TEXT_DATE = /^\s*(?:(\d{1,2})(?:er)?\.?\s+([A-Za-zÀ-ÿ]{3,9})\.?(?:,?\s+(\d{4}|\d{2}))?|([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4}))(?![\d,]|\.\d)/;
 
 function readTextDate(text: string): Dated | null {
   const m = TEXT_DATE.exec(text);
@@ -199,7 +207,9 @@ function readTextDate(text: string): Dated | null {
   const d = Number(m[1] ?? m[5]);
   const mo = monthNumber(m[2] ?? m[4]);
   if (!mo || !validDay(d, mo)) return null;
-  return { date: { d, m: mo, y: Number(m[3] ?? m[6]) }, labelFrom: m[0].length };
+  const yr = m[3] ?? m[6];
+  const y = yr ? (yr.length === 2 ? 2000 + Number(yr) : Number(yr)) : null;
+  return { date: { d, m: mo, y }, labelFrom: m[0].length };
 }
 
 function readDate(text: string): Dated | null {
@@ -215,16 +225,17 @@ function readDate(text: string): Dated | null {
     mo = Number(m[2]);
     y = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : null;
   }
-  if (!validDay(d, mo)) return null;
+  // 03/13 is month/day (US): the order is settled once the whole statement is read.
+  if (!(validDay(d, mo) || (!m[4] && validDay(mo, d)))) return null;
   let labelFrom = m[0].length;
   // Second date (value date): same shape, directly after the first.
   const second = DATE_START.exec(text.slice(labelFrom));
   if (second) {
     const sd = second[1] ? Number(second[1]) : Number(second[6]);
     const sm = second[2] ? Number(second[2]) : Number(second[5]);
-    if (validDay(sd, sm)) labelFrom += second[0].length;
+    if (validDay(sd, sm) || validDay(sm, sd)) labelFrom += second[0].length;
   }
-  return { date: { d, m: mo, y }, labelFrom };
+  return { numeric: true, date: { d, m: mo, y }, labelFrom };
 }
 
 // ---------------------------------------------------------------- filters
@@ -236,16 +247,18 @@ const FOOTER_LINE =
   /(?:\bpage\s*\d+|\bpage\s*:?\s*\d+\s*(?:\/|sur|of|de)\s*\d+|\biban\b|\bbic\b|\bswift\b|\bsiren\b|\bsiret\b|\brcs\b|\bcapital\b|www\.|https?:|\bregistered\b|\bagr[ée]ment\b|\bm[ée]diateur\b|\bsoci[ée]t[ée]\s+(?:anonyme|g[ée]n[ée]rale)\b|\bseite\s*\d+|\bp[áa]gina\s*\d+|\bpagina\s*\d+|\bsuite\s+(?:au|page)|\bà suivre\b|\bsuivre\b|\bcontinued\b|\bweiter\b)/i;
 
 const HEADER_WORDS = {
-  debit: /^(?:d[ée]bits?|debit|d[ée]bit\s*\(?€|retraits?|sorties?|paid out|money out|withdrawals?|payments?|soll|belastung|lastschrift|cargos?|d[ée]bitos?|addebiti|uscite|saídas?|sa[ií]das?)\b/i,
-  credit: /^(?:cr[ée]dits?|credit|versements?|entr[ée]es?|paid in|money in|deposits?|receipts?|haben|gutschrift|abonos?|cr[ée]ditos?|accrediti|entrate|entradas?)\b/i,
+  debit: /^(?:ch[èe]ques?(?:\s+et\s+d[ée]bits?)?|d[ée]bits?|debit|d[ée]bit\s*\(?€|retraits?|sorties?|paid out|money out|withdrawals?|payments?|soll|belastung|lastschrift|cargos?|d[ée]bitos?|addebiti|uscite|saídas?|sa[ií]das?)\b/i,
+  credit: /^(?:d[ée]p[ôo]ts?(?:\s+et\s+cr[ée]dits?)?|cr[ée]dits?|credit|versements?|entr[ée]es?|paid in|money in|deposits?|receipts?|haben|gutschrift|abonos?|cr[ée]ditos?|accrediti|entrate|entradas?)\b/i,
   balance: /^(?:solde|balance|saldo|kontostand)\b/i,
 };
 
-const DATE_HEADER = /^date\b/i;
-const DESCRIPTION_HEADER = /^(?:description|libell[ée]|d[ée]tails?|concept|concepto|descri[çc][ãa]o|descrizione|buchungstext|verwendungszweck|op[ée]ration|transaction|nature)\b/i;
-const AMOUNT_HEADER = /^(?:montant|amount|importe|importo|betrag|valor|monto|entrant|argent|money|\/?\s*sortant|in\s*\/\s*out|mouvement)\b/i;
+const DATE_HEADER = /^(?:(?:post(?:ing)?|trans(?:action)?|value|booking|entry|posted)\s+)?date\b|^(?:fecha|datum|data)\b/i;
+const DESCRIPTION_HEADER = /^(?:merchant|payee|particulars|narrative|description|libell[ée]|d[ée]tails?|concept|concepto|descri[çc][ãa]o|descrizione|buchungstext|verwendungszweck|op[ée]ration|transaction|nature)\b/i;
+const AMOUNT_HEADER = /^[$€£]?\s*(?:montant|amount|importe|importo|betrag|valor|monto|entrant|argent|money|\/?\s*sortant|in\s*\/\s*out|mouvement)\b/i;
 
 interface Header {
+  /** Columns that also hold text of the label (counterparty, payee). */
+  extra: Cell[];
   debit?: Cell;
   credit?: Cell;
   balance?: Cell;
@@ -259,6 +272,21 @@ interface Header {
   y: number;
 }
 
+const COUNTERPARTY_HEADER = /^(?:counterparty|benefici|b[ée]n[ée]ficiaire|tiers|empf[äa]nger|auftraggeber|destinatario)/i;
+
+/** "Chèques et débits Dépôts et crédits ($)" is one cell when the columns are close: cut it in two. */
+function splitMergedHeader(cells: Cell[]): Cell[] {
+  const out: Cell[] = [];
+  for (const c of cells) {
+    const d = HEADER_WORDS.debit.exec(c.text) ? c.text.search(/\b(?:d[ée]p[ôo]ts?|cr[ée]dits?|deposits?|paid in|money in|haben|abonos?|accrediti)\b/i) : -1;
+    if (d > 3) {
+      const w = (c.x1 - c.x0) / c.text.length;
+      out.push({ text: c.text.slice(0, d).trim(), x0: c.x0, x1: c.x0 + d * w }, { text: c.text.slice(d).trim(), x0: c.x0 + d * w, x1: c.x1 });
+    } else out.push(c);
+  }
+  return out;
+}
+
 function readHeader(line: Line, all: Line[]): Header | 'other' | null {
   // A header line has no digit. Its cells may be spread over several lines
   // ("DATE" / "COMPTA", centred titles): read the block of header lines around it.
@@ -269,14 +297,16 @@ function readHeader(line: Line, all: Line[]): Header | 'other' | null {
   const hasDigit = (o: Line) => o.cells.some((c) => /\d/.test(c.text));
   for (let i = at - 1; i >= 0 && !hasDigit(all[i]) && block[0].y - all[i].y >= -gapMax && Math.abs(all[i].y - block[0].y) <= gapMax; i--) block.unshift(all[i]);
   for (let i = at + 1; i < all.length && !hasDigit(all[i]) && Math.abs(block[block.length - 1].y - all[i].y) <= gapMax; i++) block.push(all[i]);
-  const h: Header = { amount: [], others: [], y: Math.min(...block.map((o) => o.y)) };
+  const h: Header = { extra: [], amount: [], others: [], y: Math.min(...block.map((o) => o.y)) };
   for (const o of block) {
-    for (const c of o.cells) {
+    for (const c of splitMergedHeader(o.cells)) {
+      if (!/[A-Za-zÀ-ÿ]/.test(c.text)) continue; // titles in another script (Chinese, Thai...) repeat the Latin ones
       if (HEADER_WORDS.debit.test(c.text)) h.debit ??= c;
       else if (HEADER_WORDS.credit.test(c.text)) h.credit ??= c;
       else if (HEADER_WORDS.balance.test(c.text)) h.balance ??= c;
       else if (DATE_HEADER.test(c.text) && !h.date) h.date = c;
       else if (DESCRIPTION_HEADER.test(c.text) && !h.description) h.description = c;
+      else if (COUNTERPARTY_HEADER.test(c.text)) h.extra.push(c);
       else if (AMOUNT_HEADER.test(c.text)) h.amount.push(c);
       else h.others.push(c);
     }
@@ -290,12 +320,16 @@ function readHeader(line: Line, all: Line[]): Header | 'other' | null {
   return h;
 }
 
+/** Credit card statements show charges as positive amounts: wording only they use. */
+const CARD_STATEMENT = /minimum payment|payment due|paiement minimum|credit limit|limite de cr[ée]dit|zahlungsziel|pago m[ií]nimo|pagamento m[ií]nimo|pagamento minimo/i;
+
 const CREDIT_WORDS =
   /\b(?:vir(?:ement)?\s+(?:re[cç]u|de|sepa\s+re[cç]u|instantan[ée]\s+re[cç]u)|re[cç]u|remise|d[ée]p[ôo]t|versement|salaire|paie|remboursement|cr[ée]dit|avoir|int[ée]r[êe]ts?\s+cr|deposit|salary|refund|transfer from|received|gehalt|gutschrift|eingang|ingreso|abono|n[óo]mina|accredito|stipendio|bonifico\s+a\s+vostro|rimborso|dep[óo]sito|sal[áa]rio|reembolso)\b/i;
 
 // ---------------------------------------------------------------- main
 
 interface RawOp {
+  numeric: boolean;
   d: number;
   m: number;
   y: number | null;
@@ -311,20 +345,32 @@ interface RawOp {
   sig: string;
 }
 
-/** X range of the Description column: from its header to the next header cell. */
-function labelZone(h: Header | null | undefined): [number, number] | null {
-  const d = h?.description;
-  if (!h || !d) return null;
-  const heads = [h.debit, h.credit, h.balance, ...h.amount, ...h.others].filter((c): c is Cell => !!c && c.x0 > d.x0 + 5);
-  const right = heads.length ? Math.min(...heads.map((c) => c.x0)) : Infinity;
-  return [d.x0 - 6, right - 3];
+/** X ranges of the label columns: Description (and Counterparty), each up to the next header cell. */
+function labelZones(h: Header | null | undefined): [number, number][] | null {
+  if (!h || !h.description) return null;
+  const all = [h.debit, h.credit, h.balance, ...h.amount, ...h.others, ...h.extra, h.description, h.date].filter((c): c is Cell => !!c);
+  return [h.description, ...h.extra]
+    .sort((a, b) => a.x0 - b.x0)
+    .map((c) => {
+      const next = all.filter((o) => o.x0 > c.x0 + 5).map((o) => o.x0);
+      return [c.x0 - 6, (next.length ? Math.min(...next) : Infinity) - 3] as [number, number];
+    });
 }
 
-/** Text of the cells inside the Description column (a cell that is only an amount does not count). */
-function zoneText(line: Line, zone: [number, number]): string {
-  // Further cells in the zone are other columns without a header (reference codes...).
-  const cell = line.cells.find((c) => c.x0 >= zone[0] && c.x0 < zone[1] && !new RegExp(`^${AMOUNT.source}$`).test(c.text));
-  return cell ? cell.text : '';
+/** Label text of a row: first non-amount cell of each label column, minus a date written at its start. */
+function zoneText(line: Line, zones: [number, number][]): string {
+  const parts: string[] = [];
+  for (const zone of zones) {
+    for (const c of line.cells) {
+      if (c.x0 < zone[0] || c.x0 >= zone[1] || new RegExp(`^${AMOUNT.source}$`).test(c.text)) continue;
+      const d = readDate(c.text);
+      const text = d ? c.text.slice(d.labelFrom).trim() : c.text;
+      if (!text) continue;
+      parts.push(text);
+      break; // further cells in the zone are other columns without a header (reference codes...)
+    }
+  }
+  return parts.join(' ');
 }
 
 const clean = (s: string) =>
@@ -336,6 +382,7 @@ const clean = (s: string) =>
 
 export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT_OPTIONS): ParseResult {
   const raws: RawOp[] = [];
+  let card = false;
   let skipped = 0;
   const yearVotes = new Map<number, number>();
   let lastHeader: Header | null = null;
@@ -350,6 +397,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
 
     for (const line of lines) {
       const flat = flatten(line);
+      if (!card && CARD_STATEMENT.test(flat.text)) card = true;
       const header = readHeader(line, lines);
       if (header === 'other') {
         open = false;
@@ -369,7 +417,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
       }
       // Full dates anywhere in the page (statement period) tell the year.
       for (const m of flat.text.matchAll(/(?<!\d)(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})(?!\d)/g)) {
-        if (validDay(Number(m[1]), Number(m[2]))) yearVotes.set(Number(m[3]), (yearVotes.get(Number(m[3])) || 0) + 1);
+        if (validDay(Number(m[1]), Number(m[2])) || validDay(Number(m[2]), Number(m[1]))) yearVotes.set(Number(m[3]), (yearVotes.get(Number(m[3])) || 0) + 1);
       }
 
       // "TOTAL ..." with an amount ends the table (what follows is a summary).
@@ -398,13 +446,14 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
         for (const a of amounts.slice().sort((p, q) => q.start - p.start)) {
           label = label.slice(0, a.start - dated.labelFrom) + SEP + label.slice(a.end - dated.labelFrom);
         }
-        const zone = labelZone(ref);
+        const zone = labelZones(ref);
         if (zone) {
           const inZone = zoneText(line, zone);
           // A row with no description (only a category): keep whatever text the row has.
           label = inZone || label;
         }
         current = {
+          numeric: !!dated.numeric,
           d: dated.date.d,
           m: dated.date.m,
           y: dated.date.y,
@@ -423,7 +472,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
 
       // Not a dated line: maybe the continuation of the operation above.
       if (!current) continue;
-      const zone = labelZone(current.header);
+      const zone = labelZones(current.header);
       const text = clean(zone ? zoneText(line, zone) : flat.text);
       const gap = current.lineY - line.y;
       const leftOk = firstCell.x0 >= current.labelX0 - Math.max(6, current.lineH * 0.8);
@@ -450,8 +499,12 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
     }
   });
 
+  // Month/day (US) when a second number goes past 12 and the first never does.
+  const us = raws.some((r) => r.numeric && r.m > 12) && !raws.some((r) => r.numeric && r.d > 12);
+  if (us) for (const r of raws) if (r.numeric) [r.d, r.m] = [r.m, r.d];
+
   const kept = raws.filter((r) => {
-    const ok = r.amounts.length > 0;
+    const ok = r.amounts.length > 0 && r.m >= 1 && r.m <= 12 && r.d <= 31;
     if (!ok) skipped++;
     return ok;
   });
@@ -463,7 +516,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
   const mainOps = groups.size > 1 ? kept.filter((r) => r.sig === main) : kept;
   const ignored = kept.length - mainOps.length;
 
-  const { operations, method } = splitColumns(mainOps);
+  const { operations, method } = splitColumns(mainOps, card);
   return { operations: withYears(operations, yearVotes), method, skipped, ignored };
 }
 
@@ -476,7 +529,7 @@ interface Split {
   credit: number | null;
 }
 
-function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod } {
+function splitColumns(ops: RawOp[], card: boolean): { operations: Split[]; method: ColumnMethod } {
   // Balance column without a header: every operation line has an amount plus a running balance.
   const headered = ops.some((o) => o.header);
   let amountsOf = (o: RawOp) => o.amounts;
@@ -523,7 +576,10 @@ function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod
         note('headers');
       } else if (kind === 'm') {
         // One signed column: "-12,50" is a debit, an unsigned amount is money coming in.
-        put(a.sign < 0 ? 'd' : a.sign > 0 || hasMinus ? 'c' : CREDIT_WORDS.test(o.label) ? 'c' : 'd', a.value);
+        // Bank account: "-" is money out. Credit card: a positive amount is a charge, "-" a payment or refund.
+        const out = card ? a.sign >= 0 : a.sign < 0;
+        const unsignedIn = card ? false : a.sign > 0 || hasMinus || CREDIT_WORDS.test(o.label);
+        put(a.sign === 0 ? (unsignedIn ? 'c' : 'd') : out ? 'd' : 'c', a.value);
         note('headers');
       } else if (a.sign !== 0) {
         put(a.sign < 0 ? 'd' : 'c', a.value);
@@ -555,18 +611,25 @@ function signature(h: Header | null): string {
 
 /** Which column an amount falls in: debit, credit, one signed amount (m), or something to ignore (x). */
 function classify(h: Header, x: number): 'd' | 'c' | 'm' | 'x' {
-  const cols: { kind: 'd' | 'c' | 'm' | 'x'; x: number }[] = [];
-  if (h.debit) cols.push({ kind: 'd', x: center(h.debit) });
-  if (h.credit) cols.push({ kind: 'c', x: center(h.credit) });
-  if (h.balance) cols.push({ kind: 'x', x: center(h.balance) });
-  for (const c of h.amount) cols.push({ kind: 'm', x: center(c) });
-  for (const c of h.others) cols.push({ kind: 'x', x: center(c) });
-  if (h.description) cols.push({ kind: 'x', x: center(h.description) });
-  if (h.date) cols.push({ kind: 'x', x: center(h.date) });
-  let best = cols[0];
-  for (const c of cols) if (Math.abs(c.x - x) < Math.abs(best.x - x)) best = c;
+  type Col = { kind: 'd' | 'c' | 'm' | 'x'; cell: Cell; named: boolean };
+  const cols: Col[] = [];
+  const add = (kind: Col['kind'], cell: Cell | undefined, named: boolean) => cell && cols.push({ kind, cell, named });
+  add('d', h.debit, true);
+  add('c', h.credit, true);
+  add('x', h.balance, true);
+  for (const c of h.amount) add('m', c, true);
+  for (const c of h.others) add('x', c, false);
+  add('x', h.description, false);
+  add('x', h.date, false);
+  // An amount that sits under a debit/credit/amount/balance title belongs to it,
+  // whatever else (a watermark, another title) is near.
+  const under = cols.filter((c) => c.named && x >= c.cell.x0 - 4 && x <= c.cell.x1 + 4);
+  const pool = under.length ? under : cols;
+  let best = pool[0];
+  for (const c of pool) if (Math.abs(center(c.cell) - x) < Math.abs(center(best.cell) - x)) best = c;
   return best.kind;
 }
+
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /** Splits right edges into two groups if there is a clear gap; returns the boundary. */
