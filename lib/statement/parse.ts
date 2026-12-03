@@ -175,9 +175,34 @@ interface Dated {
 
 const validDay = (d: number, m: number) => d >= 1 && d <= 31 && m >= 1 && m <= 12;
 
+/** Month names (fr, en, es, pt, it, de), by their first three letters, accents removed. */
+const MONTHS: Record<string, number> = {
+  jan: 1, ene: 1, gen: 1, janv: 1, feb: 2, fev: 2, mar: 3, mrz: 3, avr: 4, apr: 4, abr: 4, mai: 5, may: 5, mag: 5,
+  jun: 6, giu: 6, jul: 7, lug: 7, aou: 8, aug: 8, ago: 8, sep: 9, set: 9, oct: 10, okt: 10, ott: 10, out: 10,
+  nov: 11, dec: 12, dez: 12, dic: 12,
+};
+
+function monthNumber(word: string): number | null {
+  const w = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (w.startsWith('jui')) return w[3] === 'l' ? 7 : 6; // juil / juin
+  return MONTHS[w.slice(0, 3)] ?? null;
+}
+
+/** "8 janv. 2026", "08 March 2026", "Mar 8, 2026". */
+const TEXT_DATE = /^\s*(?:(\d{1,2})(?:er)?\.?\s+([A-Za-zÀ-ÿ]{3,9})\.?,?\s+(\d{4})|([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4}))(?!\d)/;
+
+function readTextDate(text: string): Dated | null {
+  const m = TEXT_DATE.exec(text);
+  if (!m) return null;
+  const d = Number(m[1] ?? m[5]);
+  const mo = monthNumber(m[2] ?? m[4]);
+  if (!mo || !validDay(d, mo)) return null;
+  return { date: { d, m: mo, y: Number(m[3] ?? m[6]) }, labelFrom: m[0].length };
+}
+
 function readDate(text: string): Dated | null {
   const m = DATE_START.exec(text);
-  if (!m) return null;
+  if (!m) return readTextDate(text);
   let d: number, mo: number, y: number | null;
   if (m[4]) {
     y = Number(m[4]);
@@ -214,22 +239,47 @@ const HEADER_WORDS = {
   balance: /^(?:solde|balance|saldo|kontostand)\b/i,
 };
 
+const DATE_HEADER = /^date\b/i;
+const DESCRIPTION_HEADER = /^(?:description|libell[ée]|d[ée]tails?|concept|concepto|descri[çc][ãa]o|descrizione|buchungstext|verwendungszweck|op[ée]ration|transaction|nature)\b/i;
+const AMOUNT_HEADER = /^(?:montant|amount|importe|importo|betrag|valor|monto|entrant|argent|money|\/?\s*sortant|in\s*\/\s*out|mouvement)\b/i;
+
 interface Header {
   debit?: Cell;
   credit?: Cell;
   balance?: Cell;
+  date?: Cell;
+  description?: Cell;
+  /** Column(s) holding one signed amount (money in/out). */
+  amount: Cell[];
+  /** Every other header cell (category, fees, taxes...): amounts under them are ignored. */
+  others: Cell[];
+  /** Y of the header line: only lines below it are operations. */
+  y: number;
 }
 
-function readHeader(line: Line): Header | null {
-  const h: Header = {};
+function readHeader(line: Line, all: Line[]): Header | null {
+  const h: Header = { amount: [], others: [], y: line.y };
   for (const c of line.cells) {
     if (HEADER_WORDS.debit.test(c.text)) h.debit ??= c;
     else if (HEADER_WORDS.credit.test(c.text)) h.credit ??= c;
     else if (HEADER_WORDS.balance.test(c.text)) h.balance ??= c;
+    else if (DATE_HEADER.test(c.text)) h.date ??= c;
+    else if (DESCRIPTION_HEADER.test(c.text)) h.description ??= c;
+    else if (AMOUNT_HEADER.test(c.text)) h.amount.push(c);
+    else h.others.push(c);
   }
-  // A header line has no amount; at least debit and credit must both be there.
-  if (!(h.debit && h.credit)) return null;
+  const split = !!(h.debit && h.credit);
+  const signed = !!(h.date && (h.amount.length || h.balance) && !split);
+  if (!split && !signed) return null;
   if (findAmounts(flatten(line), 0).length) return null;
+  // Headers wrapped on several lines ("Argent" / "entrant" / "/sortant"): collect the neighbours.
+  if (signed) {
+    for (const o of all) {
+      if (o === line || Math.abs(o.y - line.y) > Math.max(line.height * 2.8, 24)) continue;
+      if (o.cells.some((c) => /\d/.test(c.text))) continue;
+      for (const c of o.cells) (AMOUNT_HEADER.test(c.text) ? h.amount : h.others).push(c);
+    }
+  }
   return h;
 }
 
@@ -252,6 +302,24 @@ interface RawOp {
   header: Header | null;
 }
 
+/** X range of the Description column: from its header to the next header cell. */
+function labelZone(h: Header | null | undefined): [number, number] | null {
+  const d = h?.description;
+  if (!h || !d) return null;
+  const heads = [h.debit, h.credit, h.balance, ...h.amount, ...h.others].filter((c): c is Cell => !!c && c.x0 > d.x0 + 5);
+  const right = heads.length ? Math.min(...heads.map((c) => c.x0)) : Infinity;
+  return [d.x0 - 6, right - 3];
+}
+
+/** Text of the cells inside the Description column (a cell that is only an amount does not count). */
+function zoneText(line: Line, zone: [number, number]): string {
+  return line.cells
+    .filter((c) => c.x0 >= zone[0] && c.x0 < zone[1])
+    .filter((c) => !new RegExp(`^${AMOUNT.source}$`).test(c.text))
+    .map((c) => c.text)
+    .join(' ');
+}
+
 const clean = (s: string) => s.replace(/\t/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT_OPTIONS): ParseResult {
@@ -267,7 +335,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
 
     for (const line of lines) {
       const flat = flatten(line);
-      const header = readHeader(line);
+      const header = readHeader(line, lines);
       if (header) {
         pageHeader = header;
         lastHeader = header;
@@ -279,8 +347,11 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
         if (validDay(Number(m[1]), Number(m[2]))) yearVotes.set(Number(m[3]), (yearVotes.get(Number(m[3])) || 0) + 1);
       }
 
-      const dated = readDate(flat.text);
+      let dated = readDate(flat.text);
       const firstCell = line.cells[0];
+      // With a known table header, an operation starts in the date column, below the header.
+      const ref = pageHeader ?? lastHeader;
+      if (dated && ref?.date && (Math.abs(firstCell.x0 - ref.date.x0) > 25 || (pageHeader && line.y > pageHeader.y))) dated = null;
 
       if (dated) {
         const rest = flat.text.slice(dated.labelFrom);
@@ -291,10 +362,16 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
         }
         const amounts = findAmounts(flat, dated.labelFrom);
         const labelStartX = flat.xs[Math.min(dated.labelFrom + (rest.length - rest.trimStart().length), flat.xs.length - 1)] ?? firstCell.x0;
-        // The label is everything that is not an amount.
+        // The label is everything that is not an amount, or the Description column when there is one.
         let label = rest;
         for (const a of amounts.slice().sort((p, q) => q.start - p.start)) {
           label = label.slice(0, a.start - dated.labelFrom) + SEP + label.slice(a.end - dated.labelFrom);
+        }
+        const zone = labelZone(ref);
+        if (zone) {
+          const inZone = zoneText(line, zone);
+          // A row with no description (only a category): keep whatever text the row has.
+          label = inZone || label;
         }
         current = {
           d: dated.date.d,
@@ -314,7 +391,8 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
 
       // Not a dated line: maybe the continuation of the operation above.
       if (!current) continue;
-      const text = clean(flat.text);
+      const zone = labelZone(current.header);
+      const text = clean(zone ? zoneText(line, zone) : flat.text);
       const gap = current.lineY - line.y;
       const leftOk = firstCell.x0 >= current.labelX0 - Math.max(6, current.lineH * 0.8);
       if (BALANCE_LINE.test(text) || FOOTER_LINE.test(text) || gap > Math.max(current.lineH * 2.6, 22) || !leftOk) {
@@ -341,7 +419,7 @@ export function parseStatement(pages: TextItem[][], opts: ParseOptions = DEFAULT
   });
 
   const kept = raws.filter((r) => {
-    const ok = r.amounts.length > 0 && r.label.length > 0;
+    const ok = r.amounts.length > 0;
     if (!ok) skipped++;
     return ok;
   });
@@ -361,7 +439,7 @@ interface Split {
 
 function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod } {
   // Balance column without a header: every operation line has an amount plus a running balance.
-  const headered = ops.some((o) => o.header?.debit && o.header?.credit);
+  const headered = ops.some((o) => o.header);
   let amountsOf = (o: RawOp) => o.amounts;
   if (!headered) {
     const withTwo = ops.filter((o) => o.amounts.length >= 2).length;
@@ -378,6 +456,8 @@ function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod
   // Right edges of unsigned amounts, to find two columns when there is no header.
   const edges = ops.flatMap((o) => amountsOf(o).filter((a) => a.sign === 0).map((a) => a.x1));
   const split = headered ? null : twoClusters(edges);
+
+  const hasMinus = ops.some((o) => o.amounts.some((a) => a.sign < 0));
 
   for (const o of ops) {
     const list = amountsOf(o);
@@ -397,16 +477,14 @@ function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod
     };
     for (const a of list) {
       const h = o.header;
-      if (h?.debit && h?.credit) {
-        const dx = center(h.debit);
-        const cx = center(h.credit);
-        const bx = h.balance ? center(h.balance) : null;
-        const ax = (a.x0 + a.x1) / 2;
-        const dd = Math.abs(ax - dx);
-        const dc = Math.abs(ax - cx);
-        const db = bx == null ? Infinity : Math.abs(ax - bx);
-        if (db < dd && db < dc) continue; // running balance
-        put(dd <= dc ? 'd' : 'c', a.value);
+      const kind = h ? classify(h, (a.x0 + a.x1) / 2) : null;
+      if (kind === 'x') continue; // balance, fees, taxes, category...
+      if (kind === 'd' || kind === 'c') {
+        put(kind, a.value);
+        note('headers');
+      } else if (kind === 'm') {
+        // One signed column: "-12,50" is a debit, an unsigned amount is money coming in.
+        put(a.sign < 0 ? 'd' : a.sign > 0 || hasMinus ? 'c' : CREDIT_WORDS.test(o.label) ? 'c' : 'd', a.value);
         note('headers');
       } else if (a.sign !== 0) {
         put(a.sign < 0 ? 'd' : 'c', a.value);
@@ -427,6 +505,21 @@ function splitColumns(ops: RawOp[]): { operations: Split[]; method: ColumnMethod
 }
 
 const center = (c: Cell) => (c.x0 + c.x1) / 2;
+
+/** Which column an amount falls in: debit, credit, one signed amount (m), or something to ignore (x). */
+function classify(h: Header, x: number): 'd' | 'c' | 'm' | 'x' {
+  const cols: { kind: 'd' | 'c' | 'm' | 'x'; x: number }[] = [];
+  if (h.debit) cols.push({ kind: 'd', x: center(h.debit) });
+  if (h.credit) cols.push({ kind: 'c', x: center(h.credit) });
+  if (h.balance) cols.push({ kind: 'x', x: center(h.balance) });
+  for (const c of h.amount) cols.push({ kind: 'm', x: center(c) });
+  for (const c of h.others) cols.push({ kind: 'x', x: center(c) });
+  if (h.description) cols.push({ kind: 'x', x: center(h.description) });
+  if (h.date) cols.push({ kind: 'x', x: center(h.date) });
+  let best = cols[0];
+  for (const c of cols) if (Math.abs(c.x - x) < Math.abs(best.x - x)) best = c;
+  return best.kind;
+}
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /** Splits right edges into two groups if there is a clear gap; returns the boundary. */
