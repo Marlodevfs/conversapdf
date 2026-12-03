@@ -56,6 +56,7 @@ export default function StatementTool({ locale }: { locale: Locale }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [method, setMethod] = useState<ColumnMethod>('none');
+  const [ignored, setIgnored] = useState(0);
   const [fileName, setFileName] = useState('');
   const [sha, setSha] = useState('');
   const [unlocked, setUnlocked] = useState(false);
@@ -93,6 +94,7 @@ export default function StatementTool({ locale }: { locale: Locale }) {
       setError(null);
       setRows(toRows(result.operations, locale));
       setMethod(result.method);
+      setIgnored(result.ignored);
       return true;
     },
     [t, locale]
@@ -295,6 +297,7 @@ export default function StatementTool({ locale }: { locale: Locale }) {
           {(method === 'keywords' || method === 'none') && (
             <p className="mb-3 rounded-lg bg-marker/30 px-4 py-2.5 text-sm font-medium">{t.methodWarn}</p>
           )}
+          {ignored > 0 && <p className="mb-3 text-sm text-ink/80">{t.ignoredNote(ignored)}</p>}
           <p className="mb-2 text-sm text-ink/80">{t.editHint}</p>
 
           <div className="overflow-x-auto rounded-xl border border-sand">
