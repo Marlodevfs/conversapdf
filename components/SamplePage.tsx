@@ -94,7 +94,7 @@ const samples: Record<Locale, Sample> = {
   },
   es: {
     file: 'Chat de WhatsApp con Javier (casero)',
-    day: 'martes, 3 de septiembre de 2026',
+    day: 'jueves, 3 de septiembre de 2026',
     msgs: [
       { who: 'Javier', text: 'Hola, ya revisé el piso. Todo está perfecto.', time: '18:02' },
       { who: 'Javier', text: 'Las llaves, en el buzón.', time: '18:03', photo: true },
@@ -106,7 +106,7 @@ const samples: Record<Locale, Sample> = {
   },
   pt: {
     file: 'Conversa do WhatsApp com Rafael (locador)',
-    day: 'terça-feira, 3 de setembro de 2026',
+    day: 'quinta-feira, 3 de setembro de 2026',
     msgs: [
       { who: 'Rafael', text: 'Oi, vistoriei o apartamento. Está tudo certo.', time: '18:02' },
       { who: 'Rafael', text: 'As chaves estão na caixa de correio.', time: '18:03', photo: true },
@@ -118,7 +118,7 @@ const samples: Record<Locale, Sample> = {
   },
   it: {
     file: 'Chat WhatsApp con Marco (proprietario)',
-    day: 'martedì 3 settembre 2026',
+    day: 'giovedì 3 settembre 2026',
     msgs: [
       { who: 'Marco', text: 'Ciao, ho controllato l’appartamento. Tutto a posto.', time: '18:02' },
       { who: 'Marco', text: 'Le chiavi sono nella cassetta.', time: '18:03', photo: true },
@@ -130,7 +130,7 @@ const samples: Record<Locale, Sample> = {
   },
   fr: {
     file: 'Discussion WhatsApp avec Julien (propriétaire)',
-    day: 'mardi 3 septembre 2026',
+    day: 'jeudi 3 septembre 2026',
     msgs: [
       { who: 'Julien', text: 'Bonjour, j’ai fait l’état des lieux. Tout est parfait.', time: '18:02' },
       { who: 'Julien', text: 'Les clés sont dans la boîte aux lettres.', time: '18:03', photo: true },
@@ -142,7 +142,7 @@ const samples: Record<Locale, Sample> = {
   },
   de: {
     file: 'WhatsApp-Chat mit Thomas (Vermieter)',
-    day: 'Dienstag, 3. September 2026',
+    day: 'Donnerstag, 3. September 2026',
     msgs: [
       { who: 'Thomas', text: 'Hallo, ich habe die Wohnung abgenommen. Alles in Ordnung.', time: '18:02' },
       { who: 'Thomas', text: 'Die Schlüssel liegen im Briefkasten.', time: '18:03', photo: true },
@@ -154,7 +154,7 @@ const samples: Record<Locale, Sample> = {
   },
   en: {
     file: 'WhatsApp Chat with Daniel (landlord)',
-    day: 'Tuesday, 3 September 2026',
+    day: 'Thursday, 3 September 2026',
     msgs: [
       { who: 'Daniel', text: 'Hi, I’ve checked the flat. Everything’s fine.', time: '18:02' },
       { who: 'Daniel', text: 'Keys are in the letterbox.', time: '18:03', photo: true },
