@@ -79,7 +79,7 @@ function ThreadList({
             <button
               type="button"
               onClick={() => onPick(th.id)}
-              className="flex w-full items-center gap-3 px-3 py-3 text-left hover:bg-leaf-light focus-visible:bg-leaf-light focus-visible:outline-none"
+              className="flex w-full items-center gap-3 px-3 py-3 text-start hover:bg-leaf-light focus-visible:bg-leaf-light focus-visible:outline-none"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-leaf-light text-leaf">
                 <MessageCircle className="h-4 w-4" aria-hidden />

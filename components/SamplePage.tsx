@@ -88,10 +88,10 @@ export default function SamplePage({ locale }: { locale: Locale }) {
     <div aria-hidden className="relative mx-auto w-full max-w-[380px] select-none">
       <div className="room-halo " />
       {/* sheet underneath, so it reads as a stack of printed pages */}
-      <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[6px] bg-sheet shadow-[0_1px_0_rgba(15,23,42,.04),0_10px_30px_-10px_rgba(15,23,42,.12)]" />
+      <div className="absolute inset-0 translate-x-3 translate-y-3 rtl:-translate-x-3 rounded-[6px] bg-sheet shadow-[0_1px_0_rgba(15,23,42,.04),0_10px_30px_-10px_rgba(15,23,42,.12)]" />
       <div className="relative flex aspect-[210/297] animate-settle flex-col rounded-[6px] bg-sheet px-6 pb-4 pt-5 font-doc text-[11px] leading-snug text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_30px_60px_-24px_rgba(15,23,42,.3)]">
         <div className="flex items-center justify-between border-b border-sheet-line pb-2 text-[9px] text-sheet-muted">
-          <span className="truncate pr-3">{s.file}</span>
+          <span className="truncate pe-3">{s.file}</span>
           <span className="font-bold text-sheet-muted">ConversaPDF</span>
         </div>
         <div className="my-3 self-center rounded-full bg-[#efe9de] px-3 py-0.5 text-[9px] text-sheet-muted">{s.day}</div>
@@ -110,7 +110,7 @@ export default function SamplePage({ locale }: { locale: Locale }) {
                 </svg>
               )}
               <span className={m.mark ? 'marker animate-sweep' : undefined}>{m.text}</span>
-              <div className="mt-0.5 text-right text-[8px] text-sheet-muted">{m.time}</div>
+              <div className="mt-0.5 text-end text-[8px] text-sheet-muted">{m.time}</div>
             </div>
           ))}
         </div>

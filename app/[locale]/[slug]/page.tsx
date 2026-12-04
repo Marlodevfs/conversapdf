@@ -176,12 +176,12 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
               <p key={p} className="mb-3 text-ink/80">{p}</p>
             ))}
             {s.steps && (
-              <ol className="list-decimal space-y-2 pl-6 text-ink/80 marker:font-semibold marker:text-leaf">
+              <ol className="list-decimal space-y-2 ps-6 text-ink/80 marker:font-semibold marker:text-leaf">
                 {s.steps.map((x) => <li key={x}>{x}</li>)}
               </ol>
             )}
             {s.bullets && (
-              <ul className="list-disc space-y-2 pl-6 text-ink/80 marker:text-leaf">
+              <ul className="list-disc space-y-2 ps-6 text-ink/80 marker:text-leaf">
                 {s.bullets.map((x) => <li key={x}>{x}</li>)}
               </ul>
             )}
@@ -374,12 +374,12 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
               <p key={p} className="mb-3 text-ink/80">{p}</p>
             ))}
             {x.steps && (
-              <ol className="list-decimal space-y-2 pl-6 text-ink/80 marker:font-semibold marker:text-leaf">
+              <ol className="list-decimal space-y-2 ps-6 text-ink/80 marker:font-semibold marker:text-leaf">
                 {x.steps.map((s) => <li key={s}>{s}</li>)}
               </ol>
             )}
             {x.bullets && (
-              <ul className="list-disc space-y-2 pl-6 text-ink/80 marker:text-leaf">
+              <ul className="list-disc space-y-2 ps-6 text-ink/80 marker:text-leaf">
                 {x.bullets.map((s) => <li key={s}>{s}</li>)}
               </ul>
             )}
