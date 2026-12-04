@@ -16,8 +16,8 @@ entirely in the browser. Live at https://conversapdf.com.
   unlock is remembered per conversation (SHA-256) on the device. Without Polar
   keys, local dev simulates the purchase and production hides paid downloads.
 - **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
-- **Guides**: 8 SEO guides × 5 languages (`lib/guides`).
-- **Languages**: es, pt, it, fr, en (`lib/i18n`).
+- **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).
+- **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`).
 
 ## Setup
 

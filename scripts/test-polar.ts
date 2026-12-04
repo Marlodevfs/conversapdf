@@ -1,0 +1,76 @@
+/**
+ * Checkout and root-redirect logic (lib/polar-core.ts), with Polar mocked.
+ * Run: npm run test:polar
+ */
+import assert from 'node:assert/strict';
+import { handleCheckout, handleRoot, matchLocale } from '../lib/polar-core';
+
+let passed = 0;
+async function test(name: string, fn: () => void | Promise<void>) {
+  try {
+    await fn();
+    passed++;
+    console.log(`  ok  ${name}`);
+  } catch (e) {
+    console.error(`  FAIL ${name}\n`, e);
+    process.exitCode = 1;
+  }
+}
+
+const SHA = 'a'.repeat(64);
+const env = { POLAR_ACCESS_TOKEN: 't', POLAR_PRODUCT_TEXT: 'prod_text', POLAR_PRODUCT_PHOTOS: 'prod_photos', POLAR_PRODUCT_PROOF: 'prod_proof' };
+const realFetch = globalThis.fetch;
+
+async function checkout(body: unknown, origin?: string) {
+  let sent: any = null;
+  globalThis.fetch = (async (_u: any, init: any) => {
+    sent = JSON.parse(init.body);
+    return new Response(JSON.stringify({ id: 'co_12345678', url: 'https://polar.test/c' }), { status: 200 });
+  }) as typeof fetch;
+  const headers: Record<string, string> = origin ? { origin } : {};
+  const res = await handleCheckout(new Request('https://conversapdf.com/api/checkout', { method: 'POST', body: JSON.stringify(body), headers }), env);
+  globalThis.fetch = realFetch;
+  return { res, sent };
+}
+
+const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', { headers: { 'accept-language': al } })).headers.get('location');
+
+(async () => {
+  await test('checkout keeps a hyphenated locale such as zh-tw in the success URL', async () => {
+    const { sent } = await checkout({ edition: 'text', locale: 'zh-tw', sha: SHA });
+    assert.ok(sent.success_url.includes('/zh-tw?checkout_id='), sent.success_url);
+    assert.equal(sent.metadata.locale, 'zh-tw');
+  });
+
+  await test('checkout falls back to en for an unknown locale and rejects bad input', async () => {
+    assert.ok((await checkout({ edition: 'text', locale: '../x', sha: SHA })).sent.success_url.includes('/en?'));
+    assert.equal((await checkout({ edition: 'nope', sha: SHA })).res.status, 400);
+    assert.equal((await checkout({ edition: 'text', sha: 'zz' })).res.status, 400);
+  });
+
+  await test('checkout only reflects trusted origins', async () => {
+    assert.equal((await checkout({ edition: 'text', sha: SHA }, 'http://localhost:3000')).sent.embed_origin, 'http://localhost:3000');
+    assert.equal((await checkout({ edition: 'text', sha: SHA }, 'http://localhost.evil.com')).sent.embed_origin, 'https://conversapdf.com');
+    assert.equal((await checkout({ edition: 'text', sha: SHA }, 'https://evil.example')).sent.embed_origin, 'https://conversapdf.com');
+  });
+
+  await test('matchLocale maps browser tags to site locales', () => {
+    assert.equal(matchLocale('ja-JP'), 'ja');
+    assert.equal(matchLocale('zh-TW'), 'zh-tw');
+    assert.equal(matchLocale('zh-Hant-HK'), 'zh-tw');
+    assert.equal(matchLocale('zh-CN'), null);
+    assert.equal(matchLocale('pt-BR'), 'pt');
+    assert.equal(matchLocale('xx'), null);
+  });
+
+  await test('root redirect honours quality values and every published language', () => {
+    assert.ok(root('ko-KR,ko;q=0.9,en;q=0.8')!.endsWith('/ko'));
+    assert.ok(root('zh-TW,zh;q=0.9')!.endsWith('/zh-tw'));
+    assert.ok(root('fr;q=0.5, tr;q=0.9')!.endsWith('/tr'));
+    assert.ok(root('ar')!.endsWith('/ar'));
+    assert.ok(root('zh-CN')!.endsWith('/en'));
+    assert.ok(root('')!.endsWith('/en'));
+  });
+
+  console.log(`\n${passed} passed`);
+})();

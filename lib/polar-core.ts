@@ -6,7 +6,7 @@
  *   POLAR_SERVER           optional: "sandbox" to use sandbox.polar.sh
  * Relative imports only: this file is bundled by Wrangler, not Next.js.
  */
-import { siteConfig } from '../config/site';
+import { siteConfig, locales, publicLocales, defaultLocale } from '../config/site';
 
 type Edition = 'text' | 'photos' | 'proof';
 export type PolarEnv = Partial<Record<'POLAR_ACCESS_TOKEN' | 'POLAR_PRODUCT_TEXT' | 'POLAR_PRODUCT_PHOTOS' | 'POLAR_PRODUCT_PROOF' | 'POLAR_SERVER', string>>;
@@ -43,8 +43,9 @@ export async function handleCheckout(request: Request, env: PolarEnv): Promise<R
   // The embedded checkout only renders inside the exact origin given here.
   const header = request.headers.get('origin') || '';
   const allowed = [siteConfig.url, 'https://www.conversapdf.com'];
-  const origin = allowed.includes(header) || /^https:\/\/([a-z0-9-]+\.)?conversapdf\.pages\.dev$/.test(header) || header.startsWith('http://localhost') ? header : siteConfig.url;
-  const lang = typeof locale === 'string' && /^[a-z]{2}$/.test(locale) ? locale : 'en';
+  const origin =
+    allowed.includes(header) || /^https:\/\/([a-z0-9-]+\.)?conversapdf\.pages\.dev$/.test(header) || /^http:\/\/localhost(:\d{1,5})?$/.test(header) ? header : siteConfig.url;
+  const lang = typeof locale === 'string' && (locales as readonly string[]).includes(locale.toLowerCase()) ? locale.toLowerCase() : defaultLocale;
   try {
     const checkout = await polar<{ id: string; url: string }>(env, '/v1/checkouts/', {
       method: 'POST',
@@ -93,19 +94,28 @@ export async function handleVerify(request: Request, env: PolarEnv): Promise<Res
   }
 }
 
-/** "/" -> browser language (es, pt, it, fr, de), English otherwise. */
+/** Browser language tag ("zh-TW", "ja-JP", "pt-BR") -> a site locale, or null. */
+export function matchLocale(tag: string): string | null {
+  const t = tag.trim().toLowerCase();
+  if ((publicLocales as readonly string[]).includes(t)) return t;
+  // Traditional Chinese regions all read /zh-tw/; Simplified Chinese is not offered.
+  if (/^zh-(tw|hk|mo|hant)/.test(t)) return 'zh-tw';
+  const base = t.split('-')[0];
+  return (publicLocales as readonly string[]).includes(base) ? base : null;
+}
+
+/** "/" -> browser language (any site locale), English otherwise. */
 export function handleRoot(request: Request): Response {
   const url = new URL(request.url);
   const header = request.headers.get('accept-language') || '';
-  const supported = ['es', 'pt', 'it', 'fr', 'de', 'en'];
   const lang =
     header
       .split(',')
       .map((p) => {
         const [tag, q] = p.trim().split(';q=');
-        return { lang: tag.slice(0, 2).toLowerCase(), q: q ? Number(q) : 1 };
+        return { lang: matchLocale(tag), q: q ? Number(q) : 1 };
       })
-      .sort((a, b) => b.q - a.q)
-      .find((t) => supported.includes(t.lang))?.lang || 'en';
+      .filter((t) => t.lang && t.q > 0)
+      .sort((a, b) => b.q - a.q)[0]?.lang || defaultLocale;
   return Response.redirect(`${url.origin}/${lang}${url.search}`, 302);
 }

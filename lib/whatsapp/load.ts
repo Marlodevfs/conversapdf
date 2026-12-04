@@ -43,6 +43,22 @@ export class LoadError extends Error {
   }
 }
 
+/** Zip bomb guard: refuse archives that would inflate past this many bytes (declared sizes). */
+const MAX_UNZIPPED = 2 * 1024 * 1024 * 1024;
+
+/** unzipSync that only inflates the files `want` accepts, and gives up when the total gets absurd. */
+function safeUnzip(bytes: Uint8Array, want: (name: string) => boolean = () => true): Record<string, Uint8Array> {
+  let total = 0;
+  return unzipSync(bytes, {
+    filter: (f) => {
+      if (!want(f.name)) return false;
+      total += f.originalSize;
+      if (total > MAX_UNZIPPED) throw new Error('zip too large once inflated');
+      return true;
+    },
+  });
+}
+
 const baseName = (path: string) => path.split('/').pop() || path;
 
 /** "WhatsApp Chat with Ana.txt" / "Chat de WhatsApp con Ana.txt" / "Conversa do WhatsApp com Ana.txt" -> "Ana" */
@@ -85,7 +101,7 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
   if (isZip) {
     let entries: Record<string, Uint8Array>;
     try {
-      entries = unzipSync(bytes);
+      entries = safeUnzip(bytes);
     } catch {
       throw new LoadError('bad-zip');
     }
@@ -181,14 +197,14 @@ const matchesUri = (path: string, uris: string[]) => uris.some((u) => path.endsW
 async function loadZip(file: Source, opts: LoadOptions): Promise<LoadedChat> {
   let json: Record<string, Uint8Array>;
   try {
-    json = unzipSync(file.bytes, { filter: (f) => usable(f.name) && isJson(f.name) });
+    json = safeUnzip(file.bytes, (n) => usable(n) && isJson(n));
   } catch {
     throw new LoadError('bad-zip');
   }
   const meta = await loadMeta(
     Object.entries(json).map(([name, bytes]) => ({ name, bytes })),
     (uris) => {
-      const wanted = unzipSync(file.bytes, { filter: (f) => usable(f.name) && matchesUri(f.name, uris) });
+      const wanted = safeUnzip(file.bytes, (n) => usable(n) && matchesUri(n, uris));
       const media: Record<string, Uint8Array> = {};
       for (const [n, b] of Object.entries(wanted)) media[baseName(n)] = b;
       return media;
