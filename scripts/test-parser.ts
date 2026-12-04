@@ -250,6 +250,32 @@ async function main() {
     assert.equal(titleFromFileName('_chat.txt'), null);
   });
 
+  test('Arabic, Korean, Chinese and Japanese phones: digits, AM/PM markers, date styles', () => {
+    const ar = parseChat(['[١٢/٠٣/٢٠٢٤، ٩:١٥:٠٢ ص] أحمد: مرحبا', '[١٢/٠٣/٢٠٢٤، ٩:١٦:٠٠ م] سارة: أهلا ٢٣'].join('\n'));
+    assert.equal(ar.messages.length, 2);
+    assert.equal(ar.messages[0].author, 'أحمد');
+    assert.equal(new Date(ar.messages[0].time).toISOString(), '2024-03-12T09:15:02.000Z');
+    assert.equal(new Date(ar.messages[1].time).toISOString(), '2024-03-12T21:16:00.000Z');
+    assert.equal(ar.messages[1].text, 'أهلا ٢٣');
+    const ko = parseChat(['2024. 3. 15. 오후 2:05 - 민수 : 안녕', '2024. 3. 15. 오전 12:10 - 민수 : 새벽'].join('\n'));
+    assert.equal(ko.messages[0].author, '민수');
+    assert.equal(new Date(ko.messages[0].time).toISOString(), '2024-03-15T14:05:00.000Z');
+    assert.equal(new Date(ko.messages[1].time).toISOString(), '2024-03-15T00:10:00.000Z');
+    const zh = parseChat(['2024/3/15 下午2:05 - 小明: 你好', '2024/3/15 上午9:00 - 小明: 早安'].join('\n'));
+    assert.equal(zh.messages[0].author, '小明');
+    assert.equal(new Date(zh.messages[0].time).toISOString(), '2024-03-15T14:05:00.000Z');
+    assert.equal(zh.hour12, true);
+    const ja = parseChat('2024/03/15 14:05 - 田中: こんにちは\n2024/03/15 14:06 - 田中: このメッセージは削除されました');
+    assert.equal(ja.messages[1].deleted, true);
+    const id = parseChat('15/03/24 09.15 - Budi: Halo\n15/03/24 09.16 - Budi: <Media tidak disertakan>');
+    assert.equal(id.messages.length, 2);
+    assert.equal(id.messages[1].mediaOmitted, true);
+    const tr = parseChat('15.03.2024 09:15 - Ayşe: Merhaba\n15.03.2024 09:16 - Ayşe: Bu mesaj silindi');
+    assert.equal(tr.messages[1].deleted, true);
+    // Standard layouts still win over the exotic reader.
+    assert.equal(parseChat('[15/03/2024, 14:05:23] Ana: Hola').messages[0].author, 'Ana');
+  });
+
   console.log(process.exitCode ? 'FAILED' : `All ${passed} parser tests passed`);
 }
 

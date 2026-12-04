@@ -70,7 +70,7 @@ async function buildPdf(opts: {
   preview: boolean;
   images: Record<string, PdfImage>;
 }): Promise<Blob> {
-  const [{ pdf }, { ChatDocument }, { registerPdfFonts, fontStackFor }] = await Promise.all([
+  const [{ pdf }, { ChatDocument }, { registerPdfFonts, fontStackFor, hanHintFor }] = await Promise.all([
     import('@react-pdf/renderer'),
     import('@/lib/pdf/ChatDocument'),
     import('@/lib/pdf/fonts'),
@@ -90,7 +90,8 @@ async function buildPdf(opts: {
         yield m.text;
         if (m.author) yield m.author;
       }
-    })()
+    })(),
+    { han: hanHintFor(opts.locale) }
   );
   const doc = (
     <ChatDocument

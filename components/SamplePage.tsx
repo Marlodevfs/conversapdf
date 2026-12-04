@@ -8,6 +8,54 @@ type Msg = { who: string; text: string; time: string; me?: boolean; mark?: boole
 type Sample = { file: string; day: string; msgs: Msg[]; page: string };
 
 const samples: Record<Locale, Sample> = {
+  'zh-tw': {
+    file: 'LINE 聊天記錄：陳先生（房東）',
+    day: '2026年9月3日 星期四',
+    msgs: [
+      { who: '陳', text: '您好，房子已經檢查完了，一切正常。', time: '18:02' },
+      { who: '陳', text: '鑰匙放在信箱裡。', time: '18:03', photo: true },
+      { who: '我', text: '太好了，那押金呢？', time: '18:05', me: true },
+      { who: '陳', text: '押金 6 萬元，星期五一定退給您。', time: '18:07', mark: true },
+      { who: '我', text: '好的，謝謝 🙏', time: '18:08', me: true },
+    ],
+    page: '第 4 頁，共 12 頁',
+  },
+  ar: {
+    file: 'محادثة واتساب مع السيد خالد (المالك)',
+    day: 'الخميس، 3 سبتمبر 2026',
+    msgs: [
+      { who: 'خالد', text: 'مرحباً، انتهيت من فحص الشقة. كل شيء على ما يرام.', time: '18:02' },
+      { who: 'خالد', text: 'المفاتيح في صندوق البريد.', time: '18:03', photo: true },
+      { who: 'أنا', text: 'ممتاز، وماذا عن مبلغ التأمين؟', time: '18:05', me: true },
+      { who: 'خالد', text: 'سأعيد لك 900 يورو يوم الجمعة بلا تأخير.', time: '18:07', mark: true },
+      { who: 'أنا', text: 'اتفقنا، شكراً 🙏', time: '18:08', me: true },
+    ],
+    page: 'صفحة 4 من 12',
+  },
+  id: {
+    file: 'Chat WhatsApp dengan Pak Budi (pemilik kos)',
+    day: 'Kamis, 3 September 2026',
+    msgs: [
+      { who: 'Budi', text: 'Halo, saya sudah cek kamarnya. Semuanya beres.', time: '18:02' },
+      { who: 'Budi', text: 'Kuncinya ada di kotak surat.', time: '18:03', photo: true },
+      { who: 'Saya', text: 'Baik, lalu uang jaminannya bagaimana?', time: '18:05', me: true },
+      { who: 'Budi', text: 'Uang jaminan Rp 1.500.000 saya kembalikan hari Jumat, pasti.', time: '18:07', mark: true },
+      { who: 'Saya', text: 'Siap, terima kasih 🙏', time: '18:08', me: true },
+    ],
+    page: 'Halaman 4 dari 12',
+  },
+  tr: {
+    file: 'Mehmet Bey ile WhatsApp sohbeti (ev sahibi)',
+    day: '3 Eylül 2026 Perşembe',
+    msgs: [
+      { who: 'Mehmet', text: 'Merhaba, daireyi kontrol ettim. Her şey yolunda.', time: '18:02' },
+      { who: 'Mehmet', text: 'Anahtarlar posta kutusunda.', time: '18:03', photo: true },
+      { who: 'Ben', text: 'Harika, peki depozito ne olacak?', time: '18:05', me: true },
+      { who: 'Mehmet', text: '15.000 TL depozitoyu cuma günü mutlaka iade edeceğim.', time: '18:07', mark: true },
+      { who: 'Ben', text: 'Tamam, teşekkürler 🙏', time: '18:08', me: true },
+    ],
+    page: 'Sayfa 4 / 12',
+  },
   th: {
     file: 'แชท LINE กับ คุณสมชาย (เจ้าของห้อง)',
     day: 'พฤหัสบดีที่ 3 กันยายน 2026',

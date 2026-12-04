@@ -1,4 +1,4 @@
-export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en', 'ja', 'ko', 'th'] as const;
+export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en', 'ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
@@ -17,6 +17,10 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
   ja: { hreflang: 'ja', dir: 'ltr' },
   ko: { hreflang: 'ko', dir: 'ltr' },
   th: { hreflang: 'th', dir: 'ltr' },
+  'zh-tw': { hreflang: 'zh-TW', dir: 'ltr' },
+  ar: { hreflang: 'ar', dir: 'rtl' },
+  id: { hreflang: 'id', dir: 'ltr' },
+  tr: { hreflang: 'tr', dir: 'ltr' },
 };
 
 /**
@@ -30,7 +34,7 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
  * hreflang, no language menu or footer link, and `noindex`. A language stays
  * here until a native speaker has reviewed its texts (see docs/LOCALES.md).
  */
-export const hiddenLocales: readonly Locale[] = ['ja', 'ko', 'th'];
+export const hiddenLocales: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'];
 export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLocales.includes(l));
 export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
 
@@ -46,6 +50,10 @@ export const localeFeatures: Record<Locale, readonly Feature[]> = {
   ja: ['guides'],
   ko: ['guides'],
   th: ['guides'],
+  'zh-tw': ['guides'],
+  ar: ['guides'],
+  id: ['guides'],
+  tr: ['guides'],
 };
 export const hasFeature = (locale: Locale, feature: Feature) => localeFeatures[locale].includes(feature);
 

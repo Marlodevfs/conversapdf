@@ -3,6 +3,10 @@ import { siteConfig } from '@/config/site';
 import { legalJa } from './ja';
 import { legalKo } from './ko';
 import { legalTh } from './th';
+import { legalZhTw } from './zhtw';
+import { legalAr } from './ar';
+import { legalId } from './id';
+import { legalTr } from './tr';
 
 export type LegalSlug = 'privacy' | 'terms' | 'refund' | 'legal';
 export const legalSlugs: LegalSlug[] = ['privacy', 'terms', 'refund', 'legal'];
@@ -240,7 +244,7 @@ const en: Pages = {
   },
 };
 
-const all: Record<Locale, Pages> = { es, pt, it, fr, de, en, ja: legalJa, ko: legalKo, th: legalTh };
+const all: Record<Locale, Pages> = { es, pt, it, fr, de, en, ja: legalJa, ko: legalKo, th: legalTh, 'zh-tw': legalZhTw, ar: legalAr, id: legalId, tr: legalTr };
 
 export function legalPage(locale: Locale, slug: LegalSlug): LegalPage {
   return all[locale][slug];
