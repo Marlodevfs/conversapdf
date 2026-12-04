@@ -6,15 +6,17 @@
 To publish a language: have a native speaker review it (checklist below), remove it from `hiddenLocales`, run `npm test` and `npm run build`.
 
 ## Current state
+All languages below were unhidden on the owner's decision, before any native review: the checklists still apply and corrections should be made as natives report them. To hide one again, add its code to `hiddenLocales`.
+
 | Language | Status | Scope |
 |---|---|---|
-| ja | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
-| ko | hidden, draft, not reviewed | home, legal pages, KakaoTalk export guide (guides only) |
-| th | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
-| zh-tw | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
-| ar | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only), right-to-left |
-| id | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
-| tr | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
+| ja | published, not reviewed | home, legal pages, LINE export guide (guides only) |
+| ko | published, not reviewed | home, legal pages, KakaoTalk export guide (guides only) |
+| th | published, not reviewed | home, legal pages, LINE export guide (guides only) |
+| zh-tw | published, not reviewed | home, legal pages, LINE export guide (guides only) |
+| ar | published, not reviewed | home, legal pages, WhatsApp export guide (guides only), right-to-left |
+| id | published, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
+| tr | published, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
 
 ## Review checklist (ja)
 - Politeness register (です・ます) and natural phrasing on the home page, FAQ, plans and legal pages.
