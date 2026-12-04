@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { htmlDir, isHidden, isLocale, localeInfo, locales, publicLocales, siteConfig } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
+import { trust } from '@/lib/i18n/trust';
 import Logo from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
 import LanguageMenu from '@/components/LanguageMenu';
@@ -41,13 +42,19 @@ export default async function LocaleLayout({
   return (
     <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)}>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-leaf focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          {trust[locale].a11y.skip}
+        </a>
                 <header className="sticky top-0 z-40 border-b border-sand/80 bg-paper/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
             <Link href={`/${locale}`} aria-label="ConversaPDF">
               <Logo className="text-lg sm:text-xl" />
             </Link>
             <div className="flex items-center gap-2 sm:gap-4 lg:gap-7">
-              <nav className="hidden gap-7 text-[15px] font-medium text-ink/80 lg:flex">
+              <nav aria-label={trust[locale].a11y.mainNav} className="hidden gap-7 text-[15px] font-medium text-ink/80 lg:flex">
                 <a href={`/${locale}#how`} className="hover:text-ink">{t.nav.how}</a>
                 <a href={`/${locale}#pricing`} className="hover:text-ink">{t.nav.pricing}</a>
                 <a href={`/${locale}#faq`} className="hover:text-ink">{t.nav.faq}</a>
@@ -60,7 +67,7 @@ export default async function LocaleLayout({
             </div>
           </div>
         </header>
-        <main className="relative z-0 overflow-x-clip">{children}</main>
+        <main id="main" className="relative z-0 overflow-x-clip">{children}</main>
         <SiteFooter locale={locale} t={t} />
         {siteConfig.goatcounter && (
           <Script

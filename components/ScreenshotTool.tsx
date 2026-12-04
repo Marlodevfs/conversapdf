@@ -10,7 +10,7 @@ import { trackEvent } from '@/lib/track';
 import { formatPrice } from '@/lib/pricing';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
-import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
+import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { PENDING, readUnlocks, rememberUnlock, sha256Hex } from '@/lib/unlocks';
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
@@ -66,6 +66,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const t = screenStrings(locale);
   const u = ui(locale);
   const f = freeStrings(locale);
+  const paymentsOn = usePaymentsEnabled();
   const [phase, setPhase] = useState<Phase>('idle');
   const [shots, setShots] = useState<Shot[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -160,7 +161,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   }, [shots]);
 
   useEffect(() => {
-    if (!setSha || !PAYMENTS_ENABLED) return;
+    if (!setSha || !paymentsOn) return;
     let pending: string | null = null;
     try {
       pending = sessionStorage.getItem(PENDING);
@@ -175,7 +176,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         if (pending) sessionStorage.removeItem(PENDING);
       })
       .catch(() => {});
-  }, [setSha]);
+  }, [setSha, paymentsOn]);
 
   const move = (i: number, d: -1 | 1) =>
     setShots((old) => {
@@ -457,7 +458,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
           )}
 
           <p className="mb-3 text-lg font-bold">{u.tool.choosePlan}</p>
-          {!PAYMENTS_ENABLED && !isFree && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
+          {!paymentsOn && !isFree && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
           <div className="grid gap-3 sm:grid-cols-2">
             {PLANS.map((e) => {
               const plan = t.plans[e];
@@ -472,7 +473,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                   <button
                     type="button"
                     onClick={() => download(e)}
-                    disabled={busy || !setSha || (!PAYMENTS_ENABLED && !has)}
+                    disabled={busy || !setSha || (!paymentsOn && !has)}
                     className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
                   >
                     {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}

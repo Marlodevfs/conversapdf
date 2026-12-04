@@ -39,7 +39,7 @@ export default function LanguageMenu({ current, langs, label }: { current: strin
   return (
     <details ref={ref} className="relative">
       <summary
-        aria-label={label}
+        aria-label={`${label}: ${current}`}
         className="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-sand bg-surface px-3 py-1.5 text-sm font-semibold uppercase text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
       >
         <Flag code={current} />
