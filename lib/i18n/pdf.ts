@@ -165,4 +165,4 @@ export const intlLocale: Record<Locale, string> = {
 };
 
 export const appName = (app: string | undefined) =>
-  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : 'WhatsApp';
+  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : app === 'line' ? 'LINE' : 'WhatsApp';
