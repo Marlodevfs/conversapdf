@@ -11,7 +11,8 @@
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
     "test:fonts": "tsx scripts/test-fonts.ts",
     "test:locales": "tsx scripts/test-locales.ts",
-    "test": "npm run test:parser && npm run test:line && npm run test:kakao && npm run test:locales && npm run test:fonts && npm run test:pdf",
+    "test": "npm run test:parser && npm run test:line && npm run test:kakao && npm run test:locales && npm run test:polar && npm run test:fonts && npm run test:pdf",
+    "test:polar": "tsx scripts/test-polar.ts",
     "test:line": "tsx scripts/test-line.ts",
     "test:kakao": "tsx scripts/test-kakao.ts"
   },
