@@ -300,5 +300,10 @@ const en: AnalyzerStrings = {
   ],
 };
 
-const all: Record<Locale, AnalyzerStrings> = { es, pt, it, fr, de, en };
-export const analyzer = (l: Locale) => all[l];
+const all: Partial<Record<Locale, AnalyzerStrings>> = { es, pt, it, fr, de, en };
+/** Only call for a language that has the analyzer (see hasFeature). */
+export const analyzer = (l: Locale): AnalyzerStrings => {
+  const a = all[l];
+  if (!a) throw new Error(`No analyzer in "${l}"`);
+  return a;
+};

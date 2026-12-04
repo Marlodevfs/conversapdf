@@ -16,6 +16,24 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
   en: { hreflang: 'en', dir: 'ltr' },
 };
 
+/**
+ * Optional sections a language can offer on top of the home page and the legal pages
+ * (which every language has): the export guides, the chat analyzer and the screenshots tool.
+ * A new language can start with a few of them. `npm run test:locales` checks that what is
+ * declared here is what exists in the content files.
+ */
+export type Feature = 'guides' | 'analyzer' | 'screens';
+const everything = ['guides', 'analyzer', 'screens'] as const;
+export const localeFeatures: Record<Locale, readonly Feature[]> = {
+  es: everything,
+  pt: everything,
+  it: everything,
+  fr: everything,
+  de: everything,
+  en: everything,
+};
+export const hasFeature = (locale: Locale, feature: Feature) => localeFeatures[locale].includes(feature);
+
 /** Value for the `dir` attribute: only set for right-to-left languages. */
 export const htmlDir = (locale: Locale) => (localeInfo[locale].dir === 'rtl' ? 'rtl' : undefined);
 

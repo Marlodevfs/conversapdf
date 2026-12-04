@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-react';
 import SamplePage from '@/components/SamplePage';
-import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
@@ -57,7 +57,10 @@ export default async function Home({ params }: Props) {
   const t = ui(locale as Locale);
   const price = new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency });
   const f = freeStrings(locale);
-  const sc = screenStrings(locale);
+  const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
+  const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
+  const guides = guidesFor(locale);
+  const heroGuides = (['instagram', 'messenger'] as const).filter((k) => guideByKey(locale, k));
 
   const jsonLd = [
     {
@@ -113,19 +116,21 @@ export default async function Home({ params }: Props) {
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+          {(heroGuides.length > 0 || sc) && (
           <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
             <span className="flex flex-wrap gap-2">
-            {(['instagram', 'messenger'] as const).map((k) => (
+            {heroGuides.map((k) => (
               <a
                 key={k}
-                href={`/${locale}/${guideByKey(locale, k).slug}`}
+                href={`/${locale}/${guideByKey(locale, k)!.slug}`}
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
               >
                 <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
                 {k === 'instagram' ? 'Instagram' : 'Messenger'}
               </a>
             ))}
+              {sc && (
               <a
                 href={`/${locale}/${sc.slug}`}
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
@@ -133,8 +138,10 @@ export default async function Home({ params }: Props) {
                 <ImageIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
                 {sc.chip}
               </a>
+              )}
             </span>
           </div>
+          )}
           <div className="mt-6 sm:mt-9">
             <ConverterTool locale={locale} />
           </div>
@@ -187,15 +194,21 @@ export default async function Home({ params }: Props) {
             </div>
           ))}
         </div>
+        {(an || sc) && (
         <p className="mt-10">
-          <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
-            {analyzer(locale).label}
+          {an && (
+          <Link href={`/${locale}/${an.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
+            {an.label}
           </Link>
-          <span className="mx-3 text-ink/40" aria-hidden>·</span>
+          )}
+          {an && sc && <span className="mx-3 text-ink/40" aria-hidden>·</span>}
+          {sc && (
           <Link href={`/${locale}/${sc.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {sc.label}
           </Link>
+          )}
         </p>
+        )}
       </section>
 
       <section id="privacy" className="scroll-mt-20 border-y border-sand bg-surface">
@@ -253,11 +266,12 @@ export default async function Home({ params }: Props) {
         </p>
       </section>
 
+      {guides.length > 0 && (
       <section id="guides" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{guideChrome(locale).guidesTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{guideChrome(locale).guidesIntro}</p>
         <ul className="mt-8 grid border-t border-sand md:grid-cols-2 md:gap-x-12">
-          {guidesFor(locale).map((g) => (
+          {guides.map((g) => (
             <li key={g.key} className="border-b border-sand">
               <Link href={`/${locale}/${g.slug}`} className="block py-4 font-medium decoration-leaf decoration-2 underline-offset-4 hover:underline">
                 {g.label}
@@ -266,6 +280,7 @@ export default async function Home({ params }: Props) {
           ))}
         </ul>
       </section>
+      )}
 
       <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.faqTitle}</h2>

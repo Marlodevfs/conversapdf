@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, Loader2, Lock, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
-import { siteConfig } from '@/config/site';
+import { hasFeature, siteConfig } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { intlLocale } from '@/lib/i18n/pdf';
 import type { LoadedChat } from '@/lib/whatsapp/load';
@@ -198,7 +198,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     if (files.length === 0) return;
     setError(null);
     // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
-    if (files.every(isImage)) {
+    if (files.every(isImage) && hasFeature(locale, 'screens')) {
       setShots(files);
       return;
     }

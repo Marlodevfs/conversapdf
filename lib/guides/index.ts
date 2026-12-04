@@ -10,11 +10,18 @@ import { extraGuides } from './extra';
 
 export * from './types';
 
-const base: Record<Locale, Guide[]> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn };
-const all = Object.fromEntries(Object.entries(base).map(([l, g]) => [l, [...g, ...extraGuides[l as Locale]]])) as Record<Locale, Guide[]>;
-const chromes: Record<Locale, GuideChrome> = { es: chromeEs, pt: chromePt, it: chromeIt, fr: chromeFr, de: chromeDe, en: chromeEn };
+const base: Partial<Record<Locale, Guide[]>> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn };
+const all = Object.fromEntries(Object.entries(base).map(([l, g]) => [l, [...g!, ...(extraGuides[l as Locale] ?? [])]])) as Partial<Record<Locale, Guide[]>>;
+const chromes: Partial<Record<Locale, GuideChrome>> = { es: chromeEs, pt: chromePt, it: chromeIt, fr: chromeFr, de: chromeDe, en: chromeEn };
 
-export const guidesFor = (locale: Locale) => all[locale];
-export const guideChrome = (locale: Locale) => chromes[locale];
-export const guideBySlug = (locale: Locale, slug: string) => all[locale].find((g) => g.slug === slug);
-export const guideByKey = (locale: Locale, key: GuideKey) => all[locale].find((g) => g.key === key)!;
+/** Guides of a language: none for a language that has no guides yet. */
+export const guidesFor = (locale: Locale): Guide[] => all[locale] ?? [];
+/** Titles and labels shared by the guide pages. Only call for a language that has guides. */
+export const guideChrome = (locale: Locale): GuideChrome => {
+  const c = chromes[locale];
+  if (!c) throw new Error(`No guides in "${locale}"`);
+  return c;
+};
+export const guideBySlug = (locale: Locale, slug: string) => guidesFor(locale).find((g) => g.slug === slug);
+/** The guide with this key in that language, or undefined when it has not been written there. */
+export const guideByKey = (locale: Locale, key: GuideKey) => guidesFor(locale).find((g) => g.key === key);
