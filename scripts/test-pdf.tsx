@@ -145,6 +145,25 @@ async function renderScripts() {
   console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
 }
 
+/** A Thai-language document: Thai interface strings, Gregorian dates, Thai chat text. */
+async function renderThai() {
+  const th = parseChat(
+    [
+      '[12/03/2024, 09:15:10] สมชาย: สวัสดีครับ วันนี้ว่างไหม ไปกินข้าวกัน',
+      '[12/03/2024, 09:16:40] มานี: ได้ค่ะ เจอกันที่ร้านเดิมตอนเที่ยงนะคะ 🙏',
+    ].join('\n')
+  );
+  const stack = fontStackFor(th.messages.flatMap((m) => [m.text, m.author ?? '']), { assetBase: path.join(__dirname, '..', 'public') });
+  assert.deepEqual(stack, ['Noto', 'NotoThai']);
+  const file = path.join(outDir, 'thai.pdf');
+  await renderToFile(
+    <ChatDocument locale="th" edition="proof" title="สมชาย" authors={th.authors} messages={th.messages} me="มานี" images={{}} sha256={'c'.repeat(64)} sourceName="[LINE] แชทกับ สมชาย.txt" sourceSize={1000} generatedAt={Date.UTC(2026, 10, 21, 10, 0)} fonts={stack} />,
+    file
+  );
+  assert.ok(fs.statSync(file).size > 10000, `${file} looks empty`);
+  console.log(`  ok  ${path.basename(file)}`);
+}
+
 const tall = { src: makePng(390, 844), width: 390, height: 844 };
 const wide = { src: makePng(800, 450), width: 800, height: 450 };
 const shots = [tall, tall, tall, wide, tall].map((img, i) => ({
@@ -185,6 +204,7 @@ async function renderShots(edition: ShotEdition, preview = false) {
   await render('proof');
   await render('photos', true);
   await renderScripts();
+  await renderThai();
   console.log('All PDFs rendered in scripts/output/');
 })().catch((e) => {
   console.error(e);

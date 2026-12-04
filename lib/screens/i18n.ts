@@ -1,5 +1,6 @@
 import { freeJa } from '@/lib/i18n/ja';
 import { freeKo } from '@/lib/i18n/ko';
+import { freeTh } from '@/lib/i18n/th';
 import type { Locale } from '@/config/site';
 import type { Faq } from '@/lib/i18n/ui';
 import type { GuideSection } from '@/lib/guides/types';
@@ -68,6 +69,7 @@ export interface ScreenStrings {
 const free: Record<Locale, FreeStrings> = {
   ja: freeJa,
   ko: freeKo,
+  th: freeTh,
   es: {
     free: 'Gratis',
     freeNote: (n) => `Este chat tiene ${n} mensajes o menos: el PDF de texto y el PDF con fotos son gratis.`,

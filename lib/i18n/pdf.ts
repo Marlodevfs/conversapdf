@@ -1,6 +1,7 @@
 import type { Locale } from '@/config/site';
 import { pdfJa } from './ja';
 import { pdfKo } from './ko';
+import { pdfTh } from './th';
 
 export interface PdfStrings {
   page: (n: number, total: number) => string;
@@ -26,6 +27,7 @@ export interface PdfStrings {
 const strings: Record<Locale, PdfStrings> = {
   ja: pdfJa,
   ko: pdfKo,
+  th: pdfTh,
   es: {
     page: (n, t) => `Página ${n} de ${t}`,
     conversation: (a) => `Conversación de ${a}`,
@@ -168,6 +170,8 @@ export const intlLocale: Record<Locale, string> = {
   en: 'en-GB',
   ja: 'ja-JP',
   ko: 'ko-KR',
+  // Gregorian calendar on purpose: Thai locales default to Buddhist-era years, which would not match the dates in the chat.
+  th: 'th-TH-u-ca-gregory',
 };
 
 export const appName = (app: string | undefined) =>

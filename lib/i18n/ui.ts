@@ -1,6 +1,7 @@
 import type { Locale } from '@/config/site';
 import { uiJa } from './ja';
 import { uiKo } from './ko';
+import { uiTh } from './th';
 
 export interface Faq {
   q: string;
@@ -765,7 +766,7 @@ const de: UiStrings = {
   },
 };
 
-const all: Record<Locale, UiStrings> = { es, pt, it, fr, de, en, ja: uiJa, ko: uiKo };
+const all: Record<Locale, UiStrings> = { es, pt, it, fr, de, en, ja: uiJa, ko: uiKo, th: uiTh };
 
 export function ui(locale: Locale): UiStrings {
   return all[locale];
