@@ -6,10 +6,11 @@
 import { unzipSync } from 'fflate';
 import { parseChat, ParsedChat } from './parse';
 import { looksLikeLine, parseLine } from '../line/parse';
+import { looksLikeKakao, parseKakao } from '../kakao/parse';
 import { groupThreads, readMetaJson, threadMedia, threadToChat, type MetaThread } from '../meta/parse';
 
 /** Where the conversation comes from. "meta": Instagram or Messenger, could not tell which. */
-export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta' | 'line';
+export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta' | 'line' | 'kakao';
 
 /** A conversation offered for choice when an export holds several. */
 export interface ThreadChoice {
@@ -46,7 +47,7 @@ const baseName = (path: string) => path.split('/').pop() || path;
 
 /** "WhatsApp Chat with Ana.txt" / "Chat de WhatsApp con Ana.txt" / "Conversa do WhatsApp com Ana.txt" -> "Ana" */
 export function titleFromFileName(name: string): string | null {
-  const stem = baseName(name).replace(/\.(txt|zip)$/i, '');
+  const stem = baseName(name).replace(/\.(txt|csv|zip)$/i, '');
   if (stem === '_chat') return null;
   const m =
     /whatsapp\s+(?:chat\s+)?(?:with|con|com|avec|mit|met)\s+(.+)$/i.exec(stem) || // Android: "WhatsApp Chat with Ana"
@@ -57,7 +58,7 @@ export function titleFromFileName(name: string): string | null {
 
 /** "[LINE] Chat history with Ana.txt" / "[LINE]Ana とのトーク履歴.txt" -> the part after the tag. */
 function lineTitleFromFileName(name: string): string | null {
-  const stem = baseName(name).replace(/\.(txt|zip)$/i, '');
+  const stem = baseName(name).replace(/\.(txt|csv|zip)$/i, '');
   const m = /^\[LINE\]\s*(.+)$/i.exec(stem);
   return m ? m[1].trim() : null;
 }
@@ -90,7 +91,7 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
     }
     const names = Object.keys(entries).filter((n) => !n.startsWith('__MACOSX/') && !n.endsWith('/'));
     const chatName =
-      names.find((n) => baseName(n) === '_chat.txt') || names.find((n) => /\.txt$/i.test(n));
+      names.find((n) => baseName(n) === '_chat.txt') || names.find((n) => /\.(txt|csv)$/i.test(n));
     if (!chatName) throw new LoadError('no-chat-file');
     text = decodeText(entries[chatName]);
     title = title || titleFromFileName(chatName);
@@ -108,6 +109,11 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
       parsed = line;
       app = 'line';
       title = line.title || title;
+    } else if (looksLikeKakao(text)) {
+      const k = parseKakao(text);
+      parsed = k;
+      app = 'kakao';
+      title = k.title || title;
     } else parsed = parseChat(text);
   } catch (e: any) {
     throw new LoadError(e?.code === 'empty' ? 'empty' : 'not-whatsapp');
@@ -236,7 +242,7 @@ export async function loadChatFiles(files: Source[], opts: LoadOptions = {}): Pr
   const chat =
     files.find((f) => /^_chat\.txt$/i.test(baseName(f.name))) ||
     files.find((f) => /whatsapp/i.test(f.name) && /\.txt$/i.test(f.name)) ||
-    files.find((f) => /\.txt$/i.test(f.name));
+    files.find((f) => /\.(txt|csv)$/i.test(f.name));
   if (!chat) throw new LoadError('no-chat-file');
   const loaded = await loadWhatsAppFile(chat);
   for (const f of files) if (f !== chat) loaded.media[baseName(f.name)] = f.bytes;

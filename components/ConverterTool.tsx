@@ -386,7 +386,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           <input
             ref={inputRef}
             type="file"
-            accept=".zip,.txt,.json,application/zip,text/plain,application/json,image/*,audio/*,video/*"
+            accept=".zip,.txt,.csv,.json,application/zip,text/plain,text/csv,application/json,image/*,audio/*,video/*"
             multiple
             className="sr-only"
             onChange={(e) => {
