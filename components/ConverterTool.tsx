@@ -12,6 +12,7 @@ import { useThreadPicker } from './ThreadPicker';
 import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import { formatPrice } from '@/lib/pricing';
 import ScreenshotTool from './ScreenshotTool';
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
@@ -171,10 +172,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     }
   }, []);
 
-  const price = useMemo(
-    () => new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency }),
-    [locale]
-  );
   const dateFmt = useMemo(
     () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'medium' }),
     [locale]
@@ -514,7 +511,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'photos' ? 'border-2 border-leaf' : 'border border-sand'}`}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : price.format(siteConfig.prices[e])}</span>
+                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
                   </div>
                   <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
                   <button

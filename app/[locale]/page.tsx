@@ -4,6 +4,7 @@ import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-reac
 import SamplePage from '@/components/SamplePage';
 import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
+import { formatPrice, priceFor, priceValue } from '@/lib/pricing';
 import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
@@ -76,7 +77,6 @@ export default async function Home({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = ui(locale as Locale);
-  const price = new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency });
   const f = freeStrings(locale);
   const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
@@ -97,12 +97,11 @@ export default async function Home({ params }: Props) {
       featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
       publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url, email: siteConfig.contact.email },
       offers: [
-        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: siteConfig.prices.currency },
+        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: priceFor(locale, 'text').currency },
         ...(['text', 'photos', 'proof'] as const).map((e) => ({
           '@type': 'Offer',
           name: t.plans[e].name,
-          price: siteConfig.prices[e].toFixed(2),
-          priceCurrency: siteConfig.prices.currency,
+          ...priceValue(locale, e),
         })),
       ],
     },
@@ -133,7 +132,7 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
-            {f.badge(siteConfig.free.messages)} · {priceFrom[locale](price.format(siteConfig.prices.text))}
+            {f.badge(siteConfig.free.messages)} · {priceFrom[locale](formatPrice(locale, 'text'))}
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
@@ -262,7 +261,7 @@ export default async function Home({ params }: Props) {
                 className={`flex flex-col rounded-2xl p-7 ${featured ? 'border-2 border-leaf bg-surface shadow-[0_24px_60px_-28px_rgba(37,84,232,.5)]' : 'border border-sand bg-surface'}`}
               >
                 <h3 className="text-lg font-bold">{t.plans[e].name}</h3>
-                <p className="mt-4 text-5xl tabular-nums font-display font-extrabold tracking-display">{price.format(siteConfig.prices[e])}</p>
+                <p className="mt-4 text-5xl tabular-nums font-display font-extrabold tracking-display">{formatPrice(locale, e)}</p>
                 <p className={`mt-1 text-sm ${'text-ink/80'}`}>{t.oneTime}</p>
                 <p className={`mt-5 ${featured ? 'text-ink/85' : 'text-ink/80'}`}>{t.plans[e].desc}</p>
                 <ul className="mb-6 mt-5 space-y-2.5 text-sm">
