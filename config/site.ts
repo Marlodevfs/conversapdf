@@ -1,6 +1,71 @@
-export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en'] as const;
+export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en', 'ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
+
+/**
+ * Per-language facts that are not text: the BCP-47 tag used in `lang` and
+ * hreflang (it can differ from the URL segment, e.g. /zh-tw/ -> zh-TW) and the
+ * writing direction. Add a line here with each new language.
+ */
+export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }> = {
+  es: { hreflang: 'es', dir: 'ltr' },
+  pt: { hreflang: 'pt', dir: 'ltr' },
+  it: { hreflang: 'it', dir: 'ltr' },
+  fr: { hreflang: 'fr', dir: 'ltr' },
+  de: { hreflang: 'de', dir: 'ltr' },
+  en: { hreflang: 'en', dir: 'ltr' },
+  ja: { hreflang: 'ja', dir: 'ltr' },
+  ko: { hreflang: 'ko', dir: 'ltr' },
+  th: { hreflang: 'th', dir: 'ltr' },
+  'zh-tw': { hreflang: 'zh-TW', dir: 'ltr' },
+  ar: { hreflang: 'ar', dir: 'rtl' },
+  id: { hreflang: 'id', dir: 'ltr' },
+  tr: { hreflang: 'tr', dir: 'ltr' },
+};
+
+/**
+ * Optional sections a language can offer on top of the home page and the legal pages
+ * (which every language has): the export guides, the chat analyzer and the screenshots tool.
+ * A new language can start with a few of them. `npm run test:locales` checks that what is
+ * declared here is what exists in the content files.
+ */
+/**
+ * Languages whose pages are built but not published: no sitemap entry, no
+ * hreflang, no language menu or footer link, and `noindex`. A language stays
+ * here until a native speaker has reviewed its texts (see docs/LOCALES.md).
+ */
+export const hiddenLocales: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'];
+export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLocales.includes(l));
+export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
+
+/**
+ * Languages whose main messenger (LINE, KakaoTalk) exports text only, with no photos: the home page
+ * pricing then shows just the text and evidence editions. Someone who loads a WhatsApp .zip with
+ * photos still gets all three editions in the converter.
+ */
+export const textOnlyHome: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw'];
+
+export type Feature = 'guides' | 'analyzer' | 'screens';
+const everything = ['guides', 'analyzer', 'screens'] as const;
+export const localeFeatures: Record<Locale, readonly Feature[]> = {
+  es: everything,
+  pt: everything,
+  it: everything,
+  fr: everything,
+  de: everything,
+  en: everything,
+  ja: ['guides'],
+  ko: ['guides'],
+  th: ['guides'],
+  'zh-tw': ['guides'],
+  ar: ['guides'],
+  id: ['guides'],
+  tr: ['guides'],
+};
+export const hasFeature = (locale: Locale, feature: Feature) => localeFeatures[locale].includes(feature);
+
+/** Value for the `dir` attribute: only set for right-to-left languages. */
+export const htmlDir = (locale: Locale) => (localeInfo[locale].dir === 'rtl' ? 'rtl' : undefined);
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);

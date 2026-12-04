@@ -1,5 +1,12 @@
 import type { Locale } from '@/config/site';
 import { siteConfig } from '@/config/site';
+import { legalJa } from './ja';
+import { legalKo } from './ko';
+import { legalTh } from './th';
+import { legalZhTw } from './zhtw';
+import { legalAr } from './ar';
+import { legalId } from './id';
+import { legalTr } from './tr';
 
 export type LegalSlug = 'privacy' | 'terms' | 'refund' | 'legal';
 export const legalSlugs: LegalSlug[] = ['privacy', 'terms', 'refund', 'legal'];
@@ -47,7 +54,7 @@ const es: Pages = {
       { h: 'Editor', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contacto', p: [mail] },
       { h: 'Alojamiento', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Marcas', p: ['WhatsApp es una marca de WhatsApp LLC. ConversaPDF no está afiliado a WhatsApp ni a Meta.'] },
+      { h: 'Marcas', p: ['WhatsApp es una marca de WhatsApp LLC. ConversaPDF no está afiliado a WhatsApp ni a Meta. LINE y KakaoTalk son marcas de sus respectivos titulares, con los que ConversaPDF tampoco está afiliado.'] },
     ],
   },
 };
@@ -84,7 +91,7 @@ const pt: Pages = {
       { h: 'Editor', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contato', p: [mail] },
       { h: 'Hospedagem', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Marcas', p: ['WhatsApp é uma marca da WhatsApp LLC. O ConversaPDF não é afiliado ao WhatsApp nem à Meta.'] },
+      { h: 'Marcas', p: ['WhatsApp é uma marca da WhatsApp LLC. O ConversaPDF não é afiliado ao WhatsApp nem à Meta. LINE e KakaoTalk são marcas dos seus respectivos titulares, com os quais o ConversaPDF também não é afiliado.'] },
     ],
   },
 };
@@ -121,7 +128,7 @@ const it: Pages = {
       { h: 'Editore', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contatto', p: [mail] },
       { h: 'Hosting', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Marchi', p: ['WhatsApp è un marchio di WhatsApp LLC. ConversaPDF non è affiliato a WhatsApp né a Meta.'] },
+      { h: 'Marchi', p: ['WhatsApp è un marchio di WhatsApp LLC. ConversaPDF non è affiliato a WhatsApp né a Meta. LINE e KakaoTalk sono marchi dei rispettivi titolari, con i quali ConversaPDF non è affiliato.'] },
     ],
   },
 };
@@ -158,7 +165,7 @@ const fr: Pages = {
       { h: 'Éditeur', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contact', p: [mail] },
       { h: 'Hébergement', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Marques', p: ["WhatsApp est une marque de WhatsApp LLC. ConversaPDF n'est affilié ni à WhatsApp ni à Meta."] },
+      { h: 'Marques', p: ["WhatsApp est une marque de WhatsApp LLC. ConversaPDF n'est affilié ni à WhatsApp ni à Meta. LINE et KakaoTalk sont des marques de leurs détenteurs respectifs, auxquels ConversaPDF n'est pas non plus affilié."] },
     ],
   },
 };
@@ -195,7 +202,7 @@ const de: Pages = {
       { h: 'Anbieter', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Kontakt', p: [mail] },
       { h: 'Hosting', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Marken', p: ['WhatsApp ist eine Marke der WhatsApp LLC. ConversaPDF ist weder mit WhatsApp noch mit Meta verbunden.'] },
+      { h: 'Marken', p: ['WhatsApp ist eine Marke der WhatsApp LLC. ConversaPDF ist weder mit WhatsApp noch mit Meta verbunden. LINE und KakaoTalk sind Marken der jeweiligen Inhaber, mit denen ConversaPDF ebenfalls nicht verbunden ist.'] },
     ],
   },
 };
@@ -232,12 +239,12 @@ const en: Pages = {
       { h: 'Publisher', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contact', p: [mail] },
       { h: 'Hosting', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Trademarks', p: ['WhatsApp is a trademark of WhatsApp LLC. ConversaPDF is not affiliated with WhatsApp or Meta.'] },
+      { h: 'Trademarks', p: ['WhatsApp is a trademark of WhatsApp LLC. ConversaPDF is not affiliated with WhatsApp or Meta. LINE and KakaoTalk are trademarks of their respective owners, with which ConversaPDF is not affiliated either.'] },
     ],
   },
 };
 
-const all: Record<Locale, Pages> = { es, pt, it, fr, de, en };
+const all: Record<Locale, Pages> = { es, pt, it, fr, de, en, ja: legalJa, ko: legalKo, th: legalTh, 'zh-tw': legalZhTw, ar: legalAr, id: legalId, tr: legalTr };
 
 export function legalPage(locale: Locale, slug: LegalSlug): LegalPage {
   return all[locale][slug];

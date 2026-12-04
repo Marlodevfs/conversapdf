@@ -1,3 +1,10 @@
+import { freeJa } from '@/lib/i18n/ja';
+import { freeKo } from '@/lib/i18n/ko';
+import { freeTh } from '@/lib/i18n/th';
+import { freeZhTw } from '@/lib/i18n/zhtw';
+import { freeAr } from '@/lib/i18n/ar';
+import { freeId } from '@/lib/i18n/id';
+import { freeTr } from '@/lib/i18n/tr';
 import type { Locale } from '@/config/site';
 import type { Faq } from '@/lib/i18n/ui';
 import type { GuideSection } from '@/lib/guides/types';
@@ -64,6 +71,13 @@ export interface ScreenStrings {
 }
 
 const free: Record<Locale, FreeStrings> = {
+  ja: freeJa,
+  ko: freeKo,
+  th: freeTh,
+  'zh-tw': freeZhTw,
+  ar: freeAr,
+  id: freeId,
+  tr: freeTr,
   es: {
     free: 'Gratis',
     freeNote: (n) => `Este chat tiene ${n} mensajes o menos: el PDF de texto y el PDF con fotos son gratis.`,
@@ -600,7 +614,12 @@ const en: ScreenStrings = {
   fileName: 'File',
 };
 
-const screens: Record<Locale, ScreenStrings> = { es, pt, it, fr, de, en };
+const screens: Partial<Record<Locale, ScreenStrings>> = { es, pt, it, fr, de, en };
 
-export const screenStrings = (locale: Locale) => screens[locale];
+/** Only call for a language that has the screenshots tool (see hasFeature). */
+export const screenStrings = (locale: Locale): ScreenStrings => {
+  const s = screens[locale];
+  if (!s) throw new Error(`No screenshots tool in "${locale}"`);
+  return s;
+};
 export const freeStrings = (locale: Locale) => free[locale];

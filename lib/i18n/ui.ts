@@ -1,4 +1,11 @@
 import type { Locale } from '@/config/site';
+import { uiJa } from './ja';
+import { uiKo } from './ko';
+import { uiTh } from './th';
+import { uiZhTw } from './zhtw';
+import { uiAr } from './ar';
+import { uiId } from './id';
+import { uiTr } from './tr';
 
 export interface Faq {
   q: string;
@@ -80,14 +87,14 @@ const es: UiStrings = {
   tool: {
     drop: 'Suelta aquí la exportación de tu chat',
     dropMobile: 'Elige la exportación de tu chat',
-    dropHint: 'El .zip de WhatsApp, la exportación de Instagram o Messenger (JSON), o capturas de pantalla',
+    dropHint: 'El .zip de WhatsApp, el .txt de LINE o KakaoTalk, la exportación de Instagram o Messenger (JSON), o capturas de pantalla',
     choose: 'Elegir archivo',
     loading: 'Leyendo la conversación…',
     errors: {
       'no-chat-file': 'No encontramos el chat dentro del .zip. Exporta de nuevo la conversación desde WhatsApp.',
       'bad-zip': 'No se puede abrir este .zip. Prueba a exportar de nuevo la conversación.',
       empty: 'El archivo está vacío.',
-      'not-whatsapp': 'Este archivo no parece una exportación de WhatsApp, Instagram o Messenger. Consulta nuestras guías para exportar bien la conversación.',
+      'not-whatsapp': 'Este archivo no parece una exportación de WhatsApp, LINE, KakaoTalk, Instagram o Messenger. Consulta nuestras guías para exportar bien la conversación.',
       generic: 'Algo ha fallado. Inténtalo de nuevo.',
       payment: 'El pago aún no está confirmado. Espera un minuto y vuelve a pulsar el botón: no se te cobrará dos veces. Si sigue fallando, escríbenos.',
       'too-big': 'El archivo es demasiado grande para este navegador. Prueba en un ordenador o exporta el chat sin archivos multimedia.',
@@ -172,7 +179,7 @@ const es: UiStrings = {
     privacy: 'Privacidad',
     terms: 'Condiciones',
     refund: 'Reembolsos',
-    notAffiliated: 'ConversaPDF no está afiliado a WhatsApp, Instagram, Messenger ni Meta. Son marcas de Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF no está afiliado a WhatsApp, LINE, KakaoTalk, Instagram, Messenger ni Meta. Son marcas de sus respectivos titulares.',
     twemoji: 'Emojis: Twemoji (CC-BY 4.0).',
     languages: 'Idiomas',
   },
@@ -197,14 +204,14 @@ const pt: UiStrings = {
   tool: {
     drop: 'Solte aqui a exportação da sua conversa',
     dropMobile: 'Escolha a exportação da sua conversa',
-    dropHint: 'O .zip do WhatsApp, a exportação do Instagram ou Messenger (JSON), ou prints de tela',
+    dropHint: 'O .zip do WhatsApp, o .txt do LINE ou KakaoTalk, a exportação do Instagram ou Messenger (JSON), ou prints de tela',
     choose: 'Escolher arquivo',
     loading: 'Lendo a conversa…',
     errors: {
       'no-chat-file': 'Não encontramos a conversa dentro do .zip. Exporte a conversa novamente pelo WhatsApp.',
       'bad-zip': 'Não foi possível abrir este .zip. Tente exportar a conversa novamente.',
       empty: 'O arquivo está vazio.',
-      'not-whatsapp': 'Este arquivo não parece uma exportação do WhatsApp, Instagram ou Messenger. Veja nossos guias para exportar a conversa.',
+      'not-whatsapp': 'Este arquivo não parece uma exportação do WhatsApp, LINE, KakaoTalk, Instagram ou Messenger. Veja nossos guias para exportar a conversa.',
       generic: 'Algo deu errado. Tente novamente.',
       payment: 'O pagamento ainda não foi confirmado. Aguarde um minuto e clique no botão de novo: você não será cobrado duas vezes. Se continuar, fale conosco.',
       'too-big': 'O arquivo é grande demais para este navegador. Tente em um computador ou exporte a conversa sem mídia.',
@@ -289,7 +296,7 @@ const pt: UiStrings = {
     privacy: 'Privacidade',
     terms: 'Termos',
     refund: 'Reembolsos',
-    notAffiliated: 'O ConversaPDF não é afiliado ao WhatsApp, Instagram, Messenger nem à Meta. São marcas da Meta Platforms, Inc.',
+    notAffiliated: 'O ConversaPDF não é afiliado ao WhatsApp, LINE, KakaoTalk, Instagram, Messenger nem à Meta. São marcas dos seus respectivos titulares.',
     twemoji: 'Emojis: Twemoji (CC-BY 4.0).',
     languages: 'Idiomas',
   },
@@ -314,14 +321,14 @@ const it: UiStrings = {
   tool: {
     drop: 'Trascina qui l’esportazione della chat',
     dropMobile: 'Scegli l’esportazione della chat',
-    dropHint: 'Lo .zip di WhatsApp, l’esportazione di Instagram o Messenger (JSON), oppure degli screenshot',
+    dropHint: 'Lo .zip di WhatsApp, il .txt di LINE o KakaoTalk, l’esportazione di Instagram o Messenger (JSON), oppure degli screenshot',
     choose: 'Scegli file',
     loading: 'Lettura della chat…',
     errors: {
       'no-chat-file': 'Non troviamo la chat dentro lo .zip. Esporta di nuovo la chat da WhatsApp.',
       'bad-zip': 'Impossibile aprire questo .zip. Prova a esportare di nuovo la chat.',
       empty: 'Il file è vuoto.',
-      'not-whatsapp': 'Questo file non sembra un’esportazione di WhatsApp, Instagram o Messenger. Consulta le nostre guide per esportare la chat.',
+      'not-whatsapp': 'Questo file non sembra un’esportazione di WhatsApp, LINE, KakaoTalk, Instagram o Messenger. Consulta le nostre guide per esportare la chat.',
       generic: 'Qualcosa è andato storto. Riprova.',
       payment: 'Il pagamento non è ancora confermato. Attendi un minuto e premi di nuovo il pulsante: non ti verrà addebitato due volte. Se continua, scrivici.',
       'too-big': 'Il file è troppo grande per questo browser. Prova da un computer o esporta la chat senza media.',
@@ -406,7 +413,7 @@ const it: UiStrings = {
     privacy: 'Privacy',
     terms: 'Condizioni',
     refund: 'Rimborsi',
-    notAffiliated: 'ConversaPDF non è affiliato a WhatsApp, Instagram, Messenger né a Meta. Sono marchi di Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF non è affiliato a WhatsApp, LINE, KakaoTalk, Instagram, Messenger né a Meta. Sono marchi dei rispettivi titolari.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Lingue',
   },
@@ -431,14 +438,14 @@ const fr: UiStrings = {
   tool: {
     drop: "Déposez ici l'export de votre conversation",
     dropMobile: "Choisissez l'export de votre conversation",
-    dropHint: "Le .zip de WhatsApp, l'export Instagram ou Messenger (JSON), ou des captures d'écran",
+    dropHint: "Le .zip de WhatsApp, le .txt de LINE ou KakaoTalk, l'export Instagram ou Messenger (JSON), ou des captures d'écran",
     choose: 'Choisir un fichier',
     loading: 'Lecture de la conversation…',
     errors: {
       'no-chat-file': 'Impossible de trouver la conversation dans le .zip. Exportez-la à nouveau depuis WhatsApp.',
       'bad-zip': "Impossible d'ouvrir ce .zip. Essayez d'exporter à nouveau la conversation.",
       empty: 'Le fichier est vide.',
-      'not-whatsapp': "Ce fichier ne ressemble pas à un export WhatsApp, Instagram ou Messenger. Suivez nos guides pour bien exporter la conversation.",
+      'not-whatsapp': "Ce fichier ne ressemble pas à un export WhatsApp, LINE, KakaoTalk, Instagram ou Messenger. Suivez nos guides pour bien exporter la conversation.",
       generic: "Une erreur s'est produite. Réessayez.",
       payment: "Le paiement n'est pas encore confirmé. Attendez une minute puis recliquez sur le bouton : vous ne serez pas débité deux fois. Si ça bloque encore, écrivez-nous.",
       'too-big': 'Le fichier est trop gros pour ce navigateur. Essayez sur un ordinateur, ou exportez la conversation sans les médias.',
@@ -523,7 +530,7 @@ const fr: UiStrings = {
     privacy: 'Confidentialité',
     terms: 'Conditions',
     refund: 'Remboursements',
-    notAffiliated: "ConversaPDF n'est affilié ni à WhatsApp, ni à Instagram, ni à Messenger, ni à Meta. Ce sont des marques de Meta Platforms, Inc.",
+    notAffiliated: "ConversaPDF n'est affilié ni à WhatsApp, ni à LINE, ni à KakaoTalk, ni à Instagram, ni à Messenger, ni à Meta. Ce sont des marques de leurs détenteurs respectifs.",
     twemoji: 'Emojis : Twemoji (CC-BY 4.0).',
     languages: 'Langues',
   },
@@ -548,14 +555,14 @@ const en: UiStrings = {
   tool: {
     drop: 'Drop your chat export here',
     dropMobile: 'Choose your chat export',
-    dropHint: 'The WhatsApp .zip, your Instagram or Messenger export (JSON), or screenshots',
+    dropHint: 'The WhatsApp .zip, the LINE or KakaoTalk .txt, your Instagram or Messenger export (JSON), or screenshots',
     choose: 'Choose file',
     loading: 'Reading the chat…',
     errors: {
       'no-chat-file': 'We could not find the chat inside the .zip. Export the chat again from WhatsApp.',
       'bad-zip': 'This .zip cannot be opened. Try exporting the chat again.',
       empty: 'The file is empty.',
-      'not-whatsapp': 'This file does not look like a WhatsApp, Instagram or Messenger export. See our guides to export the chat.',
+      'not-whatsapp': 'This file does not look like a WhatsApp, LINE, KakaoTalk, Instagram or Messenger export. See our guides to export the chat.',
       generic: 'Something went wrong. Please try again.',
       payment: 'Your payment is not confirmed yet. Wait a minute and click the button again: you will not be charged twice. If it still fails, write to us.',
       'too-big': 'The file is too large for this browser. Try on a computer, or export the chat without media.',
@@ -640,7 +647,7 @@ const en: UiStrings = {
     privacy: 'Privacy',
     terms: 'Terms',
     refund: 'Refunds',
-    notAffiliated: 'ConversaPDF is not affiliated with WhatsApp, Instagram, Messenger or Meta. They are trademarks of Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF is not affiliated with WhatsApp, LINE, KakaoTalk, Instagram, Messenger or Meta. They are trademarks of their respective owners.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Languages',
   },
@@ -665,14 +672,14 @@ const de: UiStrings = {
   tool: {
     drop: 'Zieh den Export deines Chats hierher',
     dropMobile: 'Wähle den Export deines Chats',
-    dropHint: 'Die .zip-Datei von WhatsApp, der Instagram- bzw. Messenger-Export (JSON) oder Screenshots',
+    dropHint: 'Die .zip-Datei von WhatsApp, die .txt-Datei von LINE oder KakaoTalk, der Instagram- bzw. Messenger-Export (JSON) oder Screenshots',
     choose: 'Datei auswählen',
     loading: 'Chat wird gelesen…',
     errors: {
       'no-chat-file': 'Der Chat wurde in der .zip-Datei nicht gefunden. Exportiere ihn erneut aus WhatsApp.',
       'bad-zip': 'Diese .zip-Datei lässt sich nicht öffnen. Exportiere den Chat bitte erneut.',
       empty: 'Die Datei ist leer.',
-      'not-whatsapp': 'Diese Datei sieht nicht wie ein WhatsApp-, Instagram- oder Messenger-Export aus. Folge unseren Anleitungen, um den Chat richtig zu exportieren.',
+      'not-whatsapp': 'Diese Datei sieht nicht wie ein WhatsApp-, LINE-, KakaoTalk-, Instagram- oder Messenger-Export aus. Folge unseren Anleitungen, um den Chat richtig zu exportieren.',
       generic: 'Etwas ist schiefgelaufen. Versuch es noch einmal.',
       payment: 'Die Zahlung ist noch nicht bestätigt. Warte eine Minute und klicke dann erneut auf den Button: Du zahlst nicht doppelt. Wenn es weiter hakt, schreib uns.',
       'too-big': 'Die Datei ist zu groß für diesen Browser. Versuch es am Computer oder exportiere den Chat ohne Medien.',
@@ -757,13 +764,13 @@ const de: UiStrings = {
     privacy: 'Datenschutz',
     terms: 'AGB',
     refund: 'Erstattungen',
-    notAffiliated: 'ConversaPDF ist weder mit WhatsApp noch mit Instagram, Messenger oder Meta verbunden. Dies sind Marken von Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF ist weder mit WhatsApp noch mit LINE, KakaoTalk, Instagram, Messenger oder Meta verbunden. Dies sind Marken der jeweiligen Inhaber.',
     twemoji: 'Emojis: Twemoji (CC-BY 4.0).',
     languages: 'Sprachen',
   },
 };
 
-const all: Record<Locale, UiStrings> = { es, pt, it, fr, de, en };
+const all: Record<Locale, UiStrings> = { es, pt, it, fr, de, en, ja: uiJa, ko: uiKo, th: uiTh, 'zh-tw': uiZhTw, ar: uiAr, id: uiId, tr: uiTr };
 
 export function ui(locale: Locale): UiStrings {
   return all[locale];

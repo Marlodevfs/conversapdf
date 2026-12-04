@@ -9,7 +9,11 @@
     "typecheck": "tsc --noEmit",
     "test:parser": "tsx scripts/test-parser.ts",
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
-    "test": "npm run test:parser && npm run test:pdf"
+    "test:fonts": "tsx scripts/test-fonts.ts",
+    "test:locales": "tsx scripts/test-locales.ts",
+    "test": "npm run test:parser && npm run test:line && npm run test:kakao && npm run test:locales && npm run test:fonts && npm run test:pdf",
+    "test:line": "tsx scripts/test-line.ts",
+    "test:kakao": "tsx scripts/test-kakao.ts"
   },
   "engines": {
     "node": ">=20.19"

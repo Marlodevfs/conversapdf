@@ -229,7 +229,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
                     style={{ width: `${(n / maxDay) * 100}%` }}
                   />
                 </span>
-                <span className="w-14 shrink-0 text-right tabular-nums">{nf.format(n)}</span>
+                <span className="w-14 shrink-0 text-end tabular-nums">{nf.format(n)}</span>
               </li>
             ))}
           </ul>
@@ -241,7 +241,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         {stats.topEmojis.length ? (
           <ul className="mt-5 flex flex-wrap gap-3">
             {stats.topEmojis.map((e) => (
-              <li key={e.emoji} className="flex items-center gap-2 rounded-full bg-paper py-1.5 pl-2.5 pr-4">
+              <li key={e.emoji} className="flex items-center gap-2 rounded-full bg-paper py-1.5 ps-2.5 pe-4">
                 <span className="text-2xl leading-none">{e.emoji}</span>
                 <span className="font-semibold tabular-nums">{nf.format(e.count)}</span>
               </li>

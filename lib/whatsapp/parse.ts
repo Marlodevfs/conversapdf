@@ -36,7 +36,7 @@ export interface ChatMessage {
 export interface ParsedChat {
   messages: ChatMessage[];
   authors: string[];
-  format: 'ios' | 'android' | 'meta';
+  format: 'ios' | 'android' | 'meta' | 'line' | 'kakao';
   dateOrder: DateOrder;
   hasSeconds: boolean;
   hour12: boolean;
@@ -62,12 +62,12 @@ const IOS_ATTACHMENT = /^<[^<>:]{1,40}:\s*([^<>]+?\.[A-Za-z0-9]{2,5})>$/;
 const ANDROID_ATTACHMENT = /^(\S+\.[A-Za-z0-9]{2,5})\s+\([^()]{3,40}\)$/;
 
 const OMITTED_WORDS =
-  /omitted|omitid[oa]s?|ocult[oa]|ocultad[oa]|omess[oi]|omis(es)?|weggelassen|ausgelassen|ausgeschlossen|exclu[ií]d[oa]s?|non incluso|non inclus/i;
+  /omitted|omitid[oa]s?|ocult[oa]|ocultad[oa]|omess[oi]|omis(es)?|weggelassen|ausgelassen|ausgeschlossen|exclu[ií]d[oa]s?|non incluso|non inclus|استبعاد|tidak disertakan|dahil edilmedi|省略|已省略|생략|제외|ไม่รวม|ละเว้น/i;
 const DELETED_WORDS =
-  /^(this message was deleted|you deleted this message|se eliminó este mensaje|eliminaste este mensaje|esta mensagem foi apagada|você apagou esta mensagem|questo messaggio è stato eliminato|hai eliminato questo messaggio|ce message a été supprimé|vous avez supprimé ce message|diese nachricht wurde gelöscht|du hast diese nachricht gelöscht)\.?$/i;
+  /^(this message was deleted|you deleted this message|se eliminó este mensaje|eliminaste este mensaje|esta mensagem foi apagada|você apagou esta mensagem|questo messaggio è stato eliminato|hai eliminato questo messaggio|ce message a été supprimé|vous avez supprimé ce message|diese nachricht wurde gelöscht|du hast diese nachricht gelöscht|تم حذف هذه الرسالة|لقد حذفت هذه الرسالة|pesan ini dihapus|anda menghapus pesan ini|bu mesaj silindi|bu mesajı sildiniz|このメッセージは削除されました|このメッセージを削除しました|此訊息已刪除|你已刪除此訊息|您已刪除此訊息|삭제된 메시지입니다|이 메시지를 삭제했습니다|ข้อความนี้ถูกลบ|คุณลบข้อความนี้)\.?$/i;
 
 const ENCRYPTION_NOTICE =
-  /^(messages and calls are end-to-end encrypted|los mensajes y las llamadas están cifrados|as mensagens e as chamadas são protegidas|i messaggi e le chiamate sono crittografati|les messages et les appels sont chiffrés|nachrichten und anrufe sind ende-zu-ende-verschlüsselt)/i;
+  /^(messages and calls are end-to-end encrypted|los mensajes y las llamadas están cifrados|as mensagens e as chamadas são protegidas|i messaggi e le chiamate sono crittografati|les messages et les appels sont chiffrés|nachrichten und anrufe sind ende-zu-ende-verschlüsselt|الرسائل والمكالمات مشفّرة|الرسائل والمكالمات مشفرة|pesan dan panggilan dienkripsi|mesajlar ve aramalar uçtan uca şifrelidir|訊息和通話皆已端對端加密|メッセージと通話はエンドツーエンド暗号化|메시지와 통화는 종단간 암호화|ข้อความและการโทรได้รับการเข้ารหัส)/i;
 
 interface RawHeader {
   a: number;
@@ -78,6 +78,8 @@ interface RawHeader {
   minute: number;
   second: number | null;
   ampm: 'a' | 'p' | null;
+  /** False when the 12-hour marker came from a non-Latin header (Arabic, CJK): not a sign of US-style dates. */
+  usStyle?: boolean;
   rest: string;
 }
 
@@ -85,9 +87,40 @@ function normalizeLine(line: string): string {
   return line.replace(/[  ]/g, ' ').replace(INVISIBLE, '');
 }
 
+const ASCII_DIGITS: Record<string, string> = Object.fromEntries(
+  [...'٠١٢٣٤٥٦٧٨٩'].map((c, i) => [c, String(i)]).concat([...'۰۱۲۳۴۵۶۷۸۹'].map((c, i) => [c, String(i)]))
+);
+const toAscii = (v: string) => v.replace(/[٠-٩۰-۹]/g, (c) => ASCII_DIGITS[c]);
+const DG = '[\\d٠-٩۰-۹]';
+/**
+ * Headers the standard patterns do not read: Arabic-Indic digits and "،", Arabic ص/م for AM/PM,
+ * a 12-hour marker written before the time (Chinese 上午/下午, Japanese 午前/午後, Korean 오전/오후),
+ * and Korean "2024. 3. 15." dates. They are rewritten to the Android layout and read as usual.
+ */
+const EXOTIC_HEADER = new RegExp(
+  String.raw`^\[?(${DG}{1,4})\s?([./-])\s?(${DG}{1,2})\s?\2\s?(${DG}{1,4})\.?[,،]?\s+(?:(午前|午後|上午|下午|오전|오후)\s?)?(${DG}{1,2})[:.](${DG}{2})(?:[:.](${DG}{2}))?(?:\s?(ص|م|AM|PM|am|pm))?(?:\]\s|\s[-–]\s)(.*)$`
+);
+function canonicalizeHeader(line: string): string | null {
+  const m = EXOTIC_HEADER.exec(line);
+  if (!m) return null;
+  const marker = m[5] || m[9] || '';
+  const ampm = /^(午前|上午|오전|ص|AM|am)$/.test(marker) ? ' AM' : marker ? ' PM' : '';
+  const sec = m[8] ? `:${toAscii(m[8])}` : '';
+  return `${toAscii(m[1])}/${toAscii(m[3])}/${toAscii(m[4])}, ${toAscii(m[6])}:${toAscii(m[7])}${sec}${ampm} - ${m[10]}`;
+}
+
 function matchHeader(line: string): { header: RawHeader; format: 'ios' | 'android' } | null {
-  const ios = IOS_HEADER.exec(line);
-  const m = ios || ANDROID_HEADER.exec(line);
+  let ios = IOS_HEADER.exec(line);
+  let m = ios || ANDROID_HEADER.exec(line);
+  let exotic = false;
+  if (!m) {
+    const canon = canonicalizeHeader(line);
+    if (canon) {
+      ios = null;
+      m = ANDROID_HEADER.exec(canon);
+      exotic = true;
+    }
+  }
   if (!m) return null;
   return {
     format: ios ? 'ios' : 'android',
@@ -100,6 +133,7 @@ function matchHeader(line: string): { header: RawHeader; format: 'ios' | 'androi
       minute: Number(m[5]),
       second: m[6] != null ? Number(m[6]) : null,
       ampm: m[7] ? (m[7].toLowerCase() as 'a' | 'p') : null,
+      usStyle: !exotic,
       rest: m[8],
     },
   };
@@ -111,7 +145,7 @@ function inferDateOrder(headers: RawHeader[]): DateOrder {
   if (headers.some((h) => h.b > 12)) return 'MDY';
   // Undecidable from the data (every day so far is <= 12): US phones are the
   // ones that pair month-first dates with a 12-hour clock.
-  return headers.some((h) => h.ampm) ? 'MDY' : 'DMY';
+  return headers.some((h) => h.ampm && h.usStyle !== false) ? 'MDY' : 'DMY';
 }
 
 function toTimestamp(h: RawHeader, order: DateOrder): number {

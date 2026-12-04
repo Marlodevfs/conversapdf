@@ -26,4 +26,11 @@ export const updatedLabel: Record<Locale, string> = {
   fr: 'Mis à jour le',
   de: 'Aktualisiert am',
   en: 'Updated',
+  ja: '最終更新',
+  ko: '최종 업데이트',
+  th: 'อัปเดตเมื่อ',
+  'zh-tw': '最後更新',
+  ar: 'آخر تحديث',
+  id: 'Diperbarui',
+  tr: 'Güncelleme',
 };

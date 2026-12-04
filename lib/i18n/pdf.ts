@@ -1,4 +1,11 @@
 import type { Locale } from '@/config/site';
+import { pdfJa } from './ja';
+import { pdfKo } from './ko';
+import { pdfTh } from './th';
+import { pdfZhTw } from './zhtw';
+import { pdfAr } from './ar';
+import { pdfId } from './id';
+import { pdfTr } from './tr';
 
 export interface PdfStrings {
   page: (n: number, total: number) => string;
@@ -22,6 +29,13 @@ export interface PdfStrings {
 }
 
 const strings: Record<Locale, PdfStrings> = {
+  ja: pdfJa,
+  ko: pdfKo,
+  th: pdfTh,
+  'zh-tw': pdfZhTw,
+  ar: pdfAr,
+  id: pdfId,
+  tr: pdfTr,
   es: {
     page: (n, t) => `Página ${n} de ${t}`,
     conversation: (a) => `Conversación de ${a}`,
@@ -162,7 +176,16 @@ export const intlLocale: Record<Locale, string> = {
   fr: 'fr-FR',
   de: 'de-DE',
   en: 'en-GB',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+  // Gregorian calendar on purpose: Thai locales default to Buddhist-era years, which would not match the dates in the chat.
+  th: 'th-TH-u-ca-gregory',
+  'zh-tw': 'zh-TW',
+  // Gregorian calendar and Latin digits on purpose: plain 'ar' regions default to Hijri or Arabic-Indic digits, which would not match the chat's dates.
+  ar: 'ar-u-ca-gregory-nu-latn',
+  id: 'id-ID',
+  tr: 'tr-TR',
 };
 
 export const appName = (app: string | undefined) =>
-  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : 'WhatsApp';
+  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : app === 'line' ? 'LINE' : app === 'kakao' ? 'KakaoTalk' : 'WhatsApp';
