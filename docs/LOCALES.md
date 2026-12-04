@@ -52,3 +52,6 @@ All languages below were unhidden on the owner's decision, before any native rev
 - Trademark wording; search wording for titles and descriptions.
 - The WhatsApp reader got best-effort support for these phone layouts (Arabic-Indic digits and ص/م, 上午/下午, 오전/오후, Korean "2024. 3. 15." dates, localized "media omitted / deleted / encrypted" lines). It is tested on synthetic lines only: check against real exports.
 - Not done for these languages: analyzer and screenshot tools; the Arabic share image shows the English title (satori does not shape right-to-left text). zh-tw has a Noto share image; the page itself uses system fonts.
+
+## Free-limit and timestamp wording
+`lib/i18n/trust.ts` holds the short statements shown next to the drop zone (free limits, "every message keeps its date and time", the over-limit notice, "this page in other languages"). Every language has them; ja, ko, th, zh-tw, ar, id and tr are unreviewed like the rest of those languages. If prices or free limits change in `config/site.ts`, the numbers follow; the wording does not need to change.

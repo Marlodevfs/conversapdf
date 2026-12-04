@@ -139,8 +139,11 @@ export default async function Home({ params }: Props) {
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+          <div className="mt-5 sm:mt-8">
+            <ConverterTool locale={locale} />
+          </div>
           {(heroGuides.length > 0 || sc) && (
-          <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
             <span className="flex flex-wrap gap-2">
             {heroGuides.map((k) => (
@@ -165,9 +168,6 @@ export default async function Home({ params }: Props) {
             </span>
           </div>
           )}
-          <div className="mt-6 sm:mt-9">
-            <ConverterTool locale={locale} />
-          </div>
         </div>
         <div className="lg:pt-24">
           <SamplePage locale={locale} />

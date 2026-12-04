@@ -12,6 +12,7 @@ import ConverterTool from '@/components/ConverterTool';
 import AnalyzerTool from '@/components/AnalyzerTool';
 import { analyzer } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
+import OtherLanguages from '@/components/OtherLanguages';
 import { screenStrings } from '@/lib/screens/i18n';
 import { contentUpdated, organization, sitePublished, updatedLabel } from '@/lib/seo';
 
@@ -189,7 +190,15 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
           </time>
         </p>
         <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
+      </article>
 
+      {/* The drop zone comes right after the intro: the long explanation follows it. */}
+      <section className="mx-auto max-w-6xl px-5 pb-6 pt-2">
+        <h2 className="sr-only">{c.toolTitle}</h2>
+        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} />}
+      </section>
+
+      <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
         {g.sections.map((s) => (
           <section key={s.h} className="mt-8">
             <h2 className="mb-3 text-2xl font-bold tracking-tight">{s.h}</h2>
@@ -209,11 +218,6 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
           </section>
         ))}
       </article>
-
-      <section className="mx-auto max-w-6xl px-5 py-8">
-        <h2 className="mb-5 text-2xl font-bold">{c.toolTitle}</h2>
-        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} />}
-      </section>
 
       <section className="mx-auto max-w-3xl px-5 py-8">
         <h2 className="text-2xl font-bold">{t.faqTitle}</h2>
@@ -242,6 +246,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
           ))}
         </ul>
       </nav>
+      <OtherLanguages locale={locale} path={(l) => guidePath(l, g.key)} />
     </>
   );
 }
@@ -323,6 +328,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+      <OtherLanguages locale={locale} path={analyzerPath} />
     </>
   );
 }
@@ -427,6 +433,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+      <OtherLanguages locale={locale} path={screensPath} />
     </>
   );
 }
