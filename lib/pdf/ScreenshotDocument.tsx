@@ -4,6 +4,7 @@ import type { Locale } from '@/config/site';
 import { intlLocale, pdfStrings } from '@/lib/i18n/pdf';
 import { screenStrings } from '@/lib/screens/i18n';
 import type { PdfImage } from './ChatDocument';
+import { shapeArabic } from './scripts';
 
 export type ShotEdition = 'text' | 'proof';
 
@@ -29,6 +30,8 @@ export interface ScreenshotDocumentProps {
   preview?: boolean;
   /** Number of screenshots in the set, when only some are passed (preview). */
   totalCount?: number;
+  /** Font stack from fontStackFor(); Noto Sans alone when omitted. */
+  fonts?: string[];
 }
 
 const PREVIEW_SHOTS = 2;
@@ -92,6 +95,8 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
   const { locale, edition, preview } = props;
   const t = screenStrings(locale);
   const p = pdfStrings(locale);
+  const fonts = props.fonts ?? ['Noto'];
+  const pageFont = { fontFamily: fonts.length === 1 ? fonts[0] : fonts };
   const tag = intlLocale[locale];
   const dateFmt = new Intl.DateTimeFormat(tag, { dateStyle: 'medium', timeStyle: 'short' });
   const dayFmt = new Intl.DateTimeFormat(tag, { dateStyle: 'medium' });
@@ -117,7 +122,7 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
   const chrome = (
     <>
       <View style={s.header} fixed>
-        <Text>{title}</Text>
+        <Text>{shapeArabic(title)}</Text>
         <Text>{t.pdfTitle}</Text>
       </View>
       <View style={s.footer} fixed>
@@ -137,10 +142,10 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
   return (
     <Document title={title} author="ConversaPDF" creator="conversapdf.com" producer="conversapdf.com">
       {proof && (
-        <Page size="A4" style={s.page}>
+        <Page size="A4" style={[s.page, pageFont]}>
           {chrome}
           <Text style={s.coverTitle}>{p.proofTitle}</Text>
-          <Text style={s.coverSubtitle}>{title}</Text>
+          <Text style={s.coverSubtitle}>{shapeArabic(title)}</Text>
           <View style={s.infoRow}>
             <Text style={s.label}>{t.captures}</Text>
             <Text style={s.value}>{total.toLocaleString(tag)}</Text>
@@ -169,7 +174,7 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
         const maxW = pair ? (CONTENT_W - GAP) / 2 : CONTENT_W;
         const maxH = CONTENT_H - CAPTION_H - (proof ? 10 : 0);
         return (
-          <Page key={gi} size="A4" style={s.page}>
+          <Page key={gi} size="A4" style={[s.page, pageFont]}>
             {chrome}
             <View style={s.row}>
               {group.map(({ shot, index }, k) => (
@@ -190,7 +195,7 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
       })}
 
       {proof && !preview && (
-        <Page size="A4" style={s.page} wrap>
+        <Page size="A4" style={[s.page, pageFont]} wrap>
           {chrome}
           <Text style={s.annexTitle}>{t.annex}</Text>
           <View style={[s.annexRow, s.annexHead]} fixed>

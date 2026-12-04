@@ -1,6 +1,6 @@
 import type { Faq } from '@/lib/i18n/ui';
 
-export const guideKeys = ['iphone', 'android', 'photos', 'evidence', 'group', 'print', 'txt', 'save', 'instagram', 'messenger', 'sms', 'imessage', 'telegram', 'harassment', 'dispute'] as const;
+export const guideKeys = ['iphone', 'android', 'photos', 'evidence', 'group', 'print', 'txt', 'save', 'instagram', 'messenger', 'sms', 'imessage', 'telegram', 'harassment', 'dispute', 'line', 'kakao'] as const;
 export type GuideKey = (typeof guideKeys)[number];
 
 export interface GuideSection {

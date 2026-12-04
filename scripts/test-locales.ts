@@ -1,0 +1,121 @@
+/**
+ * Consistency of the language setup: what a language declares (config/site.ts)
+ * is what exists in the content files, URLs do not collide, hreflang sets are
+ * complete. Run: npm run test:locales
+ */
+import assert from 'node:assert/strict';
+import { defaultLocale, hasFeature, hiddenLocales, localeFeatures, localeInfo, locales, publicLocales, type Feature } from '../config/site';
+import sitemap from '../app/sitemap';
+import { hreflangMap } from '../lib/alternates';
+import { analyzer } from '../lib/analyzer/i18n';
+import { guideChrome, guideKeys, guidesFor } from '../lib/guides';
+import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
+import { legalPage, legalSlugs } from '../lib/i18n/legal';
+import { ui } from '../lib/i18n/ui';
+import { analyzerPath, guidePath, screensPath } from '../lib/pages';
+import { freeStrings, screenStrings } from '../lib/screens/i18n';
+
+let passed = 0;
+function test(name: string, fn: () => void) {
+  try {
+    fn();
+    passed++;
+    console.log(`  ok  ${name}`);
+  } catch (e) {
+    console.error(`  FAIL ${name}\n`, e);
+    process.exitCode = 1;
+  }
+}
+const throws = (fn: () => unknown) => {
+  try {
+    fn();
+    return false;
+  } catch {
+    return true;
+  }
+};
+
+test('every language has the core content: interface, PDF, legal pages, free tier, date locale', () => {
+  for (const l of locales) {
+    assert.ok(ui(l).meta.title, `${l}: ui`);
+    assert.ok(pdfStrings(l), `${l}: pdf strings`);
+    assert.ok(freeStrings(l), `${l}: free strings`);
+    assert.ok(intlLocale[l], `${l}: intl locale`);
+    for (const s of legalSlugs) assert.ok(legalPage(l, s).sections.length > 0, `${l}: legal ${s}`);
+  }
+});
+
+test('declared features are the ones that exist', () => {
+  for (const l of locales) {
+    const has: Record<Feature, boolean> = {
+      guides: guidesFor(l).length > 0,
+      analyzer: !throws(() => analyzer(l)),
+      screens: !throws(() => screenStrings(l)),
+    };
+    for (const f of ['guides', 'analyzer', 'screens'] as const) {
+      assert.equal(hasFeature(l, f), has[f], `${l}: feature "${f}" is ${hasFeature(l, f) ? 'declared but missing' : 'present but not declared'}`);
+    }
+    if (hasFeature(l, 'guides')) assert.ok(guideChrome(l).guidesTitle, `${l}: guide chrome`);
+  }
+});
+
+test('the analyzer and screenshots pages need the guide chrome (breadcrumbs, labels)', () => {
+  for (const l of locales) {
+    if (hasFeature(l, 'analyzer') || hasFeature(l, 'screens')) assert.ok(hasFeature(l, 'guides'), `${l}: analyzer/screens without guides`);
+  }
+});
+
+test('the default language (x-default) has every page', () => {
+  assert.deepEqual([...localeFeatures[defaultLocale]].sort(), ['analyzer', 'guides', 'screens']);
+  for (const k of guideKeys) assert.ok(guidePath(defaultLocale, k), `default language lacks guide "${k}"`);
+});
+
+test('hreflang tags are unique, well formed and writing direction is set', () => {
+  const tags = locales.map((l) => localeInfo[l].hreflang);
+  assert.equal(new Set(tags).size, tags.length);
+  for (const l of locales) {
+    assert.match(localeInfo[l].hreflang, /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/);
+    assert.ok(['ltr', 'rtl'].includes(localeInfo[l].dir));
+  }
+});
+
+test('URLs do not collide inside a language', () => {
+  for (const l of locales) {
+    const slugs = [...legalSlugs, ...guidesFor(l).map((g) => g.slug)];
+    if (hasFeature(l, 'analyzer')) slugs.push(analyzer(l).slug);
+    if (hasFeature(l, 'screens')) slugs.push(screenStrings(l).slug);
+    assert.equal(new Set(slugs).size, slugs.length, `${l}: duplicate slug`);
+  }
+});
+
+test('a page lists only the languages that have it, includes itself, and x-default', () => {
+  for (const key of guideKeys) {
+    for (const l of locales) {
+      const here = guidePath(l, key);
+      if (!here || hiddenLocales.includes(l)) continue;
+      const map = hreflangMap((x) => guidePath(x, key));
+      assert.equal(map[localeInfo[l].hreflang].endsWith(here), true, `${l}/${key}: not in its own set`);
+      assert.ok(map['x-default'], `${key}: no x-default`);
+      for (const [tag, url] of Object.entries(map)) assert.ok(url.startsWith('https://'), `${tag}: ${url}`);
+      assert.equal(Object.keys(map).length, publicLocales.filter((x) => guidePath(x, key)).length + 1);
+    }
+  }
+  const only = hreflangMap((l) => (l === 'fr' ? '/fr/x' : null));
+  assert.deepEqual(Object.keys(only), ['fr'], 'a page that exists only in French has no x-default');
+  assert.equal(Object.keys(hreflangMap(analyzerPath)).length, publicLocales.filter(analyzerPath).length + 1);
+  assert.equal(Object.keys(hreflangMap(screensPath)).length, publicLocales.filter(screensPath).length + 1);
+});
+
+test('hidden languages stay out of every public list until reviewed', () => {
+  assert.ok(!hiddenLocales.includes(defaultLocale), 'the default language cannot be hidden');
+  for (const h of hiddenLocales) {
+    for (const key of guideKeys) {
+      const map = hreflangMap((x) => guidePath(x, key));
+      assert.ok(!(localeInfo[h].hreflang in map), `${h}: hreflang leaks`);
+    }
+    assert.ok(!publicLocales.includes(h));
+  }
+  for (const e of sitemap()) for (const h of hiddenLocales) assert.ok(!e.url.includes(`/${h}`), `${h}: sitemap leaks ${e.url}`);
+});
+
+console.log(`\n${passed} passed`);

@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, Loader2, Lock, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
-import { siteConfig } from '@/config/site';
+import { hasFeature, siteConfig } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { intlLocale } from '@/lib/i18n/pdf';
 import type { LoadedChat } from '@/lib/whatsapp/load';
@@ -12,6 +12,7 @@ import { useThreadPicker } from './ThreadPicker';
 import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import { formatPrice } from '@/lib/pricing';
 import ScreenshotTool from './ScreenshotTool';
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
@@ -70,7 +71,7 @@ async function buildPdf(opts: {
   preview: boolean;
   images: Record<string, PdfImage>;
 }): Promise<Blob> {
-  const [{ pdf }, { ChatDocument }, { registerPdfFonts }] = await Promise.all([
+  const [{ pdf }, { ChatDocument }, { registerPdfFonts, fontStackFor, hanHintFor }] = await Promise.all([
     import('@react-pdf/renderer'),
     import('@/lib/pdf/ChatDocument'),
     import('@/lib/pdf/fonts'),
@@ -81,8 +82,21 @@ async function buildPdf(opts: {
     const d = dayKey(m.time);
     return d >= opts.from && d <= opts.to;
   });
+  // Alphabets beyond Latin/Cyrillic/Greek (Arabic, Thai, CJK) load their own font, only when present.
+  const fonts = fontStackFor(
+    (function* () {
+      yield chat.title ?? '';
+      yield* chat.authors;
+      for (const m of messages) {
+        yield m.text;
+        if (m.author) yield m.author;
+      }
+    })(),
+    { han: hanHintFor(opts.locale) }
+  );
   const doc = (
     <ChatDocument
+      fonts={fonts}
       locale={opts.locale}
       edition={opts.edition}
       title={chat.title}
@@ -158,10 +172,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     }
   }, []);
 
-  const price = useMemo(
-    () => new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency }),
-    [locale]
-  );
   const dateFmt = useMemo(
     () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'medium' }),
     [locale]
@@ -186,7 +196,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     if (files.length === 0) return;
     setError(null);
     // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
-    if (files.every(isImage)) {
+    if (files.every(isImage) && hasFeature(locale, 'screens')) {
       setShots(files);
       return;
     }
@@ -308,6 +318,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
   const attachments = chat ? (chat.messages.map((m) => m.attachment).filter(Boolean) as string[]) : [];
   const photoCount = chat ? countPhotos(chat.media, attachments) : 0;
+  // LINE and KakaoTalk exports are text only: no photos to add, so the "with photos" edition would equal the text one.
+  const textOnly = chat?.app === 'line' || chat?.app === 'kakao';
+  const editions = textOnly ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
@@ -374,7 +387,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           <input
             ref={inputRef}
             type="file"
-            accept=".zip,.txt,.json,application/zip,text/plain,application/json,image/*,audio/*,video/*"
+            accept=".zip,.txt,.csv,.json,application/zip,text/plain,text/csv,application/json,image/*,audio/*,video/*"
             multiple
             className="sr-only"
             onChange={(e) => {
@@ -399,10 +412,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               <dt className="text-ink/80">{t.tool.messages}</dt>
               <dd className="font-semibold">{messageCount.toLocaleString(intlLocale[locale])}</dd>
             </div>
-            <div className="rounded-[10px] bg-paper p-3">
-              <dt className="text-ink/80">{t.tool.photos}</dt>
-              <dd className="font-semibold">{photoCount}</dd>
-            </div>
+            {!textOnly && (
+              <div className="rounded-[10px] bg-paper p-3">
+                <dt className="text-ink/80">{t.tool.photos}</dt>
+                <dd className="font-semibold">{photoCount}</dd>
+              </div>
+            )}
             <div className="rounded-[10px] bg-paper p-3">
               <dt className="text-ink/80">{t.tool.period}</dt>
               <dd className="font-semibold">
@@ -493,15 +508,15 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
           {!PAYMENTS_ENABLED && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
-          <div className="grid gap-3 sm:grid-cols-3">
-            {EDITIONS.map((e) => {
+          <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+            {editions.map((e) => {
               const plan = t.plans[e];
               const owned = (unlocked != null && RANK[unlocked] >= RANK[e]) || freePlan(e);
               return (
-                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'photos' ? 'border-2 border-leaf' : 'border border-sand'}`}>
+                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === (editions.includes('photos') ? 'photos' : 'proof') ? 'border-2 border-leaf' : 'border border-sand'}`}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : price.format(siteConfig.prices[e])}</span>
+                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
                   </div>
                   <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
                   <button

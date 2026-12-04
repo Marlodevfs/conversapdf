@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-react';
 import SamplePage from '@/components/SamplePage';
-import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
+import { formatPrice, priceFor, priceValue } from '@/lib/pricing';
+import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
 import Link from 'next/link';
@@ -15,7 +17,21 @@ import { organization } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 
-const priceFrom: Record<Locale, string> = { es: 'Desde', pt: 'A partir de', it: 'Da', fr: 'Dès', de: 'Ab', en: 'From' };
+const priceFrom: Record<Locale, (price: string) => string> = {
+  es: (p) => `Desde ${p}`,
+  pt: (p) => `A partir de ${p}`,
+  it: (p) => `Da ${p}`,
+  fr: (p) => `Dès ${p}`,
+  de: (p) => `Ab ${p}`,
+  en: (p) => `From ${p}`,
+  ja: (p) => `${p}から`,
+  ko: (p) => `${p}부터`,
+  th: (p) => `เริ่มต้น ${p}`,
+  'zh-tw': (p) => `${p} 起`,
+  ar: (p) => `من ${p}`,
+  id: (p) => `Mulai ${p}`,
+  tr: (p) => `${p}’dan başlayan`,
+};
 
 const officialHelp: Record<Locale, string> = {
   es: 'Guía oficial de WhatsApp: cómo exportar el historial de chat (en inglés)',
@@ -24,6 +40,13 @@ const officialHelp: Record<Locale, string> = {
   fr: 'Aide officielle de WhatsApp : exporter l’historique d’une discussion (en anglais)',
   de: 'Offizielle WhatsApp-Hilfe: Chatverlauf exportieren (auf Englisch)',
   en: 'Official WhatsApp help: how to export your chat history',
+  ja: 'WhatsApp公式ヘルプ：トーク履歴のエクスポート（英語）',
+  ko: 'WhatsApp 공식 도움말: 대화 내보내기 (영어)',
+  th: 'ความช่วยเหลือทางการของ WhatsApp: วิธีส่งออกประวัติแชท (ภาษาอังกฤษ)',
+  'zh-tw': 'WhatsApp 官方說明：如何匯出聊天記錄（英文）',
+  ar: 'مساعدة واتساب الرسمية: كيفية تصدير سجل المحادثة (بالإنجليزية)',
+  id: 'Bantuan resmi WhatsApp: cara mengekspor riwayat chat (dalam bahasa Inggris)',
+  tr: 'Resmî WhatsApp yardımı: sohbet geçmişi nasıl dışa aktarılır (İngilizce)',
 };
 
 export function generateStaticParams() {
@@ -34,8 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = ui(locale);
-  const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}`]));
-  languages['x-default'] = `${siteConfig.url}/en`;
+  const languages = hreflangMap((l) => `/${l}`);
   return {
     title: t.meta.title,
     description: t.meta.description,
@@ -56,9 +78,12 @@ export default async function Home({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = ui(locale as Locale);
-  const price = new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency });
   const f = freeStrings(locale);
-  const sc = screenStrings(locale);
+  const homeEditions = (textOnlyHome.includes(locale) ? ['text', 'proof'] : ['text', 'photos', 'proof']) as ('text' | 'photos' | 'proof')[];
+  const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
+  const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
+  const guides = guidesFor(locale);
+  const heroGuides = (['instagram', 'messenger'] as const).filter((k) => guideByKey(locale, k));
 
   const jsonLd = [
     { '@context': 'https://schema.org', ...organization },
@@ -75,12 +100,11 @@ export default async function Home({ params }: Props) {
       featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
       publisher: { '@id': organization['@id'] },
       offers: [
-        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: siteConfig.prices.currency },
-        ...(['text', 'photos', 'proof'] as const).map((e) => ({
+        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: priceFor(locale, 'text').currency },
+        ...homeEditions.map((e) => ({
           '@type': 'Offer',
           name: t.plans[e].name,
-          price: siteConfig.prices[e].toFixed(2),
-          priceCurrency: siteConfig.prices.currency,
+          ...priceValue(locale, e),
         })),
       ],
     },
@@ -111,23 +135,25 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
-            {f.badge(siteConfig.free.messages)} · {priceFrom[locale]} {price.format(siteConfig.prices.text)}
+            {f.badge(siteConfig.free.messages)} · {priceFrom[locale](formatPrice(locale, 'text'))}
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+          {(heroGuides.length > 0 || sc) && (
           <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
             <span className="flex flex-wrap gap-2">
-            {(['instagram', 'messenger'] as const).map((k) => (
+            {heroGuides.map((k) => (
               <a
                 key={k}
-                href={`/${locale}/${guideByKey(locale, k).slug}`}
+                href={`/${locale}/${guideByKey(locale, k)!.slug}`}
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
               >
                 <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
                 {k === 'instagram' ? 'Instagram' : 'Messenger'}
               </a>
             ))}
+              {sc && (
               <a
                 href={`/${locale}/${sc.slug}`}
                 className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
@@ -135,8 +161,10 @@ export default async function Home({ params }: Props) {
                 <ImageIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
                 {sc.chip}
               </a>
+              )}
             </span>
           </div>
+          )}
           <div className="mt-6 sm:mt-9">
             <ConverterTool locale={locale} />
           </div>
@@ -189,15 +217,21 @@ export default async function Home({ params }: Props) {
             </div>
           ))}
         </div>
+        {(an || sc) && (
         <p className="mt-10">
-          <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
-            {analyzer(locale).label}
+          {an && (
+          <Link href={`/${locale}/${an.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
+            {an.label}
           </Link>
-          <span className="mx-3 text-ink/40" aria-hidden>·</span>
+          )}
+          {an && sc && <span className="mx-3 text-ink/40" aria-hidden>·</span>}
+          {sc && (
           <Link href={`/${locale}/${sc.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {sc.label}
           </Link>
+          )}
         </p>
+        )}
       </section>
 
       <section id="privacy" className="scroll-mt-20 border-y border-sand bg-surface">
@@ -221,16 +255,16 @@ export default async function Home({ params }: Props) {
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
-        <div className="mt-10 grid items-stretch gap-4 md:grid-cols-3">
-          {(['text', 'photos', 'proof'] as const).map((e) => {
-            const featured = e === 'photos';
+        <div className={`mt-10 grid items-stretch gap-4 ${homeEditions.length === 3 ? 'md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
+          {homeEditions.map((e) => {
+            const featured = homeEditions.includes('photos') ? e === 'photos' : e === 'proof';
             return (
               <div
                 key={e}
                 className={`flex flex-col rounded-2xl p-7 ${featured ? 'border-2 border-leaf bg-surface shadow-[0_24px_60px_-28px_rgba(37,84,232,.5)]' : 'border border-sand bg-surface'}`}
               >
                 <h3 className="text-lg font-bold">{t.plans[e].name}</h3>
-                <p className="mt-4 text-5xl tabular-nums font-display font-extrabold tracking-display">{price.format(siteConfig.prices[e])}</p>
+                <p className="mt-4 text-5xl tabular-nums font-display font-extrabold tracking-display">{formatPrice(locale, e)}</p>
                 <p className={`mt-1 text-sm ${'text-ink/80'}`}>{t.oneTime}</p>
                 <p className={`mt-5 ${featured ? 'text-ink/85' : 'text-ink/80'}`}>{t.plans[e].desc}</p>
                 <ul className="mb-6 mt-5 space-y-2.5 text-sm">
@@ -255,11 +289,12 @@ export default async function Home({ params }: Props) {
         </p>
       </section>
 
+      {guides.length > 0 && (
       <section id="guides" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{guideChrome(locale).guidesTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{guideChrome(locale).guidesIntro}</p>
         <ul className="mt-8 grid border-t border-sand md:grid-cols-2 md:gap-x-12">
-          {guidesFor(locale).map((g) => (
+          {guides.map((g) => (
             <li key={g.key} className="border-b border-sand">
               <Link href={`/${locale}/${g.slug}`} className="block py-4 font-medium decoration-leaf decoration-2 underline-offset-4 hover:underline">
                 {g.label}
@@ -268,6 +303,7 @@ export default async function Home({ params }: Props) {
           ))}
         </ul>
       </section>
+      )}
 
       <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.faqTitle}</h2>

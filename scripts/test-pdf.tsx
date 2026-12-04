@@ -10,7 +10,7 @@ import React from 'react';
 import { renderToFile } from '@react-pdf/renderer';
 import { parseChat } from '../lib/whatsapp/parse';
 import { ChatDocument, Edition } from '../lib/pdf/ChatDocument';
-import { registerPdfFonts } from '../lib/pdf/fonts';
+import { fontStackFor, registerPdfFonts } from '../lib/pdf/fonts';
 import { ScreenshotDocument, type ShotEdition } from '../lib/pdf/ScreenshotDocument';
 
 /** Minimal PNG encoder so the test needs no image library. */
@@ -107,6 +107,63 @@ async function render(edition: Edition, preview = false) {
   console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
 }
 
+/** One chat with every extra alphabet: the PDF must pick the right fonts and draw no missing glyph. */
+async function renderScripts() {
+  const multi = parseChat(
+    [
+      '[12/03/2024, 09:15:10] أحمد: أنا بخير، مرحبا بالعالم، كيف حالك اليوم؟ الساعة 14:05 و hello',
+      '[12/03/2024, 09:16:40] สมชาย: สวัสดีครับ ยินดีต้อนรับ 123',
+      '[12/03/2024, 09:17:00] 田中: こんにちは、元気ですか？ 明日の会議は午後3時です。',
+      '[12/03/2024, 09:18:00] 김민수: 안녕하세요, 내일 만나요! café 👍',
+      '[12/03/2024, 09:19:00] 陳小明: 我們明天開會,謝謝你的幫忙。',
+      '[12/03/2024, 09:20:00] 王小明: 我们明天开会，谢谢你们的帮助。',
+    ].join('\n')
+  );
+  const texts = multi.messages.flatMap((m) => [m.text, m.author ?? '']);
+  const stack = fontStackFor(texts, { assetBase: path.join(__dirname, '..', 'public') });
+  assert.deepEqual(stack, ['Noto', 'NotoArabic', 'NotoThai', 'NotoJP', 'NotoSC', 'NotoKR']);
+  const file = path.join(outDir, 'scripts.pdf');
+  await renderToFile(
+    <ChatDocument
+      locale="en"
+      edition="text"
+      title="Scripts"
+      authors={multi.authors}
+      messages={multi.messages}
+      me="田中"
+      images={{}}
+      sha256={'b'.repeat(64)}
+      sourceName="scripts.txt"
+      sourceSize={1000}
+      generatedAt={Date.UTC(2026, 10, 21, 10, 0)}
+      fonts={stack}
+    />,
+    file
+  );
+  const size = fs.statSync(file).size;
+  assert.ok(size > 20000, `${file} looks empty`);
+  console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
+}
+
+/** A Thai-language document: Thai interface strings, Gregorian dates, Thai chat text. */
+async function renderThai() {
+  const th = parseChat(
+    [
+      '[12/03/2024, 09:15:10] สมชาย: สวัสดีครับ วันนี้ว่างไหม ไปกินข้าวกัน',
+      '[12/03/2024, 09:16:40] มานี: ได้ค่ะ เจอกันที่ร้านเดิมตอนเที่ยงนะคะ 🙏',
+    ].join('\n')
+  );
+  const stack = fontStackFor(th.messages.flatMap((m) => [m.text, m.author ?? '']), { assetBase: path.join(__dirname, '..', 'public') });
+  assert.deepEqual(stack, ['Noto', 'NotoThai']);
+  const file = path.join(outDir, 'thai.pdf');
+  await renderToFile(
+    <ChatDocument locale="th" edition="proof" title="สมชาย" authors={th.authors} messages={th.messages} me="มานี" images={{}} sha256={'c'.repeat(64)} sourceName="[LINE] แชทกับ สมชาย.txt" sourceSize={1000} generatedAt={Date.UTC(2026, 10, 21, 10, 0)} fonts={stack} />,
+    file
+  );
+  assert.ok(fs.statSync(file).size > 10000, `${file} looks empty`);
+  console.log(`  ok  ${path.basename(file)}`);
+}
+
 const tall = { src: makePng(390, 844), width: 390, height: 844 };
 const wide = { src: makePng(800, 450), width: 800, height: 450 };
 const shots = [tall, tall, tall, wide, tall].map((img, i) => ({
@@ -146,6 +203,8 @@ async function renderShots(edition: ShotEdition, preview = false) {
   await render('photos');
   await render('proof');
   await render('photos', true);
+  await renderScripts();
+  await renderThai();
   console.log('All PDFs rendered in scripts/output/');
 })().catch((e) => {
   console.error(e);

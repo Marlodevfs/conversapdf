@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
+import { hreflangMap } from '@/lib/alternates';
 import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
-import { guideBySlug, guideByKey, guideChrome, guidesFor, type Guide } from '@/lib/guides';
+import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
@@ -21,8 +23,8 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => [
     ...legalSlugs.map((slug) => ({ locale, slug })),
     ...guidesFor(locale).map((g) => ({ locale, slug: g.slug })),
-    { locale, slug: analyzer(locale).slug },
-    { locale, slug: screenStrings(locale).slug },
+    ...(hasFeature(locale, 'analyzer') ? [{ locale, slug: analyzer(locale).slug }] : []),
+    ...(hasFeature(locale, 'screens') ? [{ locale, slug: screenStrings(locale).slug }] : []),
   ]);
 }
 
@@ -41,14 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: first.length > 155 ? `${first.slice(0, 152).replace(/\s+\S*$/, '')}…` : first,
       alternates: {
         canonical: `${siteConfig.url}/${locale}/${slug}`,
-        languages: { ...Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${slug}`])), 'x-default': `${siteConfig.url}/en/${slug}` },
+        languages: hreflangMap((l) => `/${l}/${slug}`),
       },
     };
   }
-  if (slug === analyzer(locale).slug) {
+  if (hasFeature(locale, 'analyzer') && slug === analyzer(locale).slug) {
     const a = analyzer(locale);
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${analyzer(l).slug}`]));
-    languages['x-default'] = `${siteConfig.url}/en/${analyzer('en').slug}`;
+    const languages = hreflangMap(analyzerPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -59,10 +60,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
     };
   }
-  if (slug === screenStrings(locale).slug) {
+  if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) {
     const a = screenStrings(locale);
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${screenStrings(l).slug}`]));
-    languages['x-default'] = `${siteConfig.url}/en/${screenStrings('en').slug}`;
+    const languages = hreflangMap(screensPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -75,10 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const g = guideBySlug(locale, slug);
   if (!g) return {};
-  const languages: Record<string, string> = Object.fromEntries(
-    locales.map((l) => [l, `${siteConfig.url}/${l}/${guideByKey(l, g.key).slug}`])
-  );
-  languages['x-default'] = `${siteConfig.url}/en/${guideByKey('en', g.key).slug}`;
+  const languages = hreflangMap((l) => guidePath(l, g.key));
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
     title: { absolute: g.metaTitle },
@@ -101,8 +98,8 @@ export default async function SlugPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   if (isLegal(slug)) return <LegalArticle locale={locale} slug={slug} />;
-  if (slug === analyzer(locale).slug) return <AnalyzerArticle locale={locale} />;
-  if (slug === screenStrings(locale).slug) return <ScreenshotArticle locale={locale} />;
+  if (hasFeature(locale, 'analyzer') && slug === analyzer(locale).slug) return <AnalyzerArticle locale={locale} />;
+  if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) return <ScreenshotArticle locale={locale} />;
   const g = guideBySlug(locale, slug);
   if (!g) notFound();
   return <GuideArticle locale={locale} guide={g} />;
@@ -200,12 +197,12 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
               <p key={p} className="mb-3 text-ink/80">{p}</p>
             ))}
             {s.steps && (
-              <ol className="list-decimal space-y-2 pl-6 text-ink/80 marker:font-semibold marker:text-leaf">
+              <ol className="list-decimal space-y-2 ps-6 text-ink/80 marker:font-semibold marker:text-leaf">
                 {s.steps.map((x) => <li key={x}>{x}</li>)}
               </ol>
             )}
             {s.bullets && (
-              <ul className="list-disc space-y-2 pl-6 text-ink/80 marker:text-leaf">
+              <ul className="list-disc space-y-2 ps-6 text-ink/80 marker:text-leaf">
                 {s.bullets.map((x) => <li key={x}>{x}</li>)}
               </ul>
             )}
@@ -398,12 +395,12 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
               <p key={p} className="mb-3 text-ink/80">{p}</p>
             ))}
             {x.steps && (
-              <ol className="list-decimal space-y-2 pl-6 text-ink/80 marker:font-semibold marker:text-leaf">
+              <ol className="list-decimal space-y-2 ps-6 text-ink/80 marker:font-semibold marker:text-leaf">
                 {x.steps.map((s) => <li key={s}>{s}</li>)}
               </ol>
             )}
             {x.bullets && (
-              <ul className="list-disc space-y-2 pl-6 text-ink/80 marker:text-leaf">
+              <ul className="list-disc space-y-2 ps-6 text-ink/80 marker:text-leaf">
                 {x.bullets.map((s) => <li key={s}>{s}</li>)}
               </ul>
             )}

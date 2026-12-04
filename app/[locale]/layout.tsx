@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
-import { isLocale, locales, siteConfig } from '@/config/site';
+import { htmlDir, isHidden, isLocale, localeInfo, locales, publicLocales, siteConfig } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import Logo from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     metadataBase: new URL(siteConfig.url),
     applicationName: siteConfig.name,
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+    robots: isHidden(locale)
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
@@ -37,7 +39,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = ui(locale);
   return (
-    <html lang={locale}>
+    <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)}>
       <body>
                 <header className="sticky top-0 z-40 border-b border-sand/80 bg-paper/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
@@ -54,7 +56,7 @@ export default async function LocaleLayout({
                 <span className="sm:hidden">{t.nav.convertShort}</span>
                 <span className="hidden sm:inline">{t.nav.convert}</span>
               </a>
-              <LanguageMenu current={locale} label={t.footer.languages} langs={locales.map((l) => ({ code: l, name: ui(l).langName }))} />
+              <LanguageMenu current={locale} label={t.footer.languages} langs={publicLocales.map((l) => ({ code: l, hreflang: localeInfo[l].hreflang, name: ui(l).langName }))} />
             </div>
           </div>
         </header>

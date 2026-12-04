@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/Logo';
-import { locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, publicLocales, siteConfig, type Locale } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
@@ -13,6 +13,13 @@ const contact: Record<Locale, string> = {
   fr: 'Une question ? Écrivez-nous :',
   de: 'Fragen? Schreib uns:',
   en: 'Questions? Email us:',
+  ja: 'ご質問はこちらへ：',
+  ko: '궁금한 점이 있으신가요?',
+  th: 'มีคำถามไหม ติดต่อเรา:',
+  'zh-tw': '有問題嗎？歡迎來信：',
+  ar: 'هل لديك سؤال؟ راسلنا:',
+  id: 'Ada pertanyaan? Hubungi kami:',
+  tr: 'Sorunuz mu var? Bize yazın:',
 };
 
 export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings }) {
@@ -33,15 +40,20 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
             </a>
           </p>
         </div>
+        {hasFeature(locale, 'guides') && (
         <nav aria-label={guideChrome(locale).guidesTitle} className="mb-6">
           <p className="mb-3 font-semibold text-ink">{guideChrome(locale).guidesTitle}</p>
           <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
+            {hasFeature(locale, 'analyzer') && (
             <li>
               <Link href={`/${locale}/${analyzer(locale).slug}`} className="inline-block py-1.5 hover:text-ink">{analyzer(locale).label}</Link>
             </li>
+            )}
+            {hasFeature(locale, 'screens') && (
             <li>
               <Link href={`/${locale}/${screenStrings(locale).slug}`} className="inline-block py-1.5 hover:text-ink">{screenStrings(locale).label}</Link>
             </li>
+            )}
             {guidesFor(locale).map((g) => (
               <li key={g.key}>
                 <Link href={`/${locale}/${g.slug}`} className="inline-block py-1.5 hover:text-ink">{g.label}</Link>
@@ -49,6 +61,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
             ))}
           </ul>
         </nav>
+        )}
         <nav className="mb-4 flex flex-wrap gap-x-5 gap-y-2">
           <Link href={`/${locale}/legal`} className="inline-block py-1.5 hover:text-ink">{t.footer.legal}</Link>
           <Link href={`/${locale}/privacy`} className="inline-block py-1.5 hover:text-ink">{t.footer.privacy}</Link>
@@ -56,7 +69,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
           <Link href={`/${locale}/refund`} className="inline-block py-1.5 hover:text-ink">{t.footer.refund}</Link>
         </nav>
         <nav aria-label={t.footer.languages} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
-          {locales.map((l) => (
+          {publicLocales.map((l) => (
             <Link key={l} href={`/${l}`} hrefLang={l} className={l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}>
               {ui(l).langName}
             </Link>
