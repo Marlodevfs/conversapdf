@@ -600,7 +600,12 @@ const en: ScreenStrings = {
   fileName: 'File',
 };
 
-const screens: Record<Locale, ScreenStrings> = { es, pt, it, fr, de, en };
+const screens: Partial<Record<Locale, ScreenStrings>> = { es, pt, it, fr, de, en };
 
-export const screenStrings = (locale: Locale) => screens[locale];
+/** Only call for a language that has the screenshots tool (see hasFeature). */
+export const screenStrings = (locale: Locale): ScreenStrings => {
+  const s = screens[locale];
+  if (!s) throw new Error(`No screenshots tool in "${locale}"`);
+  return s;
+};
 export const freeStrings = (locale: Locale) => free[locale];

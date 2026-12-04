@@ -948,4 +948,4 @@ const de: Guide[] = [
   },
 ];
 
-export const extraGuides: Record<Locale, Guide[]> = { es, pt, it, fr, de, en };
+export const extraGuides: Partial<Record<Locale, Guide[]>> = { es, pt, it, fr, de, en };

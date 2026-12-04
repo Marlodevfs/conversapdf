@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
 import { hreflangMap } from '@/lib/alternates';
 import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
-import { guideBySlug, guideByKey, guideChrome, guidesFor, type Guide } from '@/lib/guides';
+import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
@@ -21,8 +22,8 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => [
     ...legalSlugs.map((slug) => ({ locale, slug })),
     ...guidesFor(locale).map((g) => ({ locale, slug: g.slug })),
-    { locale, slug: analyzer(locale).slug },
-    { locale, slug: screenStrings(locale).slug },
+    ...(hasFeature(locale, 'analyzer') ? [{ locale, slug: analyzer(locale).slug }] : []),
+    ...(hasFeature(locale, 'screens') ? [{ locale, slug: screenStrings(locale).slug }] : []),
   ]);
 }
 
@@ -45,9 +46,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     };
   }
-  if (slug === analyzer(locale).slug) {
+  if (hasFeature(locale, 'analyzer') && slug === analyzer(locale).slug) {
     const a = analyzer(locale);
-    const languages = hreflangMap((l) => `/${l}/${analyzer(l).slug}`);
+    const languages = hreflangMap(analyzerPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -58,9 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
     };
   }
-  if (slug === screenStrings(locale).slug) {
+  if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) {
     const a = screenStrings(locale);
-    const languages = hreflangMap((l) => `/${l}/${screenStrings(l).slug}`);
+    const languages = hreflangMap(screensPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const g = guideBySlug(locale, slug);
   if (!g) return {};
-  const languages = hreflangMap((l) => `/${l}/${guideByKey(l, g.key).slug}`);
+  const languages = hreflangMap((l) => guidePath(l, g.key));
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
     title: { absolute: g.metaTitle },
@@ -96,8 +97,8 @@ export default async function SlugPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
   if (isLegal(slug)) return <LegalArticle locale={locale} slug={slug} />;
-  if (slug === analyzer(locale).slug) return <AnalyzerArticle locale={locale} />;
-  if (slug === screenStrings(locale).slug) return <ScreenshotArticle locale={locale} />;
+  if (hasFeature(locale, 'analyzer') && slug === analyzer(locale).slug) return <AnalyzerArticle locale={locale} />;
+  if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) return <ScreenshotArticle locale={locale} />;
   const g = guideBySlug(locale, slug);
   if (!g) notFound();
   return <GuideArticle locale={locale} guide={g} />;

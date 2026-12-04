@@ -4,9 +4,8 @@ export const dynamic = 'force-static';
 import { locales, siteConfig } from '@/config/site';
 import { hreflangMap } from '@/lib/alternates';
 import { legalSlugs } from '@/lib/i18n/legal';
-import { guideByKey, guideKeys } from '@/lib/guides';
-import { analyzer } from '@/lib/analyzer/i18n';
-import { screenStrings } from '@/lib/screens/i18n';
+import { guidesFor } from '@/lib/guides';
+import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date of the last real content change: bump it when pages change.
@@ -21,27 +20,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: alternates(''),
     })),
     ...locales.flatMap((l) =>
-      guideKeys.map((k) => ({
-        url: `${siteConfig.url}/${l}/${guideByKey(l, k).slug}`,
+      guidesFor(l).map((g) => ({
+        url: `${siteConfig.url}/${l}/${g.slug}`,
         lastModified: updated,
         changeFrequency: 'monthly' as const,
         priority: 0.8,
-        alternates: { languages: hreflangMap((x) => `/${x}/${guideByKey(x, k).slug}`) },
+        alternates: { languages: hreflangMap((x) => guidePath(x, g.key)) },
       }))
     ),
-    ...locales.map((l) => ({
-      url: `${siteConfig.url}/${l}/${analyzer(l).slug}`,
+    ...locales.filter(analyzerPath).map((l) => ({
+      url: `${siteConfig.url}${analyzerPath(l)}`,
       lastModified: updated,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
-      alternates: { languages: hreflangMap((x) => `/${x}/${analyzer(x).slug}`) },
+      alternates: { languages: hreflangMap(analyzerPath) },
     })),
-    ...locales.map((l) => ({
-      url: `${siteConfig.url}/${l}/${screenStrings(l).slug}`,
+    ...locales.filter(screensPath).map((l) => ({
+      url: `${siteConfig.url}${screensPath(l)}`,
       lastModified: updated,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
-      alternates: { languages: hreflangMap((x) => `/${x}/${screenStrings(x).slug}`) },
+      alternates: { languages: hreflangMap(screensPath) },
     })),
     ...locales.flatMap((l) =>
       legalSlugs.map((s) => ({
