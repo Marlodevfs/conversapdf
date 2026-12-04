@@ -357,7 +357,7 @@ const fr: ScreenStrings = {
   chip: 'Captures d’écran',
   metaTitle: 'Captures d’écran de conversation en PDF, gratuit | ConversaPDF',
   metaDescription:
-    'Rassemblez vos captures de SMS, iMessage, Telegram ou n’importe quel chat dans un PDF ordonné et paginé. Gratuit jusqu’à 5 captures, sans compte, dans votre navigateur.',
+    'Rassemblez vos captures de SMS, iMessage, Telegram ou de tout autre chat dans un PDF ordonné et paginé. Gratuit jusqu’à 5 captures, sans compte.',
   h1: 'Transformez des captures d’écran de conversation en PDF',
   intro:
     'Choisissez vos captures d’écran de SMS, iMessage, Telegram, Signal ou de n’importe quelle autre appli, mettez-les dans l’ordre et téléchargez un PDF propre et paginé. Gratuit jusqu’à 5 captures. Les images ne quittent pas votre appareil.',
