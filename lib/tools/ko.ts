@@ -1,0 +1,128 @@
+import { siteConfig } from '@/config/site';
+import { formatPrice } from '@/lib/pricing';
+import type { AnalyzerStrings } from '@/lib/analyzer/i18n';
+import type { ScreenStrings } from '@/lib/screens/i18n';
+
+const shots = siteConfig.free.screenshots;
+const max = siteConfig.maxScreenshots;
+
+export const analyzerKo: AnalyzerStrings = {
+  slug: 'kakaotalk-daehwa-bunseok',
+  label: '대화 분석하기 (무료)',
+  metaTitle: '카카오톡·WhatsApp 대화 무료 분석 | ConversaPDF',
+  metaDescription: '누가 가장 많이 말하는지, 자주 쓰는 이모지, 대화가 많은 시간대, 답장 속도를 대화 내용에서 분석합니다. 무료이며 모든 처리는 브라우저 안에서 이루어집니다.',
+  h1: '대화 분석하기',
+  intro: '내보낸 대화(카카오톡, LINE, WhatsApp, Instagram, Messenger)를 끌어다 놓으면 누가 가장 많이 말하는지, 자주 쓰는 이모지, 대화 시간대, 답장 속도를 알 수 있습니다. 무료이며 대화는 기기 밖으로 나가지 않습니다.',
+  messages: '메시지',
+  words: '단어',
+  days: '대화한 날',
+  since: (d) => `${d}부터`,
+  perPerson: '누가 가장 많이 말할까',
+  wordsPerMessage: '메시지당 단어',
+  starts: '대화를 시작한 횟수',
+  reply: '답장까지',
+  noReply: '측정된 답장 없음',
+  hours: '대화하는 시간대',
+  weekdays: '대화가 많은 요일',
+  emojis: '자주 쓰는 이모지',
+  noEmojis: '이 대화에는 이모지가 없습니다.',
+  busiestDay: '메시지가 가장 많았던 날',
+  messagesOn: (n) => `메시지 ${n}개`,
+  streak: '가장 긴 연속 대화',
+  inARow: (n) => `${n}일 연속`,
+  activeDays: (a, s) => `${s}일 중 ${a}일에 메시지가 있음`,
+  media: '사진과 파일',
+  deleted: '삭제된 메시지',
+  ctaTitle: '이 대화를 오래 간직하세요',
+  ctaText: '사진이 제자리에 들어간 깔끔한 PDF로 만들어 다시 읽거나, 인쇄하거나, 선물할 수 있습니다.',
+  another: '다른 대화 분석하기',
+  whatTitle: '분석으로 알 수 있는 것',
+  what: [
+    '사람별 메시지 수와 단어 수, 그리고 대화에서 차지하는 비중.',
+    '주로 대화를 먼저 시작하는 사람과 각자의 답장 시간.',
+    '가장 많이 대화하는 시간대와 요일.',
+    '자주 쓰는 이모지, 메시지가 가장 많았던 날, 가장 긴 연속 대화 일수.',
+  ],
+  faqs: [
+    { q: '내 대화가 어딘가에 업로드되나요?', a: '아니요. 분석은 전부 브라우저 안에서 이루어지며, 메시지는 기기 밖으로 나가지 않고 아무것도 저장되지 않습니다.' },
+    { q: '단체 대화방에서도 되나요?', a: '네. 참가자마다 메시지 수, 메시지당 단어 수, 대화를 시작한 횟수, 답장 시간이 따로 표시됩니다.' },
+    { q: '답장 시간은 어떻게 계산하나요?', a: '다른 사람의 메시지와 본인의 답장 사이의 시간을 재며, 12시간을 넘는 공백은 제외합니다. 한 번의 늦은 답장이 결과를 왜곡하지 않도록 중앙값을 보여 줍니다.' },
+  ],
+};
+
+export const screensKo: ScreenStrings = {
+  slug: 'seukeurinsyat-pdf-jeojang',
+  label: '대화 스크린샷을 PDF로',
+  chip: '스크린샷',
+  metaTitle: '대화 스크린샷을 PDF로 만들기 (무료) | ConversaPDF',
+  metaDescription: `문자, iMessage, 카카오톡, Instagram 등 어떤 앱의 스크린샷이든 번호가 매겨진 PDF 한 개로. ${shots}장까지 무료, 가입 불필요, 모든 처리는 브라우저 안에서.`,
+  h1: '대화 스크린샷을 PDF로 만들기',
+  intro: `문자, iMessage, 카카오톡, Instagram, 그 밖의 어떤 앱이든 스크린샷을 골라 순서를 정리하고, 번호가 매겨진 깔끔한 PDF로 내려받으세요. ${shots}장까지 무료입니다. 이미지는 기기 밖으로 나가지 않습니다.`,
+  sections: [
+    {
+      h: '스크린샷을 PDF로 만드는 방법',
+      steps: [
+        '대화를 위에서 아래까지, 빠지는 부분 없이 스크린샷으로 찍습니다.',
+        '“스크린샷 선택”을 누르고 갤러리나 컴퓨터에서 이미지를 한꺼번에 고릅니다.',
+        '순서를 확인합니다. 촬영 날짜순으로 자동 정렬되며 화살표로 옮길 수 있습니다.',
+        '원하면 제목(예: “집주인과의 대화”)을 넣고 PDF를 내려받습니다.',
+      ],
+    },
+    {
+      h: '어떤 앱에서 쓸 수 있나요?',
+      p: ['이미지로 작동하므로 모든 앱에서 쓸 수 있습니다. 스크린샷을 찍을 수 있다면 PDF로 만들 수 있습니다.'],
+      bullets: ['문자 메시지(SMS)', 'iPhone의 iMessage', '카카오톡, Instagram, X(구 Twitter) DM', '중고거래·예약 앱의 채팅', '내보내기가 어려운 WhatsApp, Messenger'],
+    },
+    {
+      h: '스크린샷과 내보내기, 어느 쪽이 나을까요?',
+      p: ['카카오톡, WhatsApp, Instagram, Messenger는 내보내기가 더 좋습니다. PDF가 모든 메시지를 정확한 날짜와 시간과 함께 다시 만들어 줍니다. 스크린샷은 그 밖의 앱이나 대화의 일부만 보여 주고 싶을 때 알맞습니다.'],
+    },
+    {
+      h: '“증거” 버전',
+      p: ['스크린샷 개수를 적은 표지와, 원본 이미지마다 파일 이름, 날짜, SHA-256 지문을 적은 부록이 추가됩니다. 나중에 스크린샷이 바뀌지 않았는지 누구나 확인할 수 있습니다.'],
+    },
+  ],
+  faqs: [
+    { q: '무료인가요?', a: `네, ${shots}장까지 무료입니다. 그보다 많으면 PDF는 ${formatPrice('ko', 'text')}(1회 결제), SHA-256 지문이 들어간 “증거” 버전은 ${formatPrice('ko', 'proof')}입니다.` },
+    { q: '스크린샷이 서버에 업로드되나요?', a: '아니요. PDF는 브라우저 안에서 만들어지며 이미지는 기기 밖으로 나가지 않습니다.' },
+    { q: '문자나 iMessage에서도 되나요?', a: '네. 휴대폰에서 대화를 스크린샷으로 찍은 뒤, 같은 휴대폰이나 컴퓨터에서 여기서 선택하세요.' },
+    { q: '스크린샷은 어떤 순서로 들어가나요?', a: '찍은 날짜순으로, 오래된 것이 먼저입니다. 내려받기 전에 화살표로 순서를 바꿀 수 있습니다.' },
+    { q: '몇 장까지 추가할 수 있나요?', a: `PDF 하나에 최대 ${max}장입니다. 장수가 많으면 휴대폰보다 컴퓨터가 더 빠릅니다.` },
+    { q: '법정 증거로 쓸 수 있나요?', a: '순서대로 정리된 PDF는 흩어진 이미지보다 알아보기 쉽고, “증거” 버전은 원본 스크린샷마다 지문을 남깁니다. 다만 증거로서의 가치는 법원이 판단하므로 반드시 변호사와 상담하세요.' },
+  ],
+  drop: '스크린샷을 여기에 놓으세요',
+  dropMobile: '스크린샷 선택',
+  dropHint: 'PNG 또는 JPG, 어떤 앱이든 가능(문자, iMessage, 카카오톡…)',
+  choose: '스크린샷 선택',
+  add: '스크린샷 추가',
+  loading: '이미지를 읽는 중…',
+  ready: (n) => `스크린샷 ${n}장 준비됨`,
+  orderHint: '날짜순으로 정렬되어 있습니다. 화살표로 순서를 바꿀 수 있습니다.',
+  title: 'PDF 제목(선택)',
+  titlePlaceholder: '예: 집주인과의 대화',
+  up: '위로',
+  down: '아래로',
+  remove: '삭제',
+  sortDate: '날짜순 정렬',
+  sortName: '이름순 정렬',
+  preview: '무료 미리보기 보기',
+  plans: {
+    text: { name: '스크린샷 PDF', desc: '모든 스크린샷을 순서대로, 번호와 제목을 붙여서.' },
+    proof: { name: '증거', desc: '표지와 원본 스크린샷별 SHA-256 지문이 추가됩니다.' },
+  },
+  freeNote: (n) => `스크린샷 ${n}장까지 PDF는 무료입니다.`,
+  tooMany: (n) => `PDF 하나에 최대 ${n}장입니다.`,
+  notImages: '이미지(PNG 또는 JPG)를 선택해 주세요.',
+  another: '처음부터 다시',
+  switched: '이미지만 선택하셨으므로 스크린샷 PDF로 만들어 드립니다.',
+  pdfTitle: '대화 스크린샷',
+  capture: (n, t) => `스크린샷 ${n} / ${t}`,
+  fileDate: '파일 날짜',
+  captures: '스크린샷',
+  fingerprint: 'SHA-256 지문',
+  setFingerprint: '전체 SHA-256 지문',
+  proofNote:
+    '이 문서에는 선택된 스크린샷이 편집 없이 그대로 담겨 있습니다. 원본 이미지마다의 SHA-256 지문으로 나중에 변경되지 않았는지 확인할 수 있습니다. 표시된 날짜는 파일의 날짜이며 보통 스크린샷을 찍은 시점입니다. 이 문서는 인증이나 법률 자문이 아니며, 증거로서의 가치는 법원이 판단합니다.',
+  annex: '스크린샷 목록',
+  fileName: '파일',
+};

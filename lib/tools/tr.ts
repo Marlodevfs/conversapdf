@@ -1,0 +1,128 @@
+import { siteConfig } from '@/config/site';
+import { formatPrice } from '@/lib/pricing';
+import type { AnalyzerStrings } from '@/lib/analyzer/i18n';
+import type { ScreenStrings } from '@/lib/screens/i18n';
+
+const shots = siteConfig.free.screenshots;
+const max = siteConfig.maxScreenshots;
+
+export const analyzerTr: AnalyzerStrings = {
+  slug: 'whatsapp-sohbet-analizi',
+  label: 'WhatsApp sohbet analizi (ücretsiz)',
+  metaTitle: 'WhatsApp Sohbet Analizi: Ücretsiz | ConversaPDF',
+  metaDescription: 'WhatsApp sohbetinizde en çok kimin yazdığını, favori emojileri, en yoğun saatleri ve yanıt sürelerini görün. Ücretsiz ve gizli: her şey tarayıcınızda çalışır.',
+  h1: 'WhatsApp sohbet analizi',
+  intro: 'Dışa aktardığınız sohbeti bırakın; en çok kimin yazdığını, favori emojilerinizi, ne zaman konuştuğunuzu ve ne kadar hızlı yanıtladığınızı görün. Ücretsiz, sohbetiniz cihazınızdan çıkmaz.',
+  messages: 'Mesaj',
+  words: 'Kelime',
+  days: 'Konuşulan gün',
+  since: (d) => `${d} tarihinden beri`,
+  perPerson: 'En çok kim yazıyor',
+  wordsPerMessage: 'mesaj başına kelime',
+  starts: 'başlatılan konuşma',
+  reply: 'yanıt süresi',
+  noReply: 'ölçülen yanıt yok',
+  hours: 'Ne zaman konuşuyorsunuz',
+  weekdays: 'Haftanın en yoğun günleri',
+  emojis: 'Favori emojiler',
+  noEmojis: 'Bu sohbette emoji yok.',
+  busiestDay: 'En yoğun gün',
+  messagesOn: (n) => `${n} mesaj`,
+  streak: 'En uzun seri',
+  inARow: (n) => `art arda ${n} gün`,
+  activeDays: (a, s) => `${s} günün ${a} gününde mesaj var`,
+  media: 'Fotoğraflar ve dosyalar',
+  deleted: 'Silinen mesajlar',
+  ctaTitle: 'Bu sohbeti kalıcı olarak saklayın',
+  ctaText: 'Fotoğraflar yerinde kalacak şekilde düzenli bir PDF’e dönüştürün; tekrar okuyun, yazdırın ya da hediye edin.',
+  another: 'Başka bir sohbeti analiz et',
+  whatTitle: 'Analiz neyi gösterir',
+  what: [
+    'Her kişinin mesaj ve kelime sayısı ile konuşmadaki payı.',
+    'Konuşmayı genellikle kimin başlattığı ve herkesin ne kadar sürede yanıt verdiği.',
+    'En çok konuştuğunuz saatler ve haftanın günleri.',
+    'Favori emojileriniz, en yoğun gün ve en uzun gün serisi.',
+  ],
+  faqs: [
+    { q: 'Sohbetim bir yere yükleniyor mu?', a: 'Hayır. Analiz tamamen tarayıcınızda çalışır: mesajlarınız cihazınızdan çıkmaz ve hiçbir şey saklanmaz.' },
+    { q: 'Grup sohbetlerinde çalışır mı?', a: 'Evet. Her katılımcının kendi istatistikleri vardır: mesajlar, mesaj başına kelime, başlattığı konuşmalar ve yanıt süresi.' },
+    { q: 'Yanıt süresi nasıl hesaplanır?', a: 'Her kişi için, bir başkasının mesajı ile kendi yanıtı arasındaki süreyi ölçeriz; 12 saatten uzun boşlukları saymaz ve tek bir yavaş yanıt sonucu bozmasın diye ortanca değeri gösteririz.' },
+  ],
+};
+
+export const screensTr: ScreenStrings = {
+  slug: 'ekran-goruntusu-pdf',
+  label: 'Sohbet ekran görüntülerini PDF’e çevir',
+  chip: 'Ekran görüntüleri',
+  metaTitle: 'Sohbet Ekran Görüntülerini PDF’e Çevir, Ücretsiz | ConversaPDF',
+  metaDescription: `SMS, iMessage, Telegram veya herhangi bir sohbetin ekran görüntülerini numaralı tek bir PDF’te birleştirin. ${shots} görüntüye kadar ücretsiz, hesapsız, tarayıcınızda.`,
+  h1: 'Sohbet ekran görüntülerini PDF’e çevirin',
+  intro: `SMS, iMessage, Telegram, Signal ya da başka bir uygulamanın ekran görüntülerini seçin, sıraya koyun ve düzenli, numaralı bir PDF indirin. ${shots} görüntüye kadar ücretsiz. Görselleriniz cihazınızdan çıkmaz.`,
+  sections: [
+    {
+      h: 'Ekran görüntülerini PDF’e çevirme',
+      steps: [
+        'Konuşmanın ekran görüntülerini baştan sona, mesaj atlamadan alın.',
+        '“Ekran görüntülerini seç”e dokunun ve galeriden ya da bilgisayardan tüm görselleri bir seferde seçin.',
+        'Sırayı kontrol edin: ekran görüntüleri otomatik olarak tarihe göre sıralanır ve oklarla taşıyabilirsiniz.',
+        'İsterseniz bir başlık ekleyin (örneğin “Ev sahibiyle yazışmalar”) ve PDF’i indirin.',
+      ],
+    },
+    {
+      h: 'Hangi uygulamalarla çalışır?',
+      p: ['Hepsiyle, çünkü görsellerle çalışır: ekran görüntüsü alabiliyorsanız PDF’e koyabilirsiniz.'],
+      bullets: ['SMS ve Android kısa mesajları', 'iPhone’da iMessage', 'Telegram, Signal ve Snapchat', 'İlan ve alışveriş uygulamalarındaki sohbetler', 'Sohbeti dışa aktaramadığınızda WhatsApp, Instagram veya Messenger'],
+    },
+    {
+      h: 'Ekran görüntüsü mü, dışa aktarma mı?',
+      p: ['WhatsApp, Instagram ve Messenger için dışa aktarma daha iyidir: PDF her mesajı tam tarih ve saatiyle yeniden oluşturur. Ekran görüntüleri ise diğer uygulamalar için ya da konuşmanın yalnızca bir bölümünü göstermeniz gerektiğinde çözümdür.'],
+    },
+    {
+      h: 'Delil sürümü',
+      p: ['Ekran görüntüsü sayısını gösteren bir kapak sayfası ve her özgün görselin adı, tarihi ile SHA-256 parmak izini içeren bir ek ekler; böylece ekran görüntülerinin değişmediği sonradan herkes tarafından doğrulanabilir.'],
+    },
+  ],
+  faqs: [
+    { q: 'Ücretsiz mi?', a: `Evet, ${shots} ekran görüntüsüne kadar. Fazlası için PDF ${formatPrice('tr', 'text')} (tek seferlik ödeme); SHA-256 parmak izli Delil sürümü ${formatPrice('tr', 'proof')}.` },
+    { q: 'Ekran görüntülerim bir sunucuya yükleniyor mu?', a: 'Hayır. PDF tarayıcınızda oluşturulur: görselleriniz cihazınızdan çıkmaz.' },
+    { q: 'SMS ve iMessage ile çalışır mı?', a: 'Evet. Telefonunuzda konuşmanın ekran görüntülerini alın ve burada, aynı telefonda ya da bir bilgisayarda seçin.' },
+    { q: 'Ekran görüntüleri hangi sırayla yer alır?', a: 'Alındıkları tarihe göre, en eskisi önce. İndirmeden önce sırayı oklarla değiştirebilirsiniz.' },
+    { q: 'Kaç ekran görüntüsü ekleyebilirim?', a: `PDF başına en fazla ${max}. Çok sayıda görüntü için bilgisayar telefondan daha hızlıdır.` },
+    { q: 'Mahkemede delil olarak geçerli mi?', a: 'Sıralanmış bir PDF, dağınık görsellerden daha açıktır ve Delil sürümü her özgün ekran görüntüsünün parmak izini saklar. Ancak bir delilin değerini mahkeme takdir eder: her zaman avukatınıza danışın.' },
+  ],
+  drop: 'Ekran görüntülerinizi buraya bırakın',
+  dropMobile: 'Ekran görüntülerini seçin',
+  dropHint: 'Herhangi bir uygulamadan PNG veya JPG: SMS, iMessage, Telegram…',
+  choose: 'Ekran görüntülerini seç',
+  add: 'Ekran görüntüsü ekle',
+  loading: 'Görseller okunuyor…',
+  ready: (n) => `${n} ekran görüntüsü hazır`,
+  orderHint: 'Tarihe göre sıralı. Sırayı değiştirmek için okları kullanın.',
+  title: 'PDF başlığı (isteğe bağlı)',
+  titlePlaceholder: 'Ör. Ev sahibiyle yazışmalar',
+  up: 'Yukarı taşı',
+  down: 'Aşağı taşı',
+  remove: 'Kaldır',
+  sortDate: 'Tarihe göre sırala',
+  sortName: 'Ada göre sırala',
+  preview: 'Ücretsiz önizlemeyi gör',
+  plans: {
+    text: { name: 'Ekran görüntüsü PDF’i', desc: 'Tüm ekran görüntüleriniz sırayla, numaralı ve başlıklı.' },
+    proof: { name: 'Delil', desc: 'Ayrıca kapak sayfası ve her özgün ekran görüntüsünün SHA-256 parmak izi.' },
+  },
+  freeNote: (n) => `${n} ekran görüntüsüne kadar PDF ücretsiz.`,
+  tooMany: (n) => `PDF başına en fazla ${n} ekran görüntüsü.`,
+  notImages: 'Lütfen görsel seçin (PNG veya JPG).',
+  another: 'Baştan başla',
+  switched: 'Yalnızca görsel seçtiniz: bunları bir ekran görüntüsü PDF’ine koyacağız.',
+  pdfTitle: 'Sohbet ekran görüntüleri',
+  capture: (n, t) => `Ekran görüntüsü ${n} / ${t}`,
+  fileDate: 'Dosya tarihi',
+  captures: 'Ekran görüntüleri',
+  fingerprint: 'SHA-256 parmak izi',
+  setFingerprint: 'Setin SHA-256 parmak izi',
+  proofNote:
+    'Bu belge, ekran görüntülerini seçildikleri haliyle, düzenlenmeden içerir. Her özgün görselin SHA-256 parmak izi, sonradan değiştirilip değiştirilmediğinin kontrol edilmesini sağlar. Gösterilen tarih dosyanın tarihidir ve genellikle ekran görüntüsünün alındığı andır. Bu belge bir tasdik ya da hukuki danışmanlık değildir; delil olarak değerini mahkeme takdir eder.',
+  annex: 'Ekran görüntüleri listesi',
+  fileName: 'Dosya',
+};

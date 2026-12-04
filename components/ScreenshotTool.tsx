@@ -4,9 +4,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, CheckCircle2, Eye, FileText, ImagePlus, Loader2, Lock, Upload, X } from 'lucide-react';
 import { siteConfig, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
-import { intlLocale } from '@/lib/i18n/pdf';
+import { intlLocale, pdfStrings } from '@/lib/i18n/pdf';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { trackEvent } from '@/lib/track';
+import { formatPrice } from '@/lib/pricing';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
@@ -90,7 +91,6 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     }
   }, [shots.length]);
 
-  const price = useMemo(() => new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency }), [locale]);
 
   useEffect(() => () => urls.current.forEach((x) => URL.revokeObjectURL(x)), []);
 
@@ -205,7 +205,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   };
 
   const build = async (edition: ShotEdition, preview: boolean): Promise<Blob> => {
-    const [{ pdf }, { ScreenshotDocument }, { registerPdfFonts, fontStackFor }] = await Promise.all([
+    const [{ pdf }, { ScreenshotDocument }, { registerPdfFonts, fontStackFor, hanHintFor }] = await Promise.all([
       import('@react-pdf/renderer'),
       import('@/lib/pdf/ScreenshotDocument'),
       import('@/lib/pdf/fonts'),
@@ -219,7 +219,11 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       prepared.push({ name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img: await toPdfImage(x.file) });
     }
     setStatus(preview ? u.tool.previewing : u.tool.generating);
-    const fonts = fontStackFor([title, ...wanted.map((x) => x.file.name)]);
+    // The PDF's own labels, dates and notes are in the page language: their alphabet (Arabic, Thai, CJK) needs its font too.
+    const pf = pdfStrings(locale);
+    const when = [new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'long', timeStyle: 'short' }), new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'medium', timeStyle: 'short' })].map((d) => d.format(Date.now()));
+    const own = [t.pdfTitle, t.capture(1, 2), t.captures, t.fileDate, t.fingerprint, t.setFingerprint, t.proofNote, t.annex, t.fileName, pf.proofTitle, pf.generatedOn, pf.previewWatermark, pf.previewEnd, pf.page(1, 2), ...when];
+    const fonts = fontStackFor([title, ...wanted.map((x) => x.file.name), ...own], { han: hanHintFor(locale) });
     const doc = (
       <ScreenshotDocument
         fonts={fonts}
@@ -462,7 +466,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                 <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'text' ? 'border-2 border-leaf' : 'border border-sand'}`}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : price.format(siteConfig.prices[e])}</span>
+                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
                   </div>
                   <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
                   <button
