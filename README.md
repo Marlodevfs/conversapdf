@@ -14,8 +14,11 @@ entirely in the browser. Live at https://conversapdf.com.
   Cloudflare Pages Functions (`functions/api/checkout.ts`, `functions/api/verify.ts`,
   logic in `lib/polar-core.ts`) create the session and confirm it is paid. A paid
   unlock is remembered per conversation (SHA-256) on the device. Without Polar
-  keys, local dev simulates the purchase and production hides paid downloads.
+  keys, local dev simulates the purchase and production hides paid downloads. The page
+  asks `/api/config` (the Functions' own environment) whether paid downloads are on, so
+  it does not depend on the variables existing at build time.
 - **Analytics**: GoatCounter page views plus three events (`lib/track.ts`), sent only after a visitor action and never with chat content: `pdf_generated` (title: edition), `limit_reached` (messages | screenshots), `export_blocked` (payment | error).
+- **CI**: `.github/workflows/ci.yml` runs typecheck, `npm test`, the build and `audit:seo` on every pull request and on `main`.
 - **SEO check**: `npm run build && npm run audit:seo` verifies canonical, hreflang (reciprocal, with `x-default`), sitemap parity and internal links on the static export.
 - **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
 - **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).

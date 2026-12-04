@@ -33,6 +33,17 @@ async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: str
 /** SHA-256 of the chat export, in hex: a purchase only unlocks that chat. */
 const SHA = /^[a-f0-9]{64}$/;
 
+/**
+ * GET -> { payments, editions }: whether paid downloads can work, read from the
+ * Functions' own environment. The page asks at load time, so it does not depend
+ * on the variables having been present when the site was built.
+ */
+export function handleConfig(env: PolarEnv): Response {
+  const ids = productIds(env);
+  const editions = { text: Boolean(ids.text), photos: Boolean(ids.photos), proof: Boolean(ids.proof) };
+  return json({ payments: Boolean(env.POLAR_ACCESS_TOKEN) && Object.values(editions).some(Boolean), editions });
+}
+
 /** POST { edition, locale, sha } -> { url, id } */
 export async function handleCheckout(request: Request, env: PolarEnv): Promise<Response> {
   const { edition, locale, sha } = (await request.json().catch(() => ({}))) as { edition?: Edition; locale?: string; sha?: string };

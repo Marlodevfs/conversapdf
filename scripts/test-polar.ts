@@ -3,7 +3,7 @@
  * Run: npm run test:polar
  */
 import assert from 'node:assert/strict';
-import { handleCheckout, handleRoot, matchLocale } from '../lib/polar-core';
+import { handleCheckout, handleConfig, handleRoot, matchLocale } from '../lib/polar-core';
 
 let passed = 0;
 async function test(name: string, fn: () => void | Promise<void>) {
@@ -70,6 +70,16 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
     assert.ok(root('ar')!.endsWith('/ar'));
     assert.ok(root('zh-CN')!.endsWith('/en'));
     assert.ok(root('')!.endsWith('/en'));
+  });
+
+  await test('config tells the page whether paid downloads can work, from the Functions environment', async () => {
+    const on = await handleConfig(env).json();
+    assert.deepEqual(on, { payments: true, editions: { text: true, photos: true, proof: true } });
+    const noToken = await handleConfig({ POLAR_PRODUCT_TEXT: 'p' }).json();
+    assert.equal(noToken.payments, false);
+    const noProduct = await handleConfig({ POLAR_ACCESS_TOKEN: 't' }).json();
+    assert.equal(noProduct.payments, false);
+    assert.equal(handleConfig(env).headers.get('cache-control'), 'no-store');
   });
 
   console.log(`\n${passed} passed`);

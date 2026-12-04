@@ -4,9 +4,33 @@
  * Polar embedded checkout (an overlay on top of the page, so the chat the
  * user loaded stays in memory while they pay).
  */
+import { useEffect, useState } from 'react';
 import type { Edition } from '@/lib/pdf/ChatDocument';
 
+/** Build-time guess, used until the server answers (and when it cannot be reached, e.g. `next dev`). */
 export const PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === '1';
+
+/**
+ * Whether paid downloads are on. The Functions' environment is the source of
+ * truth (/api/config): a site built before the Polar variables were set still
+ * sells once they are, and a site with no keys never offers a checkout that fails.
+ */
+export function usePaymentsEnabled(): boolean {
+  const [on, setOn] = useState(PAYMENTS_ENABLED);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/config')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (alive && typeof j?.payments === 'boolean') setOn(j.payments);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return on;
+}
 
 /**
  * Opens the checkout and resolves with the checkout id once paid,

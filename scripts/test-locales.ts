@@ -114,6 +114,7 @@ test('every language states the free limits, the timestamps and the over-limit n
     const limits = t.limits(100, 5, '€4.99', ui(l).plans.proof.name);
     assert.ok(limits.includes('100') && limits.includes('5') && limits.includes('€4.99'), `${l}: limits`);
     assert.ok(t.times.length > 10 && t.otherLanguages.length > 3, `${l}: times / otherLanguages`);
+    assert.ok(t.a11y.skip && t.a11y.breadcrumb && t.a11y.mainNav, `${l}: accessibility labels`);
     const over = t.over('1,240', 100, '€4.99');
     assert.ok(over.includes('1,240') && over.includes('100') && over.includes('€4.99'), `${l}: over`);
   }

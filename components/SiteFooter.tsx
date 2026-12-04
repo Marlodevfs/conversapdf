@@ -35,7 +35,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
           </div>
           <p className="text-base">
             <span className="text-ink/80">{contact[locale]} </span>
-            <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4">
+            <a href={`mailto:${siteConfig.contact.email}`} className="inline-block py-1.5 font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4">
               {siteConfig.contact.email}
             </a>
           </p>
@@ -70,7 +70,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
         </nav>
         <nav aria-label={t.footer.languages} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
           {publicLocales.map((l) => (
-            <Link key={l} href={`/${l}`} hrefLang={localeInfo[l].hreflang} className={l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}>
+            <Link key={l} href={`/${l}`} hrefLang={localeInfo[l].hreflang} className={`inline-block py-1.5 ${l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}`}>
               {ui(l).langName}
             </Link>
           ))}
