@@ -13,6 +13,7 @@ import AnalyzerTool from '@/components/AnalyzerTool';
 import { analyzer } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
 import { screenStrings } from '@/lib/screens/i18n';
+import { contentUpdated, organization, sitePublished, updatedLabel } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: first.length > 155 ? `${first.slice(0, 152).replace(/\s+\S*$/, '')}…` : first,
       alternates: {
         canonical: `${siteConfig.url}/${locale}/${slug}`,
-        languages: hreflangMap((l) => `/${l}/${slug}`, false),
+        languages: hreflangMap((l) => `/${l}/${slug}`),
       },
     };
   }
@@ -131,6 +132,20 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: g.h1,
+      description: g.metaDescription,
+      inLanguage: locale,
+      url,
+      mainEntityOfPage: url,
+      image: `${siteConfig.url}/${locale}/opengraph-image`,
+      datePublished: sitePublished,
+      dateModified: contentUpdated,
+      author: { '@id': organization['@id'] },
+      publisher: organization,
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: c.breadcrumbHome, item: `${siteConfig.url}/${locale}` },
@@ -167,6 +182,12 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
           <span>{c.guidesTitle}</span>
         </nav>
         <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.05] font-display font-extrabold tracking-display">{g.h1}</h1>
+        <p className="mt-3 text-sm text-ink/70">
+          {updatedLabel[locale]}{' '}
+          <time dateTime={contentUpdated}>
+            {new Intl.DateTimeFormat(intlLocale[locale], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(contentUpdated))}
+          </time>
+        </p>
         <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
 
         {g.sections.map((s) => (
@@ -243,7 +264,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: siteConfig.prices.currency },
       featureList: a.what,
-      publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+      publisher: organization,
     },
     {
       '@context': 'https://schema.org',
@@ -327,7 +348,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
         { '@type': 'Offer', name: a.plans.text.name, price: siteConfig.prices.text.toFixed(2), priceCurrency: siteConfig.prices.currency },
         { '@type': 'Offer', name: a.plans.proof.name, price: siteConfig.prices.proof.toFixed(2), priceCurrency: siteConfig.prices.currency },
       ],
-      publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+      publisher: organization,
     },
     {
       '@context': 'https://schema.org',
