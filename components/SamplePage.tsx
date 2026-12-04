@@ -8,6 +8,18 @@ type Msg = { who: string; text: string; time: string; me?: boolean; mark?: boole
 type Sample = { file: string; day: string; msgs: Msg[]; page: string };
 
 const samples: Record<Locale, Sample> = {
+  ja: {
+    file: 'LINEのトーク：田中さん（大家）',
+    day: '2026年9月3日（木）',
+    msgs: [
+      { who: '田中', text: 'こんにちは。部屋の確認が終わりました。問題ありません。', time: '18:02' },
+      { who: '田中', text: '鍵は郵便受けに入れておきます。', time: '18:03', photo: true },
+      { who: '自分', text: 'ありがとうございます。敷金はどうなりますか？', time: '18:05', me: true },
+      { who: '田中', text: '敷金の9万円は、金曜日に必ずお返しします。', time: '18:07', mark: true },
+      { who: '自分', text: '承知しました、よろしくお願いします🙏', time: '18:08', me: true },
+    ],
+    page: '4 / 12 ページ',
+  },
   es: {
     file: 'Chat de WhatsApp con Javier (casero)',
     day: 'martes, 3 de septiembre de 2026',

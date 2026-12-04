@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/Logo';
-import { hasFeature, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, publicLocales, siteConfig, type Locale } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
@@ -13,6 +13,7 @@ const contact: Record<Locale, string> = {
   fr: 'Une question ? Écrivez-nous :',
   de: 'Fragen? Schreib uns:',
   en: 'Questions? Email us:',
+  ja: 'ご質問はこちらへ：',
 };
 
 export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings }) {
@@ -62,7 +63,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
           <Link href={`/${locale}/refund`} className="inline-block py-1.5 hover:text-ink">{t.footer.refund}</Link>
         </nav>
         <nav aria-label={t.footer.languages} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
-          {locales.map((l) => (
+          {publicLocales.map((l) => (
             <Link key={l} href={`/${l}`} hrefLang={l} className={l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}>
               {ui(l).langName}
             </Link>

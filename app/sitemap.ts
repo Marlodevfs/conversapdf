@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
-import { locales, siteConfig } from '@/config/site';
+import { publicLocales as locales, siteConfig } from '@/config/site';
 import { hreflangMap } from '@/lib/alternates';
 import { legalSlugs } from '@/lib/i18n/legal';
 import { guidesFor } from '@/lib/guides';

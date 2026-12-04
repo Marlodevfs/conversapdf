@@ -1,4 +1,4 @@
-export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en'] as const;
+export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en', 'ja'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
@@ -14,6 +14,7 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
   fr: { hreflang: 'fr', dir: 'ltr' },
   de: { hreflang: 'de', dir: 'ltr' },
   en: { hreflang: 'en', dir: 'ltr' },
+  ja: { hreflang: 'ja', dir: 'ltr' },
 };
 
 /**
@@ -22,6 +23,15 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
  * A new language can start with a few of them. `npm run test:locales` checks that what is
  * declared here is what exists in the content files.
  */
+/**
+ * Languages whose pages are built but not published: no sitemap entry, no
+ * hreflang, no language menu or footer link, and `noindex`. A language stays
+ * here until a native speaker has reviewed its texts (see docs/LOCALES.md).
+ */
+export const hiddenLocales: readonly Locale[] = ['ja'];
+export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLocales.includes(l));
+export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
+
 export type Feature = 'guides' | 'analyzer' | 'screens';
 const everything = ['guides', 'analyzer', 'screens'] as const;
 export const localeFeatures: Record<Locale, readonly Feature[]> = {
@@ -31,6 +41,7 @@ export const localeFeatures: Record<Locale, readonly Feature[]> = {
   fr: everything,
   de: everything,
   en: everything,
+  ja: ['guides'],
 };
 export const hasFeature = (locale: Locale, feature: Feature) => localeFeatures[locale].includes(feature);
 

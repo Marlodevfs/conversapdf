@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
-import { htmlDir, isLocale, localeInfo, locales, siteConfig } from '@/config/site';
+import { htmlDir, isHidden, isLocale, localeInfo, locales, publicLocales, siteConfig } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import Logo from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     metadataBase: new URL(siteConfig.url),
     applicationName: siteConfig.name,
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+    robots: isHidden(locale)
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
@@ -54,7 +56,7 @@ export default async function LocaleLayout({
                 <span className="sm:hidden">{t.nav.convertShort}</span>
                 <span className="hidden sm:inline">{t.nav.convert}</span>
               </a>
-              <LanguageMenu current={locale} label={t.footer.languages} langs={locales.map((l) => ({ code: l, hreflang: localeInfo[l].hreflang, name: ui(l).langName }))} />
+              <LanguageMenu current={locale} label={t.footer.languages} langs={publicLocales.map((l) => ({ code: l, hreflang: localeInfo[l].hreflang, name: ui(l).langName }))} />
             </div>
           </div>
         </header>
