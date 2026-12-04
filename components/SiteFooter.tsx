@@ -16,6 +16,10 @@ const contact: Record<Locale, string> = {
   ja: 'ご質問はこちらへ：',
   ko: '궁금한 점이 있으신가요?',
   th: 'มีคำถามไหม ติดต่อเรา:',
+  'zh-tw': '有問題嗎？歡迎來信：',
+  ar: 'هل لديك سؤال؟ راسلنا:',
+  id: 'Ada pertanyaan? Hubungi kami:',
+  tr: 'Sorunuz mu var? Bize yazın:',
 };
 
 export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings }) {

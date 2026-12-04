@@ -36,6 +36,9 @@ const EXTRA: Record<FontScript, { family: string; fonts: { file: string; fontWei
   sc: { family: 'NotoSC', fonts: [{ file: 'NotoSansSC-Regular.otf' }] },
 };
 
+/** Han font to prefer when a chat holds only Han characters, from the page language. */
+export const hanHintFor = (locale: string): HanHint | undefined => ({ ja: 'jp', ko: 'kr', 'zh-tw': 'tc' } as Record<string, HanHint>)[locale];
+
 const registeredExtra = new Set<FontScript>();
 
 /**

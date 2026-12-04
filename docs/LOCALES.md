@@ -11,6 +11,10 @@ To publish a language: have a native speaker review it (checklist below), remove
 | ja | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
 | ko | hidden, draft, not reviewed | home, legal pages, KakaoTalk export guide (guides only) |
 | th | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
+| zh-tw | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
+| ar | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only), right-to-left |
+| id | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
+| tr | hidden, draft, not reviewed | home, legal pages, WhatsApp export guide (guides only) |
 
 ## Review checklist (ja)
 - Politeness register (です・ます) and natural phrasing on the home page, FAQ, plans and legal pages.
@@ -37,3 +41,12 @@ To publish a language: have a native speaker review it (checklist below), remove
 - Legal: Thai consumer/e-commerce notice requirements (seller identity); `siteConfig.legal` is empty. Prices are shown in EUR (Thai readers may expect THB).
 - Trademark wording; search wording (e.g. "บันทึกแชท LINE เป็น PDF").
 - Not yet done for th: OG image (falls back to English), web font for the site itself, analyzer and screenshot tools.
+
+## Review checklist (zh-tw, ar, id, tr)
+- Natural phrasing and register on the home page, FAQ, plans and legal pages (zh-tw: Taiwan usage; ar: Modern Standard Arabic).
+- Menu names in the guides against the current apps: LINE Taiwan (≡ → 其他設定 → 傳送聊天記錄 → 以文字檔傳送) and WhatsApp in Arabic, Indonesian and Turkish.
+- ar: right-to-left layout of the page and of the PDF; the price chip ("من € 4.99") mixes a number and a currency sign inside RTL text, check it reads correctly. PDF dates use the Gregorian calendar with Latin digits (`ar-u-ca-gregory-nu-latn`).
+- Legal notices for each country (seller identity); `siteConfig.legal` is empty. Prices are shown in EUR (readers may expect TWD, IDR, TRY, or a Gulf currency).
+- Trademark wording; search wording for titles and descriptions.
+- The WhatsApp reader got best-effort support for these phone layouts (Arabic-Indic digits and ص/م, 上午/下午, 오전/오후, Korean "2024. 3. 15." dates, localized "media omitted / deleted / encrypted" lines). It is tested on synthetic lines only: check against real exports.
+- Not done for these languages: OG image (zh-tw and ar fall back to English), web font for the site itself, analyzer and screenshot tools.
