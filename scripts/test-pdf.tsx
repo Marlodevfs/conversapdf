@@ -10,7 +10,9 @@ import React from 'react';
 import { renderToFile } from '@react-pdf/renderer';
 import { parseChat } from '../lib/whatsapp/parse';
 import { ChatDocument, Edition } from '../lib/pdf/ChatDocument';
-import { fontStackFor, registerPdfFonts } from '../lib/pdf/fonts';
+import { fontStackFor, hanHintFor, registerPdfFonts } from '../lib/pdf/fonts';
+import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
+import { screenStrings } from '../lib/screens/i18n';
 import { ScreenshotDocument, type ShotEdition } from '../lib/pdf/ScreenshotDocument';
 
 /** Minimal PNG encoder so the test needs no image library. */
@@ -194,11 +196,33 @@ async function renderShots(edition: ShotEdition, preview = false) {
   console.log(`  ok  ${path.basename(file)} (${Math.round(size / 1024)} KB)`);
 }
 
+/** Screenshot PDFs in the languages added later: their labels need the right font stack (Arabic, Thai, CJK). */
+async function renderShotsIn(locale: 'ja' | 'ko' | 'th' | 'zh-tw' | 'ar', title: string) {
+  const t = screenStrings(locale);
+  const p = pdfStrings(locale);
+  const when = [new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'long', timeStyle: 'short' }), new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'medium', timeStyle: 'short' })].map((d) => d.format(Date.UTC(2026, 11, 2, 10, 0)));
+  const own = [title, t.pdfTitle, t.capture(1, 2), t.captures, t.fileDate, t.fingerprint, t.setFingerprint, t.proofNote, t.annex, t.fileName, p.proofTitle, p.generatedOn, p.previewWatermark, p.previewEnd, p.page(1, 2), ...when];
+  const fonts = fontStackFor(own, { assetBase: path.join(__dirname, '..', 'public'), han: hanHintFor(locale) });
+  assert.ok(fonts.length > 1, `${locale}: expected an extra font, got ${fonts.join(',')}`);
+  const file = path.join(outDir, `screenshots-${locale}.pdf`);
+  await renderToFile(
+    <ScreenshotDocument locale={locale} edition="proof" title={title} shots={shots} totalCount={shots.length} setSha256={'a'.repeat(64)} generatedAt={Date.UTC(2026, 11, 2, 10, 0)} fonts={fonts} />,
+    file
+  );
+  assert.ok(fs.statSync(file).size > 10000, `${file} looks empty`);
+  console.log(`  ok  ${path.basename(file)} (${fonts.slice(1).join(', ')})`);
+}
+
 (async () => {
   console.log('PDF rendering');
   await renderShots('text');
   await renderShots('proof');
   await renderShots('text', true);
+  await renderShotsIn('ja', '大家さんとのやりとり');
+  await renderShotsIn('ko', '집주인과의 대화');
+  await renderShotsIn('th', 'ข้อความกับเจ้าของห้อง');
+  await renderShotsIn('zh-tw', '和房東的訊息');
+  await renderShotsIn('ar', 'رسائل مع المؤجّر');
   await render('text');
   await render('photos');
   await render('proof');
