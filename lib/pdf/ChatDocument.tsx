@@ -3,6 +3,7 @@ import { Document, Image, Page, StyleSheet, Text, View } from '@react-pdf/render
 import type { Locale } from '@/config/site';
 import type { ChatMessage } from '@/lib/whatsapp/parse';
 import { appName, intlLocale, pdfStrings } from '@/lib/i18n/pdf';
+import { isRtlText, shapeArabic } from './scripts';
 
 export type Edition = 'text' | 'photos' | 'proof';
 
@@ -31,10 +32,14 @@ export interface ChatDocumentProps {
   /** Watermarked preview: only the first messages are drawn. */
   preview?: boolean;
   hasSeconds?: boolean;
+  /** Font stack from fontStackFor(); Noto Sans alone when omitted. */
+  fonts?: string[];
 }
 
 /** The preview shows only a taste of the chat (3 to 6 messages), enough to judge the layout, never enough to replace the paid PDF. */
 const previewCount = (n: number) => Math.min(6, Math.max(3, Math.ceil(n * 0.15)));
+/** Arabic and Hebrew paragraphs run from the right. */
+const rtl = { direction: 'rtl', textAlign: 'right' } as any;
 const WATERMARK_ROWS = [150, 400, 650];
 const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
 const NAME_COLORS = ['#1d6b4f', '#8a4b0f', '#2b4c9b', '#9b2b5a', '#5a3d99', '#0f6f80', '#7a6b00', '#a33a2b'];
@@ -159,6 +164,8 @@ function fitImage(img: PdfImage, maxW = 230, maxH = 260) {
 export function ChatDocument(props: ChatDocumentProps) {
   const { locale, edition, messages, me, images, preview } = props;
   const t = pdfStrings(locale);
+  const fonts = props.fonts ?? ['Noto'];
+  const pageFont = { fontFamily: fonts.length === 1 ? fonts[0] : fonts };
   const app = appName(props.app);
   const tag = intlLocale[locale];
   const dayFmt = new Intl.DateTimeFormat(tag, { timeZone: 'UTC', dateStyle: 'full' });
@@ -194,8 +201,8 @@ export function ChatDocument(props: ChatDocumentProps) {
     }
     if (m.author == null) {
       body.push(
-        <Text key={`m${i}`} style={s.system}>
-          {m.text}
+        <Text key={`m${i}`} style={[s.system, isRtlText(m.text) && rtl]}>
+          {shapeArabic(m.text)}
         </Text>
       );
       return;
@@ -228,8 +235,8 @@ export function ChatDocument(props: ChatDocumentProps) {
       );
     } else if (m.text) {
       content.push(
-        <Text key="txt" style={s.text}>
-          {m.text}
+        <Text key="txt" style={[s.text, isRtlText(m.text) && rtl]}>
+          {shapeArabic(m.text)}
         </Text>
       );
     }
@@ -242,7 +249,7 @@ export function ChatDocument(props: ChatDocumentProps) {
         wrap={!img && m.text.length > 700}
       >
         {(!mine || isGroup || edition === 'proof') && (
-          <Text style={[s.author, { color: colorOf(m.author) }]}>{m.author}</Text>
+          <Text style={[s.author, { color: colorOf(m.author) }]}>{shapeArabic(m.author)}</Text>
         )}
         {content}
         <Text style={s.time}>{timeFmt.format(m.time)}</Text>
@@ -261,7 +268,7 @@ export function ChatDocument(props: ChatDocumentProps) {
   const chrome = (
     <>
       <View style={s.header} fixed>
-        <Text>{title}</Text>
+        <Text>{shapeArabic(title)}</Text>
         <Text>{t.conversation(app)}</Text>
       </View>
       <View style={s.footer} fixed>
@@ -282,13 +289,13 @@ export function ChatDocument(props: ChatDocumentProps) {
   return (
     <Document title={`${title} – ${t.conversation(app)}`} author="ConversaPDF" creator="conversapdf.com" producer="conversapdf.com">
       {edition === 'proof' && (
-        <Page size="A4" style={s.page}>
+        <Page size="A4" style={[s.page, pageFont]}>
           {chrome}
           <Text style={s.coverTitle}>{t.proofTitle}</Text>
-          <Text style={s.coverSubtitle}>{title}</Text>
+          <Text style={s.coverSubtitle}>{shapeArabic(title)}</Text>
           <View style={s.row}>
             <Text style={s.label}>{t.participants}</Text>
-            <Text style={s.value}>{props.authors.join(', ')}</Text>
+            <Text style={s.value}>{shapeArabic(props.authors.join(', '))}</Text>
           </View>
           <View style={s.row}>
             <Text style={s.label}>{t.period}</Text>
@@ -317,7 +324,7 @@ export function ChatDocument(props: ChatDocumentProps) {
           </Text>
         </Page>
       )}
-      <Page size="A4" style={s.page} wrap>
+      <Page size="A4" style={[s.page, pageFont]} wrap>
         {chrome}
         {body}
         {watermark}
