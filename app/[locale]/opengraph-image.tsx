@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   // The image has no CJK/Arabic/Thai font: those languages show the English title until one is embedded.
-  const t = ui(isLocale(locale) && !['ja', 'ko'].includes(locale) ? locale : 'en');
+  const t = ui(isLocale(locale) && !['ja', 'ko', 'th'].includes(locale) ? locale : 'en');
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 80, background: '#f5f8ff', color: '#0f172a' }}>

@@ -10,6 +10,7 @@ To publish a language: have a native speaker review it (checklist below), remove
 |---|---|---|
 | ja | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
 | ko | hidden, draft, not reviewed | home, legal pages, KakaoTalk export guide (guides only) |
+| th | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
 
 ## Review checklist (ja)
 - Politeness register (です・ます) and natural phrasing on the home page, FAQ, plans and legal pages.
@@ -28,3 +29,11 @@ To publish a language: have a native speaker review it (checklist below), remove
 - Search wording (e.g. "카카오톡 대화 PDF 저장") for titles and descriptions.
 - Real KakaoTalk exports: the parser (`lib/kakao/parse.ts`) was only tested on synthetic files.
 - Not yet done for ko: OG image (falls back to English), web font for the site itself, analyzer and screenshot tools.
+
+## Review checklist (th)
+- Register and natural phrasing (polite particles, word choice) on the home page, FAQ, plans and legal pages; Thai has no spaces between words, so check line breaks in the PDF.
+- LINE menu names in the guide (≡ → อื่น ๆ → ส่งประวัติแชท → ส่งเป็นข้อความ) against the Thai LINE app.
+- PDF dates use the Gregorian calendar (`th-TH-u-ca-gregory`) to match the dates in the chat; decide whether Buddhist-era years (พ.ศ.) are preferred. The parser already reads พ.ศ. years in LINE files.
+- Legal: Thai consumer/e-commerce notice requirements (seller identity); `siteConfig.legal` is empty. Prices are shown in EUR (Thai readers may expect THB).
+- Trademark wording; search wording (e.g. "บันทึกแชท LINE เป็น PDF").
+- Not yet done for th: OG image (falls back to English), web font for the site itself, analyzer and screenshot tools.
