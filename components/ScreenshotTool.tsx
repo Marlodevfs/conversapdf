@@ -6,6 +6,7 @@ import { siteConfig, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import { trackEvent } from '@/lib/track';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
@@ -79,6 +80,15 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const isFree = shots.length > 0 && shots.length <= siteConfig.free.screenshots;
   const freePlan = (e: ShotEdition) => isFree && e === 'text';
   const owned = (e: ShotEdition) => freePlan(e) || (unlocked != null && RANK[unlocked] >= RANK[e]);
+  // One event per set of screenshots, only once the visitor has added more than the free number.
+  const limitSent = useRef(false);
+  useEffect(() => {
+    if (shots.length === 0) limitSent.current = false;
+    else if (shots.length > siteConfig.free.screenshots && !limitSent.current) {
+      limitSent.current = true;
+      trackEvent('limit_reached', 'screenshots');
+    }
+  }, [shots.length]);
 
   const price = useMemo(() => new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: siteConfig.prices.currency }), [locale]);
 
@@ -116,7 +126,8 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         if (merged.length > max) setError(t.tooMany(max));
         return merged.slice(0, max);
       });
-      if (added.length === 0) setError(t.notImages);
+      // Some files could not be read here (e.g. HEIC outside Safari): say so instead of dropping them silently.
+      if (added.length < files.length) setError(t.notImages);
       setPhase('ready');
       setDownloadUrl(null);
       if (inputRef.current) inputRef.current.value = '';
@@ -262,6 +273,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         setStatus(u.tool.generating);
         granted = await verifyPurchase(txn, setSha);
         if (!granted) {
+          trackEvent('export_blocked', 'payment');
           setError(u.tool.errors.payment);
           setPhase('ready');
           return;
@@ -281,8 +293,10 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       document.body.appendChild(a);
       a.click();
       a.remove();
+      trackEvent('pdf_generated', `screens-${edition}`);
       setPhase('done');
     } catch {
+      trackEvent('export_blocked', 'error');
       setError(u.tool.errors.generic);
       setPhase('ready');
     }
