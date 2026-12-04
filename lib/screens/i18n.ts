@@ -6,6 +6,13 @@ import { freeAr } from '@/lib/i18n/ar';
 import { freeId } from '@/lib/i18n/id';
 import { freeTr } from '@/lib/i18n/tr';
 import type { Locale } from '@/config/site';
+import { screensJa } from '@/lib/tools/ja';
+import { screensKo } from '@/lib/tools/ko';
+import { screensTh } from '@/lib/tools/th';
+import { screensZhTw } from '@/lib/tools/zhtw';
+import { screensAr } from '@/lib/tools/ar';
+import { screensId } from '@/lib/tools/id';
+import { screensTr } from '@/lib/tools/tr';
 import type { Faq } from '@/lib/i18n/ui';
 import type { GuideSection } from '@/lib/guides/types';
 
@@ -614,7 +621,10 @@ const en: ScreenStrings = {
   fileName: 'File',
 };
 
-const screens: Partial<Record<Locale, ScreenStrings>> = { es, pt, it, fr, de, en };
+const screens: Partial<Record<Locale, ScreenStrings>> = {
+  es, pt, it, fr, de, en,
+  ja: screensJa, ko: screensKo, th: screensTh, 'zh-tw': screensZhTw, ar: screensAr, id: screensId, tr: screensTr,
+};
 
 /** Only call for a language that has the screenshots tool (see hasFeature). */
 export const screenStrings = (locale: Locale): ScreenStrings => {

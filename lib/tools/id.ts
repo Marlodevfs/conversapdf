@@ -1,0 +1,128 @@
+import { siteConfig } from '@/config/site';
+import { formatPrice } from '@/lib/pricing';
+import type { AnalyzerStrings } from '@/lib/analyzer/i18n';
+import type { ScreenStrings } from '@/lib/screens/i18n';
+
+const shots = siteConfig.free.screenshots;
+const max = siteConfig.maxScreenshots;
+
+export const analyzerId: AnalyzerStrings = {
+  slug: 'analisis-chat-whatsapp',
+  label: 'Analisis chat WhatsApp (gratis)',
+  metaTitle: 'Analisis Chat WhatsApp Gratis | ConversaPDF',
+  metaDescription: 'Lihat siapa yang paling banyak mengetik, emoji favorit, jam tersibuk, dan waktu balas di chat WhatsApp Anda. Gratis dan privat: semua berjalan di browser.',
+  h1: 'Analisis chat WhatsApp',
+  intro: 'Letakkan file chat yang diekspor untuk melihat siapa yang paling banyak menulis, emoji favorit, kapan Anda mengobrol, dan seberapa cepat membalas. Gratis, dan chat Anda tidak keluar dari perangkat.',
+  messages: 'Pesan',
+  words: 'Kata',
+  days: 'Hari mengobrol',
+  since: (d) => `sejak ${d}`,
+  perPerson: 'Siapa yang paling banyak menulis',
+  wordsPerMessage: 'kata per pesan',
+  starts: 'percakapan dimulai',
+  reply: 'membalas dalam',
+  noReply: 'tidak ada balasan yang terukur',
+  hours: 'Kapan Anda mengobrol',
+  weekdays: 'Hari tersibuk dalam seminggu',
+  emojis: 'Emoji favorit',
+  noEmojis: 'Tidak ada emoji di chat ini.',
+  busiestDay: 'Hari tersibuk',
+  messagesOn: (n) => `${n} pesan`,
+  streak: 'Rentetan terpanjang',
+  inARow: (n) => `${n} hari berturut-turut`,
+  activeDays: (a, s) => `${a} hari ada pesan dari ${s} hari`,
+  media: 'Foto dan file',
+  deleted: 'Pesan yang dihapus',
+  ctaTitle: 'Simpan percakapan ini selamanya',
+  ctaText: 'Ubah menjadi PDF yang rapi dengan foto di tempatnya, untuk dibaca lagi, dicetak, atau dijadikan hadiah.',
+  another: 'Analisis chat lain',
+  whatTitle: 'Apa yang ditampilkan analisis',
+  what: [
+    'Jumlah pesan dan kata setiap orang, beserta porsinya dalam percakapan.',
+    'Siapa yang biasanya memulai percakapan dan berapa lama masing-masing membalas.',
+    'Jam dan hari dalam seminggu ketika Anda paling banyak mengobrol.',
+    'Emoji favorit, hari tersibuk, dan rentetan hari terpanjang.',
+  ],
+  faqs: [
+    { q: 'Apakah chat saya diunggah ke suatu tempat?', a: 'Tidak. Analisis berjalan sepenuhnya di browser Anda: pesan tidak keluar dari perangkat dan tidak ada yang disimpan.' },
+    { q: 'Apakah bisa untuk chat grup?', a: 'Bisa. Setiap peserta mendapat statistiknya sendiri: pesan, kata per pesan, percakapan yang dimulai, dan waktu balas.' },
+    { q: 'Bagaimana waktu balas dihitung?', a: 'Untuk setiap orang, kami mengukur jarak antara pesan orang lain dan balasannya, mengabaikan jeda lebih dari 12 jam, lalu menampilkan nilai tengah (median) agar satu balasan yang lambat tidak mengubah hasil.' },
+  ],
+};
+
+export const screensId: ScreenStrings = {
+  slug: 'screenshot-chat-ke-pdf',
+  label: 'Screenshot chat ke PDF',
+  chip: 'Screenshot',
+  metaTitle: 'Screenshot Chat ke PDF, Gratis | ConversaPDF',
+  metaDescription: `Gabungkan screenshot SMS, iMessage, Telegram, atau chat apa pun menjadi satu PDF yang rapi dan bernomor. Gratis hingga ${shots} screenshot, tanpa akun, semua di browser.`,
+  h1: 'Ubah screenshot chat menjadi PDF',
+  intro: `Pilih screenshot pesan teks, iMessage, Telegram, Signal, atau aplikasi lain, atur urutannya, lalu unduh PDF yang rapi dan bernomor. Gratis hingga ${shots} screenshot. Gambar Anda tidak keluar dari perangkat.`,
+  sections: [
+    {
+      h: 'Cara mengubah screenshot menjadi PDF',
+      steps: [
+        'Ambil screenshot percakapan dari atas ke bawah tanpa melewatkan pesan.',
+        'Ketuk “Pilih screenshot” lalu pilih semua gambar sekaligus dari galeri atau komputer.',
+        'Periksa urutannya: screenshot diurutkan otomatis menurut tanggal dan bisa digeser dengan tanda panah.',
+        'Tambahkan judul bila perlu (misalnya “Pesan dengan pemilik kontrakan”) lalu unduh PDF.',
+      ],
+    },
+    {
+      h: 'Bisa dipakai untuk aplikasi apa saja?',
+      p: ['Semuanya, karena yang diproses adalah gambar: kalau bisa di-screenshot, bisa dimasukkan ke PDF.'],
+      bullets: ['SMS dan pesan teks Android', 'iMessage di iPhone', 'Telegram, Signal, dan Snapchat', 'Chat di marketplace dan aplikasi jual beli lain', 'WhatsApp, Instagram, atau Messenger saat chat tidak bisa diekspor'],
+    },
+    {
+      h: 'Screenshot atau ekspor?',
+      p: ['Untuk WhatsApp, Instagram, atau Messenger, ekspor lebih baik: PDF membangun ulang setiap pesan lengkap dengan tanggal dan jam yang tepat. Screenshot cocok untuk aplikasi lain, atau saat Anda hanya perlu menunjukkan sebagian percakapan.'],
+    },
+    {
+      h: 'Edisi Bukti',
+      p: ['Menambahkan halaman sampul berisi jumlah screenshot dan lampiran berisi nama, tanggal, serta sidik jari SHA-256 dari setiap gambar asli, sehingga siapa pun dapat memeriksa kemudian bahwa screenshot tidak berubah.'],
+    },
+  ],
+  faqs: [
+    { q: 'Apakah gratis?', a: `Ya, hingga ${shots} screenshot. Lebih dari itu, PDF seharga ${formatPrice('id', 'text')} (sekali bayar), atau ${formatPrice('id', 'proof')} untuk edisi Bukti dengan sidik jari SHA-256.` },
+    { q: 'Apakah screenshot saya diunggah ke server?', a: 'Tidak. PDF dibuat di browser Anda: gambar tidak keluar dari perangkat.' },
+    { q: 'Apakah bisa untuk SMS dan iMessage?', a: 'Bisa. Ambil screenshot percakapan di ponsel, lalu pilih di sini, di ponsel yang sama atau di komputer.' },
+    { q: 'Dalam urutan apa screenshot muncul?', a: 'Menurut tanggal pengambilan, yang terlama lebih dulu. Urutan bisa diubah dengan tanda panah sebelum mengunduh.' },
+    { q: 'Berapa screenshot yang bisa saya tambahkan?', a: `Hingga ${max} per PDF. Untuk screenshot yang banyak, komputer akan lebih cepat daripada ponsel.` },
+    { q: 'Apakah sah sebagai bukti di pengadilan?', a: 'PDF yang berurutan lebih jelas daripada gambar yang terpisah-pisah, dan edisi Bukti menyimpan sidik jari tiap screenshot asli. Namun nilai sebuah bukti ditentukan oleh pengadilan: selalu tanyakan kepada pengacara Anda.' },
+  ],
+  drop: 'Letakkan screenshot Anda di sini',
+  dropMobile: 'Pilih screenshot',
+  dropHint: 'PNG atau JPG dari aplikasi apa pun: SMS, iMessage, Telegram…',
+  choose: 'Pilih screenshot',
+  add: 'Tambah screenshot',
+  loading: 'Membaca gambar…',
+  ready: (n) => `${n} screenshot siap`,
+  orderHint: 'Diurutkan menurut tanggal. Gunakan tanda panah untuk mengubah urutan.',
+  title: 'Judul PDF (opsional)',
+  titlePlaceholder: 'Mis. Pesan dengan pemilik kontrakan',
+  up: 'Naikkan',
+  down: 'Turunkan',
+  remove: 'Hapus',
+  sortDate: 'Urutkan menurut tanggal',
+  sortName: 'Urutkan menurut nama',
+  preview: 'Lihat pratinjau gratis',
+  plans: {
+    text: { name: 'PDF screenshot', desc: 'Semua screenshot berurutan, bernomor, dengan judul.' },
+    proof: { name: 'Bukti', desc: 'Ditambah halaman sampul dan sidik jari SHA-256 tiap screenshot asli.' },
+  },
+  freeNote: (n) => `Hingga ${n} screenshot, PDF gratis.`,
+  tooMany: (n) => `Maksimal ${n} screenshot per PDF.`,
+  notImages: 'Silakan pilih gambar (PNG atau JPG).',
+  another: 'Mulai ulang',
+  switched: 'Anda hanya memilih gambar: kami akan memasukkannya ke PDF screenshot.',
+  pdfTitle: 'Screenshot chat',
+  capture: (n, t) => `Screenshot ${n} dari ${t}`,
+  fileDate: 'Tanggal file',
+  captures: 'Screenshot',
+  fingerprint: 'Sidik jari SHA-256',
+  setFingerprint: 'Sidik jari SHA-256 seluruh set',
+  proofNote:
+    'Dokumen ini memuat screenshot persis seperti yang dipilih, tanpa diubah. Sidik jari SHA-256 dari setiap gambar asli memungkinkan pemeriksaan kemudian bahwa gambar tidak diubah. Tanggal yang ditampilkan adalah tanggal file, biasanya saat screenshot diambil. Dokumen ini bukan sertifikasi maupun nasihat hukum; nilainya sebagai bukti ditentukan oleh pengadilan.',
+  annex: 'Daftar screenshot',
+  fileName: 'File',
+};

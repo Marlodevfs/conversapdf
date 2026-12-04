@@ -14,7 +14,7 @@ export const uiTr: UiStrings = {
   meta: {
     title: 'WhatsApp Sohbetini PDF’e Dönüştür | ConversaPDF',
     description:
-      'Dışa aktardığınız WhatsApp sohbetini fotoğraflar, tarihler ve saatlerle birlikte düzenli bir PDF’e dönüştürün. Avukat, delil ya da anı için. Her şey tarayıcınızda çalışır.',
+      'Dışa aktardığınız WhatsApp sohbetini fotoğraf, tarih ve saatlerle düzenli bir PDF’e dönüştürün. Avukat, delil ya da anı için. Her şey tarayıcınızda çalışır.',
   },
   nav: { how: 'Nasıl çalışır', pricing: 'Fiyatlar', faq: 'Sık sorulanlar', convert: 'PDF’e dönüştür', convertShort: 'Dönüştür', toPdf: 'Sohbetin PDF’ini mi istiyorsunuz?' },
   hero: {

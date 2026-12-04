@@ -15,9 +15,11 @@ entirely in the browser. Live at https://conversapdf.com.
   logic in `lib/polar-core.ts`) create the session and confirm it is paid. A paid
   unlock is remembered per conversation (SHA-256) on the device. Without Polar
   keys, local dev simulates the purchase and production hides paid downloads.
+- **Analytics**: GoatCounter page views plus three events (`lib/track.ts`), sent only after a visitor action and never with chat content: `pdf_generated` (title: edition), `limit_reached` (messages | screenshots), `export_blocked` (payment | error).
+- **SEO check**: `npm run build && npm run audit:seo` verifies canonical, hreflang (reciprocal, with `x-default`), sitemap parity and internal links on the static export.
 - **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
 - **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).
-- **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`).
+- **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`). Every language has the home page, legal pages, an export guide, the free analyzer and the screenshots tool (`lib/tools` for the languages added later).
 
 ## Setup
 

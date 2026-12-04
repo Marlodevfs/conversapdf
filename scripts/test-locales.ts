@@ -12,10 +12,12 @@ import { guideChrome, guideKeys, guidesFor } from '../lib/guides';
 import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
 import { legalPage, legalSlugs } from '../lib/i18n/legal';
 import { ui } from '../lib/i18n/ui';
+import { trust } from '../lib/i18n/trust';
 import { analyzerPath, guidePath, screensPath } from '../lib/pages';
 import { freeStrings, screenStrings } from '../lib/screens/i18n';
 
 let passed = 0;
+
 function test(name: string, fn: () => void) {
   try {
     fn();
@@ -104,6 +106,17 @@ test('a page lists only the languages that have it, includes itself, and x-defau
   assert.deepEqual(Object.keys(only), ['fr'], 'a page that exists only in French has no x-default');
   assert.equal(Object.keys(hreflangMap(analyzerPath)).length, publicLocales.filter(analyzerPath).length + 1);
   assert.equal(Object.keys(hreflangMap(screensPath)).length, publicLocales.filter(screensPath).length + 1);
+});
+
+test('every language states the free limits, the timestamps and the over-limit notice with real numbers', () => {
+  for (const l of locales) {
+    const t = trust[l];
+    const limits = t.limits(100, 5, '€4.99', ui(l).plans.proof.name);
+    assert.ok(limits.includes('100') && limits.includes('5') && limits.includes('€4.99'), `${l}: limits`);
+    assert.ok(t.times.length > 10 && t.otherLanguages.length > 3, `${l}: times / otherLanguages`);
+    const over = t.over('1,240', 100, '€4.99');
+    assert.ok(over.includes('1,240') && over.includes('100') && over.includes('€4.99'), `${l}: over`);
+  }
 });
 
 test('hidden languages stay out of every public list until reviewed', () => {

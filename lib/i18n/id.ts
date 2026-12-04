@@ -14,7 +14,7 @@ export const uiId: UiStrings = {
   meta: {
     title: 'Ubah Chat WhatsApp ke PDF | ConversaPDF',
     description:
-      'Ubah chat WhatsApp yang diekspor menjadi PDF yang rapi lengkap dengan foto, tanggal, dan jam. Untuk pengacara, bukti, atau kenang-kenangan. Semua berjalan di browser Anda.',
+      'Ubah chat WhatsApp yang diekspor menjadi PDF rapi dengan foto, tanggal, dan jam. Untuk pengacara, bukti, atau kenangan. Semua berjalan di browser Anda.',
   },
   nav: { how: 'Cara kerja', pricing: 'Harga', faq: 'Tanya jawab', convert: 'Ubah ke PDF', convertShort: 'Ubah', toPdf: 'Ingin PDF dari chat Anda?' },
   hero: {

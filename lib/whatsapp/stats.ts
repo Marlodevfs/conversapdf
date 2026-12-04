@@ -51,7 +51,18 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 
-const wordCount = (text: string) => (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
+const wordSegmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null;
+/** Japanese, Chinese and Thai have no spaces between words: the browser's dictionary-based segmenter counts them. */
+const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+
+export const wordCount = (text: string) => {
+  if (wordSegmenter && NO_SPACES.test(text)) {
+    let n = 0;
+    for (const s of wordSegmenter.segment(text)) if (s.isWordLike) n++;
+    return n;
+  }
+  return (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
+};
 
 export function computeStats(all: ChatMessage[]): ChatStats {
   const msgs = all.filter((m) => m.author);
