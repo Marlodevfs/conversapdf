@@ -34,7 +34,7 @@ export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }
  * hreflang, no language menu or footer link, and `noindex`. A language stays
  * here until a native speaker has reviewed its texts (see docs/LOCALES.md).
  */
-export const hiddenLocales: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'];
+export const hiddenLocales: readonly Locale[] = [];
 export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLocales.includes(l));
 export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
 

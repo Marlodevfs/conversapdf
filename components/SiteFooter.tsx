@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/Logo';
-import { hasFeature, publicLocales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, localeInfo, publicLocales, siteConfig, type Locale } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
@@ -70,7 +70,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
         </nav>
         <nav aria-label={t.footer.languages} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
           {publicLocales.map((l) => (
-            <Link key={l} href={`/${l}`} hrefLang={l} className={l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}>
+            <Link key={l} href={`/${l}`} hrefLang={localeInfo[l].hreflang} className={l === locale ? 'font-semibold text-ink' : 'hover:text-ink'}>
               {ui(l).langName}
             </Link>
           ))}
