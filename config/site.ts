@@ -38,6 +38,13 @@ export const hiddenLocales: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw', 'ar'
 export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLocales.includes(l));
 export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
 
+/**
+ * Languages whose main messenger (LINE, KakaoTalk) exports text only, with no photos: the home page
+ * pricing then shows just the text and evidence editions. Someone who loads a WhatsApp .zip with
+ * photos still gets all three editions in the converter.
+ */
+export const textOnlyHome: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw'];
+
 export type Feature = 'guides' | 'analyzer' | 'screens';
 const everything = ['guides', 'analyzer', 'screens'] as const;
 export const localeFeatures: Record<Locale, readonly Feature[]> = {
