@@ -3,6 +3,7 @@ import { chromeDe, guidesDe } from './de';
 import { chromeEn, guidesEn } from './en';
 import { chromeEs, guidesEs } from './es';
 import { chromeFr, guidesFr } from './fr';
+import { chromeJa, guidesJa } from './ja';
 import { chromeIt, guidesIt } from './it';
 import { chromePt, guidesPt } from './pt';
 import type { Guide, GuideChrome, GuideKey } from './types';
@@ -10,9 +11,9 @@ import { extraGuides } from './extra';
 
 export * from './types';
 
-const base: Partial<Record<Locale, Guide[]>> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn };
+const base: Partial<Record<Locale, Guide[]>> = { es: guidesEs, pt: guidesPt, it: guidesIt, fr: guidesFr, de: guidesDe, en: guidesEn, ja: guidesJa };
 const all = Object.fromEntries(Object.entries(base).map(([l, g]) => [l, [...g!, ...(extraGuides[l as Locale] ?? [])]])) as Partial<Record<Locale, Guide[]>>;
-const chromes: Partial<Record<Locale, GuideChrome>> = { es: chromeEs, pt: chromePt, it: chromeIt, fr: chromeFr, de: chromeDe, en: chromeEn };
+const chromes: Partial<Record<Locale, GuideChrome>> = { es: chromeEs, pt: chromePt, it: chromeIt, fr: chromeFr, de: chromeDe, en: chromeEn, ja: chromeJa };
 
 /** Guides of a language: none for a language that has no guides yet. */
 export const guidesFor = (locale: Locale): Guide[] => all[locale] ?? [];

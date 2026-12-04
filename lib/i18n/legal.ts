@@ -1,5 +1,6 @@
 import type { Locale } from '@/config/site';
 import { siteConfig } from '@/config/site';
+import { legalJa } from './ja';
 
 export type LegalSlug = 'privacy' | 'terms' | 'refund' | 'legal';
 export const legalSlugs: LegalSlug[] = ['privacy', 'terms', 'refund', 'legal'];
@@ -237,7 +238,7 @@ const en: Pages = {
   },
 };
 
-const all: Record<Locale, Pages> = { es, pt, it, fr, de, en };
+const all: Record<Locale, Pages> = { es, pt, it, fr, de, en, ja: legalJa };
 
 export function legalPage(locale: Locale, slug: LegalSlug): LegalPage {
   return all[locale][slug];

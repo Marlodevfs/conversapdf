@@ -1,4 +1,4 @@
-import { defaultLocale, locales, localeInfo, siteConfig, type Locale } from '@/config/site';
+import { defaultLocale, publicLocales, localeInfo, siteConfig, type Locale } from '@/config/site';
 
 /**
  * The hreflang alternates of one page. `path` gives the path of the page in a
@@ -11,7 +11,7 @@ import { defaultLocale, locales, localeInfo, siteConfig, type Locale } from '@/c
  */
 export function hreflangMap(path: (locale: Locale) => string | null, xDefault = true): Record<string, string> {
   const map: Record<string, string> = {};
-  for (const l of locales) {
+  for (const l of publicLocales) {
     const p = path(l);
     if (p != null) map[localeInfo[l].hreflang] = `${siteConfig.url}${p}`;
   }

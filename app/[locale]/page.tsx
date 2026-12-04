@@ -15,7 +15,15 @@ import { ImageIcon } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string }> };
 
-const priceFrom: Record<Locale, string> = { es: 'Desde', pt: 'A partir de', it: 'Da', fr: 'Dès', de: 'Ab', en: 'From' };
+const priceFrom: Record<Locale, (price: string) => string> = {
+  es: (p) => `Desde ${p}`,
+  pt: (p) => `A partir de ${p}`,
+  it: (p) => `Da ${p}`,
+  fr: (p) => `Dès ${p}`,
+  de: (p) => `Ab ${p}`,
+  en: (p) => `From ${p}`,
+  ja: (p) => `${p}から`,
+};
 
 const officialHelp: Record<Locale, string> = {
   es: 'Guía oficial de WhatsApp: cómo exportar el historial de chat (en inglés)',
@@ -24,6 +32,7 @@ const officialHelp: Record<Locale, string> = {
   fr: 'Aide officielle de WhatsApp : exporter l’historique d’une discussion (en anglais)',
   de: 'Offizielle WhatsApp-Hilfe: Chatverlauf exportieren (auf Englisch)',
   en: 'Official WhatsApp help: how to export your chat history',
+  ja: 'WhatsApp公式ヘルプ：トーク履歴のエクスポート（英語）',
 };
 
 export function generateStaticParams() {
@@ -112,7 +121,7 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
-            {f.badge(siteConfig.free.messages)} · {priceFrom[locale]} {price.format(siteConfig.prices.text)}
+            {f.badge(siteConfig.free.messages)} · {priceFrom[locale](price.format(siteConfig.prices.text))}
           </p>
           <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
