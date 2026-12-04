@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Flag from '@/components/Flag';
 
-type Lang = { code: string; name: string };
+/** `code` is the URL segment, `hreflang` the tag the page's alternates use for it. */
+type Lang = { code: string; hreflang: string; name: string };
 
 /**
  * Language picker. Each link points to the same page in the other language:
@@ -48,9 +49,9 @@ export default function LanguageMenu({ current, langs, label }: { current: strin
         {langs.map((l) => (
           <li key={l.code}>
             <a
-              href={hrefs[l.code] || `/${l.code}`}
-              hrefLang={l.code}
-              lang={l.code}
+              href={hrefs[l.hreflang] || `/${l.code}`}
+              hrefLang={l.hreflang}
+              lang={l.hreflang}
               aria-current={l.code === current ? 'true' : undefined}
               className={`flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-paper ${l.code === current ? 'font-bold text-leaf' : 'text-ink'}`}
             >

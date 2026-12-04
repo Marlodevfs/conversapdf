@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hreflangMap } from '@/lib/alternates';
 import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideByKey, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
@@ -40,14 +41,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: first.length > 155 ? `${first.slice(0, 152).replace(/\s+\S*$/, '')}…` : first,
       alternates: {
         canonical: `${siteConfig.url}/${locale}/${slug}`,
-        languages: Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${slug}`])),
+        languages: hreflangMap((l) => `/${l}/${slug}`, false),
       },
     };
   }
   if (slug === analyzer(locale).slug) {
     const a = analyzer(locale);
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${analyzer(l).slug}`]));
-    languages['x-default'] = `${siteConfig.url}/en/${analyzer('en').slug}`;
+    const languages = hreflangMap((l) => `/${l}/${analyzer(l).slug}`);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -60,8 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   if (slug === screenStrings(locale).slug) {
     const a = screenStrings(locale);
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}/${screenStrings(l).slug}`]));
-    languages['x-default'] = `${siteConfig.url}/en/${screenStrings('en').slug}`;
+    const languages = hreflangMap((l) => `/${l}/${screenStrings(l).slug}`);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -74,10 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const g = guideBySlug(locale, slug);
   if (!g) return {};
-  const languages: Record<string, string> = Object.fromEntries(
-    locales.map((l) => [l, `${siteConfig.url}/${l}/${guideByKey(l, g.key).slug}`])
-  );
-  languages['x-default'] = `${siteConfig.url}/en/${guideByKey('en', g.key).slug}`;
+  const languages = hreflangMap((l) => `/${l}/${guideByKey(l, g.key).slug}`);
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
     title: { absolute: g.metaTitle },
