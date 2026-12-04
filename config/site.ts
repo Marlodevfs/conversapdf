@@ -2,6 +2,23 @@ export const locales = ['es', 'pt', 'it', 'fr', 'de', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
+/**
+ * Per-language facts that are not text: the BCP-47 tag used in `lang` and
+ * hreflang (it can differ from the URL segment, e.g. /zh-tw/ -> zh-TW) and the
+ * writing direction. Add a line here with each new language.
+ */
+export const localeInfo: Record<Locale, { hreflang: string; dir: 'ltr' | 'rtl' }> = {
+  es: { hreflang: 'es', dir: 'ltr' },
+  pt: { hreflang: 'pt', dir: 'ltr' },
+  it: { hreflang: 'it', dir: 'ltr' },
+  fr: { hreflang: 'fr', dir: 'ltr' },
+  de: { hreflang: 'de', dir: 'ltr' },
+  en: { hreflang: 'en', dir: 'ltr' },
+};
+
+/** Value for the `dir` attribute: only set for right-to-left languages. */
+export const htmlDir = (locale: Locale) => (localeInfo[locale].dir === 'rtl' ? 'rtl' : undefined);
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }

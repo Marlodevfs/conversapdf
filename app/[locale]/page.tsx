@@ -4,6 +4,7 @@ import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-reac
 import SamplePage from '@/components/SamplePage';
 import { isLocale, locales, siteConfig, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
+import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
 import Link from 'next/link';
@@ -33,8 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = ui(locale);
-  const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}/${l}`]));
-  languages['x-default'] = `${siteConfig.url}/en`;
+  const languages = hreflangMap((l) => `/${l}`);
   return {
     title: t.meta.title,
     description: t.meta.description,
