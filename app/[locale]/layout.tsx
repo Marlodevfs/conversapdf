@@ -9,6 +9,8 @@ import { trust } from '@/lib/i18n/trust';
 import Logo from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
 import LanguageMenu from '@/components/LanguageMenu';
+import MobileMenu from '@/components/MobileMenu';
+import { guideChrome } from '@/lib/guides';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -59,10 +61,19 @@ export default async function LocaleLayout({
                 <a href={`/${locale}#pricing`} className="hover:text-ink">{t.nav.pricing}</a>
                 <a href={`/${locale}#faq`} className="hover:text-ink">{t.nav.faq}</a>
               </nav>
-              <a href={`/${locale}#tool`} className="whitespace-nowrap rounded-full bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark sm:px-4 sm:text-[15px]">
-                <span className="sm:hidden">{t.nav.convertShort}</span>
-                <span className="hidden sm:inline">{t.nav.convert}</span>
+              <a href={`/${locale}#tool`} className="hidden whitespace-nowrap rounded-full bg-leaf px-4 py-2 text-[15px] font-semibold text-white hover:bg-leaf-dark sm:inline-block">
+                {t.nav.convert}
               </a>
+              <MobileMenu
+                label={trust[locale].a11y.menu}
+                items={[
+                  { href: `/${locale}#tool`, label: t.nav.convert, primary: true },
+                  { href: `/${locale}#how`, label: t.nav.how },
+                  { href: `/${locale}#pricing`, label: t.nav.pricing },
+                  { href: `/${locale}#guides`, label: guideChrome(locale).guidesTitle },
+                  { href: `/${locale}#faq`, label: t.nav.faq },
+                ]}
+              />
               <LanguageMenu current={locale} label={t.footer.languages} langs={publicLocales.map((l) => ({ code: l, hreflang: localeInfo[l].hreflang, name: ui(l).langName }))} />
             </div>
           </div>
