@@ -318,6 +318,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
   const attachments = chat ? (chat.messages.map((m) => m.attachment).filter(Boolean) as string[]) : [];
   const photoCount = chat ? countPhotos(chat.media, attachments) : 0;
+  // LINE and KakaoTalk exports are text only: no photos to add, so the "with photos" edition would equal the text one.
+  const textOnly = chat?.app === 'line' || chat?.app === 'kakao';
+  const editions = textOnly ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
@@ -409,10 +412,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               <dt className="text-ink/80">{t.tool.messages}</dt>
               <dd className="font-semibold">{messageCount.toLocaleString(intlLocale[locale])}</dd>
             </div>
-            <div className="rounded-[10px] bg-paper p-3">
-              <dt className="text-ink/80">{t.tool.photos}</dt>
-              <dd className="font-semibold">{photoCount}</dd>
-            </div>
+            {!textOnly && (
+              <div className="rounded-[10px] bg-paper p-3">
+                <dt className="text-ink/80">{t.tool.photos}</dt>
+                <dd className="font-semibold">{photoCount}</dd>
+              </div>
+            )}
             <div className="rounded-[10px] bg-paper p-3">
               <dt className="text-ink/80">{t.tool.period}</dt>
               <dd className="font-semibold">
@@ -503,12 +508,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
           {!PAYMENTS_ENABLED && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
-          <div className="grid gap-3 sm:grid-cols-3">
-            {EDITIONS.map((e) => {
+          <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+            {editions.map((e) => {
               const plan = t.plans[e];
               const owned = (unlocked != null && RANK[unlocked] >= RANK[e]) || freePlan(e);
               return (
-                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'photos' ? 'border-2 border-leaf' : 'border border-sand'}`}>
+                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === (editions.includes('photos') ? 'photos' : 'proof') ? 'border-2 border-leaf' : 'border border-sand'}`}>
                   <div className="flex items-baseline justify-between">
                     <span className="font-semibold">{plan.name}</span>
                     <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>

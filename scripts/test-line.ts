@@ -52,4 +52,13 @@ assert.equal(looksLikeLine(wa), false);
 assert.equal(parseChat(wa).messages.length, 2);
 assert.equal(looksLikeLine('hello\nworld'), false);
 assert.throws(() => parseLine('[LINE] Chat history with Ana\nnothing'), /not-whatsapp|ChatParseError/);
+// The loader picks the LINE reader from the content, whatever the file name.
+void (async () => {
+  const { loadChatFile } = await import('../lib/whatsapp/load');
+  const loaded = await loadChatFile({ name: '[LINE] Chat history with Ana.txt', bytes: new TextEncoder().encode(en) });
+  assert.equal(loaded.app, 'line');
+  assert.equal(loaded.title, 'Ana');
+  assert.deepEqual(loaded.media, {});
+  console.log('LINE loader: app=line, no media');
+})();
 console.log('LINE parser: 5 groups ok');

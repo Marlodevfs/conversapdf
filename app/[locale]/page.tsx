@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-react';
 import SamplePage from '@/components/SamplePage';
-import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { formatPrice, priceFor, priceValue } from '@/lib/pricing';
 import { hreflangMap } from '@/lib/alternates';
@@ -78,6 +78,7 @@ export default async function Home({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const t = ui(locale as Locale);
   const f = freeStrings(locale);
+  const homeEditions = (textOnlyHome.includes(locale) ? ['text', 'proof'] : ['text', 'photos', 'proof']) as ('text' | 'photos' | 'proof')[];
   const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
   const guides = guidesFor(locale);
@@ -98,7 +99,7 @@ export default async function Home({ params }: Props) {
       publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url, email: siteConfig.contact.email },
       offers: [
         { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: priceFor(locale, 'text').currency },
-        ...(['text', 'photos', 'proof'] as const).map((e) => ({
+        ...homeEditions.map((e) => ({
           '@type': 'Offer',
           name: t.plans[e].name,
           ...priceValue(locale, e),
@@ -252,9 +253,9 @@ export default async function Home({ params }: Props) {
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
-        <div className="mt-10 grid items-stretch gap-4 md:grid-cols-3">
-          {(['text', 'photos', 'proof'] as const).map((e) => {
-            const featured = e === 'photos';
+        <div className={`mt-10 grid items-stretch gap-4 ${homeEditions.length === 3 ? 'md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
+          {homeEditions.map((e) => {
+            const featured = homeEditions.includes('photos') ? e === 'photos' : e === 'proof';
             return (
               <div
                 key={e}
