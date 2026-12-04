@@ -9,7 +9,7 @@ import { intlLocale } from '@/lib/i18n/pdf';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
-import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
+import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { formatPrice } from '@/lib/pricing';
@@ -122,6 +122,7 @@ async function buildPdf(opts: {
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
   const t = ui(locale);
   const f = freeStrings(locale);
+  const paymentsOn = usePaymentsEnabled();
   const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -222,13 +223,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       photoCache.current = null;
       setPhase('ready');
       if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
-      if (PAYMENTS_ENABLED) restoreUnlock(loaded);
+      if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
       if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
       setPhase('idle');
       if (inputRef.current) inputRef.current.value = '';
     }
-  }, [restoreUnlock, pickThread]);
+  }, [restoreUnlock, pickThread, paymentsOn]);
 
   const photos = async (edition: Edition): Promise<Record<string, PdfImage>> => {
     if (!chat || edition === 'text') return {};
@@ -522,7 +523,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           )}
 
           <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
-          {!PAYMENTS_ENABLED && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
+          {!paymentsOn && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
           <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {editions.map((e) => {
               const plan = t.plans[e];
@@ -537,7 +538,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   <button
                     type="button"
                     onClick={() => purchase(e)}
-                    disabled={phase === 'working' || (!PAYMENTS_ENABLED && !owned)}
+                    disabled={phase === 'working' || (!paymentsOn && !owned)}
                     className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
                   >
                     {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}

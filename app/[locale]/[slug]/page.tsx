@@ -14,6 +14,7 @@ import AnalyzerTool from '@/components/AnalyzerTool';
 import { analyzer } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
 import OtherLanguages from '@/components/OtherLanguages';
+import { trust } from '@/lib/i18n/trust';
 import { screenStrings } from '@/lib/screens/i18n';
 import { contentUpdated, organization, sitePublished, updatedLabel } from '@/lib/seo';
 
@@ -178,7 +179,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-10">
-        <nav className="mb-4 text-sm text-ink/80">
+        <nav aria-label={trust[locale].a11y.breadcrumb} className="mb-4 text-sm text-ink/80">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
           <span className="mx-2">›</span>
           <span>{c.guidesTitle}</span>
@@ -235,7 +236,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
         </div>
       </section>
 
-      <nav className="mx-auto max-w-3xl px-5 py-8">
+      <nav aria-label={c.related} className="mx-auto max-w-3xl px-5 py-8">
         <h2 className="mb-4 text-xl font-bold">{c.related}</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {related.map((r) => (
@@ -290,7 +291,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:pt-14">
-        <nav className="mb-4 text-sm text-ink/80">
+        <nav aria-label={trust[locale].a11y.breadcrumb} className="mb-4 text-sm text-ink/80">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
         </nav>
         <h1 className="max-w-[18ch] text-[clamp(2.35rem,5.2vw,4rem)] leading-[1.02] font-display font-extrabold tracking-display">{a.h1}</h1>
@@ -384,7 +385,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:pt-14">
-        <nav className="mb-4 text-sm text-ink/80">
+        <nav aria-label={trust[locale].a11y.breadcrumb} className="mb-4 text-sm text-ink/80">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
         </nav>
         <h1 className="max-w-[20ch] text-[clamp(2.15rem,5vw,3.6rem)] leading-[1.04] font-display font-extrabold tracking-display">{a.h1}</h1>
