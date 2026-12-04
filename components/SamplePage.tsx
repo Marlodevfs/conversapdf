@@ -8,6 +8,18 @@ type Msg = { who: string; text: string; time: string; me?: boolean; mark?: boole
 type Sample = { file: string; day: string; msgs: Msg[]; page: string };
 
 const samples: Record<Locale, Sample> = {
+  ko: {
+    file: '카카오톡 대화: 김 사장님 (집주인)',
+    day: '2026년 9월 3일 목요일',
+    msgs: [
+      { who: '김', text: '안녕하세요, 집 확인 끝났습니다. 문제없어요.', time: '18:02' },
+      { who: '김', text: '열쇠는 우편함에 넣어 둘게요.', time: '18:03', photo: true },
+      { who: '나', text: '감사합니다. 보증금은 어떻게 되나요?', time: '18:05', me: true },
+      { who: '김', text: '보증금 900만 원은 금요일에 꼭 돌려드리겠습니다.', time: '18:07', mark: true },
+      { who: '나', text: '알겠습니다, 감사합니다 🙏', time: '18:08', me: true },
+    ],
+    page: '4 / 12 페이지',
+  },
   ja: {
     file: 'LINEのトーク：田中さん（大家）',
     day: '2026年9月3日（木）',

@@ -23,6 +23,7 @@ const priceFrom: Record<Locale, (price: string) => string> = {
   de: (p) => `Ab ${p}`,
   en: (p) => `From ${p}`,
   ja: (p) => `${p}から`,
+  ko: (p) => `${p}부터`,
 };
 
 const officialHelp: Record<Locale, string> = {
@@ -33,6 +34,7 @@ const officialHelp: Record<Locale, string> = {
   de: 'Offizielle WhatsApp-Hilfe: Chatverlauf exportieren (auf Englisch)',
   en: 'Official WhatsApp help: how to export your chat history',
   ja: 'WhatsApp公式ヘルプ：トーク履歴のエクスポート（英語）',
+  ko: 'WhatsApp 공식 도움말: 대화 내보내기 (영어)',
 };
 
 export function generateStaticParams() {

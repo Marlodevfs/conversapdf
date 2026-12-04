@@ -14,6 +14,7 @@ const contact: Record<Locale, string> = {
   de: 'Fragen? Schreib uns:',
   en: 'Questions? Email us:',
   ja: 'ご質問はこちらへ：',
+  ko: '궁금한 점이 있으신가요?',
 };
 
 export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings }) {

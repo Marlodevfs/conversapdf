@@ -485,4 +485,49 @@ export const guidesEn: Guide[] = [
       { q: 'Does the other person get notified?', a: 'No. Exporting a chat sends no notification to the other participants.' },
     ],
   },
+  {
+    key: 'kakao',
+    slug: 'export-kakaotalk-chat-pdf',
+    label: 'Export a KakaoTalk chat to PDF',
+    metaTitle: 'Export a KakaoTalk Chat to PDF (iPhone and Android) | ConversaPDF',
+    metaDescription:
+      'Export a KakaoTalk chat as a text file and turn it into a clean PDF with names, dates and times. Step-by-step, nothing to install, your chat stays in your browser.',
+    h1: 'How to export a KakaoTalk chat to PDF',
+    intro:
+      'KakaoTalk has no “Save as PDF” button, but it can export any chat as a text file (.txt). ConversaPDF turns that file into a tidy, paginated PDF in seconds, right in your browser.',
+    sections: [
+      {
+        h: 'Export the chat from KakaoTalk',
+        steps: [
+          'Open KakaoTalk and go into the chat you want to keep.',
+          'Tap the ≡ menu at the top right.',
+          'Tap the settings gear, then “Export chat”.',
+          'Choose to send text messages only.',
+          'In the share sheet, save the .txt file: “Save to Files” on iPhone, Google Drive or email on Android.',
+        ],
+      },
+      {
+        h: 'Turn the file into a PDF',
+        steps: [
+          'Open conversapdf.com in your browser.',
+          'Tap “Choose file” and select the .txt you saved.',
+          'Pick which participant is you so your messages appear on the right, and set dates if you only need part of it.',
+          'Check the free preview, then download the full PDF.',
+        ],
+      },
+      {
+        h: 'Tips',
+        bullets: [
+          'A text export holds no images: photos, videos and emoticons appear as short labels and are not in the PDF.',
+          'Don’t rename or edit the file: the Evidence edition fingerprints the original.',
+          'Files exported from the desktop app, or saved as .csv, can be read too. If yours is not recognised, write to us.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Where is “Export chat” in KakaoTalk?', a: 'In the chat, tap ≡ at the top right, then the settings gear. The wording can differ slightly between versions and languages.' },
+      { q: 'Do I need to install an app?', a: 'No. KakaoTalk and a browser are all you need. ConversaPDF runs in your browser and never uploads your chat to a server.' },
+      { q: 'Does the other person get notified?', a: 'No. Exporting a chat sends no notification to the other participants.' },
+    ],
+  },
 ];

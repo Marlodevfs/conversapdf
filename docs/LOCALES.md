@@ -9,6 +9,7 @@ To publish a language: have a native speaker review it (checklist below), remove
 | Language | Status | Scope |
 |---|---|---|
 | ja | hidden, draft, not reviewed | home, legal pages, LINE export guide (guides only) |
+| ko | hidden, draft, not reviewed | home, legal pages, KakaoTalk export guide (guides only) |
 
 ## Review checklist (ja)
 - Politeness register (です・ます) and natural phrasing on the home page, FAQ, plans and legal pages.
@@ -18,3 +19,12 @@ To publish a language: have a native speaker review it (checklist below), remove
 - Search wording (e.g. "LINE トーク PDF 保存") for titles and descriptions.
 - Real LINE exports: the parser (`lib/line/parse.ts`) was only tested on synthetic files.
 - Not yet done for ja: OG image (falls back to English, no CJK font), web font for the site itself (system font stack), analyzer and screenshot tools (not offered).
+
+## Review checklist (ko)
+- Politeness level (해요체/합쇼체) and natural phrasing on the home page, FAQ, plans and legal pages.
+- KakaoTalk menu names in the guide (메뉴 ≡ → 설정 ⚙ → 대화 내용 내보내기 → 텍스트 메시지만 보내기) against the current app, iPhone, Android and PC; the .csv export path is not described because it is unconfirmed.
+- Legal: Korean e-commerce notice (통신판매업 신고, 사업자 정보) needs the seller's details; `siteConfig.legal` is empty. Prices are shown in EUR.
+- Trademark wording for Kakao, LINE and Meta products.
+- Search wording (e.g. "카카오톡 대화 PDF 저장") for titles and descriptions.
+- Real KakaoTalk exports: the parser (`lib/kakao/parse.ts`) was only tested on synthetic files.
+- Not yet done for ko: OG image (falls back to English), web font for the site itself, analyzer and screenshot tools.

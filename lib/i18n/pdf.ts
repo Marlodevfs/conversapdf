@@ -1,5 +1,6 @@
 import type { Locale } from '@/config/site';
 import { pdfJa } from './ja';
+import { pdfKo } from './ko';
 
 export interface PdfStrings {
   page: (n: number, total: number) => string;
@@ -24,6 +25,7 @@ export interface PdfStrings {
 
 const strings: Record<Locale, PdfStrings> = {
   ja: pdfJa,
+  ko: pdfKo,
   es: {
     page: (n, t) => `Página ${n} de ${t}`,
     conversation: (a) => `Conversación de ${a}`,
@@ -165,6 +167,7 @@ export const intlLocale: Record<Locale, string> = {
   de: 'de-DE',
   en: 'en-GB',
   ja: 'ja-JP',
+  ko: 'ko-KR',
 };
 
 export const appName = (app: string | undefined) =>
