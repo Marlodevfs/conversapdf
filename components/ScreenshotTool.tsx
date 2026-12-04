@@ -194,7 +194,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   };
 
   const build = async (edition: ShotEdition, preview: boolean): Promise<Blob> => {
-    const [{ pdf }, { ScreenshotDocument }, { registerPdfFonts }] = await Promise.all([
+    const [{ pdf }, { ScreenshotDocument }, { registerPdfFonts, fontStackFor }] = await Promise.all([
       import('@react-pdf/renderer'),
       import('@/lib/pdf/ScreenshotDocument'),
       import('@/lib/pdf/fonts'),
@@ -208,8 +208,10 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       prepared.push({ name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img: await toPdfImage(x.file) });
     }
     setStatus(preview ? u.tool.previewing : u.tool.generating);
+    const fonts = fontStackFor([title, ...wanted.map((x) => x.file.name)]);
     const doc = (
       <ScreenshotDocument
+        fonts={fonts}
         locale={locale}
         edition={edition}
         title={title || null}

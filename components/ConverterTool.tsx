@@ -70,7 +70,7 @@ async function buildPdf(opts: {
   preview: boolean;
   images: Record<string, PdfImage>;
 }): Promise<Blob> {
-  const [{ pdf }, { ChatDocument }, { registerPdfFonts }] = await Promise.all([
+  const [{ pdf }, { ChatDocument }, { registerPdfFonts, fontStackFor }] = await Promise.all([
     import('@react-pdf/renderer'),
     import('@/lib/pdf/ChatDocument'),
     import('@/lib/pdf/fonts'),
@@ -81,8 +81,20 @@ async function buildPdf(opts: {
     const d = dayKey(m.time);
     return d >= opts.from && d <= opts.to;
   });
+  // Alphabets beyond Latin/Cyrillic/Greek (Arabic, Thai, CJK) load their own font, only when present.
+  const fonts = fontStackFor(
+    (function* () {
+      yield chat.title ?? '';
+      yield* chat.authors;
+      for (const m of messages) {
+        yield m.text;
+        if (m.author) yield m.author;
+      }
+    })()
+  );
   const doc = (
     <ChatDocument
+      fonts={fonts}
       locale={opts.locale}
       edition={opts.edition}
       title={chat.title}
