@@ -366,7 +366,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
           <ol className="mb-4 grid max-h-[460px] grid-cols-3 gap-3 overflow-y-auto rounded-xl bg-paper p-3 sm:grid-cols-4 md:grid-cols-5">
             {shots.map((x, i) => (
               <li key={x.id} className="relative flex flex-col rounded-lg border border-sand bg-surface p-1.5">
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-ink/80 px-1.5 text-xs font-bold text-white">{i + 1}</span>
+                <span className="absolute start-2.5 top-2.5 rounded-full bg-ink/80 px-1.5 text-xs font-bold text-white">{i + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={x.url} alt={x.file.name} className="aspect-[9/16] w-full rounded object-cover object-top" />
                 <div className="mt-1.5 flex justify-between">
