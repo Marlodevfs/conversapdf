@@ -4,7 +4,8 @@ import type { Locale } from '@/config/site';
 import { intlLocale, pdfStrings } from '@/lib/i18n/pdf';
 import { screenStrings } from '@/lib/screens/i18n';
 import type { PdfImage } from './ChatDocument';
-import { shapeArabic } from './scripts';
+import { isRtlText, shapeArabic } from './scripts';
+import { localeInfo } from '@/config/site';
 
 export type ShotEdition = 'text' | 'proof';
 
@@ -91,6 +92,9 @@ function formatBytes(n: number): string {
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
+/** Right-to-left paragraphs (Arabic) are laid out from the right. */
+const dirOf = (text: string) => (isRtlText(text) ? ({ direction: 'rtl', textAlign: 'right' } as any) : undefined);
+
 export function ScreenshotDocument(props: ScreenshotDocumentProps) {
   const { locale, edition, preview } = props;
   const t = screenStrings(locale);
@@ -98,9 +102,15 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
   const fonts = props.fonts ?? ['Noto'];
   const pageFont = { fontFamily: fonts.length === 1 ? fonts[0] : fonts };
   const tag = intlLocale[locale];
-  const dateFmt = new Intl.DateTimeFormat(tag, { dateStyle: 'medium', timeStyle: 'short' });
-  const dayFmt = new Intl.DateTimeFormat(tag, { dateStyle: 'medium' });
-  const longFmt = new Intl.DateTimeFormat(tag, { dateStyle: 'long', timeStyle: 'short' });
+  // Arabic numeric dates carry right-to-left marks that scramble the digits in a left-to-right PDF line: drop them.
+  const plain = (f: Intl.DateTimeFormat) => ({ format: (d: number) => f.format(d).replace(/[\u200e\u200f]/g, '') });
+  const dateFmt = plain(new Intl.DateTimeFormat(tag, { dateStyle: 'medium', timeStyle: 'short' }));
+  const dayFmt = plain(new Intl.DateTimeFormat(tag, { dateStyle: 'medium' }));
+  const longFmt = plain(new Intl.DateTimeFormat(tag, { dateStyle: 'long', timeStyle: 'short' }));
+  const rtlDoc = localeInfo[locale].dir === 'rtl';
+  const rowS = rtlDoc ? [s.infoRow, { flexDirection: 'row-reverse' } as any] : s.infoRow;
+  const labelS = rtlDoc ? [s.label, { paddingRight: 0, paddingLeft: 8, textAlign: 'right' } as any] : s.label;
+  const valueS = rtlDoc ? [s.value, { textAlign: 'right' } as any] : s.value;
   const proof = edition === 'proof';
   const total = props.totalCount ?? props.shots.length;
   const shown = preview ? props.shots.slice(0, PREVIEW_SHOTS) : props.shots;
@@ -123,7 +133,7 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
     <>
       <View style={s.header} fixed>
         <Text>{shapeArabic(title)}</Text>
-        <Text>{t.pdfTitle}</Text>
+        <Text>{shapeArabic(t.pdfTitle)}</Text>
       </View>
       <View style={s.footer} fixed>
         <Text>conversapdf.com</Text>
@@ -144,27 +154,27 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
       {proof && (
         <Page size="A4" style={[s.page, pageFont]}>
           {chrome}
-          <Text style={s.coverTitle}>{p.proofTitle}</Text>
-          <Text style={s.coverSubtitle}>{shapeArabic(title)}</Text>
-          <View style={s.infoRow}>
-            <Text style={s.label}>{t.captures}</Text>
-            <Text style={s.value}>{total.toLocaleString(tag)}</Text>
+          <Text style={[s.coverTitle, dirOf(p.proofTitle)]}>{shapeArabic(p.proofTitle)}</Text>
+          <Text style={[s.coverSubtitle, dirOf(title)]}>{shapeArabic(title)}</Text>
+          <View style={rowS}>
+            <Text style={labelS}>{shapeArabic(t.captures)}</Text>
+            <Text style={valueS}>{total.toLocaleString(tag)}</Text>
           </View>
           {period && (
-            <View style={s.infoRow}>
-              <Text style={s.label}>{t.fileDate}</Text>
-              <Text style={s.value}>{period}</Text>
+            <View style={rowS}>
+              <Text style={labelS}>{shapeArabic(t.fileDate)}</Text>
+              <Text style={valueS}>{period}</Text>
             </View>
           )}
-          <View style={s.infoRow}>
-            <Text style={s.label}>{t.setFingerprint}</Text>
-            <Text style={[s.value, s.hash]}>{props.setSha256}</Text>
+          <View style={rowS}>
+            <Text style={labelS}>{shapeArabic(t.setFingerprint)}</Text>
+            <Text style={[valueS, s.hash] as any}>{props.setSha256}</Text>
           </View>
-          <View style={s.infoRow}>
-            <Text style={s.label}>{p.generatedOn}</Text>
-            <Text style={s.value}>{longFmt.format(props.generatedAt)}</Text>
+          <View style={rowS}>
+            <Text style={labelS}>{shapeArabic(p.generatedOn)}</Text>
+            <Text style={valueS}>{longFmt.format(props.generatedAt)}</Text>
           </View>
-          <Text style={s.note}>{t.proofNote}</Text>
+          <Text style={[s.note, dirOf(t.proofNote)]}>{shapeArabic(t.proofNote)}</Text>
           {watermark}
         </Page>
       )}
@@ -181,7 +191,7 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
                 <View key={index} style={[s.cell, { width: maxW, marginLeft: k === 1 ? GAP : 0 }]}>
                   <Image src={shot.img.src} style={[s.shot, fit(shot.img, maxW, maxH)]} />
                   <Text style={s.caption}>
-                    {t.capture(index + 1, total)}
+                    {shapeArabic(t.capture(index + 1, total))}
                     {shot.date > 0 ? ` · ${dateFmt.format(shot.date)}` : ''}
                   </Text>
                   {proof && <Text style={s.hashSmall}>{`SHA-256 ${shot.sha256.slice(0, 32)}\n${shot.sha256.slice(32)}`}</Text>}
@@ -197,12 +207,12 @@ export function ScreenshotDocument(props: ScreenshotDocumentProps) {
       {proof && !preview && (
         <Page size="A4" style={[s.page, pageFont]} wrap>
           {chrome}
-          <Text style={s.annexTitle}>{t.annex}</Text>
+          <Text style={[s.annexTitle, dirOf(t.annex)]}>{shapeArabic(t.annex)}</Text>
           <View style={[s.annexRow, s.annexHead]} fixed>
             <Text style={s.cNum}>#</Text>
-            <Text style={s.cName}>{t.fileName}</Text>
-            <Text style={s.cDate}>{t.fileDate}</Text>
-            <Text style={s.cHash}>{t.fingerprint}</Text>
+            <Text style={s.cName}>{shapeArabic(t.fileName)}</Text>
+            <Text style={s.cDate}>{shapeArabic(t.fileDate)}</Text>
+            <Text style={s.cHash}>{shapeArabic(t.fingerprint)}</Text>
           </View>
           {props.shots.map((x, i) => (
             <View key={i} style={s.annexRow} wrap={false}>

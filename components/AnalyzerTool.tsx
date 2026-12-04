@@ -15,8 +15,19 @@ type ErrorCode = keyof UiStrings['tool']['errors'];
 const MAX_BYTES = 1024 * 1024 * 1024;
 const MAX_AUTHORS = 8;
 
-function duration(ms: number) {
+/** Languages whose time units ("min", "h") would read as foreign: the browser writes the units. */
+const LOCAL_UNITS: readonly Locale[] = ['ja', 'ko', 'th', 'zh-tw', 'ar', 'id', 'tr'];
+
+function duration(ms: number, locale: Locale) {
   const min = Math.round(ms / 60000);
+  if (LOCAL_UNITS.includes(locale)) {
+    const unit = (n: number, u: 'minute' | 'hour') => new Intl.NumberFormat(intlLocale[locale], { style: 'unit', unit: u, unitDisplay: 'short' }).format(n);
+    if (min < 1) return `< ${unit(1, 'minute')}`;
+    if (min < 60) return unit(min, 'minute');
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    return m ? `${unit(h, 'hour')} ${unit(m, 'minute')}` : unit(h, 'hour');
+  }
   if (min < 1) return '< 1 min';
   if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
@@ -182,7 +193,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
                 <span>
                   {p.replyMs != null ? (
                     <>
-                      {a.reply} <strong className="font-semibold text-ink">{duration(p.replyMs)}</strong>
+                      {a.reply} <strong className="font-semibold text-ink">{duration(p.replyMs, locale)}</strong>
                     </>
                   ) : (
                     a.noReply

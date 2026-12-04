@@ -54,13 +54,13 @@ export const localeFeatures: Record<Locale, readonly Feature[]> = {
   fr: everything,
   de: everything,
   en: everything,
-  ja: ['guides'],
-  ko: ['guides'],
-  th: ['guides'],
-  'zh-tw': ['guides'],
-  ar: ['guides'],
-  id: ['guides'],
-  tr: ['guides'],
+  ja: everything,
+  ko: everything,
+  th: everything,
+  'zh-tw': everything,
+  ar: everything,
+  id: everything,
+  tr: everything,
 };
 export const hasFeature = (locale: Locale, feature: Feature) => localeFeatures[locale].includes(feature);
 

@@ -13,7 +13,10 @@ import { buyEdition, PAYMENTS_ENABLED, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { formatPrice } from '@/lib/pricing';
+import { trust } from '@/lib/i18n/trust';
+import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
+import TrustStrip from './TrustStrip';
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
 
@@ -200,6 +203,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setShots(files);
       return;
     }
+    // Images but no screenshot tool in this language: say what is accepted instead of "no chat in the .zip".
+    if (files.every(isImage)) return setError('not-whatsapp');
     if (files.reduce((sum, f) => sum + f.size, 0) > (isMobile() ? MAX_BYTES_MOBILE : MAX_BYTES)) return setError('too-big');
     setPhase('loading');
     try {
@@ -216,6 +221,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setDownloadUrl(null);
       photoCache.current = null;
       setPhase('ready');
+      if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
       if (PAYMENTS_ENABLED) restoreUnlock(loaded);
     } catch (e: any) {
       if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
@@ -298,6 +304,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         setStatus(t.tool.generating);
         granted = await verifyPurchase(txn, chat.sha256);
         if (!granted) {
+          trackEvent('export_blocked', 'payment');
           setError('payment');
           setPhase('ready');
           return;
@@ -309,8 +316,10 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setStatus(t.tool.generating);
       const blob = await buildPdf({ chat, locale, edition: granted, me: me || null, from, to, preview: false, images });
       download(blob, granted);
+      trackEvent('pdf_generated', granted);
       setPhase('done');
     } catch {
+      trackEvent('export_blocked', 'error');
       setError('generic');
       setPhase('ready');
     }
@@ -475,6 +484,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           )}
 
           {!unlocked && !isFree && (
+            <p className="mb-3 rounded-lg bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+              {trust[locale].over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale, 'text'))}
+            </p>
+          )}
+
+          {!unlocked && !isFree && (
             <button
               type="button"
               onClick={preview}
@@ -541,9 +556,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         </div>
       )}
 
-      <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
-        <Lock className="h-3.5 w-3.5" aria-hidden /> {t.hero.privacy}
-      </p>
+      {(phase === 'idle' || phase === 'loading') && !picker ? (
+        <TrustStrip locale={locale} />
+      ) : (
+        <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
+          <Lock className="h-3.5 w-3.5" aria-hidden /> {t.hero.privacy}
+        </p>
+      )}
     </div>
   );
 }
