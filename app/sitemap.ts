@@ -6,10 +6,11 @@ import { hreflangMap } from '@/lib/alternates';
 import { legalSlugs } from '@/lib/i18n/legal';
 import { guidesFor } from '@/lib/guides';
 import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
+import { contentUpdated } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Date of the last real content change: bump it when pages change.
-  const updated = new Date('2026-12-02');
+  // Date of the last real content change: bump it in lib/seo when pages change.
+  const updated = new Date(contentUpdated);
   const alternates = (suffix: string) => ({ languages: hreflangMap((l) => `/${l}${suffix}`) });
   return [
     ...locales.map((l) => ({

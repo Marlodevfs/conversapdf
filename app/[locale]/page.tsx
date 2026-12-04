@@ -13,6 +13,7 @@ import { guideByKey, guideChrome, guidesFor } from '@/lib/guides';
 import { analyzer } from '@/lib/analyzer/i18n';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { ImageIcon } from 'lucide-react';
+import { organization } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -85,6 +86,7 @@ export default async function Home({ params }: Props) {
   const heroGuides = (['instagram', 'messenger'] as const).filter((k) => guideByKey(locale, k));
 
   const jsonLd = [
+    { '@context': 'https://schema.org', ...organization },
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -96,7 +98,7 @@ export default async function Home({ params }: Props) {
       description: t.meta.description,
       browserRequirements: 'Requires JavaScript. Works in any modern browser on iPhone, Android, Windows and Mac.',
       featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
-      publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url, email: siteConfig.contact.email },
+      publisher: { '@id': organization['@id'] },
       offers: [
         { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: priceFor(locale, 'text').currency },
         ...homeEditions.map((e) => ({
