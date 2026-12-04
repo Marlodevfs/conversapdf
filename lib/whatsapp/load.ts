@@ -5,10 +5,11 @@
  */
 import { unzipSync } from 'fflate';
 import { parseChat, ParsedChat } from './parse';
+import { looksLikeLine, parseLine } from '../line/parse';
 import { groupThreads, readMetaJson, threadMedia, threadToChat, type MetaThread } from '../meta/parse';
 
 /** Where the conversation comes from. "meta": Instagram or Messenger, could not tell which. */
-export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta';
+export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta' | 'line';
 
 /** A conversation offered for choice when an export holds several. */
 export interface ThreadChoice {
@@ -54,6 +55,13 @@ export function titleFromFileName(name: string): string | null {
   return null;
 }
 
+/** "[LINE] Chat history with Ana.txt" / "[LINE]Ana とのトーク履歴.txt" -> the part after the tag. */
+function lineTitleFromFileName(name: string): string | null {
+  const stem = baseName(name).replace(/\.(txt|zip)$/i, '');
+  const m = /^\[LINE\]\s*(.+)$/i.exec(stem);
+  return m ? m[1].trim() : null;
+}
+
 async function sha256Hex(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', bytes as BufferSource);
   return Array.from(new Uint8Array(digest))
@@ -93,15 +101,22 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
   }
 
   let parsed: ParsedChat;
+  let app: ChatApp = 'whatsapp';
   try {
-    parsed = parseChat(text);
+    if (looksLikeLine(text)) {
+      const line = parseLine(text);
+      parsed = line;
+      app = 'line';
+      title = line.title || title;
+    } else parsed = parseChat(text);
   } catch (e: any) {
     throw new LoadError(e?.code === 'empty' ? 'empty' : 'not-whatsapp');
   }
+  if (app === 'line' && !title) title = lineTitleFromFileName(name);
 
   return {
     ...parsed,
-    app: 'whatsapp',
+    app,
     media,
     title,
     sha256: await sha256Hex(bytes),
