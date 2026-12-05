@@ -10,6 +10,7 @@ import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
 import Link from 'next/link';
 import { guideByKey, guideChrome, guidesFor } from '@/lib/guides';
+import GuideGroups from '@/components/GuideGroups';
 import { analyzer } from '@/lib/analyzer/i18n';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { ImageIcon } from 'lucide-react';
@@ -293,15 +294,9 @@ export default async function Home({ params }: Props) {
       <section id="guides" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{guideChrome(locale).guidesTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{guideChrome(locale).guidesIntro}</p>
-        <ul className="mt-8 grid border-t border-sand md:grid-cols-2 md:gap-x-12">
-          {guides.map((g) => (
-            <li key={g.key} className="border-b border-sand">
-              <Link href={`/${locale}/${g.slug}`} className="block py-4 font-medium decoration-leaf decoration-2 underline-offset-4 hover:underline">
-                {g.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <GuideGroups locale={locale} />
+        </div>
       </section>
       )}
 
