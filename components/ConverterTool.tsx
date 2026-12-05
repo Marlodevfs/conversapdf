@@ -201,9 +201,10 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     setError(null);
     // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
     if (files.every(isImage) && hasFeature(locale, 'screens')) {
-      setShots(files);
+      setShots(files); // ScreenshotTool counts these itself
       return;
     }
+    trackEvent('file_added', files.every(isImage) ? 'screenshots' : 'chat');
     // Images but no screenshot tool in this language: say what is accepted instead of "no chat in the .zip".
     if (files.every(isImage)) return setError('not-whatsapp');
     if (files.reduce((sum, f) => sum + f.size, 0) > (isMobile() ? MAX_BYTES_MOBILE : MAX_BYTES)) return setError('too-big');
@@ -222,10 +223,14 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setDownloadUrl(null);
       photoCache.current = null;
       setPhase('ready');
+      trackEvent('chat_loaded');
       if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
       if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
-      if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
+      if (e?.code !== 'cancelled') {
+        setError((e?.code as ErrorCode) || 'generic');
+        trackEvent('load_failed', e?.code || 'generic');
+      }
       setPhase('idle');
       if (inputRef.current) inputRef.current.value = '';
     }

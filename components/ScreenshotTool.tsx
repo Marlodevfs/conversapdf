@@ -100,6 +100,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       const files = Array.from(list).filter(isImage);
       setError(null);
       if (files.length === 0) return setError(t.notImages);
+      trackEvent('file_added', 'screenshots');
       setPhase('loading');
       const added: Shot[] = [];
       for (const file of files) {
