@@ -199,12 +199,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     const files = Array.from(list);
     if (files.length === 0) return;
     setError(null);
-    trackEvent('file_added', files.every(isImage) ? 'screenshots' : 'chat');
     // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
     if (files.every(isImage) && hasFeature(locale, 'screens')) {
-      setShots(files);
+      setShots(files); // ScreenshotTool counts these itself
       return;
     }
+    trackEvent('file_added', files.every(isImage) ? 'screenshots' : 'chat');
     // Images but no screenshot tool in this language: say what is accepted instead of "no chat in the .zip".
     if (files.every(isImage)) return setError('not-whatsapp');
     if (files.reduce((sum, f) => sum + f.size, 0) > (isMobile() ? MAX_BYTES_MOBILE : MAX_BYTES)) return setError('too-big');
