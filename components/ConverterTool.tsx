@@ -199,6 +199,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     const files = Array.from(list);
     if (files.length === 0) return;
     setError(null);
+    trackEvent('file_added', files.every(isImage) ? 'screenshots' : 'chat');
     // Only images: screenshots of a chat, not an export. Hand them to the screenshot tool.
     if (files.every(isImage) && hasFeature(locale, 'screens')) {
       setShots(files);
@@ -222,10 +223,14 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setDownloadUrl(null);
       photoCache.current = null;
       setPhase('ready');
+      trackEvent('chat_loaded');
       if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
       if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
-      if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
+      if (e?.code !== 'cancelled') {
+        setError((e?.code as ErrorCode) || 'generic');
+        trackEvent('load_failed', e?.code || 'generic');
+      }
       setPhase('idle');
       if (inputRef.current) inputRef.current.value = '';
     }
