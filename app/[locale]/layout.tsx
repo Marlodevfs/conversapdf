@@ -10,6 +10,8 @@ import Logo from '@/components/Logo';
 import SiteFooter from '@/components/SiteFooter';
 import LanguageMenu from '@/components/LanguageMenu';
 import MobileMenu from '@/components/MobileMenu';
+import LanguageSuggestion from '@/components/LanguageSuggestion';
+import { langSuggest } from '@/lib/i18n/suggest';
 import { guideChrome } from '@/lib/guides';
 
 export function generateStaticParams() {
@@ -80,6 +82,12 @@ export default async function LocaleLayout({
         </header>
         <main id="main" className="relative z-0 overflow-x-clip">{children}</main>
         <SiteFooter locale={locale} t={t} />
+        {!isHidden(locale) && (
+          <LanguageSuggestion
+            current={locale}
+            options={publicLocales.map((l) => ({ code: l, hreflang: localeInfo[l].hreflang, ...langSuggest[l] }))}
+          />
+        )}
         {siteConfig.goatcounter && (
           <Script
             data-goatcounter={`https://${siteConfig.goatcounter}.goatcounter.com/count`}
