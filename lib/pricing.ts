@@ -35,3 +35,13 @@ export const priceValue = (locale: Locale, edition: PriceEdition) => {
   const { amount, currency } = priceFor(locale, edition);
   return { price: amount % 1 ? amount.toFixed(2) : String(amount), priceCurrency: currency };
 };
+
+/** Messages that count toward the free limit: the ones someone wrote (system lines are free). */
+export function countedMessages(messages: { author: string | null }[]): number {
+  return messages.filter((m) => m.author).length;
+}
+
+/** Same rule everywhere (home page, analyzer): past this, the PDF is paid. */
+export function isOverFreeLimit(messages: { author: string | null }[]): boolean {
+  return countedMessages(messages) > siteConfig.free.messages;
+}

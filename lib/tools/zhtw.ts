@@ -35,6 +35,7 @@ export const analyzerZhTw: AnalyzerStrings = {
   deleted: '已刪除的訊息',
   ctaTitle: '把這段對話永久保存下來',
   ctaText: '轉成排版整齊的 PDF，照片都在原本的位置，方便重讀、列印或當作禮物。',
+  exportPdf: '將這段對話匯出成 PDF',
   another: '分析另一份聊天記錄',
   whatTitle: '分析會顯示什麼',
   what: [

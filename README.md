@@ -20,7 +20,7 @@ entirely in the browser. Live at https://conversapdf.com.
 - **Analytics**: GoatCounter page views plus three events (`lib/track.ts`), sent only after a visitor action and never with chat content: `pdf_generated` (title: edition), `limit_reached` (messages | screenshots), `export_blocked` (payment | error).
 - **CI**: `.github/workflows/ci.yml` runs typecheck, `npm test`, the build and `audit:seo` on every pull request and on `main`.
 - **SEO check**: `npm run build && npm run audit:seo` verifies canonical, hreflang (reciprocal, with `x-default`), sitemap parity and internal links on the static export.
-- **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
+- **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`). An "Export to PDF" button under the stats drives the converter preloaded with the same chat (same free limit, checkout and `limit_reached` event as the home page). The parsed chat is kept on the device for the tab (`lib/chat-session.ts`, IndexedDB, 2 h) so a reload, a payment page or the home page never asks for the file again.
 - **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).
 - **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`). Every language has the home page, legal pages, an export guide, the free analyzer and the screenshots tool (`lib/tools` for the languages added later).
 

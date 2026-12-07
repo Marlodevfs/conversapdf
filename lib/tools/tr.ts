@@ -35,6 +35,7 @@ export const analyzerTr: AnalyzerStrings = {
   deleted: 'Silinen mesajlar',
   ctaTitle: 'Bu sohbeti kalıcı olarak saklayın',
   ctaText: 'Fotoğraflar yerinde kalacak şekilde düzenli bir PDF’e dönüştürün; tekrar okuyun, yazdırın ya da hediye edin.',
+  exportPdf: 'Bu sohbeti PDF olarak dışa aktar',
   another: 'Başka bir sohbeti analiz et',
   whatTitle: 'Analiz neyi gösterir',
   what: [

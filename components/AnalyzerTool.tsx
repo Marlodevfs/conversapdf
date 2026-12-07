@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
-import { Loader2, Lock, Upload } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { FileText, Loader2, Lock, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { intlLocale } from '@/lib/i18n/pdf';
@@ -9,7 +9,10 @@ import { analyzer } from '@/lib/analyzer/i18n';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import { useThreadPicker } from './ThreadPicker';
 import { computeStats, type ChatStats } from '@/lib/whatsapp/stats';
-import ConverterTool from '@/components/ConverterTool';
+import ConverterTool, { type ConverterActions } from '@/components/ConverterTool';
+import { clearChat, loadChat, saveChat } from '@/lib/chat-session';
+import { isOverFreeLimit } from '@/lib/pricing';
+import { trackEvent } from '@/lib/track';
 
 type ErrorCode = keyof UiStrings['tool']['errors'];
 const MAX_BYTES = 1024 * 1024 * 1024;
@@ -45,6 +48,21 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   const [error, setError] = useState<ErrorCode | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const converterRef = useRef<ConverterActions>(null);
+  const busy = useRef(false);
+
+  // Back on this page in the same tab (reload, payment page): the chat is still on the device.
+  useEffect(() => {
+    let alive = true;
+    loadChat().then((saved) => {
+      if (!alive || !saved || busy.current) return;
+      setChat(saved);
+      setStats(computeStats(saved.messages));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const nf = useMemo(() => new Intl.NumberFormat(intlLocale[locale]), [locale]);
   const pf = useMemo(() => new Intl.NumberFormat(intlLocale[locale], { style: 'percent', maximumFractionDigits: 0 }), [locale]);
@@ -66,6 +84,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     setError(null);
     if (files.reduce((s, f) => s + f.size, 0) > MAX_BYTES) return setError('too-big');
     setLoading(true);
+    busy.current = true;
     try {
       const { loadChatFiles } = await import('@/lib/whatsapp/load');
       const loaded = await loadChatFiles(
@@ -74,6 +93,9 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       );
       setChat(loaded);
       setStats(computeStats(loaded.messages));
+      // Same event as the home page: the PDF of this chat is past the free limit.
+      if (isOverFreeLimit(loaded.messages)) trackEvent('limit_reached', 'messages');
+      saveChat(loaded); // so the PDF never asks for the file again, even after a reload
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (e: any) {
       if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
@@ -84,6 +106,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   };
 
   const reset = () => {
+    clearChat();
     setChat(null);
     setStats(null);
     setError(null);
@@ -168,6 +191,15 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           </div>
         ))}
       </div>
+
+      <button
+        type="button"
+        onClick={() => converterRef.current?.start()}
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-5 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark sm:text-lg"
+      >
+        <FileText className="h-5 w-5" aria-hidden />
+        {a.exportPdf}
+      </button>
 
       <section className="rounded-[20px] border border-sand bg-surface p-6">
         <h2 className="text-xl font-bold">{a.perPerson}</h2>
@@ -284,7 +316,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           <p className="mt-2 max-w-[60ch] text-ink/80">{a.ctaText}</p>
         </div>
         <div className="text-ink">
-          <ConverterTool key={chat.sha256} locale={locale} preloaded={chat} />
+          <ConverterTool key={chat.sha256} locale={locale} preloaded={chat} actionsRef={converterRef} onReset={reset} />
         </div>
       </section>
 

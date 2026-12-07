@@ -35,6 +35,7 @@ export const analyzerJa: AnalyzerStrings = {
   deleted: '削除されたメッセージ',
   ctaTitle: 'このトークをずっと残す',
   ctaText: '写真もそのままに、読みやすいPDFにして、読み返したり印刷したり、贈り物にもできます。',
+  exportPdf: 'このトークをPDFに書き出す',
   another: '別のトークを分析',
   whatTitle: '分析でわかること',
   what: [

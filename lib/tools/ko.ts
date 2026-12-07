@@ -35,6 +35,7 @@ export const analyzerKo: AnalyzerStrings = {
   deleted: '삭제된 메시지',
   ctaTitle: '이 대화를 오래 간직하세요',
   ctaText: '사진이 제자리에 들어간 깔끔한 PDF로 만들어 다시 읽거나, 인쇄하거나, 선물할 수 있습니다.',
+  exportPdf: '이 대화를 PDF로 내보내기',
   another: '다른 대화 분석하기',
   whatTitle: '분석으로 알 수 있는 것',
   what: [

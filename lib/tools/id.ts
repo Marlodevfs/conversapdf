@@ -35,6 +35,7 @@ export const analyzerId: AnalyzerStrings = {
   deleted: 'Pesan yang dihapus',
   ctaTitle: 'Simpan percakapan ini selamanya',
   ctaText: 'Ubah menjadi PDF yang rapi dengan foto di tempatnya, untuk dibaca lagi, dicetak, atau dijadikan hadiah.',
+  exportPdf: 'Ekspor chat ini ke PDF',
   another: 'Analisis chat lain',
   whatTitle: 'Apa yang ditampilkan analisis',
   what: [
