@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, Loader2, Lock, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
@@ -12,7 +12,8 @@ import { useThreadPicker } from './ThreadPicker';
 import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
-import { formatPrice } from '@/lib/pricing';
+import { countedMessages, formatPrice, isOverFreeLimit } from '@/lib/pricing';
+import { clearChat, loadChat, saveChat } from '@/lib/chat-session';
 import { trust } from '@/lib/i18n/trust';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
@@ -119,7 +120,29 @@ async function buildPdf(opts: {
   return pdf(doc).toBlob();
 }
 
-export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
+/** What a page around the converter can trigger (the analyzer's "Export to PDF" button). */
+export interface ConverterActions {
+  /**
+   * One click from the free stats to the PDF: brings the converter into view and,
+   * within the same click (so the preview tab is not blocked), downloads the PDF when
+   * it is free or already paid, or else opens the preview above the plans to pay.
+   */
+  start: () => void;
+}
+
+export default function ConverterTool({
+  locale,
+  preloaded,
+  actionsRef,
+  onReset,
+}: {
+  locale: Locale;
+  /** A chat already loaded elsewhere on the page (analyzer): no import screen. */
+  preloaded?: LoadedChat;
+  actionsRef?: React.Ref<ConverterActions>;
+  /** Replaces the converter's own "start again" (the page owns the chat). */
+  onReset?: () => void;
+}) {
   const t = ui(locale);
   const f = freeStrings(locale);
   const paymentsOn = usePaymentsEnabled();
@@ -136,6 +159,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const photoCache = useRef<Record<string, PdfImage> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [paidNotice, setPaidNotice] = useState(false);
   const { pickThread, picker } = useThreadPicker(locale);
 
@@ -182,6 +206,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   );
 
   const reset = () => {
+    clearChat();
+    if (onReset) return onReset();
     setPhase('idle');
     setChat(null);
     setShots(null);
@@ -194,6 +220,18 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     photoCache.current = null;
     if (inputRef.current) inputRef.current.value = '';
   };
+
+  const applyChat = useCallback((loaded: LoadedChat) => {
+    setChat(loaded);
+    setMe('');
+    setFrom(dayKey(loaded.messages[0].time));
+    setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
+    setUnlocked(null);
+    setDownloadUrl(null);
+    photoCache.current = null;
+    setShots(null);
+    setPhase('ready');
+  }, []);
 
   const handleFiles = useCallback(async (list: FileList | File[]) => {
     const files = Array.from(list);
@@ -215,17 +253,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         await Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }))),
         { pickThread }
       );
-      setChat(loaded);
-      setMe('');
-      setFrom(dayKey(loaded.messages[0].time));
-      setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
-      setUnlocked(null);
-      setDownloadUrl(null);
-      photoCache.current = null;
-      setPhase('ready');
+      applyChat(loaded);
       trackEvent('chat_loaded');
-      if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
+      if (isOverFreeLimit(loaded.messages)) trackEvent('limit_reached', 'messages');
       if (paymentsOn) restoreUnlock(loaded);
+      saveChat(loaded);
     } catch (e: any) {
       if (e?.code !== 'cancelled') {
         setError((e?.code as ErrorCode) || 'generic');
@@ -234,7 +266,34 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setPhase('idle');
       if (inputRef.current) inputRef.current.value = '';
     }
-  }, [restoreUnlock, pickThread, paymentsOn]);
+  }, [restoreUnlock, pickThread, paymentsOn, applyChat]);
+
+  // A chat preloaded by the page: unlock it if this device already paid for it.
+  useEffect(() => {
+    if (preloaded && paymentsOn) restoreUnlock(preloaded);
+  }, [preloaded, paymentsOn, restoreUnlock]);
+
+  // The chat this tab already loaded (on the analyzer, before a reload or a payment
+  // page): pick it up again instead of asking for the file a second time.
+  // Not an event: the visit that loaded it already counted it.
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const [restoredChat, setRestoredChat] = useState<LoadedChat | null>(null);
+  useEffect(() => {
+    if (preloaded) return;
+    let alive = true;
+    loadChat().then((saved) => {
+      if (!alive || !saved || phaseRef.current !== 'idle') return; // the visitor dropped a file meanwhile
+      applyChat(saved);
+      setRestoredChat(saved);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [preloaded, applyChat]);
+  useEffect(() => {
+    if (restoredChat && paymentsOn) restoreUnlock(restoredChat);
+  }, [restoredChat, paymentsOn, restoreUnlock]);
 
   const photos = async (edition: Edition): Promise<Record<string, PdfImage>> => {
     if (!chat || edition === 'text') return {};
@@ -336,10 +395,21 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   // LINE and KakaoTalk exports are text only: no photos to add, so the "with photos" edition would equal the text one.
   const textOnly = chat?.app === 'line' || chat?.app === 'kakao';
   const editions = textOnly ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
-  const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
+  const messageCount = chat ? countedMessages(chat.messages) : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
-  const isFree = chat != null && messageCount <= siteConfig.free.messages;
+  const isFree = chat != null && !isOverFreeLimit(chat.messages);
   const freePlan = (e: Edition) => isFree && e !== 'proof';
+
+  useImperativeHandle(actionsRef, () => ({
+    start: () => {
+      rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!chat || phase === 'working') return;
+      // Same rules as the plan buttons below: nothing here skips the limit or the checkout.
+      if (unlocked) purchase(unlocked);
+      else if (isFree) purchase(textOnly ? 'text' : 'photos');
+      else preview();
+    },
+  }));
 
   if (shots) {
     return (
@@ -353,7 +423,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
+    <div ref={rootRef} id="tool" className="scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}

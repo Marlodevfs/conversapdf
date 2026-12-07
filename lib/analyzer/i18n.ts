@@ -37,6 +37,8 @@ export interface AnalyzerStrings {
   deleted: string;
   ctaTitle: string;
   ctaText: string;
+  /** The main button under the stats: straight to the PDF with the chat already loaded. */
+  exportPdf: string;
   another: string;
   whatTitle: string;
   what: string[];
@@ -72,6 +74,7 @@ const es: AnalyzerStrings = {
   deleted: 'Mensajes eliminados',
   ctaTitle: 'Guarda esta conversación para siempre',
   ctaText: 'Conviértela en un PDF limpio con las fotos en su sitio, para releerla, imprimirla o regalarla.',
+  exportPdf: 'Exportar esta conversación a PDF',
   another: 'Analizar otro chat',
   whatTitle: 'Qué muestra el análisis',
   what: [
@@ -116,6 +119,7 @@ const pt: AnalyzerStrings = {
   deleted: 'Mensagens apagadas',
   ctaTitle: 'Guarde esta conversa para sempre',
   ctaText: 'Transforme-a em um PDF limpo com as fotos no lugar, para reler, imprimir ou dar de presente.',
+  exportPdf: 'Exportar esta conversa em PDF',
   another: 'Analisar outra conversa',
   whatTitle: 'O que a análise mostra',
   what: [
@@ -160,6 +164,7 @@ const it: AnalyzerStrings = {
   deleted: 'Messaggi eliminati',
   ctaTitle: 'Conserva questa conversazione per sempre',
   ctaText: 'Trasformala in un PDF pulito con le foto al loro posto, da rileggere, stampare o regalare.',
+  exportPdf: 'Esporta questa chat in PDF',
   another: 'Analizza un’altra chat',
   whatTitle: 'Cosa mostra l’analisi',
   what: [
@@ -204,6 +209,7 @@ const fr: AnalyzerStrings = {
   deleted: 'Messages supprimés',
   ctaTitle: 'Gardez cette conversation pour toujours',
   ctaText: 'Transformez-la en PDF propre avec les photos à leur place, pour la relire, l’imprimer ou l’offrir.',
+  exportPdf: 'Exporter cette conversation en PDF',
   another: 'Analyser une autre conversation',
   whatTitle: 'Ce que montre l’analyse',
   what: [
@@ -248,6 +254,7 @@ const de: AnalyzerStrings = {
   deleted: 'Gelöschte Nachrichten',
   ctaTitle: 'Bewahre diesen Chat für immer auf',
   ctaText: 'Mach daraus ein sauberes PDF mit den Fotos an ihrer Stelle, zum Wiederlesen, Ausdrucken oder Verschenken.',
+  exportPdf: 'Diesen Chat als PDF exportieren',
   another: 'Einen weiteren Chat analysieren',
   whatTitle: 'Was die Analyse zeigt',
   what: [
@@ -292,6 +299,7 @@ const en: AnalyzerStrings = {
   deleted: 'Deleted messages',
   ctaTitle: 'Keep this conversation for good',
   ctaText: 'Turn it into a clean PDF with the photos in place, to read again, print or give as a gift.',
+  exportPdf: 'Export this chat to PDF',
   another: 'Analyze another chat',
   whatTitle: 'What the analysis shows',
   what: [

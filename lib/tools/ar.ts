@@ -35,6 +35,7 @@ export const analyzerAr: AnalyzerStrings = {
   deleted: 'الرسائل المحذوفة',
   ctaTitle: 'احتفظ بهذه المحادثة إلى الأبد',
   ctaText: 'حوّلها إلى ملف PDF مرتب تظهر فيه الصور في أماكنها، لتعيد قراءتها أو تطبعها أو تُهديها.',
+  exportPdf: 'تصدير هذه المحادثة إلى PDF',
   another: 'تحليل محادثة أخرى',
   whatTitle: 'ماذا يُظهر التحليل',
   what: [
