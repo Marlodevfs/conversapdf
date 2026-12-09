@@ -6,6 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { Edition } from '@/lib/pdf/ChatDocument';
+import { trackEvent } from '@/lib/track';
 
 /** Build-time guess, used until the server answers (and when it cannot be reached, e.g. `next dev`). */
 export const PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === '1';
@@ -50,16 +51,21 @@ export async function buyEdition(edition: Edition, locale: string, sha: string):
   const { url, id } = (await res.json()) as { url: string; id: string };
   const { PolarEmbedCheckout } = await import('@polar-sh/checkout/embed');
   const checkout = await PolarEmbedCheckout.create(url, { theme: 'light' });
+  trackEvent('checkout_opened', edition);
   return new Promise((resolve) => {
     let paid = false;
     checkout.addEventListener('success', (event) => {
       event.preventDefault(); // stay on the page instead of following the success URL
       paid = true;
+      trackEvent('checkout_paid', edition);
       checkout.close();
       resolve(id);
     });
     checkout.addEventListener('close', () => {
-      if (!paid) resolve(null);
+      if (!paid) {
+        trackEvent('checkout_closed', edition);
+        resolve(null);
+      }
     });
   });
 }

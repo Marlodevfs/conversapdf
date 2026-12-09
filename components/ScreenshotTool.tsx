@@ -244,6 +244,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
 
   const preview = async () => {
     const win = window.open('', '_blank');
+    trackEvent('preview_opened', 'screenshots');
     setPhase('working');
     try {
       const blob = await build('text', true);
@@ -299,7 +300,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       document.body.appendChild(a);
       a.click();
       a.remove();
-      trackEvent('pdf_generated', `screens-${edition}`);
+      trackEvent('pdf_generated', `screens-${edition}-${freePlan(edition) ? 'free' : 'paid'}`);
       setPhase('done');
     } catch {
       trackEvent('export_blocked', 'error');
