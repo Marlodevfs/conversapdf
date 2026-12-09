@@ -161,7 +161,7 @@ const es: UiStrings = {
   faqTitle: 'Preguntas frecuentes',
   faqs: [
     { q: '¿Es gratis?', a: 'Sí para los chats cortos: hasta 100 mensajes, el PDF de texto y el PDF con fotos son gratis, sin cuenta. Para chats más largos, la vista previa es gratis y el PDF cuesta desde 4,99 € (pago único).' },
-    { q: 'Solo tengo capturas de pantalla (SMS, iMessage, Telegram…), ¿funciona?', a: 'Sí. Elige tus capturas y ConversaPDF las junta en un PDF ordenado y paginado, gratis hasta 5 capturas. Funciona con cualquier app.' },
+    { q: 'Solo tengo capturas de pantalla (SMS, iMessage, Telegram…), ¿funciona?', a: 'Sí. Elige tus capturas y ConversaPDF las junta en un PDF ordenado y paginado, gratis hasta 2 capturas. Funciona con cualquier app.' },
     { q: '¿Funciona con Instagram o Messenger?', a: 'Sí. Descarga tus mensajes de Instagram o Facebook en formato JSON y suelta el archivo: eliges la conversación y obtienes el mismo PDF. Nuestras guías explican cómo exportarlos.' },
     { q: '¿Mi conversación se sube a un servidor?', a: 'No. El archivo se lee y el PDF se crea directamente en tu navegador. Tu conversación y tus fotos nunca salen de tu dispositivo.' },
     { q: '¿Cómo exporto un chat de WhatsApp en iPhone o Android?', a: 'En iPhone: abre el chat, toca el nombre del contacto y luego «Exportar chat». En Android: ⋮ > Más > «Exportar chat». Elige incluir archivos para conservar las fotos y suelta el archivo aquí.' },
@@ -278,7 +278,7 @@ const pt: UiStrings = {
   faqTitle: 'Perguntas frequentes',
   faqs: [
     { q: 'É grátis?', a: 'Sim para conversas curtas: até 100 mensagens, o PDF de texto e o PDF com fotos são grátis, sem conta. Para conversas mais longas, a prévia é grátis e o PDF custa a partir de 4,99 € (pagamento único).' },
-    { q: 'Só tenho prints (SMS, iMessage, Telegram…), funciona?', a: 'Sim. Escolha seus prints e o ConversaPDF junta tudo num PDF organizado e paginado, grátis até 5 prints. Funciona com qualquer app.' },
+    { q: 'Só tenho prints (SMS, iMessage, Telegram…), funciona?', a: 'Sim. Escolha seus prints e o ConversaPDF junta tudo num PDF organizado e paginado, grátis até 2 prints. Funciona com qualquer app.' },
     { q: 'Funciona com Instagram ou Messenger?', a: 'Sim. Baixe suas mensagens do Instagram ou do Facebook em formato JSON e solte o arquivo: você escolhe a conversa e recebe o mesmo PDF. Nossos guias explicam como exportar.' },
     { q: 'Minha conversa é enviada para um servidor?', a: 'Não. O arquivo é lido e o PDF é criado diretamente no seu navegador. Sua conversa e suas fotos nunca saem do seu aparelho.' },
     { q: 'Como exporto uma conversa do WhatsApp no iPhone ou Android?', a: 'No iPhone: abra a conversa, toque no nome do contato e depois em «Exportar conversa». No Android: ⋮ > Mais > «Exportar conversa». Escolha incluir mídia para manter as fotos e solte o arquivo aqui.' },
@@ -395,7 +395,7 @@ const it: UiStrings = {
   faqTitle: 'Domande frequenti',
   faqs: [
     { q: 'È gratis?', a: 'Sì per le chat brevi: fino a 100 messaggi, il PDF di testo e quello con foto sono gratis, senza account. Per chat più lunghe l’anteprima è gratis e il PDF costa da 4,99 € (pagamento unico).' },
-    { q: 'Ho solo degli screenshot (SMS, iMessage, Telegram…), funziona?', a: 'Sì. Scegli gli screenshot e ConversaPDF li raccoglie in un PDF ordinato e impaginato, gratis fino a 5 screenshot. Funziona con qualsiasi app.' },
+    { q: 'Ho solo degli screenshot (SMS, iMessage, Telegram…), funziona?', a: 'Sì. Scegli gli screenshot e ConversaPDF li raccoglie in un PDF ordinato e impaginato, gratis fino a 2 screenshot. Funziona con qualsiasi app.' },
     { q: 'Funziona con Instagram o Messenger?', a: 'Sì. Scarica i messaggi di Instagram o Facebook in formato JSON e trascina il file: scegli la chat e ottieni lo stesso PDF. Le nostre guide spiegano come esportarli.' },
     { q: 'La mia chat viene caricata su un server?', a: 'No. Il file viene letto e il PDF viene creato direttamente nel tuo browser. La chat e le foto non lasciano mai il tuo dispositivo.' },
     { q: 'Come esporto una chat WhatsApp su iPhone o Android?', a: 'Su iPhone: apri la chat, tocca il nome del contatto e poi «Esporta chat». Su Android: ⋮ > Altro > «Esporta chat». Scegli di includere i media per tenere le foto, poi trascina qui il file.' },
@@ -512,7 +512,7 @@ const fr: UiStrings = {
   faqTitle: 'Questions fréquentes',
   faqs: [
     { q: 'C’est gratuit ?', a: 'Oui pour les conversations courtes : jusqu’à 100 messages, le PDF texte et le PDF avec photos sont gratuits, sans compte. Pour les plus longues, l’aperçu est gratuit et le PDF coûte à partir de 4,99 € (paiement unique).' },
-    { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 5 captures. Ça marche avec n’importe quelle appli.' },
+    { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 2 captures. Ça marche avec n’importe quelle appli.' },
     { q: 'Ça marche avec Instagram ou Messenger ?', a: 'Oui. Téléchargez vos messages Instagram ou Facebook au format JSON et déposez le fichier : vous choisissez la conversation et obtenez le même PDF. Nos guides expliquent comment les exporter.' },
     { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est créé directement dans votre navigateur. Votre conversation et vos photos ne quittent jamais votre appareil.' },
     { q: 'Comment exporter une conversation WhatsApp sur iPhone ou Android ?', a: 'Sur iPhone : ouvrez la conversation, touchez le nom du contact, puis « Exporter la discussion ». Sur Android : ⋮ > Plus > « Exporter la discussion ». Choisissez avec médias pour garder les photos, puis déposez le fichier ici.' },
@@ -629,7 +629,7 @@ const en: UiStrings = {
   faqTitle: 'Frequently asked questions',
   faqs: [
     { q: 'Is it free?', a: 'Yes for short chats: up to 100 messages, the text PDF and the PDF with photos are free, with no account. For longer chats the preview is free and the PDF costs from €4.99 (one-time payment).' },
-    { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 5 screenshots. It works with any app.' },
+    { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 2 screenshots. It works with any app.' },
     { q: 'Does it work with Instagram or Messenger?', a: 'Yes. Download your Instagram or Facebook messages in JSON format and drop the file: you pick the conversation and get the same PDF. Our guides explain how to export them.' },
     { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is built directly in your browser. Your chat and photos never leave your device.' },
     { q: 'How do I export a WhatsApp chat on iPhone or Android?', a: 'On iPhone: open the chat, tap the contact name, then “Export Chat”. On Android: ⋮ > More > “Export chat”. Choose to include media to keep the photos, then drop the file here.' },
@@ -746,7 +746,7 @@ const de: UiStrings = {
   faqTitle: 'Häufige Fragen',
   faqs: [
     { q: 'Ist das kostenlos?', a: 'Ja, für kurze Chats: Bis 100 Nachrichten sind Text-PDF und PDF mit Fotos kostenlos, ohne Konto. Für längere Chats ist die Vorschau kostenlos und das PDF kostet ab 4,99 € (Einmalzahlung).' },
-    { q: 'Ich habe nur Screenshots (SMS, iMessage, Telegram…). Geht das?', a: 'Ja. Wähle deine Screenshots, und ConversaPDF fügt sie zu einem geordneten PDF mit Seitenzahlen zusammen, kostenlos bis 5 Screenshots. Das klappt mit jeder App.' },
+    { q: 'Ich habe nur Screenshots (SMS, iMessage, Telegram…). Geht das?', a: 'Ja. Wähle deine Screenshots, und ConversaPDF fügt sie zu einem geordneten PDF mit Seitenzahlen zusammen, kostenlos bis 2 Screenshots. Das klappt mit jeder App.' },
     { q: 'Funktioniert es mit Instagram oder Messenger?', a: 'Ja. Lade deine Instagram- oder Facebook-Nachrichten im JSON-Format herunter und lade die Datei hoch: Du wählst den Chat aus und bekommst dasselbe PDF. Unsere Anleitungen erklären, wie du sie exportierst.' },
     { q: 'Wird mein Chat an einen Server geschickt?', a: 'Nein. Die Datei wird direkt in deinem Browser gelesen und das PDF dort erstellt. Dein Chat und deine Fotos verlassen nie dein Gerät.' },
     { q: 'Wie exportiere ich einen WhatsApp-Chat auf iPhone oder Android?', a: 'Auf dem iPhone: Öffne den Chat, tippe auf den Namen des Kontakts und dann auf „Chat exportieren“. Auf Android: ⋮ > Mehr > „Chat exportieren“. Wähle mit Medien, damit die Fotos erhalten bleiben, und lade die Datei hier hoch.' },
