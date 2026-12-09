@@ -11,7 +11,7 @@ import { priceValue } from '@/lib/pricing';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
 import AnalyzerTool from '@/components/AnalyzerTool';
-import { analyzer } from '@/lib/analyzer/i18n';
+import { analyzer, type AnalyzerStrings } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
 import OtherLanguages from '@/components/OtherLanguages';
 import { trust } from '@/lib/i18n/trust';
@@ -253,6 +253,26 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   );
 }
 
+/** "No file yet?": the export steps under the analyzer, for visitors who arrive without an export. */
+function ExportHelp({ locale, help }: { locale: Locale; help: NonNullable<AnalyzerStrings['exportHelp']> }) {
+  const guide = guidePath(locale, help.guideKey);
+  return (
+    <div className="mt-6 rounded-[16px] border border-sand bg-paper/60 p-5 sm:p-6">
+      <h2 className="text-lg font-bold">{help.title}</h2>
+      <ol className="mt-3 list-decimal space-y-2 ps-5 text-ink/80">
+        {help.steps.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ol>
+      {guide && (
+        <Link href={guide} className="mt-4 inline-block font-semibold text-leaf-dark underline underline-offset-4 hover:text-leaf">
+          {help.guideLink}
+        </Link>
+      )}
+    </div>
+  );
+}
+
 function AnalyzerArticle({ locale }: { locale: Locale }) {
   const a = analyzer(locale);
   const c = guideChrome(locale);
@@ -305,6 +325,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
         <div className="mt-7 sm:mt-9">
           <AnalyzerTool locale={locale} />
         </div>
+        {a.exportHelp && <ExportHelp locale={locale} help={a.exportHelp} />}
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-12">

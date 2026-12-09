@@ -223,7 +223,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setDownloadUrl(null);
       photoCache.current = null;
       setPhase('ready');
-      trackEvent('chat_loaded');
+      trackEvent('chat_loaded', loaded.app);
       if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
       if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
@@ -248,6 +248,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     if (!chat) return;
     // Open the tab now (inside the click) so pop-up blockers allow it.
     const win = window.open('', '_blank');
+    trackEvent('preview_opened', 'chat');
     setPhase('working');
     setStatus(t.tool.previewing);
     try {
@@ -291,7 +292,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     setError(null);
     try {
       let granted = unlocked && RANK[unlocked] >= RANK[edition] ? unlocked : null;
-      if (!granted && isFree && edition !== 'proof') granted = edition;
+      const freeDownload = !granted && isFree && edition !== 'proof';
+      if (freeDownload) granted = edition;
       if (!granted) {
         // A payment already made for this chat (e.g. confirmed late by Polar) must never be charged twice.
         const known = readUnlocks()[chat.sha256];
@@ -322,7 +324,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setStatus(t.tool.generating);
       const blob = await buildPdf({ chat, locale, edition: granted, me: me || null, from, to, preview: false, images });
       download(blob, granted);
-      trackEvent('pdf_generated', granted);
+      trackEvent('pdf_generated', `${granted}-${freeDownload ? 'free' : 'paid'}`);
       setPhase('done');
     } catch {
       trackEvent('export_blocked', 'error');

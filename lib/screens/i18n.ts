@@ -129,10 +129,10 @@ const es: ScreenStrings = {
   chip: 'Capturas de pantalla',
   metaTitle: 'Capturas de pantalla de chat a PDF, gratis | ConversaPDF',
   metaDescription:
-    'Junta tus capturas de SMS, iMessage, Telegram o cualquier chat en un PDF ordenado y paginado. Gratis hasta 5 capturas, sin cuenta, todo en tu navegador.',
+    'Junta tus capturas de SMS, iMessage, Telegram o cualquier chat en un PDF ordenado y paginado. Gratis hasta 2 capturas, sin cuenta, todo en tu navegador.',
   h1: 'Convierte capturas de pantalla de una conversación en PDF',
   intro:
-    'Elige tus capturas de pantalla de SMS, iMessage, Telegram, Signal o cualquier otra app, ordénalas y descarga un PDF limpio y paginado. Gratis hasta 5 capturas. Las imágenes no salen de tu dispositivo.',
+    'Elige tus capturas de pantalla de SMS, iMessage, Telegram, Signal o cualquier otra app, ordénalas y descarga un PDF limpio y paginado. Gratis hasta 2 capturas. Las imágenes no salen de tu dispositivo.',
   sections: [
     {
       h: 'Cómo pasar capturas de pantalla a PDF',
@@ -162,7 +162,7 @@ const es: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: '¿Es gratis?', a: 'Sí, hasta 5 capturas. Para más, el PDF cuesta 4,99 € (pago único), y 14,99 € la versión Prueba con huellas SHA-256.' },
+    { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas. Para más, el PDF cuesta 4,99 € (pago único), y 14,99 € la versión Prueba con huellas SHA-256.' },
     { q: '¿Se suben mis capturas a un servidor?', a: 'No. El PDF se crea en tu navegador: tus imágenes no salen de tu dispositivo.' },
     { q: '¿Funciona con SMS e iMessage?', a: 'Sí. Haz capturas de la conversación en tu teléfono y elígelas aquí, desde el mismo teléfono o desde un ordenador.' },
     { q: '¿En qué orden aparecen las capturas?', a: 'Por fecha de la captura, de la más antigua a la más reciente. Puedes cambiar el orden con las flechas antes de descargar.' },
@@ -212,10 +212,10 @@ const pt: ScreenStrings = {
   chip: 'Prints de tela',
   metaTitle: 'Prints de conversa em PDF, grátis | ConversaPDF',
   metaDescription:
-    'Junte seus prints de SMS, iMessage, Telegram ou qualquer chat num PDF organizado e paginado. Grátis até 5 prints, sem conta, tudo no seu navegador.',
+    'Junte seus prints de SMS, iMessage, Telegram ou qualquer chat num PDF organizado e paginado. Grátis até 2 prints, sem conta, tudo no seu navegador.',
   h1: 'Transforme prints de uma conversa em PDF',
   intro:
-    'Escolha seus prints de SMS, iMessage, Telegram, Signal ou qualquer outro app, organize e baixe um PDF limpo e paginado. Grátis até 5 prints. As imagens não saem do seu dispositivo.',
+    'Escolha seus prints de SMS, iMessage, Telegram, Signal ou qualquer outro app, organize e baixe um PDF limpo e paginado. Grátis até 2 prints. As imagens não saem do seu dispositivo.',
   sections: [
     {
       h: 'Como passar prints para PDF',
@@ -245,7 +245,7 @@ const pt: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'É grátis?', a: 'Sim, até 5 prints. Acima disso, o PDF custa 4,99 € (pagamento único), e 14,99 € a versão Prova com impressões digitais SHA-256.' },
+    { q: 'É grátis?', a: 'Sim, até 2 prints. Acima disso, o PDF custa 4,99 € (pagamento único), e 14,99 € a versão Prova com impressões digitais SHA-256.' },
     { q: 'Meus prints são enviados para um servidor?', a: 'Não. O PDF é criado no seu navegador: suas imagens não saem do seu dispositivo.' },
     { q: 'Funciona com SMS e iMessage?', a: 'Sim. Tire prints da conversa no celular e escolha-os aqui, no próprio celular ou num computador.' },
     { q: 'Em que ordem os prints aparecem?', a: 'Pela data do print, do mais antigo ao mais recente. Você pode mudar a ordem com as setas antes de baixar.' },
@@ -295,10 +295,10 @@ const it: ScreenStrings = {
   chip: 'Screenshot',
   metaTitle: 'Screenshot di chat in PDF, gratis | ConversaPDF',
   metaDescription:
-    'Raccogli gli screenshot di SMS, iMessage, Telegram o qualsiasi chat in un PDF ordinato e impaginato. Gratis fino a 5 screenshot, senza account, nel browser.',
+    'Raccogli gli screenshot di SMS, iMessage, Telegram o qualsiasi chat in un PDF ordinato e impaginato. Gratis fino a 2 screenshot, senza account, nel browser.',
   h1: 'Trasforma gli screenshot di una chat in PDF',
   intro:
-    'Scegli gli screenshot di SMS, iMessage, Telegram, Signal o qualsiasi altra app, mettili in ordine e scarica un PDF pulito e impaginato. Gratis fino a 5 screenshot. Le immagini non lasciano il tuo dispositivo.',
+    'Scegli gli screenshot di SMS, iMessage, Telegram, Signal o qualsiasi altra app, mettili in ordine e scarica un PDF pulito e impaginato. Gratis fino a 2 screenshot. Le immagini non lasciano il tuo dispositivo.',
   sections: [
     {
       h: 'Come mettere gli screenshot in un PDF',
@@ -328,7 +328,7 @@ const it: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'È gratis?', a: 'Sì, fino a 5 screenshot. Oltre, il PDF costa 4,99 € (pagamento unico), e 14,99 € la versione Prova con impronte SHA-256.' },
+    { q: 'È gratis?', a: 'Sì, fino a 2 screenshot. Oltre, il PDF costa 4,99 € (pagamento unico), e 14,99 € la versione Prova con impronte SHA-256.' },
     { q: 'I miei screenshot vengono caricati su un server?', a: 'No. Il PDF viene creato nel tuo browser: le tue immagini non lasciano il dispositivo.' },
     { q: 'Funziona con SMS e iMessage?', a: 'Sì. Fai gli screenshot della chat sul telefono e sceglili qui, dallo stesso telefono o da un computer.' },
     { q: 'In che ordine appaiono gli screenshot?', a: 'Per data dello screenshot, dal più vecchio al più recente. Puoi cambiare l’ordine con le frecce prima di scaricare.' },
@@ -378,10 +378,10 @@ const fr: ScreenStrings = {
   chip: 'Captures d’écran',
   metaTitle: 'Captures d’écran de conversation en PDF, gratuit | ConversaPDF',
   metaDescription:
-    'Rassemblez vos captures de SMS, iMessage, Telegram ou de tout autre chat dans un PDF ordonné et paginé. Gratuit jusqu’à 5 captures, sans compte.',
+    'Rassemblez vos captures de SMS, iMessage, Telegram ou de tout autre chat dans un PDF ordonné et paginé. Gratuit jusqu’à 2 captures, sans compte.',
   h1: 'Transformez des captures d’écran de conversation en PDF',
   intro:
-    'Choisissez vos captures d’écran de SMS, iMessage, Telegram, Signal ou de n’importe quelle autre appli, mettez-les dans l’ordre et téléchargez un PDF propre et paginé. Gratuit jusqu’à 5 captures. Les images ne quittent pas votre appareil.',
+    'Choisissez vos captures d’écran de SMS, iMessage, Telegram, Signal ou de n’importe quelle autre appli, mettez-les dans l’ordre et téléchargez un PDF propre et paginé. Gratuit jusqu’à 2 captures. Les images ne quittent pas votre appareil.',
   sections: [
     {
       h: 'Comment mettre des captures d’écran en PDF',
@@ -411,7 +411,7 @@ const fr: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'C’est gratuit ?', a: 'Oui, jusqu’à 5 captures. Au-delà, le PDF coûte 4,99 € (paiement unique), et 14,99 € la version Preuve avec les empreintes SHA-256.' },
+    { q: 'C’est gratuit ?', a: 'Oui, jusqu’à 2 captures. Au-delà, le PDF coûte 4,99 € (paiement unique), et 14,99 € la version Preuve avec les empreintes SHA-256.' },
     { q: 'Mes captures sont-elles envoyées sur un serveur ?', a: 'Non. Le PDF est créé dans votre navigateur : vos images ne quittent jamais votre appareil.' },
     { q: 'Ça marche avec les SMS et iMessage ?', a: 'Oui. Faites des captures de la conversation sur votre téléphone et choisissez-les ici, depuis le même téléphone ou depuis un ordinateur.' },
     { q: 'Dans quel ordre apparaissent les captures ?', a: 'Par date de capture, de la plus ancienne à la plus récente. Vous pouvez changer l’ordre avec les flèches avant de télécharger.' },
@@ -461,10 +461,10 @@ const de: ScreenStrings = {
   chip: 'Screenshots',
   metaTitle: 'Chat-Screenshots in PDF umwandeln, kostenlos | ConversaPDF',
   metaDescription:
-    'Füge Screenshots von SMS, iMessage, Telegram oder jedem Chat zu einem geordneten PDF mit Seitenzahlen zusammen. Kostenlos bis 5 Screenshots, ohne Konto, im Browser.',
+    'Füge Screenshots von SMS, iMessage, Telegram oder jedem Chat zu einem geordneten PDF mit Seitenzahlen zusammen. Kostenlos bis 2 Screenshots, ohne Konto, im Browser.',
   h1: 'Chat-Screenshots in ein PDF umwandeln',
   intro:
-    'Wähle deine Screenshots von SMS, iMessage, Telegram, Signal oder jeder anderen App, bring sie in die richtige Reihenfolge und lade ein sauberes PDF mit Seitenzahlen herunter. Kostenlos bis 5 Screenshots. Die Bilder verlassen dein Gerät nicht.',
+    'Wähle deine Screenshots von SMS, iMessage, Telegram, Signal oder jeder anderen App, bring sie in die richtige Reihenfolge und lade ein sauberes PDF mit Seitenzahlen herunter. Kostenlos bis 2 Screenshots. Die Bilder verlassen dein Gerät nicht.',
   sections: [
     {
       h: 'So werden Screenshots zum PDF',
@@ -494,7 +494,7 @@ const de: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'Ist das kostenlos?', a: 'Ja, bis 5 Screenshots. Darüber kostet das PDF 4,99 € (Einmalzahlung), die Beweis-Version mit SHA-256-Fingerabdrücken 14,99 €.' },
+    { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots. Darüber kostet das PDF 4,99 € (Einmalzahlung), die Beweis-Version mit SHA-256-Fingerabdrücken 14,99 €.' },
     { q: 'Werden meine Screenshots auf einen Server hochgeladen?', a: 'Nein. Das PDF entsteht in deinem Browser: Deine Bilder verlassen dein Gerät nicht.' },
     { q: 'Funktioniert das mit SMS und iMessage?', a: 'Ja. Mach Screenshots vom Chat auf deinem Handy und wähle sie hier aus, auf demselben Handy oder am Computer.' },
     { q: 'In welcher Reihenfolge erscheinen die Screenshots?', a: 'Nach Aufnahmedatum, vom ältesten zum neuesten. Vor dem Download kannst du die Reihenfolge mit den Pfeilen ändern.' },
@@ -544,10 +544,10 @@ const en: ScreenStrings = {
   chip: 'Screenshots',
   metaTitle: 'Chat Screenshots to PDF, Free | ConversaPDF',
   metaDescription:
-    'Combine screenshots of texts, iMessage, Telegram or any chat into one clean, numbered PDF. Free up to 5 screenshots, no account, all in your browser.',
+    'Combine screenshots of texts, iMessage, Telegram or any chat into one clean, numbered PDF. Free up to 2 screenshots, no account, all in your browser.',
   h1: 'Turn chat screenshots into a PDF',
   intro:
-    'Pick your screenshots of text messages, iMessage, Telegram, Signal or any other app, put them in order and download a clean, numbered PDF. Free up to 5 screenshots. Your images never leave your device.',
+    'Pick your screenshots of text messages, iMessage, Telegram, Signal or any other app, put them in order and download a clean, numbered PDF. Free up to 2 screenshots. Your images never leave your device.',
   sections: [
     {
       h: 'How to turn screenshots into a PDF',
@@ -577,7 +577,7 @@ const en: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'Is it free?', a: 'Yes, up to 5 screenshots. Beyond that, the PDF costs €4.99 (one-time payment), or €14.99 for the Evidence edition with SHA-256 fingerprints.' },
+    { q: 'Is it free?', a: 'Yes, up to 2 screenshots. Beyond that, the PDF costs €4.99 (one-time payment), or €14.99 for the Evidence edition with SHA-256 fingerprints.' },
     { q: 'Are my screenshots uploaded to a server?', a: 'No. The PDF is built in your browser: your images never leave your device.' },
     { q: 'Does it work with text messages and iMessage?', a: 'Yes. Take screenshots of the conversation on your phone and choose them here, on the same phone or on a computer.' },
     { q: 'In what order do the screenshots appear?', a: 'By the date they were taken, oldest first. You can change the order with the arrows before downloading.' },

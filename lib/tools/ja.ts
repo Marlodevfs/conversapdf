@@ -34,7 +34,18 @@ export const analyzerJa: AnalyzerStrings = {
   media: '写真とファイル',
   deleted: '削除されたメッセージ',
   ctaTitle: 'このトークをずっと残す',
-  ctaText: '写真もそのままに、読みやすいPDFにして、読み返したり印刷したり、贈り物にもできます。',
+  ctaText: 'トーク全体を、名前と日時つきの読みやすいPDFに。読み返したり、印刷したり、記録として残したりできます。',
+  exportHelp: {
+    title: 'トーク履歴のファイルがまだない場合',
+    steps: [
+      'LINEで分析したいトークルームを開き、右上の「≡」をタップします。',
+      '「その他」→「トーク履歴を送信」→「テキストで送信」を選びます。',
+      'iPhoneは「“ファイル”に保存」、AndroidはGoogleドライブなどに.txtファイルを保存します。',
+      '上の「ファイルを選択」から、保存した.txtファイルを選びます。',
+    ],
+    guideKey: 'line',
+    guideLink: '画面つきの詳しい手順を見る',
+  },
   another: '別のトークを分析',
   whatTitle: '分析でわかること',
   what: [
