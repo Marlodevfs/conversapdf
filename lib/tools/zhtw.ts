@@ -34,7 +34,18 @@ export const analyzerZhTw: AnalyzerStrings = {
   media: '照片與檔案',
   deleted: '已刪除的訊息',
   ctaTitle: '把這段對話永久保存下來',
-  ctaText: '轉成排版整齊的 PDF，照片都在原本的位置，方便重讀、列印或當作禮物。',
+  ctaText: '把整段聊天轉成排版整齊、附姓名與日期時間的 PDF，方便重讀、列印或留存紀錄。',
+  exportHelp: {
+    title: '還沒有聊天記錄檔案嗎？',
+    steps: [
+      '在 LINE 開啟要分析的聊天室，點選右上角的「≡」。',
+      '點選「其他設定」→「傳送聊天記錄」→「以文字檔傳送」。',
+      'iPhone 選擇「儲存到「檔案」」，Android 存到 Google 雲端硬碟等位置，保存 .txt 檔。',
+      '再用上方的「選擇檔案」選取剛才保存的 .txt 檔。',
+    ],
+    guideKey: 'line',
+    guideLink: '查看完整步驟說明',
+  },
   another: '分析另一份聊天記錄',
   whatTitle: '分析會顯示什麼',
   what: [

@@ -1,5 +1,6 @@
 import type { Locale } from '@/config/site';
 import type { Faq } from '@/lib/i18n/ui';
+import type { GuideKey } from '@/lib/guides/types';
 import { analyzerJa } from '@/lib/tools/ja';
 import { analyzerKo } from '@/lib/tools/ko';
 import { analyzerTh } from '@/lib/tools/th';
@@ -37,6 +38,12 @@ export interface AnalyzerStrings {
   deleted: string;
   ctaTitle: string;
   ctaText: string;
+  /**
+   * Optional "no file yet?" box shown under the tool: how to export the chat, and a link
+   * to the full guide (by guide key). For languages whose visitors mostly arrive without
+   * an export at hand (LINE markets).
+   */
+  exportHelp?: { title: string; steps: string[]; guideKey: GuideKey; guideLink: string };
   another: string;
   whatTitle: string;
   what: string[];
