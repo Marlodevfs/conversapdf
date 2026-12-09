@@ -13,7 +13,7 @@ const fr: Guide[] = [
     slug: 'sms-en-pdf',
     label: 'Mettre ses SMS en PDF',
     metaTitle: 'SMS en PDF : sauvegarder une conversation SMS (gratuit)',
-    metaDescription: 'Comment mettre une conversation SMS en PDF sur Android ou iPhone : captures d’écran, ordre, date. Gratuit jusqu’à 5 captures, sans appli ni compte.',
+    metaDescription: 'Comment mettre une conversation SMS en PDF sur Android ou iPhone : captures d’écran, ordre, date. Gratuit jusqu’à 2 captures, sans appli ni compte.',
     h1: 'Comment mettre une conversation SMS en PDF',
     intro: 'Ni Android ni l’iPhone ne savent exporter une conversation SMS. La méthode la plus simple : faire des captures d’écran puis les rassembler dans un PDF ordonné et paginé. Ça prend deux minutes.',
     sections: [
@@ -38,7 +38,7 @@ const fr: Guide[] = [
     ],
     faqs: [
       { q: 'Peut-on exporter les SMS sans captures ?', a: 'Pas directement depuis le téléphone. Des applis de sauvegarde existent sur Android, mais elles produisent des fichiers techniques peu lisibles. Les captures restent la méthode la plus simple et la plus parlante.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 5 captures. Au-delà, 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures. Au-delà, 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
       { q: 'Mes SMS sont-ils envoyés quelque part ?', a: 'Non, le PDF est créé dans votre navigateur. Vos captures ne quittent pas votre appareil.' },
     ],
   },
@@ -48,7 +48,7 @@ const fr: Guide[] = [
     slug: 'imessage-en-pdf',
     label: 'Exporter une conversation iMessage en PDF',
     metaTitle: 'Exporter une conversation iMessage en PDF (iPhone et Mac)',
-    metaDescription: 'Mettre une conversation iMessage en PDF depuis l’iPhone ou le Mac : la méthode par captures et l’astuce Mac. Gratuit jusqu’à 5 captures.',
+    metaDescription: 'Mettre une conversation iMessage en PDF depuis l’iPhone ou le Mac : la méthode par captures et l’astuce Mac. Gratuit jusqu’à 2 captures.',
     h1: 'Exporter une conversation iMessage en PDF',
     intro: 'Apple ne propose pas de bouton « exporter » dans Messages. Sur iPhone, on passe par des captures d’écran ; sur Mac, on peut aussi imprimer la conversation en PDF.',
     sections: [
@@ -67,7 +67,7 @@ const fr: Guide[] = [
     faqs: [
       { q: 'L’autre personne est-elle prévenue des captures ?', a: 'Non. Les captures d’écran dans Messages ne déclenchent aucune notification.' },
       { q: 'Les photos envoyées dans la conversation apparaissent ?', a: 'Oui, tout ce qui est visible sur vos captures se retrouve dans le PDF.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 5 captures, puis 4,99 € en paiement unique.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures, puis 4,99 € en paiement unique.' },
     ],
   },
   {
@@ -76,7 +76,7 @@ const fr: Guide[] = [
     slug: 'conversation-telegram-pdf',
     label: 'Conversation Telegram en PDF',
     metaTitle: 'Conversation Telegram en PDF : la méthode simple',
-    metaDescription: 'Mettre une conversation Telegram en PDF depuis votre téléphone, sans installer Telegram Desktop. Captures triées, PDF paginé, gratuit jusqu’à 5 captures.',
+    metaDescription: 'Mettre une conversation Telegram en PDF depuis votre téléphone, sans installer Telegram Desktop. Captures triées, PDF paginé, gratuit jusqu’à 2 captures.',
     h1: 'Mettre une conversation Telegram en PDF',
     intro: 'L’export officiel de Telegram n’existe que dans Telegram Desktop et donne des fichiers HTML ou JSON. Depuis un téléphone, le plus rapide est de transformer des captures d’écran en PDF.',
     sections: [
@@ -94,7 +94,7 @@ const fr: Guide[] = [
     ],
     faqs: [
       { q: 'Telegram prévient-il des captures ?', a: 'Dans une discussion normale, non. Dans une discussion secrète, Telegram peut signaler une capture à l’autre personne.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 5 captures, puis 4,99 € en paiement unique.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures, puis 4,99 € en paiement unique.' },
       { q: 'Ça marche avec Signal ou Snapchat ?', a: 'Oui, la méthode par captures marche avec n’importe quelle messagerie.' },
     ],
   },
@@ -104,7 +104,7 @@ const fr: Guide[] = [
     slug: 'preuve-harcelement-messages',
     label: 'Garder une preuve de messages de harcèlement',
     metaTitle: 'Harcèlement par messages : comment garder une preuve',
-    metaDescription: 'Messages insultants ou menaçants ? Comment les conserver proprement (captures, dates, PDF) pour une plainte ou un avocat. Gratuit jusqu’à 5 captures.',
+    metaDescription: 'Messages insultants ou menaçants ? Comment les conserver proprement (captures, dates, PDF) pour une plainte ou un avocat. Gratuit jusqu’à 2 captures.',
     h1: 'Harcèlement par messages : comment garder une preuve',
     intro: 'Si vous recevez des messages insultants, menaçants ou répétés, le plus important est de les conserver avant qu’ils ne disparaissent. Voici comment les garder de façon claire et datée. Si vous êtes en danger, contactez d’abord la police.',
     sections: [
@@ -157,7 +157,7 @@ const fr: Guide[] = [
     ],
     faqs: [
       { q: 'La plateforme accepte-t-elle un PDF ?', a: 'La plupart des services clients acceptent des pièces jointes en PDF ou en images. Un seul PDF ordonné est plus simple à lire qu’une dizaine d’images.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 5 captures, puis 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures, puis 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
       { q: 'Faut-il porter plainte ?', a: 'En cas d’escroquerie, oui, et le PDF aide à exposer les faits. Pour un simple désaccord, la médiation de la plateforme suffit souvent.' },
     ],
   },
@@ -170,7 +170,7 @@ const en: Guide[] = [
     slug: 'text-messages-to-pdf',
     label: 'Save text messages as PDF',
     metaTitle: 'Text Messages to PDF: Save an SMS Conversation (Free)',
-    metaDescription: 'How to save an SMS conversation as a PDF on Android or iPhone: screenshots, order, dates. Free up to 5 screenshots, no app, no account.',
+    metaDescription: 'How to save an SMS conversation as a PDF on Android or iPhone: screenshots, order, dates. Free up to 2 screenshots, no app, no account.',
     h1: 'How to save a text message conversation as a PDF',
     intro: 'Neither Android nor iPhone can export an SMS thread. The simplest way: take screenshots, then combine them into one ordered, numbered PDF. It takes two minutes.',
     sections: [
@@ -195,7 +195,7 @@ const en: Guide[] = [
     ],
     faqs: [
       { q: 'Can I export texts without screenshots?', a: 'Not directly from the phone. Backup apps exist on Android, but they produce technical files that are hard to read. Screenshots remain the simplest, clearest method.' },
-      { q: 'Is it free?', a: 'Yes, up to 5 screenshots. Beyond that, €4.99 one-time, or €14.99 for the Evidence edition.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots. Beyond that, €4.99 one-time, or €14.99 for the Evidence edition.' },
       { q: 'Are my messages uploaded?', a: 'No, the PDF is built in your browser. Your screenshots never leave your device.' },
     ],
   },
@@ -205,7 +205,7 @@ const en: Guide[] = [
     slug: 'imessage-to-pdf',
     label: 'Export an iMessage conversation to PDF',
     metaTitle: 'Export an iMessage Conversation to PDF (iPhone & Mac)',
-    metaDescription: 'Save an iMessage conversation as a PDF from iPhone or Mac: the screenshot method and the Mac trick. Free up to 5 screenshots.',
+    metaDescription: 'Save an iMessage conversation as a PDF from iPhone or Mac: the screenshot method and the Mac trick. Free up to 2 screenshots.',
     h1: 'Export an iMessage conversation to PDF',
     intro: 'Apple has no “export” button in Messages. On iPhone you use screenshots; on a Mac you can also print the conversation to PDF.',
     sections: [
@@ -224,7 +224,7 @@ const en: Guide[] = [
     faqs: [
       { q: 'Is the other person notified of screenshots?', a: 'No. Screenshots in Messages send no notification.' },
       { q: 'Do photos sent in the chat show up?', a: 'Yes, everything visible on your screenshots ends up in the PDF.' },
-      { q: 'Is it free?', a: 'Yes, up to 5 screenshots, then €4.99 one-time.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots, then €4.99 one-time.' },
     ],
   },
   {
@@ -233,7 +233,7 @@ const en: Guide[] = [
     slug: 'telegram-chat-to-pdf',
     label: 'Telegram chat to PDF',
     metaTitle: 'Telegram Chat to PDF: The Simple Way',
-    metaDescription: 'Save a Telegram conversation as a PDF from your phone, without Telegram Desktop. Sorted screenshots, numbered PDF, free up to 5 screenshots.',
+    metaDescription: 'Save a Telegram conversation as a PDF from your phone, without Telegram Desktop. Sorted screenshots, numbered PDF, free up to 2 screenshots.',
     h1: 'Save a Telegram chat as a PDF',
     intro: 'Telegram’s official export only exists in Telegram Desktop and gives HTML or JSON files. From a phone, the fastest way is to turn screenshots into a PDF.',
     sections: [
@@ -251,7 +251,7 @@ const en: Guide[] = [
     ],
     faqs: [
       { q: 'Does Telegram notify screenshots?', a: 'In a normal chat, no. In a secret chat, Telegram may tell the other person about a screenshot.' },
-      { q: 'Is it free?', a: 'Yes, up to 5 screenshots, then €4.99 one-time.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots, then €4.99 one-time.' },
       { q: 'Does it work with Signal or Snapchat?', a: 'Yes, the screenshot method works with any messaging app.' },
     ],
   },
@@ -261,7 +261,7 @@ const en: Guide[] = [
     slug: 'harassment-messages-evidence',
     label: 'Keep evidence of harassing messages',
     metaTitle: 'Harassing Messages: How to Keep Evidence',
-    metaDescription: 'Getting abusive or threatening messages? How to keep them properly (screenshots, dates, PDF) for the police or a lawyer. Free up to 5 screenshots.',
+    metaDescription: 'Getting abusive or threatening messages? How to keep them properly (screenshots, dates, PDF) for the police or a lawyer. Free up to 2 screenshots.',
     h1: 'Harassing messages: how to keep evidence',
     intro: 'If you receive abusive, threatening or repeated messages, the most important thing is to keep them before they disappear. Here is how to keep them clear and dated. If you are in danger, contact the police first.',
     sections: [
@@ -314,7 +314,7 @@ const en: Guide[] = [
     ],
     faqs: [
       { q: 'Will the platform accept a PDF?', a: 'Most customer services accept PDF or image attachments. One ordered PDF is easier to read than ten loose images.' },
-      { q: 'Is it free?', a: 'Yes, up to 5 screenshots, then €4.99 one-time, or €14.99 for the Evidence edition.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots, then €4.99 one-time, or €14.99 for the Evidence edition.' },
       { q: 'Should I report it to the police?', a: 'For a scam, yes, and the PDF helps lay out the facts. For a simple disagreement, the platform’s resolution process is often enough.' },
     ],
   },
@@ -327,7 +327,7 @@ const es: Guide[] = [
     slug: 'sms-a-pdf',
     label: 'Pasar los SMS a PDF',
     metaTitle: 'SMS a PDF: guardar una conversación de SMS (gratis)',
-    metaDescription: 'Cómo pasar una conversación de SMS a PDF en Android o iPhone: capturas, orden y fechas. Gratis hasta 5 capturas, sin app ni cuenta.',
+    metaDescription: 'Cómo pasar una conversación de SMS a PDF en Android o iPhone: capturas, orden y fechas. Gratis hasta 2 capturas, sin app ni cuenta.',
     h1: 'Cómo pasar una conversación de SMS a PDF',
     intro: 'Ni Android ni el iPhone saben exportar una conversación de SMS. Lo más sencillo: hacer capturas de pantalla y juntarlas en un PDF ordenado y paginado. Son dos minutos.',
     sections: [
@@ -352,7 +352,7 @@ const es: Guide[] = [
     ],
     faqs: [
       { q: '¿Se pueden exportar los SMS sin capturas?', a: 'No directamente desde el teléfono. Hay apps de copia de seguridad en Android, pero generan archivos técnicos poco legibles. Las capturas siguen siendo lo más sencillo y claro.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 5 capturas. Después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas. Después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
       { q: '¿Se suben mis mensajes?', a: 'No, el PDF se crea en tu navegador. Tus capturas no salen de tu dispositivo.' },
     ],
   },
@@ -362,7 +362,7 @@ const es: Guide[] = [
     slug: 'imessage-a-pdf',
     label: 'Exportar una conversación de iMessage a PDF',
     metaTitle: 'Exportar una conversación de iMessage a PDF (iPhone y Mac)',
-    metaDescription: 'Guardar una conversación de iMessage en PDF desde el iPhone o el Mac: el método de capturas y el truco del Mac. Gratis hasta 5 capturas.',
+    metaDescription: 'Guardar una conversación de iMessage en PDF desde el iPhone o el Mac: el método de capturas y el truco del Mac. Gratis hasta 2 capturas.',
     h1: 'Exportar una conversación de iMessage a PDF',
     intro: 'Apple no tiene un botón «exportar» en Mensajes. En el iPhone se hace con capturas; en el Mac también puedes imprimir la conversación en PDF.',
     sections: [
@@ -381,7 +381,7 @@ const es: Guide[] = [
     faqs: [
       { q: '¿Se avisa a la otra persona de las capturas?', a: 'No. Las capturas en Mensajes no envían ninguna notificación.' },
       { q: '¿Salen las fotos enviadas en el chat?', a: 'Sí, todo lo que se ve en tus capturas aparece en el PDF.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 5 capturas; después, 4,99 € en pago único.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único.' },
     ],
   },
   {
@@ -390,7 +390,7 @@ const es: Guide[] = [
     slug: 'chat-telegram-a-pdf',
     label: 'Chat de Telegram a PDF',
     metaTitle: 'Chat de Telegram a PDF: el método sencillo',
-    metaDescription: 'Guarda una conversación de Telegram en PDF desde el móvil, sin Telegram Desktop. Capturas ordenadas, PDF paginado, gratis hasta 5 capturas.',
+    metaDescription: 'Guarda una conversación de Telegram en PDF desde el móvil, sin Telegram Desktop. Capturas ordenadas, PDF paginado, gratis hasta 2 capturas.',
     h1: 'Guardar un chat de Telegram en PDF',
     intro: 'La exportación oficial de Telegram solo existe en Telegram Desktop y da archivos HTML o JSON. Desde el móvil, lo más rápido es convertir capturas de pantalla en un PDF.',
     sections: [
@@ -408,7 +408,7 @@ const es: Guide[] = [
     ],
     faqs: [
       { q: '¿Telegram avisa de las capturas?', a: 'En un chat normal, no. En un chat secreto, Telegram puede avisar a la otra persona.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 5 capturas; después, 4,99 € en pago único.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único.' },
       { q: '¿Funciona con Signal o Snapchat?', a: 'Sí, el método de capturas funciona con cualquier app de mensajería.' },
     ],
   },
@@ -418,7 +418,7 @@ const es: Guide[] = [
     slug: 'pruebas-acoso-mensajes',
     label: 'Guardar pruebas de mensajes de acoso',
     metaTitle: 'Acoso por mensajes: cómo guardar pruebas',
-    metaDescription: '¿Recibes mensajes insultantes o amenazantes? Cómo conservarlos bien (capturas, fechas, PDF) para una denuncia o un abogado. Gratis hasta 5 capturas.',
+    metaDescription: '¿Recibes mensajes insultantes o amenazantes? Cómo conservarlos bien (capturas, fechas, PDF) para una denuncia o un abogado. Gratis hasta 2 capturas.',
     h1: 'Acoso por mensajes: cómo guardar pruebas',
     intro: 'Si recibes mensajes insultantes, amenazantes o repetidos, lo más importante es conservarlos antes de que desaparezcan. Así puedes guardarlos de forma clara y con fecha. Si estás en peligro, llama primero a la policía.',
     sections: [
@@ -471,7 +471,7 @@ const es: Guide[] = [
     ],
     faqs: [
       { q: '¿La plataforma acepta un PDF?', a: 'La mayoría de los servicios de atención aceptan adjuntos en PDF o imagen. Un PDF ordenado se lee mejor que diez imágenes sueltas.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 5 capturas; después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
       { q: '¿Hay que denunciar?', a: 'Si es una estafa, sí, y el PDF ayuda a exponer los hechos. Para un simple desacuerdo, la mediación de la plataforma suele bastar.' },
     ],
   },
@@ -484,7 +484,7 @@ const pt: Guide[] = [
     slug: 'sms-em-pdf',
     label: 'Salvar SMS em PDF',
     metaTitle: 'SMS em PDF: salvar uma conversa por SMS (grátis)',
-    metaDescription: 'Como salvar uma conversa de SMS em PDF no Android ou iPhone: prints, ordem e datas. Grátis até 5 prints, sem app e sem conta.',
+    metaDescription: 'Como salvar uma conversa de SMS em PDF no Android ou iPhone: prints, ordem e datas. Grátis até 2 prints, sem app e sem conta.',
     h1: 'Como salvar uma conversa de SMS em PDF',
     intro: 'Nem o Android nem o iPhone exportam uma conversa de SMS. O jeito mais simples: tirar prints e juntar tudo num PDF organizado e paginado. Leva dois minutos.',
     sections: [
@@ -509,7 +509,7 @@ const pt: Guide[] = [
     ],
     faqs: [
       { q: 'Dá para exportar SMS sem prints?', a: 'Não direto do celular. Existem apps de backup no Android, mas geram arquivos técnicos difíceis de ler. Os prints continuam sendo o jeito mais simples e claro.' },
-      { q: 'É grátis?', a: 'Sim, até 5 prints. Acima disso, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints. Acima disso, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
       { q: 'Minhas mensagens são enviadas?', a: 'Não, o PDF é criado no seu navegador. Seus prints não saem do seu aparelho.' },
     ],
   },
@@ -519,7 +519,7 @@ const pt: Guide[] = [
     slug: 'imessage-em-pdf',
     label: 'Exportar uma conversa do iMessage em PDF',
     metaTitle: 'Exportar conversa do iMessage em PDF (iPhone e Mac)',
-    metaDescription: 'Salvar uma conversa do iMessage em PDF pelo iPhone ou Mac: o método dos prints e o truque do Mac. Grátis até 5 prints.',
+    metaDescription: 'Salvar uma conversa do iMessage em PDF pelo iPhone ou Mac: o método dos prints e o truque do Mac. Grátis até 2 prints.',
     h1: 'Exportar uma conversa do iMessage em PDF',
     intro: 'A Apple não tem um botão «exportar» no Mensagens. No iPhone, usa-se prints; no Mac, também dá para imprimir a conversa em PDF.',
     sections: [
@@ -538,7 +538,7 @@ const pt: Guide[] = [
     faqs: [
       { q: 'A outra pessoa é avisada dos prints?', a: 'Não. Prints no Mensagens não enviam nenhuma notificação.' },
       { q: 'As fotos enviadas aparecem?', a: 'Sim, tudo o que aparece nos seus prints vai para o PDF.' },
-      { q: 'É grátis?', a: 'Sim, até 5 prints; depois, 4,99 € em pagamento único.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints; depois, 4,99 € em pagamento único.' },
     ],
   },
   {
@@ -547,7 +547,7 @@ const pt: Guide[] = [
     slug: 'conversa-telegram-em-pdf',
     label: 'Conversa do Telegram em PDF',
     metaTitle: 'Conversa do Telegram em PDF: o jeito simples',
-    metaDescription: 'Salve uma conversa do Telegram em PDF pelo celular, sem o Telegram Desktop. Prints em ordem, PDF paginado, grátis até 5 prints.',
+    metaDescription: 'Salve uma conversa do Telegram em PDF pelo celular, sem o Telegram Desktop. Prints em ordem, PDF paginado, grátis até 2 prints.',
     h1: 'Salvar uma conversa do Telegram em PDF',
     intro: 'A exportação oficial do Telegram só existe no Telegram Desktop e gera arquivos HTML ou JSON. Pelo celular, o mais rápido é transformar prints num PDF.',
     sections: [
@@ -565,7 +565,7 @@ const pt: Guide[] = [
     ],
     faqs: [
       { q: 'O Telegram avisa sobre prints?', a: 'Num chat normal, não. Num chat secreto, o Telegram pode avisar a outra pessoa.' },
-      { q: 'É grátis?', a: 'Sim, até 5 prints; depois, 4,99 € em pagamento único.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints; depois, 4,99 € em pagamento único.' },
       { q: 'Funciona com Signal ou Snapchat?', a: 'Sim, o método dos prints funciona com qualquer app de mensagens.' },
     ],
   },
@@ -575,7 +575,7 @@ const pt: Guide[] = [
     slug: 'provas-assedio-mensagens',
     label: 'Guardar provas de mensagens de assédio',
     metaTitle: 'Assédio por mensagens: como guardar provas',
-    metaDescription: 'Recebendo mensagens ofensivas ou ameaças? Como guardá-las direito (prints, datas, PDF) para um boletim de ocorrência ou advogado. Grátis até 5 prints.',
+    metaDescription: 'Recebendo mensagens ofensivas ou ameaças? Como guardá-las direito (prints, datas, PDF) para um boletim de ocorrência ou advogado. Grátis até 2 prints.',
     h1: 'Assédio por mensagens: como guardar provas',
     intro: 'Se você recebe mensagens ofensivas, ameaçadoras ou repetidas, o mais importante é guardá-las antes que sumam. Veja como mantê-las claras e datadas. Se estiver em perigo, procure a polícia primeiro.',
     sections: [
@@ -628,7 +628,7 @@ const pt: Guide[] = [
     ],
     faqs: [
       { q: 'A plataforma aceita PDF?', a: 'A maioria dos atendimentos aceita anexos em PDF ou imagem. Um PDF organizado é mais fácil de ler que dez imagens soltas.' },
-      { q: 'É grátis?', a: 'Sim, até 5 prints; depois, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints; depois, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
       { q: 'Preciso registrar ocorrência?', a: 'Em caso de golpe, sim, e o PDF ajuda a expor os fatos. Para um simples desacordo, a mediação da plataforma costuma bastar.' },
     ],
   },
@@ -641,7 +641,7 @@ const it: Guide[] = [
     slug: 'sms-in-pdf',
     label: 'Salvare gli SMS in PDF',
     metaTitle: 'SMS in PDF: salvare una conversazione SMS (gratis)',
-    metaDescription: 'Come salvare una conversazione SMS in PDF su Android o iPhone: screenshot, ordine e date. Gratis fino a 5 screenshot, senza app né account.',
+    metaDescription: 'Come salvare una conversazione SMS in PDF su Android o iPhone: screenshot, ordine e date. Gratis fino a 2 screenshot, senza app né account.',
     h1: 'Come salvare una conversazione SMS in PDF',
     intro: 'Né Android né iPhone sanno esportare una conversazione SMS. Il modo più semplice: fare degli screenshot e riunirli in un PDF ordinato e impaginato. Bastano due minuti.',
     sections: [
@@ -666,7 +666,7 @@ const it: Guide[] = [
     ],
     faqs: [
       { q: 'Si possono esportare gli SMS senza screenshot?', a: 'Non direttamente dal telefono. Su Android esistono app di backup, ma creano file tecnici poco leggibili. Gli screenshot restano il metodo più semplice e chiaro.' },
-      { q: 'È gratis?', a: 'Sì, fino a 5 screenshot. Oltre, 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot. Oltre, 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
       { q: 'I miei messaggi vengono caricati?', a: 'No, il PDF viene creato nel browser. I tuoi screenshot non lasciano il dispositivo.' },
     ],
   },
@@ -676,7 +676,7 @@ const it: Guide[] = [
     slug: 'imessage-in-pdf',
     label: 'Esportare una chat iMessage in PDF',
     metaTitle: 'Esportare una chat iMessage in PDF (iPhone e Mac)',
-    metaDescription: 'Salvare una conversazione iMessage in PDF da iPhone o Mac: il metodo degli screenshot e il trucco del Mac. Gratis fino a 5 screenshot.',
+    metaDescription: 'Salvare una conversazione iMessage in PDF da iPhone o Mac: il metodo degli screenshot e il trucco del Mac. Gratis fino a 2 screenshot.',
     h1: 'Esportare una conversazione iMessage in PDF',
     intro: 'Apple non ha un pulsante «esporta» in Messaggi. Su iPhone si usano gli screenshot; su Mac puoi anche stampare la conversazione in PDF.',
     sections: [
@@ -695,7 +695,7 @@ const it: Guide[] = [
     faqs: [
       { q: 'L’altra persona viene avvisata degli screenshot?', a: 'No. Gli screenshot in Messaggi non inviano notifiche.' },
       { q: 'Le foto inviate nella chat compaiono?', a: 'Sì, tutto ciò che si vede negli screenshot finisce nel PDF.' },
-      { q: 'È gratis?', a: 'Sì, fino a 5 screenshot; poi 4,99 € con pagamento unico.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot; poi 4,99 € con pagamento unico.' },
     ],
   },
   {
@@ -704,7 +704,7 @@ const it: Guide[] = [
     slug: 'chat-telegram-in-pdf',
     label: 'Chat Telegram in PDF',
     metaTitle: 'Chat Telegram in PDF: il metodo semplice',
-    metaDescription: 'Salva una conversazione Telegram in PDF dal telefono, senza Telegram Desktop. Screenshot ordinati, PDF impaginato, gratis fino a 5 screenshot.',
+    metaDescription: 'Salva una conversazione Telegram in PDF dal telefono, senza Telegram Desktop. Screenshot ordinati, PDF impaginato, gratis fino a 2 screenshot.',
     h1: 'Salvare una chat Telegram in PDF',
     intro: 'L’esportazione ufficiale di Telegram esiste solo in Telegram Desktop e produce file HTML o JSON. Dal telefono, la cosa più rapida è trasformare gli screenshot in un PDF.',
     sections: [
@@ -722,7 +722,7 @@ const it: Guide[] = [
     ],
     faqs: [
       { q: 'Telegram avvisa degli screenshot?', a: 'In una chat normale no. In una chat segreta Telegram può avvisare l’altra persona.' },
-      { q: 'È gratis?', a: 'Sì, fino a 5 screenshot; poi 4,99 € con pagamento unico.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot; poi 4,99 € con pagamento unico.' },
       { q: 'Funziona con Signal o Snapchat?', a: 'Sì, il metodo degli screenshot funziona con qualsiasi app di messaggi.' },
     ],
   },
@@ -732,7 +732,7 @@ const it: Guide[] = [
     slug: 'prove-molestie-messaggi',
     label: 'Conservare le prove di messaggi molesti',
     metaTitle: 'Molestie via messaggio: come conservare le prove',
-    metaDescription: 'Ricevi messaggi offensivi o minacciosi? Come conservarli bene (screenshot, date, PDF) per una denuncia o un avvocato. Gratis fino a 5 screenshot.',
+    metaDescription: 'Ricevi messaggi offensivi o minacciosi? Come conservarli bene (screenshot, date, PDF) per una denuncia o un avvocato. Gratis fino a 2 screenshot.',
     h1: 'Molestie via messaggio: come conservare le prove',
     intro: 'Se ricevi messaggi offensivi, minacciosi o ripetuti, la cosa più importante è conservarli prima che spariscano. Ecco come tenerli chiari e datati. Se sei in pericolo, contatta prima le forze dell’ordine.',
     sections: [
@@ -785,7 +785,7 @@ const it: Guide[] = [
     ],
     faqs: [
       { q: 'La piattaforma accetta un PDF?', a: 'La maggior parte dei servizi clienti accetta allegati PDF o immagini. Un PDF ordinato si legge meglio di dieci immagini sparse.' },
-      { q: 'È gratis?', a: 'Sì, fino a 5 screenshot; poi 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot; poi 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
       { q: 'Bisogna fare denuncia?', a: 'In caso di truffa sì, e il PDF aiuta a esporre i fatti. Per un semplice disaccordo, spesso basta la mediazione della piattaforma.' },
     ],
   },
@@ -798,7 +798,7 @@ const de: Guide[] = [
     slug: 'sms-als-pdf',
     label: 'SMS als PDF speichern',
     metaTitle: 'SMS als PDF speichern: SMS-Verlauf sichern (kostenlos)',
-    metaDescription: 'So speicherst du einen SMS-Verlauf auf Android oder iPhone als PDF: Screenshots, Reihenfolge, Datum. Kostenlos bis 5 Screenshots, ohne App und Konto.',
+    metaDescription: 'So speicherst du einen SMS-Verlauf auf Android oder iPhone als PDF: Screenshots, Reihenfolge, Datum. Kostenlos bis 2 Screenshots, ohne App und Konto.',
     h1: 'So speicherst du einen SMS-Verlauf als PDF',
     intro: 'Weder Android noch iPhone können einen SMS-Verlauf exportieren. Am einfachsten: Screenshots machen und zu einem geordneten PDF mit Seitenzahlen zusammenfügen. Das dauert zwei Minuten.',
     sections: [
@@ -823,7 +823,7 @@ const de: Guide[] = [
     ],
     faqs: [
       { q: 'Kann man SMS ohne Screenshots exportieren?', a: 'Nicht direkt am Handy. Für Android gibt es Backup-Apps, die aber schwer lesbare technische Dateien erzeugen. Screenshots bleiben die einfachste und klarste Methode.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 5 Screenshots. Darüber 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots. Darüber 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
       { q: 'Werden meine Nachrichten hochgeladen?', a: 'Nein, das PDF entsteht in deinem Browser. Deine Screenshots verlassen dein Gerät nicht.' },
     ],
   },
@@ -833,7 +833,7 @@ const de: Guide[] = [
     slug: 'imessage-als-pdf',
     label: 'iMessage-Chat als PDF exportieren',
     metaTitle: 'iMessage-Chat als PDF exportieren (iPhone & Mac)',
-    metaDescription: 'Einen iMessage-Verlauf auf iPhone oder Mac als PDF speichern: die Screenshot-Methode und der Mac-Trick. Kostenlos bis 5 Screenshots.',
+    metaDescription: 'Einen iMessage-Verlauf auf iPhone oder Mac als PDF speichern: die Screenshot-Methode und der Mac-Trick. Kostenlos bis 2 Screenshots.',
     h1: 'Einen iMessage-Chat als PDF exportieren',
     intro: 'Apple hat in Nachrichten keinen „Exportieren“-Knopf. Auf dem iPhone geht es mit Screenshots, auf dem Mac kannst du den Chat auch als PDF drucken.',
     sections: [
@@ -852,7 +852,7 @@ const de: Guide[] = [
     faqs: [
       { q: 'Wird die andere Person über Screenshots informiert?', a: 'Nein. Screenshots in Nachrichten lösen keine Benachrichtigung aus.' },
       { q: 'Erscheinen gesendete Fotos?', a: 'Ja, alles, was auf deinen Screenshots zu sehen ist, steht im PDF.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 5 Screenshots, danach 4,99 € als Einmalzahlung.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung.' },
     ],
   },
   {
@@ -861,7 +861,7 @@ const de: Guide[] = [
     slug: 'telegram-chat-als-pdf',
     label: 'Telegram-Chat als PDF',
     metaTitle: 'Telegram-Chat als PDF speichern: so geht’s einfach',
-    metaDescription: 'Einen Telegram-Chat vom Handy als PDF speichern, ohne Telegram Desktop. Sortierte Screenshots, PDF mit Seitenzahlen, kostenlos bis 5 Screenshots.',
+    metaDescription: 'Einen Telegram-Chat vom Handy als PDF speichern, ohne Telegram Desktop. Sortierte Screenshots, PDF mit Seitenzahlen, kostenlos bis 2 Screenshots.',
     h1: 'Einen Telegram-Chat als PDF speichern',
     intro: 'Den offiziellen Export gibt es nur in Telegram Desktop, und er erzeugt HTML- oder JSON-Dateien. Vom Handy aus geht es am schnellsten, wenn du Screenshots in ein PDF umwandelst.',
     sections: [
@@ -879,7 +879,7 @@ const de: Guide[] = [
     ],
     faqs: [
       { q: 'Meldet Telegram Screenshots?', a: 'In normalen Chats nicht. In geheimen Chats kann Telegram die andere Person informieren.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 5 Screenshots, danach 4,99 € als Einmalzahlung.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung.' },
       { q: 'Geht das auch mit Signal oder Snapchat?', a: 'Ja, die Screenshot-Methode funktioniert mit jeder Messenger-App.' },
     ],
   },
@@ -889,7 +889,7 @@ const de: Guide[] = [
     slug: 'belaestigung-nachrichten-beweise',
     label: 'Beweise für belästigende Nachrichten sichern',
     metaTitle: 'Belästigung per Nachricht: Beweise richtig sichern',
-    metaDescription: 'Beleidigende oder bedrohliche Nachrichten? So sicherst du sie richtig (Screenshots, Datum, PDF) für Anzeige oder Anwalt. Kostenlos bis 5 Screenshots.',
+    metaDescription: 'Beleidigende oder bedrohliche Nachrichten? So sicherst du sie richtig (Screenshots, Datum, PDF) für Anzeige oder Anwalt. Kostenlos bis 2 Screenshots.',
     h1: 'Belästigung per Nachricht: Beweise sichern',
     intro: 'Wenn du beleidigende, bedrohliche oder wiederholte Nachrichten bekommst, ist das Wichtigste, sie zu sichern, bevor sie verschwinden. So bewahrst du sie klar und datiert auf. Wenn du in Gefahr bist, wende dich zuerst an die Polizei.',
     sections: [
@@ -942,7 +942,7 @@ const de: Guide[] = [
     ],
     faqs: [
       { q: 'Nimmt die Plattform ein PDF an?', a: 'Die meisten Kundendienste akzeptieren PDF- oder Bildanhänge. Ein geordnetes PDF liest sich leichter als zehn lose Bilder.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 5 Screenshots, danach 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
       { q: 'Soll ich Anzeige erstatten?', a: 'Bei Betrug ja, und das PDF hilft, den Sachverhalt darzulegen. Bei einer einfachen Meinungsverschiedenheit reicht oft die Schlichtung der Plattform.' },
     ],
   },
