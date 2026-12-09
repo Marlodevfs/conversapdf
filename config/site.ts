@@ -95,7 +95,7 @@ export const siteConfig = {
    * text and photos PDFs for free; a screenshot PDF is free up to this many
    * screenshots. The evidence edition is always paid.
    */
-  free: { messages: 100, screenshots: 5 },
+  free: { messages: 100, screenshots: 2 },
   /** Screenshots per PDF (phones run out of memory past this). */
   maxScreenshots: 200,
 };
