@@ -2,7 +2,8 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { Loader2, Lock, Upload } from 'lucide-react';
-import type { Locale } from '@/config/site';
+import { siteConfig, type Locale } from '@/config/site';
+import { trackEvent } from '@/lib/track';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { analyzer } from '@/lib/analyzer/i18n';
@@ -64,7 +65,11 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     const files = Array.from(list);
     if (!files.length) return;
     setError(null);
-    if (files.reduce((s, f) => s + f.size, 0) > MAX_BYTES) return setError('too-big');
+    trackEvent('file_added', 'analyzer');
+    if (files.reduce((s, f) => s + f.size, 0) > MAX_BYTES) {
+      trackEvent('load_failed', 'analyzer-too-big');
+      return setError('too-big');
+    }
     setLoading(true);
     try {
       const { loadChatFiles } = await import('@/lib/whatsapp/load');
@@ -74,9 +79,15 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       );
       setChat(loaded);
       setStats(computeStats(loaded.messages));
+      trackEvent('chat_loaded', `analyzer-${loaded.app}`);
+      // The converter below is preloaded, so it does not count the free limit itself.
+      if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages-analyzer');
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (e: any) {
-      if (e?.code !== 'cancelled') setError((e?.code as ErrorCode) || 'generic');
+      if (e?.code !== 'cancelled') {
+        setError((e?.code as ErrorCode) || 'generic');
+        trackEvent('load_failed', `analyzer-${e?.code || 'generic'}`);
+      }
       if (inputRef.current) inputRef.current.value = '';
     } finally {
       setLoading(false);
