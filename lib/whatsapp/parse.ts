@@ -38,6 +38,11 @@ export interface ParsedChat {
   authors: string[];
   format: 'ios' | 'android' | 'meta' | 'line' | 'kakao';
   dateOrder: DateOrder;
+  /**
+   * True when nothing in the file settles day/month order (every day is <= 12) and the
+   * order was guessed: the visitor is asked to check the dates and can swap them.
+   */
+  dateOrderGuessed?: boolean;
   hasSeconds: boolean;
   hour12: boolean;
 }
@@ -74,6 +79,8 @@ interface RawHeader {
   b: number;
   c: number;
   aLen: number;
+  /** "05/11/23": a leading zero on the first or second number of the date. */
+  padded: boolean;
   hour: number;
   minute: number;
   second: number | null;
@@ -83,8 +90,13 @@ interface RawHeader {
   rest: string;
 }
 
+/** iOS with the Thai Buddhist calendar: "[3/18/2565 BE, 14:56:01]". The year is converted later. */
+const BUDDHIST_MARK = /^(\[?[\d./-]*\d{4})\s?(?:BE|พ\.ศ\.)(?=[,\]\s])/;
+/** Vietnamese iOS puts the time first: "[14:56:01, 3/18/22] Ana: ..." */
+const TIME_FIRST = /^\[(\d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?:\s?[AaPp]\.?\s?[Mm]\.?)?),\s+(\d{1,4}[./-]\d{1,2}[./-]\d{1,4})\]\s/;
+
 function normalizeLine(line: string): string {
-  return line.replace(/[  ]/g, ' ').replace(INVISIBLE, '');
+  return line.replace(/[  ]/g, ' ').replace(INVISIBLE, '').replace(BUDDHIST_MARK, '$1').replace(TIME_FIRST, '[$2, $1] ');
 }
 
 const ASCII_DIGITS: Record<string, string> = Object.fromEntries(
@@ -129,6 +141,7 @@ function matchHeader(line: string): { header: RawHeader; format: 'ios' | 'androi
       b: Number(m[2]),
       c: Number(m[3]),
       aLen: m[1].length,
+      padded: /^0\d$/.test(m[1]) || /^0\d$/.test(m[2]),
       hour: Number(m[4]),
       minute: Number(m[5]),
       second: m[6] != null ? Number(m[6]) : null,
@@ -139,13 +152,15 @@ function matchHeader(line: string): { header: RawHeader; format: 'ios' | 'androi
   };
 }
 
-function inferDateOrder(headers: RawHeader[]): DateOrder {
-  if (headers.some((h) => h.aLen === 4)) return 'YMD';
-  if (headers.some((h) => h.a > 12)) return 'DMY';
-  if (headers.some((h) => h.b > 12)) return 'MDY';
-  // Undecidable from the data (every day so far is <= 12): US phones are the
-  // ones that pair month-first dates with a 12-hour clock.
-  return headers.some((h) => h.ampm && h.usStyle !== false) ? 'MDY' : 'DMY';
+function inferDateOrder(headers: RawHeader[]): { order: DateOrder; guessed: boolean } {
+  if (headers.some((h) => h.aLen === 4)) return { order: 'YMD', guessed: false };
+  if (headers.some((h) => h.a > 12)) return { order: 'DMY', guessed: false };
+  if (headers.some((h) => h.b > 12)) return { order: 'MDY', guessed: false };
+  // Undecidable from the data (every day so far is <= 12). US phones pair month-first
+  // dates with a 12-hour clock and write them without leading zeros ("1/5/23"); India,
+  // the UK or Australia also use a 12-hour clock but pad day-first dates ("05/01/23").
+  const us = headers.some((h) => h.ampm && h.usStyle !== false) && !headers.some((h) => h.padded);
+  return { order: us ? 'MDY' : 'DMY', guessed: true };
 }
 
 function toTimestamp(h: RawHeader, order: DateOrder): number {
@@ -154,6 +169,7 @@ function toTimestamp(h: RawHeader, order: DateOrder): number {
   else if (order === 'MDY') [month, day, year] = [h.a, h.b, h.c];
   else [day, month, year] = [h.a, h.b, h.c];
   if (year < 100) year += 2000;
+  if (year > 2400) year -= 543; // Thai Buddhist era
 
   let hour = h.hour;
   if (h.ampm === 'p' && hour < 12) hour += 12;
@@ -222,7 +238,7 @@ export function parseChat(raw: string): ParsedChat {
   const headers = entries.filter((e) => e.header).map((e) => e.header!);
   if (headers.length === 0) throw new ChatParseError('not-whatsapp');
 
-  const dateOrder = inferDateOrder(headers);
+  const { order: dateOrder, guessed } = inferDateOrder(headers);
   const messages: ChatMessage[] = [];
   for (const { header, line } of entries) {
     if (header) {
@@ -243,7 +259,22 @@ export function parseChat(raw: string): ParsedChat {
     authors,
     format: formats.ios >= formats.android ? 'ios' : 'android',
     dateOrder,
+    // Swapping only means something when the two numbers differ somewhere.
+    dateOrderGuessed: guessed && headers.some((h) => h.a !== h.b),
     hasSeconds: headers.some((h) => h.second != null),
     hour12: headers.some((h) => h.ampm != null),
   };
+}
+
+/**
+ * Swaps day and month on every message: the fix offered when the order was guessed
+ * (dateOrderGuessed), where every day and month is <= 12 so both readings are valid dates.
+ */
+export function swapDayMonth<T extends ParsedChat>(chat: T): T {
+  const swap = (t: number) => {
+    const d = new Date(t);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCDate() - 1, d.getUTCMonth() + 1, d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
+  };
+  const flipped: DateOrder = chat.dateOrder === 'MDY' ? 'DMY' : chat.dateOrder === 'DMY' ? 'MDY' : chat.dateOrder;
+  return { ...chat, dateOrder: flipped, messages: chat.messages.map((m) => ({ ...m, time: swap(m.time) })) };
 }
