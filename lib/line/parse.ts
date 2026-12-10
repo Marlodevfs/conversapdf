@@ -26,6 +26,8 @@ import { ChatParseError, type ChatMessage, type ParsedChat } from '../whatsapp/p
 const INVISIBLE = /[‎‏‪-‮⁦-⁩﻿]/g;
 const AMPM = String.raw`AM|PM|am|pm|午前|午後|上午|下午|오전|오후`;
 const TIME_LINE = new RegExp(String.raw`^(?:(${AMPM})\s?)?(\d{1,2}):(\d{2})(?:\s?(${AMPM}))?\t(.*)$`);
+/** LINE for PC/Mac separates time, sender and text with spaces: "11:24 Ana Hello". */
+const TIME_LINE_SPACED = new RegExp(String.raw`^(?:(${AMPM})\s?)?(\d{1,2}):(\d{2})(?:\s?(${AMPM}))? (\S.*)$`);
 
 const MONTHS: Record<string, number> = {
   january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4, may: 5, june: 6, jun: 6,
@@ -103,9 +105,38 @@ export function looksLikeLine(raw: string): boolean {
   let msgs = 0;
   for (const l of lines) {
     if (readDayLine(l)) days++;
-    else if (TIME_LINE.test(l.replace(INVISIBLE, ''))) msgs++;
+    else if (TIME_LINE.test(l.replace(INVISIBLE, '')) || TIME_LINE_SPACED.test(l.replace(INVISIBLE, ''))) msgs++;
   }
   return days >= 1 && msgs >= 2;
+}
+
+/**
+ * Sender names in the PC layout, where nothing marks where the name ends ("11:24 Ana Lee Hello").
+ * A name is the longest run of 1 to 3 leading words that starts at least half of the lines
+ * beginning with its first word, and at least two lines.
+ */
+function spacedAuthors(rests: string[]): (rest: string) => { author: string | null; text: string } {
+  const count = new Map<string, number>();
+  for (const r of rests) {
+    const words = r.split(' ');
+    for (let n = 1; n <= Math.min(3, words.length - 1); n++) {
+      const k = words.slice(0, n).join(' ');
+      count.set(k, (count.get(k) ?? 0) + 1);
+    }
+  }
+  return (rest) => {
+    const words = rest.split(' ');
+    // One word only: a system line ("Ana joined the group" is written without spaces in CJK).
+    if (words.length < 2) return { author: null, text: rest };
+    const base = count.get(words[0]) ?? 0;
+    let n = 1;
+    for (let k = 2; k <= Math.min(3, words.length - 1); k++) {
+      const c = count.get(words.slice(0, k).join(' ')) ?? 0;
+      if (c >= 2 && c * 2 >= base) n = k;
+      else break;
+    }
+    return { author: words.slice(0, n).join(' '), text: words.slice(n).join(' ') };
+  };
 }
 
 export function parseLine(raw: string): ParsedChat & { title: string | null } {
@@ -114,6 +145,12 @@ export function parseLine(raw: string): ParsedChat & { title: string | null } {
 
   // First pass: the day lines, so the day/month order of "03/12/2024" can be inferred from the whole file.
   const dayAt: (DayLine | null)[] = lines.map((l) => readDayLine(l));
+  // PC/Mac exports use spaces instead of tabs; only used when no tabbed message line exists.
+  const spaced = !lines.some((l, i) => !dayAt[i] && TIME_LINE.test(l));
+  const spacedRests = spaced
+    ? lines.filter((l, i) => !dayAt[i]).map((l) => TIME_LINE_SPACED.exec(l)?.[5]).filter((r): r is string => !!r)
+    : [];
+  const splitSpaced = spacedAuthors(spacedRests);
   const ambiguous = dayAt.filter((d): d is DayLine => !!d && d.kind === 'ambiguous');
   const order: 'DMY' | 'MDY' = ambiguous.some((d) => d.a > 12)
     ? 'DMY'
@@ -155,7 +192,7 @@ export function parseLine(raw: string): ParsedChat & { title: string | null } {
       haveDay = true;
       continue;
     }
-    const t = TIME_LINE.exec(line);
+    const t = spaced ? TIME_LINE_SPACED.exec(line) : TIME_LINE.exec(line);
     if (t && haveDay) {
       const marker = (t[1] || t[4] || '').toLowerCase();
       let hour = Number(t[2]);
@@ -163,13 +200,16 @@ export function parseLine(raw: string): ParsedChat & { title: string | null } {
         hour12 = true;
         const pm = marker === 'pm' || marker === '午後' || marker === '下午' || marker === '오후';
         if (pm && hour < 12) hour += 12;
-        if (!pm && hour === 12) hour = 0;
+        // Japanese LINE writes the noon hour as 午前12:xx (12:03 in the PC export of the
+        // same chat), so only the Western "12:xx AM" means just after midnight.
+        if (!pm && hour === 12 && marker !== '午前') hour = 0;
       }
       const rest = t[5];
       const tab = rest.indexOf('\t');
       let author: string | null = null;
       let text = rest;
-      if (tab >= 0) {
+      if (spaced) ({ author, text } = splitSpaced(rest));
+      else if (tab >= 0) {
         author = rest.slice(0, tab).trim() || null;
         text = rest.slice(tab + 1);
       }
