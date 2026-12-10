@@ -12,6 +12,7 @@
  *   chat_loaded     a chat was parsed and is ready to export (detail: app, "analyzer-<app>" from the analyzer)
  *   load_failed     loading the files failed (detail: error code, "analyzer-<code>" from the analyzer)
  *   lang_suggest_accepted  the visitor clicked the language banner (detail: target language)
+ *   dates_swapped   the visitor swapped day and month on a chat whose date order was guessed
  *   preview_opened  the visitor opened the free preview of a paid PDF (detail: chat | screenshots)
  *   checkout_opened the Polar checkout was shown (detail: edition)
  *   checkout_closed the visitor closed the checkout without paying (detail: edition)
@@ -29,6 +30,7 @@ export type TrackedEvent =
   | 'chat_loaded'
   | 'load_failed'
   | 'lang_suggest_accepted'
+  | 'dates_swapped'
   | 'preview_opened'
   | 'checkout_opened'
   | 'checkout_closed'
