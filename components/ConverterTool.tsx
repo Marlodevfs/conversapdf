@@ -14,6 +14,7 @@ import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { formatPrice } from '@/lib/pricing';
 import { trust } from '@/lib/i18n/trust';
+import { dateCheck } from '@/lib/i18n/dates';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
 import TrustStrip from './TrustStrip';
@@ -180,6 +181,27 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'medium' }),
     [locale]
   );
+  const longDateFmt = useMemo(
+    () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'long' }),
+    [locale]
+  );
+
+  // The export did not settle day/month order: let the visitor flip the guess.
+  const swapDates = useCallback(async () => {
+    if (!chat) return;
+    const { swapDayMonth } = await import('@/lib/whatsapp/parse');
+    const swapped = swapDayMonth(chat);
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const m of swapped.messages) {
+      if (m.time < lo) lo = m.time;
+      if (m.time > hi) hi = m.time;
+    }
+    setChat(swapped);
+    setFrom(dayKey(lo));
+    setTo(dayKey(hi));
+    trackEvent('dates_swapped');
+  }, [chat]);
 
   const reset = () => {
     setPhase('idle');
@@ -442,6 +464,19 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               </dd>
             </div>
           </dl>
+
+          {chat.dateOrderGuessed && (
+            <div className="mb-6 flex flex-col gap-3 rounded-[10px] border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
+              <p>{dateCheck[locale].note(longDateFmt.format(chat.messages[0].time))}</p>
+              <button
+                type="button"
+                onClick={swapDates}
+                className="shrink-0 rounded-[10px] border border-ink/20 bg-white px-3 py-2 font-semibold hover:bg-paper"
+              >
+                {dateCheck[locale].swap}
+              </button>
+            </div>
+          )}
 
           <div className="mb-6 grid gap-4 sm:grid-cols-2">
             <label className="text-sm sm:col-span-2">
