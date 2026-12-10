@@ -61,4 +61,25 @@ void (async () => {
   assert.deepEqual(loaded.media, {});
   console.log('LINE loader: app=line, no media');
 })();
-console.log('LINE parser: 5 groups ok');
+// Real exports from line2json (MIT, github.com/arrow2nd/line2json): the same chat from
+// LINE mobile (12-hour, tabs) and LINE for PC (24-hour, spaces).
+const jaMobile = ['[LINE] テストとのトーク履歴', '保存日時：2021/04/30 午後1:16', '', '2021/1/1(金)', `午前11:24${T}A${T}[動画]`, `午前11:27${T}B${T}[プレゼント]`, `午前12:03${T}A${T}あいうえお`, `午後5:38${T}B${T}"かきくけこ`, 'さしすせそ"'].join('\n');
+const m = parseLine(jaMobile);
+assert.equal(t(m.messages[2].time), '2021-01-01T12:03'); // 午前12:03 is noon in LINE's layout
+assert.equal(t(m.messages[3].time), '2021-01-01T17:38');
+assert.equal(m.messages[3].text, 'かきくけこ\nさしすせそ');
+const jaPc = ['2021.1.1 金曜日', '11:24 A [動画]', '12:03 A あいうえお', '12:30 Bがメッセージの送信を取り消しました', '17:38 B かきくけこ', 'さしすせそ'].join('\n');
+assert.ok(looksLikeLine(jaPc));
+const pc = parseLine(jaPc);
+assert.deepEqual(pc.authors, ['A', 'B']);
+assert.equal(t(pc.messages[1].time), '2021-01-01T12:03');
+assert.equal(pc.messages[2].author, null);
+assert.equal(pc.messages[3].text, 'かきくけこ\nさしすせそ');
+// PC layout in English, with a two-word sender (line-chat-parser sample, MIT, github.com/meyfa/line-chat-parser).
+const enPc = ['2017.09.02 Saturday', '16:23 Bob Lee Today I found something', '16:25 Alice Whaaat', '16:26 Bob Lee Yeah', '16:27 Alice ok then', '16:28 Bob Lee [Photo]'].join('\n');
+const e = parseLine(enPc);
+assert.deepEqual(e.authors, ['Bob Lee', 'Alice']);
+assert.equal(e.messages[0].text, 'Today I found something');
+assert.equal(e.messages[3].text, 'ok then');
+assert.equal(e.messages[4].mediaOmitted, true);
+console.log('LINE parser: 7 groups ok');
