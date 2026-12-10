@@ -276,6 +276,53 @@ async function main() {
     assert.equal(parseChat('[15/03/2024, 14:05:23] Ana: Hola').messages[0].author, 'Ana');
   });
 
+  test('Undecidable day/month order: padded 12-hour dates are day-first, the guess can be swapped', async () => {
+    const { swapDayMonth } = await import('../lib/whatsapp/parse');
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 16);
+    // India / Australia / UK on a 12-hour clock: "05/11/23, 9:05 pm" is 5 November.
+    const india = parseChat('05/11/23, 9:05 pm - Ravi: hi\n06/11/23, 9:06 pm - Asha: ok');
+    assert.equal(india.dateOrder, 'DMY');
+    assert.equal(india.dateOrderGuessed, true);
+    assert.equal(iso(india.messages[0].time), '2023-11-05T21:05');
+    // US phones do not pad: "11/5/23, 9:05 PM" is 5 November too.
+    const us = parseChat('11/5/23, 9:05 PM - Joe: hi\n11/6/23, 9:06 PM - Ann: ok');
+    assert.equal(us.dateOrder, 'MDY');
+    assert.equal(iso(us.messages[0].time), '2023-11-05T21:05');
+    // The visitor can swap a wrong guess.
+    const swapped = swapDayMonth(india);
+    assert.equal(swapped.dateOrder, 'MDY');
+    assert.equal(iso(swapped.messages[0].time), '2023-05-11T21:05');
+    // A day above 12 settles it: nothing to ask.
+    assert.equal(parseChat('13/11/23, 9:05 pm - Ravi: hi').dateOrderGuessed, false);
+  });
+
+  test('Thai Buddhist era and Vietnamese time-first iOS headers', () => {
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 16);
+    const th = parseChat('[3/18/2565 BE, 14:56:01] Ana: hi\n[3/27/2565 BE, 21:41:35] Ben: ok');
+    assert.equal(iso(th.messages[0].time), '2022-03-18T14:56');
+    assert.equal(th.messages[1].author, 'Ben');
+    const thAndroid = parseChat('24/12/2566 21:05 - Somchai: hi');
+    assert.equal(iso(thAndroid.messages[0].time), '2023-12-24T21:05');
+    const vi = parseChat('[14:56:01, 3/18/22] Ana: Xin chào\n[21:41:35, 3/27/22] Ben: ok');
+    assert.equal(iso(vi.messages[1].time), '2022-03-27T21:41');
+    assert.equal(vi.messages[0].text, 'Xin chào');
+  });
+
+  // Layouts from the tests of whatsapp-chat-parser (MIT, github.com/Pustur/whatsapp-chat-parser).
+  test('Formats collected by whatsapp-chat-parser', () => {
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 16);
+    const cases: [string, string][] = [
+      ['3/6/18, 1:55 p.m. - a: m\n13/6/18, 1:55 p.m. - b: n', '2018-06-03T13:55'],
+      ['[06.13.18 21:25:15] a: m\n[06.14.18 21:25:15] b: n', '2018-06-13T21:25'],
+      ['[3/6/18 1:55:00 p. m.] a: m\n[13/6/18 1:55:00 p. m.] b: n', '2018-06-03T13:55'],
+      ['\u200e[3/6/18 1:55:00 p. m.] a: m\n[13/6/18 1:55:00 p. m.] b: n', '2018-06-03T13:55'],
+      ['[2018/06/13, 21:25:15] a: m', '2018-06-13T21:25'],
+      ['3/6/2018 1:55 p. m. - a: m\n13/6/2018 1:55 p. m. - b: n', '2018-06-03T13:55'],
+      ['03-06-2018, 01.55 PM - a: m\n04-06-2018, 01.55 PM - b: n', '2018-06-03T13:55'],
+    ];
+    for (const [raw, first] of cases) assert.equal(iso(parseChat(raw).messages[0].time), first, raw);
+  });
+
   console.log(process.exitCode ? 'FAILED' : `All ${passed} parser tests passed`);
 }
 
