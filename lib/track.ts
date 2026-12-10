@@ -1,20 +1,25 @@
 /**
  * GoatCounter events. Only call these from something the visitor just did
  * (loaded a chat, clicked download): the page view itself is counted by
- * count.js on its own. Names are the event paths shown in the dashboard.
+ * count.js on its own.
  *
- *   file_added      the visitor dropped / picked files (title: chat | screenshots | analyzer)
- *   chat_loaded     a chat was parsed and is ready to export (title: app, "analyzer-<app>" from the analyzer)
- *   load_failed     loading the files failed (title: error code, "analyzer-<code>" from the analyzer)
- *   lang_suggest_accepted  the visitor clicked the language banner (title: target language)
- *   preview_opened  the visitor opened the free preview of a paid PDF (title: chat | screenshots)
- *   checkout_opened the Polar checkout was shown (title: edition)
- *   checkout_closed the visitor closed the checkout without paying (title: edition)
- *   checkout_paid   Polar reported the payment as done (title: edition)
- *   pdf_generated   a PDF was built and the download started (title: "<edition>-free" | "<edition>-paid",
+ * GoatCounter groups hits by path only and keeps the first title it saw for a path,
+ * so the detail goes into the path itself: trackEvent('pdf_generated', 'text-free')
+ * is recorded as "pdf_generated-text-free", one dashboard row per combination.
+ * The detail listed in brackets below is that suffix.
+ *
+ *   file_added      the visitor dropped / picked files (detail: chat | screenshots | analyzer)
+ *   chat_loaded     a chat was parsed and is ready to export (detail: app, "analyzer-<app>" from the analyzer)
+ *   load_failed     loading the files failed (detail: error code, "analyzer-<code>" from the analyzer)
+ *   lang_suggest_accepted  the visitor clicked the language banner (detail: target language)
+ *   preview_opened  the visitor opened the free preview of a paid PDF (detail: chat | screenshots)
+ *   checkout_opened the Polar checkout was shown (detail: edition)
+ *   checkout_closed the visitor closed the checkout without paying (detail: edition)
+ *   checkout_paid   Polar reported the payment as done (detail: edition)
+ *   pdf_generated   a PDF was built and the download started (detail: "<edition>-free" | "<edition>-paid",
  *                   "screens-<edition>-free" | "screens-<edition>-paid" for screenshots)
- *   limit_reached   the loaded chat / screenshots are past the free limit (title: messages | screenshots | messages-analyzer)
- *   export_blocked  the visitor asked for a PDF and did not get it (title: payment | error)
+ *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots | messages-analyzer)
+ *   export_blocked  the visitor asked for a PDF and did not get it (detail: payment | error)
  *
  * Nothing about the chat itself is ever sent. Silent when count.js is absent
  * (ad blocker, localhost, no GoatCounter code configured).
@@ -32,8 +37,9 @@ export type TrackedEvent =
   | 'limit_reached'
   | 'export_blocked';
 
-export function trackEvent(name: TrackedEvent, title?: string) {
+export function trackEvent(name: TrackedEvent, detail?: string) {
+  const path = detail ? `${name}-${detail}` : name;
   try {
-    (window as any).goatcounter?.count?.({ path: name, title: title || name, event: true });
+    (window as any).goatcounter?.count?.({ path, title: path, event: true });
   } catch {}
 }
