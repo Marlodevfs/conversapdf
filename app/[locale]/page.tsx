@@ -138,9 +138,9 @@ export default async function Home({ params }: Props) {
           <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
             {f.badge(siteConfig.free.messages)} · {priceFrom[locale](formatPrice(locale, 'text'))}
           </p>
-          <h1 className="max-w-[16ch] text-[clamp(2.15rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
+          <h1 className="max-w-[16ch] text-[clamp(1.85rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
-          <div className="mt-5 sm:mt-8">
+          <div className="mt-4 sm:mt-8">
             <ConverterTool locale={locale} />
           </div>
           {(heroGuides.length > 0 || sc) && (

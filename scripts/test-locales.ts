@@ -12,7 +12,7 @@ import { guideChrome, guideKeys, guidesFor } from '../lib/guides';
 import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
 import { legalPage, legalSlugs } from '../lib/i18n/legal';
 import { ui } from '../lib/i18n/ui';
-import { trust } from '../lib/i18n/trust';
+import { buy, trust } from '../lib/i18n/trust';
 import { analyzerPath, guidePath, screensPath } from '../lib/pages';
 import { freeStrings, screenStrings } from '../lib/screens/i18n';
 
@@ -117,6 +117,9 @@ test('every language states the free limits, the timestamps and the over-limit n
     assert.ok(t.a11y.skip && t.a11y.breadcrumb && t.a11y.mainNav && t.a11y.menu, `${l}: accessibility labels`);
     const over = t.over('1,240', 100, '€4.99');
     assert.ok(over.includes('1,240') && over.includes('100') && over.includes('€4.99'), `${l}: over`);
+    const b = buy[l];
+    assert.ok(b.pay('€4.99').includes('€4.99') && b.more('1,240').includes('1,240'), `${l}: buy pay / more`);
+    assert.ok(b.guarantee.includes('14') && b.recommended && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
   }
 });
 

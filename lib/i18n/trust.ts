@@ -111,3 +111,141 @@ export const trust: Record<Locale, TrustStrings> = {
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
   },
 };
+
+/** Words around the edition cards in the converter, once a chat is loaded. */
+export interface BuyStrings {
+  /** Label of a paid button. `price` is already formatted. */
+  pay: (price: string) => string;
+  /** Badge on the edition we suggest. */
+  recommended: string;
+  /** Next to the buttons. Must say no more than the refund policy (lib/i18n/legal.ts). */
+  guarantee: string;
+  /** The export has no photos: the photo edition is hidden. */
+  noPhotos: string;
+  /** Summary of the folded options (whose side, dates). */
+  options: string;
+  /** Title over the first messages shown in the page. */
+  previewTitle: string;
+  /** Under them. `count` is already formatted. */
+  more: (count: string) => string;
+}
+
+export const buy: Record<Locale, BuyStrings> = {
+  es: {
+    pay: (p) => `Pagar ${p}`,
+    recommended: 'Recomendado',
+    guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
+    noPhotos: 'Esta exportación no incluye fotos, así que ocultamos la edición con fotos. Para incluirlas, vuelve a exportar el chat con archivos multimedia.',
+    options: 'Opciones: tus mensajes a la derecha, fechas',
+    previewTitle: 'Inicio de tu PDF',
+    more: (n) => `+ ${n} mensajes más en el PDF completo`,
+  },
+  pt: {
+    pay: (p) => `Pagar ${p}`,
+    recommended: 'Recomendado',
+    guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
+    noPhotos: 'Esta exportação não tem fotos, então ocultamos a edição com fotos. Para incluí-las, exporte a conversa de novo com mídia.',
+    options: 'Opções: suas mensagens à direita, datas',
+    previewTitle: 'Início do seu PDF',
+    more: (n) => `+ ${n} mensagens no PDF completo`,
+  },
+  it: {
+    pay: (p) => `Paga ${p}`,
+    recommended: 'Consigliato',
+    guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
+    noPhotos: 'Questa esportazione non contiene foto, quindi l’edizione con foto è nascosta. Per includerle, esporta di nuovo la chat con i media.',
+    options: 'Opzioni: i tuoi messaggi a destra, date',
+    previewTitle: 'Inizio del tuo PDF',
+    more: (n) => `+ altri ${n} messaggi nel PDF completo`,
+  },
+  fr: {
+    pay: (p) => `Payer ${p}`,
+    recommended: 'Recommandé',
+    guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
+    noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
+    options: 'Options : vos messages à droite, période',
+    previewTitle: 'Début de votre PDF',
+    more: (n) => `+ ${n} autres messages dans le PDF complet`,
+  },
+  de: {
+    pay: (p) => `${p} bezahlen`,
+    recommended: 'Empfohlen',
+    guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
+    noPhotos: 'Dieser Export enthält keine Fotos, daher ist die Edition mit Fotos ausgeblendet. Um sie einzuschließen, exportiere den Chat erneut mit Medien.',
+    options: 'Optionen: deine Nachrichten rechts, Zeitraum',
+    previewTitle: 'Anfang deines PDFs',
+    more: (n) => `+ ${n} weitere Nachrichten im vollständigen PDF`,
+  },
+  en: {
+    pay: (p) => `Pay ${p}`,
+    recommended: 'Recommended',
+    guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
+    noPhotos: 'This export has no photos, so the photo edition is hidden. To include them, export the chat again with media.',
+    options: 'Options: your side of the chat, dates',
+    previewTitle: 'Start of your PDF',
+    more: (n) => `+ ${n} more messages in the full PDF`,
+  },
+  ja: {
+    pay: (p) => `${p}を支払う`,
+    recommended: 'おすすめ',
+    guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
+    noPhotos: 'このエクスポートには写真が含まれていないため、写真付き版は表示していません。写真を含めるには、メディア付きでもう一度エクスポートしてください。',
+    options: 'オプション：自分のメッセージを右側に、期間',
+    previewTitle: 'PDFの冒頭',
+    more: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
+  },
+  ko: {
+    pay: (p) => `${p} 결제`,
+    recommended: '추천',
+    guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
+    noPhotos: '이 내보내기에는 사진이 없어 사진 포함 버전을 숨겼습니다. 사진을 넣으려면 미디어를 포함해 다시 내보내세요.',
+    options: '옵션: 내 메시지를 오른쪽에, 기간',
+    previewTitle: 'PDF 첫 부분',
+    more: (n) => `전체 PDF에 메시지 ${n}개 더`,
+  },
+  th: {
+    pay: (p) => `ชำระ ${p}`,
+    recommended: 'แนะนำ',
+    guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
+    noPhotos: 'ไฟล์ส่งออกนี้ไม่มีรูปภาพ จึงซ่อนฉบับมีรูปไว้ หากต้องการรูป ให้ส่งออกแชทใหม่พร้อมสื่อ',
+    options: 'ตัวเลือก: ข้อความของคุณอยู่ทางขวา, ช่วงวันที่',
+    previewTitle: 'ส่วนต้นของ PDF',
+    more: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
+  },
+  'zh-tw': {
+    pay: (p) => `支付 ${p}`,
+    recommended: '推薦',
+    guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
+    noPhotos: '此匯出檔沒有照片，因此隱藏了含照片版。若要包含照片，請重新匯出並附上媒體。',
+    options: '選項：您的訊息顯示在右側、期間',
+    previewTitle: '您的 PDF 開頭',
+    more: (n) => `完整 PDF 還有 ${n} 則訊息`,
+  },
+  ar: {
+    pay: (p) => `ادفع ${p}`,
+    recommended: 'موصى به',
+    guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
+    noPhotos: 'لا يحتوي هذا التصدير على صور، لذا أخفينا نسخة الصور. لإضافتها، صدّر المحادثة مرة أخرى مع الوسائط.',
+    options: 'خيارات: من أنت، الفترة',
+    previewTitle: 'بداية ملف PDF',
+    more: (n) => `+ ${n} رسالة أخرى في الملف الكامل`,
+  },
+  id: {
+    pay: (p) => `Bayar ${p}`,
+    recommended: 'Disarankan',
+    guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
+    noPhotos: 'Ekspor ini tidak berisi foto, jadi edisi dengan foto disembunyikan. Untuk menyertakannya, ekspor ulang obrolan dengan media.',
+    options: 'Opsi: pesan Anda di kanan, rentang tanggal',
+    previewTitle: 'Awal PDF Anda',
+    more: (n) => `+ ${n} pesan lagi di PDF lengkap`,
+  },
+  tr: {
+    pay: (p) => `${p} öde`,
+    recommended: 'Önerilen',
+    guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
+    noPhotos: 'Bu dışa aktarmada fotoğraf yok, bu yüzden fotoğraflı sürüm gizlendi. Fotoğrafları eklemek için sohbeti medyayla birlikte yeniden dışa aktarın.',
+    options: 'Seçenekler: mesajlarınız sağda, tarih aralığı',
+    previewTitle: 'PDF’inizin başı',
+    more: (n) => `Tam PDF’te ${n} mesaj daha`,
+  },
+};
