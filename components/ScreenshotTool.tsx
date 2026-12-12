@@ -572,16 +572,16 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : formatPrice(locale)}</span>}
                       </div>
-                      <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
+                      <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
                       <button
                         type="button"
                         onClick={() => download(e)}
                         disabled={busy || !setSha || (!paymentsOn && !has)}
-                        className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                        className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
                           has ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
                       >
-                        {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
+                        {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4 shrink-0" aria-hidden />}
                         {has ? (
                           freePlan(e) ? f.download : u.tool.buy
                         ) : (
@@ -593,7 +593,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                 })}
               </div>
               {!allUnlocked && (
-                <p className="mt-3 text-xs text-ink/80">
+                <p className="mt-3 text-sm text-ink/80">
                   {u.oneTime.charAt(0).toUpperCase() + u.oneTime.slice(1)}. {b.guarantee}
                 </p>
               )}
@@ -607,7 +607,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         </div>
       )}
 
-      <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
+      <p className="mt-5 flex items-center gap-2 text-sm text-ink/80">
         <Lock className="h-3.5 w-3.5" aria-hidden /> {u.hero.privacy}
       </p>
     </div>

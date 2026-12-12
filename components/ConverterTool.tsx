@@ -448,7 +448,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
+    <div id="tool" className="min-w-0 scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -585,8 +585,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                               <span className="truncate">{m.attachment}</span>
                             </div>
                           )}
-                          {m.text && <p className="whitespace-pre-line break-words">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
-                          <div className="mt-0.5 text-end text-[11px] text-ink/60">{timeFmt.format(m.time)}</div>
+                          {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
+                          <div className="mt-0.5 text-end text-xs text-ink/70">{timeFmt.format(m.time)}</div>
                         </div>
                       ) : (
                         <p key={i} className="self-center rounded-full bg-sand/60 px-3 py-0.5 text-center text-xs text-ink/70">
@@ -712,16 +712,16 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                           <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : formatPrice(locale)}</span>
                         )}
                       </div>
-                      <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
+                      <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
                       <button
                         type="button"
                         onClick={() => purchase(e)}
                         disabled={phase === 'working' || (!paymentsOn && !owned)}
-                        className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                        className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
                           owned ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
                       >
-                        {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
+                        {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4 shrink-0" aria-hidden />}
                         {owned ? (
                           freePlan(e) ? f.download : t.tool.buy
                         ) : (
@@ -733,7 +733,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 })}
               </div>
               {!allUnlocked && (
-                <p className="mt-3 flex items-start gap-2 text-xs text-ink/80">
+                <p className="mt-3 flex items-start gap-2 text-sm text-ink/80">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
                   <span>
                     {t.oneTime.charAt(0).toUpperCase() + t.oneTime.slice(1)}. {b.guarantee}{' '}
@@ -756,7 +756,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       {(phase === 'idle' || phase === 'loading') && !picker ? (
         <TrustStrip locale={locale} />
       ) : (
-        <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
+        <p className="mt-5 flex items-center gap-2 text-sm text-ink/80">
           <Lock className="h-3.5 w-3.5" aria-hidden /> {t.hero.privacy}
         </p>
       )}
