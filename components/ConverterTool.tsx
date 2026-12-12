@@ -448,7 +448,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
+    <div id="tool" className="min-w-0 scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -585,7 +585,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                               <span className="truncate">{m.attachment}</span>
                             </div>
                           )}
-                          {m.text && <p className="whitespace-pre-line break-words">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
+                          {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
                           <div className="mt-0.5 text-end text-xs text-ink/70">{timeFmt.format(m.time)}</div>
                         </div>
                       ) : (

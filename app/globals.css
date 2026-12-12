@@ -26,6 +26,8 @@ html {
 body {
   @apply bg-paper font-sans text-ink antialiased;
   overflow-x: clip;
+  /* A long link or name in a chat wraps instead of widening the page (iOS then zooms out). */
+  overflow-wrap: anywhere;
 }
 
 h1, h2, h3 {
