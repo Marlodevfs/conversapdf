@@ -124,6 +124,8 @@ export interface BuyStrings {
   title: (count: string) => string;
   /** The same for screenshots. */
   shotsTitle: (count: string) => string;
+  /** Under the buy button: the payment methods the Polar checkout shows (cards; check there before adding any). */
+  methods: string;
   /** Three short lines under the buy button of the purchase dialog. Each must stay true. */
   reassure: [string, string, string];
   /** After a reload by the payment page, once the chat is back. */
@@ -147,6 +149,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Descargar mi PDF — ${p}`,
     title: (n) => `Tu PDF completo: ${n} mensajes`,
     shotsTitle: (n) => `Tu PDF: ${n} capturas`,
+    methods: "Pago con tarjeta: Visa, Mastercard, American Express",
     reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
     restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
     guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
@@ -161,6 +164,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Baixar meu PDF — ${p}`,
     title: (n) => `Seu PDF completo: ${n} mensagens`,
     shotsTitle: (n) => `Seu PDF: ${n} capturas`,
+    methods: "Pagamento com cartão: Visa, Mastercard, American Express",
     reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
     restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
     guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
@@ -175,6 +179,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Scarica il mio PDF — ${p}`,
     title: (n) => `Il tuo PDF completo: ${n} messaggi`,
     shotsTitle: (n) => `Il tuo PDF: ${n} screenshot`,
+    methods: "Pagamento con carta: Visa, Mastercard, American Express",
     reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
     restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
     guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
@@ -189,6 +194,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Télécharger mon PDF — ${p}`,
     title: (n) => `Votre PDF complet : ${n} messages`,
     shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
+    methods: "Paiement par carte : Visa, Mastercard, American Express",
     reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
     restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
     guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
@@ -203,6 +209,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Mein PDF herunterladen — ${p}`,
     title: (n) => `Dein vollständiges PDF: ${n} Nachrichten`,
     shotsTitle: (n) => `Dein PDF: ${n} Screenshots`,
+    methods: "Zahlung per Karte: Visa, Mastercard, American Express",
     reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
     restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
     guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
@@ -217,6 +224,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Download my PDF — ${p}`,
     title: (n) => `Your full PDF: ${n} messages`,
     shotsTitle: (n) => `Your PDF: ${n} screenshots`,
+    methods: "Pay by card: Visa, Mastercard, American Express",
     reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
     restored: "Payment received. Your chat was restored: the PDF is being created.",
     guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
@@ -231,6 +239,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `PDFをダウンロード — ${p}`,
     title: (n) => `完全版PDF：${n}件のメッセージ`,
     shotsTitle: (n) => `PDF：スクリーンショット${n}枚`,
+    methods: "カード払い：Visa、Mastercard、American Express",
     reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
     restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
     guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
@@ -245,6 +254,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `PDF 다운로드 — ${p}`,
     title: (n) => `전체 PDF: 메시지 ${n}개`,
     shotsTitle: (n) => `PDF: 스크린샷 ${n}장`,
+    methods: "카드 결제: Visa, Mastercard, American Express",
     reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
     restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
     guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
@@ -259,6 +269,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `ดาวน์โหลด PDF — ${p}`,
     title: (n) => `PDF ฉบับเต็ม: ${n} ข้อความ`,
     shotsTitle: (n) => `PDF: ภาพหน้าจอ ${n} ภาพ`,
+    methods: "ชำระด้วยบัตร: Visa, Mastercard, American Express",
     reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
     restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
     guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
@@ -273,6 +284,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `下載我的 PDF — ${p}`,
     title: (n) => `完整 PDF：${n} 則訊息`,
     shotsTitle: (n) => `PDF：${n} 張截圖`,
+    methods: "信用卡付款：Visa、Mastercard、American Express",
     reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
     restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
     guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
@@ -287,6 +299,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `تنزيل ملف PDF — ${p}`,
     title: (n) => `ملف PDF الكامل: ${n} رسالة`,
     shotsTitle: (n) => `ملف PDF: ${n} لقطة شاشة`,
+    methods: "الدفع بالبطاقة: Visa وMastercard وAmerican Express",
     reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
     restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
     guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
@@ -301,6 +314,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `Unduh PDF saya — ${p}`,
     title: (n) => `PDF lengkap Anda: ${n} pesan`,
     shotsTitle: (n) => `PDF Anda: ${n} tangkapan layar`,
+    methods: "Bayar dengan kartu: Visa, Mastercard, American Express",
     reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
     restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
     guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
@@ -315,6 +329,7 @@ export const buy: Record<Locale, BuyStrings> = {
     unlock: (p) => `PDF’imi indir — ${p}`,
     title: (n) => `Tam PDF’iniz: ${n} mesaj`,
     shotsTitle: (n) => `PDF’iniz: ${n} ekran görüntüsü`,
+    methods: "Kartla ödeme: Visa, Mastercard, American Express",
     reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
     restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
     guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
