@@ -17,6 +17,7 @@
  *   checkout_opened the Polar checkout was shown (detail: edition)
  *   checkout_closed the visitor closed the checkout without paying (detail: edition)
  *   checkout_paid   Polar reported the payment as done (detail: edition)
+ *   checkout_restored  the payment page reloaded the tab and the saved chat / screenshots came back (detail: chat | screenshots)
  *   pdf_generated   a PDF was built and the download started (detail: "<edition>-free" | "<edition>-paid",
  *                   "screens-<edition>-free" | "screens-<edition>-paid" for screenshots)
  *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots | messages-analyzer)
@@ -35,6 +36,7 @@ export type TrackedEvent =
   | 'checkout_opened'
   | 'checkout_closed'
   | 'checkout_paid'
+  | 'checkout_restored'
   | 'pdf_generated'
   | 'limit_reached'
   | 'export_blocked';
