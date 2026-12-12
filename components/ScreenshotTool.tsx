@@ -518,7 +518,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                 type="button"
                 onClick={preview}
                 disabled={busy || !setSha}
-                className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-5 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
+                className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-leaf bg-surface px-5 py-3 text-base font-semibold text-leaf hover:bg-leaf-light disabled:opacity-50"
               >
                 <Eye className="h-5 w-5" aria-hidden />
                 {t.preview}
@@ -551,6 +551,8 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
               {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
               <UnlockPanel
                 locale={locale}
+                kind="screenshots"
+                title={buy[locale].shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
                 items={PLANS.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
                 onUnlock={() => download('text')}
                 disabled={busy || !setSha || !paymentsOn}
@@ -583,10 +585,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                         {has ? (
                           freePlan(e) ? f.download : u.tool.buy
                         ) : (
-                          <>
-                            <span>{b.unlock(formatPrice(locale))}</span>
-                            <span className="text-xs font-medium opacity-90">({b.once})</span>
-                          </>
+                          <span>{b.unlock(formatPrice(locale))}</span>
                         )}
                       </button>
                     </div>

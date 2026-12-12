@@ -283,7 +283,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       photoCache.current = null;
       setPhase('ready');
       trackEvent('chat_loaded', loaded.app);
-      if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
+      const count = loaded.messages.filter((m) => m.author).length;
+      trackEvent('chat_size', count <= 100 ? 'le100' : count <= 500 ? 'le500' : count <= 2000 ? 'le2000' : 'gt2000');
+      if (count > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
       if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
       if (e?.code !== 'cancelled') {
@@ -563,7 +565,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           {!unlocked && !isFree && (
             <>
-              <p className="mb-3 rounded-lg bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+              <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
                 {trust[locale].over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale))}
               </p>
               {teaser.length > 0 && (
@@ -638,6 +640,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
             </summary>
             <div className="grid gap-4 px-4 pb-4 sm:grid-cols-2">
+              {noPhotos && <p className="text-sm text-ink/75 sm:col-span-2">{b.noPhotos}</p>}
               <label className="text-sm sm:col-span-2">
                 <span className="mb-1 block font-medium">{t.tool.me}</span>
                 <select
@@ -681,12 +684,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </div>
           </details>
 
-          {noPhotos && <p className="mb-3 rounded-lg bg-paper px-4 py-3 text-sm text-ink/85">{b.noPhotos}</p>}
           {!allUnlocked && !isFree ? (
             <>
               {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
               <UnlockPanel
                 locale={locale}
+                kind="chat"
+                title={b.title(messageCount.toLocaleString(intlLocale[locale]))}
                 items={editions.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
                 onUnlock={() => purchase(firstEdition)}
                 disabled={phase === 'working' || !paymentsOn}
@@ -721,10 +725,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                         {owned ? (
                           freePlan(e) ? f.download : t.tool.buy
                         ) : (
-                          <>
-                            <span>{b.unlock(formatPrice(locale))}</span>
-                            <span className="text-xs font-medium opacity-90">({b.once})</span>
-                          </>
+                          <span>{b.unlock(formatPrice(locale))}</span>
                         )}
                       </button>
                     </div>

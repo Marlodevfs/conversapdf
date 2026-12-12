@@ -119,7 +119,7 @@ test('every language states the free limits, the timestamps and the over-limit n
     assert.ok(over.includes('1,240') && over.includes('100') && over.includes('€4.99'), `${l}: over`);
     const b = buy[l];
     assert.ok(b.unlock('€4.99').includes('€4.99') && b.more('1,240').includes('1,240'), `${l}: buy unlock / more`);
-    assert.ok(b.once && b.bundle && b.unlocked && b.restored && b.reassure.length === 3 && b.reassure.every(Boolean), `${l}: buy panel`);
+    assert.ok(b.title('1,240').includes('1,240') && b.shotsTitle('12').includes('12') && b.bundle && b.unlocked && b.restored && b.reassure.length === 3 && b.reassure.every(Boolean), `${l}: buy panel`);
     const h = importHelp[l];
     assert.ok(h.title && h.intro && h.link && h.steps.length === 3 && h.steps.every((x) => x.length > 20), `${l}: import help`);
     assert.ok(b.guarantee.includes('14') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
