@@ -31,6 +31,9 @@ export function generateStaticParams() {
   ]);
 }
 
+// Adds the brand to a page title when it is missing and the whole still fits in a search result.
+const withBrand = (t: string) => (t.includes('ConversaPDF') || t.length + 14 > 62 ? t : `${t} | ConversaPDF`);
+
 const isLegal = (s: string): s is LegalSlug => (legalSlugs as readonly string[]).includes(s);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -56,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
-      title: { absolute: a.metaTitle },
+      title: { absolute: withBrand(a.metaTitle) },
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
@@ -69,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
-      title: { absolute: a.metaTitle },
+      title: { absolute: withBrand(a.metaTitle) },
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
@@ -81,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const languages = hreflangMap((l) => guidePath(l, g.key));
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
-    title: { absolute: g.metaTitle },
+    title: { absolute: withBrand(g.metaTitle) },
     description: g.metaDescription,
     alternates: { canonical: url, languages },
     openGraph: {
