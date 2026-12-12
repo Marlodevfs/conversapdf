@@ -88,8 +88,8 @@ export const siteConfig = {
     publisherAddress: '',
     host: { name: 'Cloudflare, Inc.', address: '101 Townsend St, San Francisco, CA 94107, USA' },
   },
-  /** Prices shown on the site. Must match the Polar prices. */
-  prices: { text: 4.99, photos: 8.99, proof: 14.99, currency: 'EUR' },
+  /** The one price, shown on the site: it unlocks every version of the PDF. Must match the Polar product. */
+  price: { amount: 4.99, currency: 'EUR' },
   /**
    * Free tier, no account: a chat with at most this many messages gets the
    * text and photos PDFs for free; a screenshot PDF is free up to this many

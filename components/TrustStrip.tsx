@@ -25,7 +25,7 @@ export default function TrustStrip({ locale }: { locale: Locale }) {
       <li className="flex gap-2.5">
         <Tag className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
         <span>
-          {s.limits(siteConfig.free.messages, siteConfig.free.screenshots, formatPrice(locale, 'text'), t.plans.proof.name)}{' '}
+          {s.limits(siteConfig.free.messages, siteConfig.free.screenshots, formatPrice(locale), t.plans.proof.name)}{' '}
           <Link href={`/${locale}/refund`} className="underline underline-offset-2 hover:text-ink">
             {t.footer.refund}
           </Link>

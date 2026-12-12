@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Eye, FileText, Loader2, Lock, Upload } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
 import { ui, type UiStrings } from '@/lib/i18n/ui';
@@ -13,7 +13,10 @@ import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { formatPrice } from '@/lib/pricing';
-import { trust } from '@/lib/i18n/trust';
+import { buy, trust } from '@/lib/i18n/trust';
+import { clearPending, loadPending, savePending } from '@/lib/pending-store';
+import UnlockPanel from './UnlockPanel';
+import ImportHelp from './ImportHelp';
 import { dateCheck } from '@/lib/i18n/dates';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
@@ -25,6 +28,8 @@ type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
 type ErrorCode = keyof UiStrings['tool']['errors'];
 
 const EDITIONS: Edition[] = ['text', 'photos', 'proof'];
+/** The file is not a chat export: show how to export one instead of a bare error. */
+const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'bad-zip', 'empty'];
 const RANK: Record<Edition, number> = { text: 0, photos: 1, proof: 2 };
 const MAX_BYTES = 1024 * 1024 * 1024;
 /** Phones have far less memory: past this, the tab would crash without a word. */
@@ -123,6 +128,7 @@ async function buildPdf(opts: {
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
   const t = ui(locale);
   const f = freeStrings(locale);
+  const b = buy[locale];
   const paymentsOn = usePaymentsEnabled();
   const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
@@ -138,6 +144,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const photoCache = useRef<Record<string, PdfImage> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [paidNotice, setPaidNotice] = useState(false);
+  /** A chat restored after a payment reload: build its PDF as soon as the purchase is confirmed. */
+  const [autoBuild, setAutoBuild] = useState(false);
+  const [restored, setRestored] = useState(false);
   const { pickThread, picker } = useThreadPicker(locale);
 
   // Back from a payment page (checkout_id in the URL): the chat in memory was
@@ -153,20 +162,46 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       const q = params.toString();
       window.history.replaceState(null, '', window.location.pathname + (q ? `?${q}` : '') + window.location.hash);
     }
+    let pending = false;
     try {
-      if (sessionStorage.getItem(PENDING)) setPaidNotice(true);
+      pending = Boolean(sessionStorage.getItem(PENDING));
     } catch {}
+    if (!pending) {
+      // Nothing is being paid: drop whatever an abandoned checkout may have left on this device.
+      clearPending();
+      return;
+    }
+    setPaidNotice(true);
+    // The payment page reloaded the tab: bring back the chat saved before the checkout opened.
+    loadPending().then(async (saved) => {
+      if (!saved) return;
+      await clearPending();
+      if (saved.kind === 'shots') {
+        if (hasFeature(locale, 'screens')) setShots(saved.files); // the screenshot tool restores its own purchase
+        trackEvent('checkout_restored', 'screenshots');
+        return;
+      }
+      setChat(saved.chat);
+      setMe(saved.me);
+      setFrom(saved.from);
+      setTo(saved.to);
+      setPhase('ready');
+      setRestored(true);
+      trackEvent('checkout_restored', 'chat');
+      if (await restoreUnlockRef.current(saved.chat)) setAutoBuild(true);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const restoreUnlock = useCallback(async (loaded: LoadedChat) => {
+  const restoreUnlock = useCallback(async (loaded: LoadedChat): Promise<Edition | null> => {
     let pending: string | null = null;
     try {
       pending = sessionStorage.getItem(PENDING);
     } catch {}
     const id = pending || readUnlocks()[loaded.sha256];
-    if (!id) return;
+    if (!id) return null;
     const edition = await verifyPurchase(id, loaded.sha256).catch(() => null);
-    if (!edition) return;
+    if (!edition) return null;
     setUnlocked((u) => (u && RANK[u] >= RANK[edition] ? u : edition));
     rememberUnlock(loaded.sha256, id);
     if (pending) {
@@ -175,7 +210,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       } catch {}
       setPaidNotice(false);
     }
+    return edition;
   }, []);
+  const restoreUnlockRef = useRef(restoreUnlock);
 
   const dateFmt = useMemo(
     () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'medium' }),
@@ -326,7 +363,14 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         }
       }
       if (!granted) {
-        const txn = await buyEdition(edition, locale, chat.sha256);
+        // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
+        await savePending({ kind: 'chat', chat, me, from, to });
+        let txn: string | null;
+        try {
+          txn = await buyEdition(edition, locale, chat.sha256);
+        } finally {
+          await clearPending();
+        }
         if (!txn) return; // checkout closed
         // Kept before the check: if Polar confirms late, reloading this chat unlocks it without paying again.
         rememberUnlock(chat.sha256, txn);
@@ -342,11 +386,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         setUnlocked(granted);
       }
       setPhase('working');
-      const images = await photos(granted);
+      // The version asked for: a payment unlocks them all, so `granted` can be higher.
+      const images = await photos(edition);
       setStatus(t.tool.generating);
-      const blob = await buildPdf({ chat, locale, edition: granted, me: me || null, from, to, preview: false, images });
-      download(blob, granted);
-      trackEvent('pdf_generated', `${granted}-${freeDownload ? 'free' : 'paid'}`);
+      const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images });
+      download(blob, edition);
+      trackEvent('pdf_generated', `${edition}-${freeDownload ? 'free' : 'paid'}`);
       setPhase('done');
     } catch {
       trackEvent('export_blocked', 'error');
@@ -355,15 +400,39 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     }
   };
 
+  // A chat restored after the payment page reloaded the tab: build the PDF as soon as the purchase is confirmed.
+  useEffect(() => {
+    if (!autoBuild || !chat || unlocked !== 'proof') return;
+    setAutoBuild(false);
+    purchase(firstEdition);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoBuild, unlocked, chat]);
+
   const attachments = chat ? (chat.messages.map((m) => m.attachment).filter(Boolean) as string[]) : [];
   const photoCount = chat ? countPhotos(chat.media, attachments) : 0;
   // LINE and KakaoTalk exports are text only: no photos to add, so the "with photos" edition would equal the text one.
   const textOnly = chat?.app === 'line' || chat?.app === 'kakao';
-  const editions = textOnly ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
+  // An export without photos would make the photo edition a copy of the text one: never sell it (unless already bought).
+  const noPhotos = chat != null && !textOnly && photoCount === 0 && unlocked !== 'photos';
+  const editions = textOnly || noPhotos ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
   const freePlan = (e: Edition) => isFree && e !== 'proof';
+  /** One payment unlocks every version ("proof" is the highest and includes the others). */
+  const allUnlocked = unlocked === 'proof';
+  /** Built right after the payment: the photos version when there are photos. */
+  const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'text';
+  const inRange = chat
+    ? chat.messages.filter((m) => {
+        const d = dayKey(m.time);
+        return d >= from && d <= to;
+      })
+    : [];
+  /** The first messages of the PDF, drawn in the page: what the visitor is about to buy, without opening anything. */
+  const teaser = inRange.slice(0, 4);
+  const hiddenCount = inRange.filter((m) => m.author).length - teaser.filter((m) => m.author).length;
+  const timeFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'short', timeStyle: 'short' });
 
   if (shots) {
     return (
@@ -383,10 +452,19 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           {t.tool.paidReload}
         </p>
       )}
-      {error && (
-        <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
-          {t.tool.errors[error]}
+      {restored && chat && phase !== 'done' && (
+        <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
+          {b.restored}
         </p>
+      )}
+      {error && IMPORT_ERRORS.includes(error) ? (
+        <ImportHelp locale={locale} />
+      ) : (
+        error && (
+          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+            {t.tool.errors[error]}
+          </p>
+        )
       )}
 
       {picker}
@@ -478,70 +556,59 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </div>
           )}
 
-          <div className="mb-6 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm sm:col-span-2">
-              <span className="mb-1 block font-medium">{t.tool.me}</span>
-              <select
-                value={me}
-                onChange={(e) => setMe(e.target.value)}
-                className="w-full rounded-lg border border-sand bg-surface px-3 py-2"
-                disabled={phase === 'working'}
-              >
-                <option value="">{t.tool.meNone}</option>
-                {chat.authors.map((a) => (
-                  <option key={a} value={a}>
-                    {a}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-sm">
-              <span className="mb-1 block font-medium">{t.tool.from}</span>
-              <input
-                type="date"
-                value={from}
-                min={dayKey(chat.messages[0].time)}
-                max={to}
-                onChange={(e) => e.target.value && setFrom(e.target.value)}
-                className="w-full rounded-lg border border-sand px-3 py-2"
-                disabled={phase === 'working'}
-              />
-            </label>
-            <label className="text-sm">
-              <span className="mb-1 block font-medium">{t.tool.to}</span>
-              <input
-                type="date"
-                value={to}
-                min={from}
-                max={dayKey(chat.messages[chat.messages.length - 1].time)}
-                onChange={(e) => e.target.value && setTo(e.target.value)}
-                className="w-full rounded-lg border border-sand px-3 py-2"
-                disabled={phase === 'working'}
-              />
-            </label>
-          </div>
-
           {/* The free preview is the first step after loading: it is what convinces people to buy. */}
           {isFree && (
             <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{f.freeNote(siteConfig.free.messages)}</p>
           )}
 
           {!unlocked && !isFree && (
-            <p className="mb-3 rounded-lg bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
-              {trust[locale].over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale, 'text'))}
-            </p>
-          )}
-
-          {!unlocked && !isFree && (
-            <button
-              type="button"
-              onClick={preview}
-              disabled={phase === 'working'}
-              className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-5 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
-            >
-              <Eye className="h-5 w-5" aria-hidden />
-              {t.tool.preview}
-            </button>
+            <>
+              <p className="mb-3 rounded-lg bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+                {trust[locale].over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale))}
+              </p>
+              {teaser.length > 0 && (
+                <div className="mb-3 rounded-xl border border-sand bg-paper/60 p-4" aria-label={b.previewTitle}>
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
+                  <div className="relative flex max-h-64 flex-col gap-2 overflow-hidden">
+                    {teaser.map((m, i) =>
+                      m.author ? (
+                        <div
+                          key={i}
+                          className={`max-w-[85%] rounded-[10px] px-3 py-2 text-sm ${m.author === me ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
+                        >
+                          {m.author !== me && <div className="mb-0.5 text-xs font-bold text-leaf-dark">{m.author}</div>}
+                          {m.attachment && (
+                            <div className="flex items-center gap-1.5 text-ink/70">
+                              <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                              <span className="truncate">{m.attachment}</span>
+                            </div>
+                          )}
+                          {m.text && <p className="whitespace-pre-line break-words">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
+                          <div className="mt-0.5 text-end text-[11px] text-ink/60">{timeFmt.format(m.time)}</div>
+                        </div>
+                      ) : (
+                        <p key={i} className="self-center rounded-full bg-sand/60 px-3 py-0.5 text-center text-xs text-ink/70">
+                          {m.text}
+                        </p>
+                      )
+                    )}
+                    {hiddenCount > 0 && (
+                      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent" />
+                    )}
+                  </div>
+                  {hiddenCount > 0 && <p className="mt-2 text-sm font-semibold">{b.more(hiddenCount.toLocaleString(intlLocale[locale]))}</p>}
+                  <button
+                    type="button"
+                    onClick={preview}
+                    disabled={phase === 'working'}
+                    className="mt-3 inline-flex items-center gap-2 rounded-lg border border-leaf bg-surface px-3 py-2 text-sm font-semibold text-leaf hover:bg-leaf-light disabled:opacity-50"
+                  >
+                    <Eye className="h-4 w-4" aria-hidden />
+                    {t.tool.preview}
+                  </button>
+                </div>
+              )}
+            </>
           )}
 
           {phase === 'working' && (
@@ -564,33 +631,119 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </div>
           )}
 
-          <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
-          {!paymentsOn && !isFree && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
-          <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-            {editions.map((e) => {
-              const plan = t.plans[e];
-              const owned = (unlocked != null && RANK[unlocked] >= RANK[e]) || freePlan(e);
-              return (
-                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === (editions.includes('photos') ? 'photos' : 'proof') ? 'border-2 border-leaf' : 'border border-sand'}`}>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
-                  </div>
-                  <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
-                  <button
-                    type="button"
-                    onClick={() => purchase(e)}
-                    disabled={phase === 'working' || (!paymentsOn && !owned)}
-                    className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
-                  >
-                    {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
-                    {freePlan(e) ? f.download : t.tool.buy}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-xs text-ink/80">{t.oneTime}</p>
+          {/* Optional settings stay folded: on a phone they used to push the prices two screens down. */}
+          <details className="group mb-5 rounded-lg border border-sand">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+              {b.options}
+              <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="grid gap-4 px-4 pb-4 sm:grid-cols-2">
+              <label className="text-sm sm:col-span-2">
+                <span className="mb-1 block font-medium">{t.tool.me}</span>
+                <select
+                  value={me}
+                  onChange={(e) => setMe(e.target.value)}
+                  className="w-full rounded-lg border border-sand bg-surface px-3 py-2"
+                  disabled={phase === 'working'}
+                >
+                  <option value="">{t.tool.meNone}</option>
+                  {chat.authors.map((a) => (
+                    <option key={a} value={a}>
+                      {a}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-sm">
+                <span className="mb-1 block font-medium">{t.tool.from}</span>
+                <input
+                  type="date"
+                  value={from}
+                  min={dayKey(chat.messages[0].time)}
+                  max={to}
+                  onChange={(e) => e.target.value && setFrom(e.target.value)}
+                  className="w-full rounded-lg border border-sand px-3 py-2"
+                  disabled={phase === 'working'}
+                />
+              </label>
+              <label className="text-sm">
+                <span className="mb-1 block font-medium">{t.tool.to}</span>
+                <input
+                  type="date"
+                  value={to}
+                  min={from}
+                  max={dayKey(chat.messages[chat.messages.length - 1].time)}
+                  onChange={(e) => e.target.value && setTo(e.target.value)}
+                  className="w-full rounded-lg border border-sand px-3 py-2"
+                  disabled={phase === 'working'}
+                />
+              </label>
+            </div>
+          </details>
+
+          {noPhotos && <p className="mb-3 rounded-lg bg-paper px-4 py-3 text-sm text-ink/85">{b.noPhotos}</p>}
+          {!allUnlocked && !isFree ? (
+            <>
+              {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
+              <UnlockPanel
+                locale={locale}
+                items={editions.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
+                onUnlock={() => purchase(firstEdition)}
+                disabled={phase === 'working' || !paymentsOn}
+              />
+            </>
+          ) : (
+            <>
+              <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
+              {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
+              <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+                {editions.map((e) => {
+                  const plan = t.plans[e];
+                  const owned = allUnlocked || freePlan(e);
+                  return (
+                    <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-semibold">{plan.name}</span>
+                        {!allUnlocked && (
+                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : formatPrice(locale)}</span>
+                        )}
+                      </div>
+                      <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
+                      <button
+                        type="button"
+                        onClick={() => purchase(e)}
+                        disabled={phase === 'working' || (!paymentsOn && !owned)}
+                        className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                          owned ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
+                        }`}
+                      >
+                        {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
+                        {owned ? (
+                          freePlan(e) ? f.download : t.tool.buy
+                        ) : (
+                          <>
+                            <span>{b.unlock(formatPrice(locale))}</span>
+                            <span className="text-xs font-medium opacity-90">({b.once})</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              {!allUnlocked && (
+                <p className="mt-3 flex items-start gap-2 text-xs text-ink/80">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                  <span>
+                    {t.oneTime.charAt(0).toUpperCase() + t.oneTime.slice(1)}. {b.guarantee}{' '}
+                    <a href={`/${locale}/refund`} className="underline underline-offset-2 hover:text-ink">
+                      {t.footer.refund}
+                    </a>
+                  </span>
+                </p>
+              )}
+            </>
+          )}
           {phase !== 'working' && phase !== 'done' && (
             <button type="button" onClick={reset} className="mt-4 text-sm text-ink/80 underline">
               {t.tool.another}

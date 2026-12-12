@@ -42,7 +42,7 @@ export async function buyEdition(edition: Edition, locale: string, sha: string):
   const res = await fetch('/api/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ edition, locale, sha }),
+    body: JSON.stringify({ edition, locale, sha, path: window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') }),
   });
   if (!res.ok) {
     if (process.env.NODE_ENV !== 'production') return `demo_${edition}`;

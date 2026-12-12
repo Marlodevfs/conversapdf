@@ -83,7 +83,7 @@ export const screensId: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'Apakah gratis?', a: `Ya, hingga ${shots} screenshot. Lebih dari itu, PDF seharga ${formatPrice('id', 'text')} (sekali bayar), atau ${formatPrice('id', 'proof')} untuk edisi Bukti dengan sidik jari SHA-256.` },
+    { q: 'Apakah gratis?', a: `Ya, hingga ${shots} screenshot. Lebih dari itu, PDF seharga ${formatPrice('id')} (sekali bayar), termasuk edisi Bukti dengan sidik jari SHA-256.` },
     { q: 'Apakah screenshot saya diunggah ke server?', a: 'Tidak. PDF dibuat di browser Anda: gambar tidak keluar dari perangkat.' },
     { q: 'Apakah bisa untuk SMS dan iMessage?', a: 'Bisa. Ambil screenshot percakapan di ponsel, lalu pilih di sini, di ponsel yang sama atau di komputer.' },
     { q: 'Dalam urutan apa screenshot muncul?', a: 'Menurut tanggal pengambilan, yang terlama lebih dulu. Urutan bisa diubah dengan tanda panah sebelum mengunduh.' },

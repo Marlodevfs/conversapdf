@@ -24,9 +24,8 @@ Evidence for lawyers and court cases, rental or insurance disputes, harassment r
 ## Pricing (one-time payment per chat)
 - Chats up to ${siteConfig.free.messages} messages: free (text and photos), no sign-up
 - Screenshots: free up to ${siteConfig.free.screenshots}
-- Text PDF: ${siteConfig.prices.text} ${siteConfig.prices.currency}
-- With photos: ${siteConfig.prices.photos} ${siteConfig.prices.currency}
-- Evidence PDF: ${siteConfig.prices.proof} ${siteConfig.prices.currency} (cover page with participants and period, SHA-256 fingerprint of the original file, times with seconds)
+- Longer chats and more screenshots: ${siteConfig.price.amount} ${siteConfig.price.currency}, one price that unlocks every version:
+  text PDF, PDF with photos, and the Evidence PDF (cover page with participants and period, SHA-256 fingerprint of the original file, times with seconds)
 
 ## Privacy
 The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, LINE, KakaoTalk, Instagram, Messenger or Meta.

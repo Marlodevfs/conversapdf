@@ -12,6 +12,9 @@ import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { PENDING, readUnlocks, rememberUnlock, sha256Hex } from '@/lib/unlocks';
+import { buy } from '@/lib/i18n/trust';
+import { clearPending, loadPending, savePending } from '@/lib/pending-store';
+import UnlockPanel from './UnlockPanel';
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
 
@@ -45,8 +48,15 @@ function slug(s: string) {
   );
 }
 
-/** Re-encodes a screenshot as a JPEG sharp enough to read, light enough for a phone. */
-async function toPdfImage(file: File): Promise<PdfImage> {
+/** Screenshots drawn in a preview: the first ones sharp (as many as the free tier), the next ones blurred. */
+const PREVIEW_SHARP = siteConfig.free.screenshots;
+const PREVIEW_TOTAL = 6;
+
+/**
+ * Re-encodes a screenshot as a JPEG sharp enough to read, light enough for a phone.
+ * `blur`: for the preview pages past the free ones, drawn from a tiny copy so nothing can be read.
+ */
+async function toPdfImage(file: File, blur = false): Promise<PdfImage> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
   const width = Math.max(1, Math.round(bitmap.width * scale));
@@ -57,16 +67,28 @@ async function toPdfImage(file: File): Promise<PdfImage> {
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
-  ctx.drawImage(bitmap, 0, 0, width, height);
+  if (blur) {
+    // Scaling a ~24px wide copy back up blurs in every browser (canvas filters are missing in some).
+    const small = document.createElement('canvas');
+    small.width = Math.max(4, Math.round(width / 40));
+    small.height = Math.max(4, Math.round(height / 40));
+    small.getContext('2d')!.drawImage(bitmap, 0, 0, small.width, small.height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(small, 0, 0, width, height);
+  } else ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
-  return { src: canvas.toDataURL('image/jpeg', 0.85), width, height };
+  return { src: canvas.toDataURL('image/jpeg', blur ? 0.5 : 0.85), width, height };
 }
 
 export default function ScreenshotTool({ locale, initialFiles, onReset }: { locale: Locale; initialFiles?: File[]; onReset?: () => void }) {
   const t = screenStrings(locale);
   const u = ui(locale);
   const f = freeStrings(locale);
+  const b = buy[locale];
   const paymentsOn = usePaymentsEnabled();
+  const [autoBuild, setAutoBuild] = useState<ShotEdition | null>(null);
+  const [restored, setRestored] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const [shots, setShots] = useState<Shot[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -137,11 +159,52 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     [t, max]
   );
 
-  // Files handed over by the chat converter.
+  // Back from a payment page that reloaded the tab (standalone page: the chat converter is not there to catch it).
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (initialFiles?.length) return;
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('checkout_id');
+    if (id && /^[A-Za-z0-9_-]{8,80}$/.test(id)) {
+      try {
+        sessionStorage.setItem(PENDING, id);
+      } catch {}
+      params.delete('checkout_id');
+      const q = params.toString();
+      window.history.replaceState(null, '', window.location.pathname + (q ? `?${q}` : '') + window.location.hash);
+    }
+    let pending = false;
+    try {
+      pending = Boolean(sessionStorage.getItem(PENDING));
+    } catch {}
+    if (!pending) {
+      clearPending();
+      return;
+    }
+    loadPending().then(async (saved) => {
+      if (saved?.kind !== 'shots') return;
+      await clearPending();
+      restoredRef.current = true;
+      setRestored(true);
+      setTitle(saved.title);
+      trackEvent('checkout_restored', 'screenshots');
+      addFilesRef.current(saved.files);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Files handed over by the chat converter (also after a payment reload on the home page).
   const started = useRef(false);
+  const addFilesRef = useRef(addFiles);
+  addFilesRef.current = addFiles;
   useEffect(() => {
     if (initialFiles?.length && !started.current) {
       started.current = true;
+      let pending = false;
+      try {
+        pending = Boolean(sessionStorage.getItem(PENDING));
+      } catch {}
+      if (pending) restoredRef.current = true;
       addFiles(initialFiles);
     }
   }, [initialFiles, addFiles]);
@@ -174,7 +237,10 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         if (!edition) return;
         setUnlocked((x) => (x && RANK[x] >= RANK[edition] ? x : edition));
         rememberUnlock(setSha, id);
-        if (pending) sessionStorage.removeItem(PENDING);
+        if (pending) {
+          sessionStorage.removeItem(PENDING);
+          if (restoredRef.current) setAutoBuild('text'); // the plain PDF first; the evidence one is a click away
+        }
       })
       .catch(() => {});
   }, [setSha, paymentsOn]);
@@ -213,12 +279,13 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       import('@/lib/pdf/fonts'),
     ]);
     registerPdfFonts();
-    const wanted = preview ? shots.slice(0, 2) : shots;
+    const wanted = preview ? shots.slice(0, PREVIEW_TOTAL) : shots;
     const prepared: PdfShot[] = [];
     for (let i = 0; i < wanted.length; i++) {
       setStatus(u.tool.preparingPhotos(i + 1, wanted.length));
       const x = wanted[i];
-      prepared.push({ name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img: await toPdfImage(x.file) });
+      const img = await toPdfImage(x.file, preview && i >= PREVIEW_SHARP);
+      prepared.push({ name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img });
     }
     setStatus(preview ? u.tool.previewing : u.tool.generating);
     // The PDF's own labels, dates and notes are in the page language: their alphabet (Arabic, Thai, CJK) needs its font too.
@@ -273,7 +340,13 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         }
       }
       if (!granted) {
-        const txn = await buyEdition(edition, locale, setSha);
+        await savePending({ kind: 'shots', files: shots.map((x) => x.file), title });
+        let txn: string | null;
+        try {
+          txn = await buyEdition(edition, locale, setSha);
+        } finally {
+          await clearPending();
+        }
         if (!txn) return;
         rememberUnlock(setSha, txn);
         setPhase('working');
@@ -309,13 +382,27 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     }
   };
 
+  useEffect(() => {
+    if (!autoBuild || !setSha || !unlocked || RANK[unlocked] < RANK[autoBuild]) return;
+    setAutoBuild(null);
+    download(autoBuild);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoBuild, unlocked, setSha]);
+
   const busy = phase === 'working' || phase === 'loading';
+  /** One payment unlocks both versions ("proof" includes the other). */
+  const allUnlocked = unlocked === 'proof';
 
   return (
     <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
       {error && (
         <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
+        </p>
+      )}
+      {restored && shots.length > 0 && phase !== 'done' && (
+        <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
+          {b.restored}
         </p>
       )}
 
@@ -459,33 +546,60 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
             </div>
           )}
 
-          <p className="mb-3 text-lg font-bold">{u.tool.choosePlan}</p>
-          {!paymentsOn && !isFree && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {PLANS.map((e) => {
-              const plan = t.plans[e];
-              const has = owned(e);
-              return (
-                <div key={e} className={`flex flex-col rounded-xl p-4 ${e === 'text' ? 'border-2 border-leaf' : 'border border-sand'}`}>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
-                  </div>
-                  <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
-                  <button
-                    type="button"
-                    onClick={() => download(e)}
-                    disabled={busy || !setSha || (!paymentsOn && !has)}
-                    className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-leaf px-3 py-2 text-sm font-semibold text-white hover:bg-leaf-dark disabled:opacity-50"
-                  >
-                    {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
-                    {freePlan(e) ? f.download : u.tool.buy}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-xs text-ink/80">{u.oneTime}</p>
+          {!allUnlocked && !isFree ? (
+            <>
+              {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
+              <UnlockPanel
+                locale={locale}
+                items={PLANS.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
+                onUnlock={() => download('text')}
+                disabled={busy || !setSha || !paymentsOn}
+              />
+            </>
+          ) : (
+            <>
+              <p className="mb-3 text-lg font-bold">{u.tool.choosePlan}</p>
+              {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
+              <div className="grid gap-3 sm:grid-cols-2">
+                {PLANS.map((e) => {
+                  const plan = t.plans[e];
+                  const has = owned(e);
+                  return (
+                    <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-semibold">{plan.name}</span>
+                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : formatPrice(locale)}</span>}
+                      </div>
+                      <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
+                      <button
+                        type="button"
+                        onClick={() => download(e)}
+                        disabled={busy || !setSha || (!paymentsOn && !has)}
+                        className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                          has ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
+                        }`}
+                      >
+                        {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
+                        {has ? (
+                          freePlan(e) ? f.download : u.tool.buy
+                        ) : (
+                          <>
+                            <span>{b.unlock(formatPrice(locale))}</span>
+                            <span className="text-xs font-medium opacity-90">({b.once})</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              {!allUnlocked && (
+                <p className="mt-3 text-xs text-ink/80">
+                  {u.oneTime.charAt(0).toUpperCase() + u.oneTime.slice(1)}. {b.guarantee}
+                </p>
+              )}
+            </>
+          )}
           {phase !== 'working' && phase !== 'done' && (
             <button type="button" onClick={reset} className="mt-4 text-sm text-ink/80 underline">
               {t.another}

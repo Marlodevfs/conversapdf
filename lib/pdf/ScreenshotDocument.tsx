@@ -35,7 +35,8 @@ export interface ScreenshotDocumentProps {
   fonts?: string[];
 }
 
-const PREVIEW_SHOTS = 2;
+/** A preview draws at most this many screenshots; the tool blurs the ones past the free tier. */
+const PREVIEW_SHOTS = 6;
 const CONTENT_W = 595.28 - 2 * 42;
 const CONTENT_H = 841.89 - 2 * 54;
 const CAPTION_H = 34;
