@@ -84,7 +84,8 @@ export default async function Home({ params }: Props) {
   const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
   const guides = guidesFor(locale);
-  const heroGuides = (['instagram', 'messenger'] as const).filter((k) => guideByKey(locale, k));
+  // The tool reads Instagram and Messenger exports in every language; the chip links to a guide where one exists.
+  const heroGuides = ['instagram', 'messenger'] as const;
 
   const jsonLd = [
     { '@context': 'https://schema.org', ...organization },
@@ -147,16 +148,25 @@ export default async function Home({ params }: Props) {
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
             <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
             <span className="flex flex-wrap gap-2">
-            {heroGuides.map((k) => (
-              <a
-                key={k}
-                href={`/${locale}/${guideByKey(locale, k)!.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
-              >
-                <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
-                {k === 'instagram' ? 'Instagram' : 'Messenger'}
-              </a>
-            ))}
+            {heroGuides.map((k) => {
+              const g = guideByKey(locale, k);
+              const label = (
+                <>
+                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
+                  {k === 'instagram' ? 'Instagram' : 'Messenger'}
+                </>
+              );
+              const chip = 'inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark';
+              return g ? (
+                <a key={k} href={`/${locale}/${g.slug}`} className={`${chip} transition-colors hover:bg-leaf hover:text-white`}>
+                  {label}
+                </a>
+              ) : (
+                <span key={k} className={chip}>
+                  {label}
+                </span>
+              );
+            })}
               {sc && (
               <a
                 href={`/${locale}/${sc.slug}`}
