@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { trackEvent } from '@/lib/track';
 
 type Option = { code: string; hreflang: string; msg: string; go: string; close: string };
@@ -56,19 +57,25 @@ export default function LanguageSuggestion({ current, options }: { current: stri
     <div
       role="region"
       lang={opt.hreflang}
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-sand bg-surface px-4 py-3 text-sm shadow-[0_16px_32px_-12px_rgba(15,23,42,.3)]"
+      // Phones: under the header, so it never covers the file picker or the buy bar at the bottom.
+      className="fixed inset-x-3 top-[76px] z-50 mx-auto flex max-w-xl items-center gap-2 rounded-2xl border border-sand bg-surface py-1.5 pe-1.5 ps-4 text-sm shadow-[0_16px_32px_-12px_rgba(15,23,42,.3)] sm:bottom-3 sm:top-auto sm:gap-3 sm:py-2"
     >
       <p className="min-w-0 flex-1 font-medium text-ink">{opt.msg}</p>
       <a
         href={href}
         hrefLang={opt.hreflang}
         onClick={() => trackEvent('lang_suggest_accepted', opt.code)}
-        className="whitespace-nowrap rounded-full bg-leaf px-4 py-1.5 font-semibold text-white hover:bg-leaf-dark"
+        className="flex min-h-11 items-center whitespace-nowrap rounded-full bg-leaf px-4 font-semibold text-white hover:bg-leaf-dark"
       >
         {opt.go}
       </a>
-      <button type="button" onClick={dismiss} aria-label={opt.close} className="px-1 text-xl leading-none text-ink/60 hover:text-ink">
-        ×
+      <button
+        type="button"
+        onClick={dismiss}
+        aria-label={opt.close}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/70 hover:bg-paper hover:text-ink"
+      >
+        <X className="h-5 w-5" aria-hidden />
       </button>
     </div>
   );

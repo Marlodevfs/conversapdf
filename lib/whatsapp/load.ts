@@ -3,7 +3,8 @@
  * into a parsed chat plus the media files it contains. Runs in the browser:
  * nothing is uploaded anywhere.
  */
-import { unzipSync } from 'fflate';
+import { listZip } from '../workers/unzip';
+import { runJob } from '../workers/heavy';
 import { parseChat, ParsedChat } from './parse';
 import { looksLikeLine, parseLine } from '../line/parse';
 import { looksLikeKakao, parseKakao } from '../kakao/parse';
@@ -46,17 +47,27 @@ export class LoadError extends Error {
 /** Zip bomb guard: refuse archives that would inflate past this many bytes (declared sizes). */
 const MAX_UNZIPPED = 2 * 1024 * 1024 * 1024;
 
-/** unzipSync that only inflates the files `want` accepts, and gives up when the total gets absurd. */
-function safeUnzip(bytes: Uint8Array, want: (name: string) => boolean = () => true): Record<string, Uint8Array> {
+/**
+ * Inflates only the entries `want` accepts, and gives up when the total gets
+ * absurd. The inflating runs in the Web Worker when there is one: the zip is
+ * moved there and back, so use the `bytes` returned, not the ones given.
+ */
+async function safeUnzip(
+  bytes: Uint8Array,
+  want: (name: string) => boolean = () => true
+): Promise<{ entries: Record<string, Uint8Array>; bytes: Uint8Array }> {
+  const names: string[] = [];
   let total = 0;
-  return unzipSync(bytes, {
-    filter: (f) => {
-      if (!want(f.name)) return false;
-      total += f.originalSize;
-      if (total > MAX_UNZIPPED) throw new Error('zip too large once inflated');
-      return true;
-    },
-  });
+  for (const f of listZip(bytes)) {
+    if (!want(f.name)) continue;
+    total += f.size;
+    if (total > MAX_UNZIPPED) throw new Error('zip too large once inflated');
+    names.push(f.name);
+  }
+  if (names.length === 0) return { entries: {}, bytes };
+  // Only a buffer the array covers whole can be moved to the worker.
+  const whole = bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength ? bytes : bytes.slice();
+  return runJob('unzip', { bytes: whole, names }, { transfer: [whole.buffer as ArrayBuffer] });
 }
 
 const baseName = (path: string) => path.split('/').pop() || path;
@@ -92,7 +103,8 @@ function decodeText(bytes: Uint8Array): string {
 }
 
 async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Promise<LoadedChat> {
-  const { name, bytes } = file;
+  const { name } = file;
+  let bytes = file.bytes;
   const isZip = bytes[0] === 0x50 && bytes[1] === 0x4b; // "PK"
   let text: string;
   let title: string | null = titleFromFileName(name);
@@ -101,7 +113,7 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
   if (isZip) {
     let entries: Record<string, Uint8Array>;
     try {
-      entries = safeUnzip(bytes);
+      ({ entries, bytes } = await safeUnzip(bytes));
     } catch {
       throw new LoadError('bad-zip');
     }
@@ -159,7 +171,7 @@ type Source = { name: string; bytes: Uint8Array };
  * In a zip only the JSON files are inflated first, and only the chosen
  * conversation's media afterwards, so a big export stays manageable.
  */
-async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Record<string, Uint8Array>, opts: LoadOptions): Promise<LoadedChat | null> {
+async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Promise<Record<string, Uint8Array>>, opts: LoadOptions): Promise<LoadedChat | null> {
   const found: { path: string; data: any; bytes: Uint8Array }[] = [];
   for (const f of json) {
     const data = readMetaJson(decodeText(f.bytes));
@@ -183,7 +195,7 @@ async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Record<str
   return {
     ...parsed,
     app: thread.app || 'meta',
-    media: mediaFor(threadMedia(thread)),
+    media: await mediaFor(threadMedia(thread)),
     title: thread.title,
     // The fingerprint covers this conversation's own file(s), not the whole export.
     sha256: await sha256Hex(all),
@@ -196,29 +208,31 @@ const matchesUri = (path: string, uris: string[]) => uris.some((u) => path.endsW
 
 async function loadZip(file: Source, opts: LoadOptions): Promise<LoadedChat> {
   let json: Record<string, Uint8Array>;
+  let zip = file.bytes;
   try {
-    json = safeUnzip(file.bytes, (n) => usable(n) && isJson(n));
+    ({ entries: json, bytes: zip } = await safeUnzip(zip, (n) => usable(n) && isJson(n)));
   } catch {
     throw new LoadError('bad-zip');
   }
   const meta = await loadMeta(
     Object.entries(json).map(([name, bytes]) => ({ name, bytes })),
-    (uris) => {
-      const wanted = safeUnzip(file.bytes, (n) => usable(n) && matchesUri(n, uris));
+    async (uris) => {
+      let wanted: Record<string, Uint8Array>;
+      ({ entries: wanted, bytes: zip } = await safeUnzip(zip, (n) => usable(n) && matchesUri(n, uris)));
       const media: Record<string, Uint8Array> = {};
       for (const [n, b] of Object.entries(wanted)) media[baseName(n)] = b;
       return media;
     },
     opts
   );
-  return meta || loadWhatsAppFile(file);
+  return meta || loadWhatsAppFile({ name: file.name, bytes: zip });
 }
 
 /** One file: a WhatsApp .zip or .txt, an Instagram/Messenger export .zip, or one of its message_1.json files. */
 export async function loadChatFile(file: Source, opts: LoadOptions = {}): Promise<LoadedChat> {
   if (isZipBytes(file.bytes)) return loadZip(file, opts);
   if (isJson(file.name)) {
-    const meta = await loadMeta([file], () => ({}), opts);
+    const meta = await loadMeta([file], async () => ({}), opts);
     if (!meta) throw new LoadError('not-whatsapp');
     return meta;
   }
@@ -245,7 +259,7 @@ export async function loadChatFiles(files: Source[], opts: LoadOptions = {}): Pr
     const others = files.filter((f) => !isJson(f.name));
     const meta = await loadMeta(
       json,
-      (uris) => {
+      async (uris) => {
         const names = new Set(uris.map(baseName));
         const media: Record<string, Uint8Array> = {};
         for (const f of others) if (names.has(baseName(f.name))) media[baseName(f.name)] = f.bytes;

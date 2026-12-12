@@ -13,6 +13,7 @@ import MobileMenu from '@/components/MobileMenu';
 import LanguageSuggestion from '@/components/LanguageSuggestion';
 import { langSuggest } from '@/lib/i18n/suggest';
 import { guideChrome } from '@/lib/guides';
+import Strings from '@/components/strings';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -44,7 +45,15 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = ui(locale);
   return (
-    <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)}>
+    <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint: after the first page of a visit, skip the sample page's entrance animation. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{sessionStorage.getItem('cpdf-seen')?document.documentElement.classList.add('cpdf-seen'):sessionStorage.setItem('cpdf-seen','1')}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <a
           href="#main"
@@ -80,7 +89,9 @@ export default async function LocaleLayout({
             </div>
           </div>
         </header>
-        <main id="main" className="relative z-0 overflow-x-clip">{children}</main>
+        <main id="main" className="relative z-0 overflow-x-clip">
+          <Strings locale={locale}>{children}</Strings>
+        </main>
         <SiteFooter locale={locale} t={t} />
         {!isHidden(locale) && (
           <LanguageSuggestion
@@ -91,7 +102,10 @@ export default async function LocaleLayout({
         {siteConfig.goatcounter && (
           <Script
             data-goatcounter={`https://${siteConfig.goatcounter}.goatcounter.com/count`}
-            src="https://gc.zgo.at/count.js"
+            // Versioned file with its published hash: the browser refuses it if it ever changes.
+            src="https://gc.zgo.at/count.v4.js"
+            integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+            crossOrigin="anonymous"
             strategy="afterInteractive"
           />
         )}

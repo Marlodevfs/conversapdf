@@ -1,12 +1,12 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Loader2, Lock, Upload } from 'lucide-react';
+import { Loader2, Lock, Upload, Sparkles } from 'lucide-react';
 import { siteConfig, type Locale } from '@/config/site';
 import { trackEvent } from '@/lib/track';
-import { ui, type UiStrings } from '@/lib/i18n/ui';
-import { intlLocale } from '@/lib/i18n/pdf';
-import { analyzer } from '@/lib/analyzer/i18n';
+import type { UiStrings } from '@/lib/i18n/ui';
+import { useStrings } from '@/components/strings/context';
+import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import { useThreadPicker } from './ThreadPicker';
 import { computeStats, type ChatStats } from '@/lib/whatsapp/stats';
@@ -37,8 +37,9 @@ function duration(ms: number, locale: Locale) {
 }
 
 export default function AnalyzerTool({ locale }: { locale: Locale }) {
-  const t = ui(locale);
-  const a = analyzer(locale);
+  const S = useStrings();
+  const t = S.ui;
+  const a = S.analyzer;
   const [chat, setChat] = useState<LoadedChat | null>(null);
   const [stats, setStats] = useState<ChatStats | null>(null);
   const [loading, setLoading] = useState(false);
@@ -111,6 +112,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         )}
         {picker}
         {!picker && (
+        <>
         <label
           onDragOver={(e) => {
             e.preventDefault();
@@ -150,6 +152,21 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             onChange={(e) => e.target.files?.length && handleFiles(e.target.files)}
           />
         </label>
+        {!loading && (
+          <button
+            type="button"
+            onClick={async () => {
+              trackEvent('sample_loaded', 'analyzer');
+              const { sampleChatFile } = await import('@/lib/sample-chat');
+              handleFiles([sampleChatFile(locale)]);
+            }}
+            className="mx-auto mt-3 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden />
+            {S.trust.sample}
+          </button>
+        )}
+        </>
         )}
         <p className="mt-5 flex items-center gap-2 text-xs text-ink/80">
           <Lock className="h-3.5 w-3.5" aria-hidden /> {t.hero.privacy}

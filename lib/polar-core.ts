@@ -29,6 +29,13 @@ const knownProducts = (env: PolarEnv) =>
 /** One payment unlocks everything: the highest edition, which includes the others. */
 const ALL: Edition = 'proof';
 
+/** A failed Polar call; `status` is Polar's HTTP status. Logged, never sent to the browser. */
+class PolarError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+  }
+}
+
 async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   if (!env.POLAR_ACCESS_TOKEN) throw new Error('POLAR_ACCESS_TOKEN is not set');
   const base = env.POLAR_SERVER === 'sandbox' ? 'https://sandbox-api.polar.sh' : 'https://api.polar.sh';
@@ -37,12 +44,15 @@ async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: str
     headers: { Authorization: `Bearer ${env.POLAR_ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
     body: init?.body ? JSON.stringify(init.body) : undefined,
   });
-  if (!res.ok) throw new Error(`Polar API ${path} failed with ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new PolarError(res.status, `Polar API ${path} failed with ${res.status}: ${await res.text()}`);
   return (await res.json()) as T;
 }
 
 /** SHA-256 of the chat export, in hex: a purchase only unlocks that chat. */
 const SHA = /^[a-f0-9]{64}$/;
+
+/** Polar checkout IDs are UUIDs (the {CHECKOUT_ID} of the success URL). */
+const CHECKOUT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * GET -> { payments }: whether paid downloads can work, read from the Functions' own
@@ -106,7 +116,9 @@ export async function handleVerify(request: Request, env: PolarEnv): Promise<Res
   const params = new URL(request.url).searchParams;
   const id = params.get('checkout_id') || '';
   const sha = params.get('sha') || '';
-  if (!/^[A-Za-z0-9_-]{8,80}$/.test(id) || !SHA.test(sha)) return json({ ok: false }, 400);
+  // Checked before any call to Polar; the answers carry a code, never a message from Polar or a stack.
+  if (!CHECKOUT_ID.test(id)) return json({ ok: false, error: 'bad_checkout_id' }, 400);
+  if (!SHA.test(sha)) return json({ ok: false, error: 'bad_sha' }, 400);
   const known = knownProducts(env);
   try {
     for (let attempt = 0; attempt < 8; attempt++) {
@@ -121,8 +133,10 @@ export async function handleVerify(request: Request, env: PolarEnv): Promise<Res
     }
     return json({ ok: false, status: 'pending' }, 202);
   } catch (e) {
+    // Polar answers 404 for an unknown checkout, and for one of another organization.
+    if (e instanceof PolarError && (e.status === 404 || e.status === 422)) return json({ ok: false, error: 'not_found' }, 404);
     console.error('[verify]', e);
-    return json({ ok: false }, 502);
+    return json({ ok: false, error: 'unavailable' }, 502);
   }
 }
 

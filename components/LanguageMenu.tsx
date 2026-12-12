@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import Flag from '@/components/Flag';
+import { Globe } from 'lucide-react';
 
 /** `code` is the URL segment, `hreflang` the tag the page's alternates use for it. */
 type Lang = { code: string; hreflang: string; name: string };
@@ -40,9 +40,9 @@ export default function LanguageMenu({ current, langs, label }: { current: strin
     <details ref={ref} className="relative">
       <summary
         aria-label={`${label}: ${current}`}
-        className="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-sand bg-surface px-3 py-1.5 text-sm font-semibold uppercase text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
+        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-sand bg-surface px-3 text-sm font-semibold uppercase text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
       >
-        <Flag code={current} />
+        <Globe className="h-4 w-4 shrink-0" aria-hidden />
         {current}
       </summary>
       <ul className="absolute end-0 z-30 mt-2 min-w-[10rem] overflow-hidden rounded-xl border border-sand bg-surface py-1 shadow-[0_16px_32px_-16px_rgba(15,23,42,.25)]">
@@ -53,9 +53,10 @@ export default function LanguageMenu({ current, langs, label }: { current: strin
               hrefLang={l.hreflang}
               lang={l.hreflang}
               aria-current={l.code === current ? 'true' : undefined}
-              className={`flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-paper ${l.code === current ? 'font-bold text-leaf' : 'text-ink'}`}
+              className={`flex min-h-[44px] items-center gap-2.5 px-4 text-sm hover:bg-paper ${l.code === current ? 'font-bold text-leaf' : 'text-ink'}`}
             >
-              <Flag code={l.code} />
+              {/* The same mark for every language: flags stand for countries, not languages. */}
+              <span aria-hidden className="w-11 shrink-0 rounded-md border border-sand bg-paper py-0.5 text-center text-xs font-semibold uppercase tracking-wide text-ink/70">{l.code}</span>
               {l.name}
             </a>
           </li>

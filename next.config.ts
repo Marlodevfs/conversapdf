@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   env: { NEXT_PUBLIC_PAYMENTS_ENABLED: paymentsEnabled ? '1' : '0' },
   eslint: { ignoreDuringBuilds: true },
+  // lucide-react's barrel otherwise ships every icon (~220 KB) to the home page.
+  experimental: { optimizePackageImports: ['lucide-react'] },
 };
 
 export default nextConfig;
