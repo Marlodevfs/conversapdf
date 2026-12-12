@@ -22,91 +22,91 @@ export const trust: Record<Locale, TrustStrings> = {
   es: {
     limits: (m, s, p, e) => `Gratis hasta ${m} mensajes o ${s} capturas. Chats más largos: vista previa gratis y luego ${p}, pago único por chat, con todas las versiones incluidas (también ${e}).`,
     times: 'Cada mensaje conserva su fecha y hora.',
-    over: (n, m, p) => `Este chat tiene ${n} mensajes, más de los ${m} gratuitos. La vista previa es gratis; el PDF cuesta ${p}, con todas las versiones.`,
+    over: (n, m, p) => `Tus ${n} mensajes están listos. Mira la vista previa gratis; el PDF completo cuesta ${p}, con todas las versiones (gratis hasta ${m} mensajes).`,
     otherLanguages: 'Esta página en otros idiomas',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
   },
   pt: {
     limits: (m, s, p, e) => `Grátis até ${m} mensagens ou ${s} capturas de tela. Conversas maiores: pré-visualização grátis e depois ${p}, pagamento único por conversa, com todas as versões incluídas (inclusive ${e}).`,
     times: 'Cada mensagem mantém a data e a hora.',
-    over: (n, m, p) => `Esta conversa tem ${n} mensagens, acima das ${m} gratuitas. A pré-visualização é grátis; o PDF custa ${p}, com todas as versões.`,
+    over: (n, m, p) => `Suas ${n} mensagens estão prontas. Veja a pré-visualização grátis; o PDF completo custa ${p}, com todas as versões (grátis até ${m} mensagens).`,
     otherLanguages: 'Esta página em outros idiomas',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
   },
   it: {
     limits: (m, s, p, e) => `Gratis fino a ${m} messaggi o ${s} screenshot. Chat più lunghe: anteprima gratuita, poi ${p}, pagamento unico per chat, tutte le versioni incluse (anche ${e}).`,
     times: 'Ogni messaggio conserva data e ora.',
-    over: (n, m, p) => `Questa chat ha ${n} messaggi, oltre i ${m} gratuiti. L’anteprima è gratuita; il PDF costa ${p}, tutte le versioni incluse.`,
+    over: (n, m, p) => `I tuoi ${n} messaggi sono pronti. Guarda l’anteprima gratis; il PDF completo costa ${p}, tutte le versioni incluse (gratis fino a ${m} messaggi).`,
     otherLanguages: 'Questa pagina in altre lingue',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
   },
   fr: {
     limits: (m, s, p, e) => `Gratuit jusqu’à ${m} messages ou ${s} captures d’écran. Conversations plus longues : aperçu gratuit, puis ${p}, paiement unique par conversation, toutes les versions incluses (${e} aussi).`,
     times: 'Chaque message garde sa date et son heure.',
-    over: (n, m, p) => `Cette conversation compte ${n} messages, au-delà des ${m} gratuits. L’aperçu est gratuit ; le PDF coûte ${p}, toutes les versions incluses.`,
+    over: (n, m, p) => `Vos ${n} messages sont prêts. Regardez l’aperçu gratuitement ; le PDF complet coûte ${p}, toutes les versions incluses (gratuit jusqu’à ${m} messages).`,
     otherLanguages: 'Cette page dans d’autres langues',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
   },
   de: {
     limits: (m, s, p, e) => `Kostenlos bis ${m} Nachrichten oder ${s} Screenshots. Längere Chats: kostenlose Vorschau, danach ${p}, einmalige Zahlung pro Chat, alle Versionen inklusive (auch „${e}“).`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
-    over: (n, m, p) => `Dieser Chat hat ${n} Nachrichten, mehr als die ${m} kostenlosen. Die Vorschau ist kostenlos; das PDF kostet ${p}, alle Versionen inklusive.`,
+    over: (n, m, p) => `Deine ${n} Nachrichten sind bereit. Sieh dir die Vorschau kostenlos an; das vollständige PDF kostet ${p}, alle Versionen inklusive (kostenlos bis ${m} Nachrichten).`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
   },
   en: {
     limits: (m, s, p, e) => `Free up to ${m} messages or ${s} screenshots. Longer chats: free preview, then ${p}, one-time payment per chat, every version included (${e} too).`,
     times: 'Every message keeps its date and time.',
-    over: (n, m, p) => `This chat has ${n} messages, over the ${m} free ones. The preview is free; the PDF is ${p}, every version included.`,
+    over: (n, m, p) => `Your ${n} messages are ready. See the preview for free; the full PDF is ${p}, every version included (free up to ${m} messages).`,
     otherLanguages: 'This page in other languages',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
   },
   ja: {
     limits: (m, s, p, e) => `${m}メッセージ、またはスクリーンショット${s}枚までは無料。それより長いトークは、無料プレビューのあと${p}（トークごとに1回払い、「${e}」版を含むすべての版つき）。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
-    over: (n, m, p) => `このトークは${n}件で、無料枠の${m}件を超えています。プレビューは無料、PDFは${p}（すべての版つき）です。`,
+    over: (n, m, p) => `${n}件のメッセージの準備ができました。プレビューは無料、完全版PDFは${p}（すべての版つき。${m}件までは無料）です。`,
     otherLanguages: 'このページの他の言語',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
   },
   ko: {
     limits: (m, s, p, e) => `메시지 ${m}개 또는 스크린샷 ${s}장까지 무료. 더 긴 대화는 무료 미리보기 후 ${p}, 대화당 1회 결제로 '${e}' 버전을 포함한 모든 버전을 받습니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
-    over: (n, m, p) => `이 대화는 메시지가 ${n}개로 무료 한도 ${m}개를 넘습니다. 미리보기는 무료이고 PDF는 ${p}(모든 버전 포함)입니다.`,
+    over: (n, m, p) => `메시지 ${n}개가 준비되었습니다. 미리보기는 무료이고 전체 PDF는 ${p}(모든 버전 포함, ${m}개까지 무료)입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
   },
   th: {
     limits: (m, s, p, e) => `ฟรีสูงสุด ${m} ข้อความ หรือภาพหน้าจอ ${s} ภาพ แชทที่ยาวกว่านั้นดูตัวอย่างฟรี แล้วจ่าย ${p} ครั้งเดียวต่อแชท ได้ทุกฉบับรวมถึงฉบับ${e}`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
-    over: (n, m, p) => `แชทนี้มี ${n} ข้อความ เกินโควตาฟรี ${m} ข้อความ ดูตัวอย่างได้ฟรี ส่วน PDF ราคา ${p} รวมทุกฉบับ`,
+    over: (n, m, p) => `${n} ข้อความของคุณพร้อมแล้ว ดูตัวอย่างได้ฟรี ส่วน PDF ฉบับเต็มราคา ${p} รวมทุกฉบับ (ฟรีไม่เกิน ${m} ข้อความ)`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
   },
   'zh-tw': {
     limits: (m, s, p, e) => `最多 ${m} 則訊息或 ${s} 張截圖免費。更長的聊天記錄可先免費預覽，之後每份聊天記錄一次付費 ${p}，含「${e}」版在內的所有版本。`,
     times: '每則訊息都保留日期與時間。',
-    over: (n, m, p) => `這份聊天記錄有 ${n} 則訊息，超過免費的 ${m} 則。預覽免費，PDF 為 ${p}，含所有版本。`,
+    over: (n, m, p) => `你的 ${n} 則訊息已準備好。預覽免費，完整 PDF 為 ${p}，含所有版本（${m} 則以內免費）。`,
     otherLanguages: '本頁的其他語言版本',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
   },
   ar: {
     limits: (m, s, p, e) => `مجاني حتى ${m} رسالة أو ${s} لقطات شاشة. المحادثات الأطول: معاينة مجانية ثم ${p}، دفعة واحدة لكل محادثة تشمل كل النسخ (ومنها «${e}»).`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
-    over: (n, m, p) => `تحتوي هذه المحادثة على ${n} رسالة، أي أكثر من ${m} المجانية. المعاينة مجانية، وسعر ملف PDF ${p} مع كل النسخ.`,
+    over: (n, m, p) => `رسائلك البالغ عددها ${n} جاهزة. شاهد المعاينة مجانًا؛ سعر ملف PDF الكامل ${p} مع كل النسخ (مجاني حتى ${m} رسالة).`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
   },
   id: {
     limits: (m, s, p, e) => `Gratis hingga ${m} pesan atau ${s} tangkapan layar. Obrolan lebih panjang: pratinjau gratis, lalu ${p}, sekali bayar per obrolan, semua edisi termasuk (juga ${e}).`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
-    over: (n, m, p) => `Obrolan ini berisi ${n} pesan, melebihi batas gratis ${m} pesan. Pratinjau gratis; PDF seharga ${p}, semua edisi termasuk.`,
+    over: (n, m, p) => `${n} pesan Anda sudah siap. Lihat pratinjau gratis; PDF lengkap seharga ${p}, semua edisi termasuk (gratis hingga ${m} pesan).`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
   },
   tr: {
     limits: (m, s, p, e) => `${m} mesaja veya ${s} ekran görüntüsüne kadar ücretsiz. Daha uzun sohbetlerde ücretsiz önizleme, sonra sohbet başına tek seferlik ${p}; ${e} dahil tüm sürümler içinde.`,
     times: 'Her mesaj tarih ve saatini korur.',
-    over: (n, m, p) => `Bu sohbet ${n} mesaj içeriyor, ücretsiz ${m} mesaj sınırını aşıyor. Önizleme ücretsiz; PDF ${p}, tüm sürümler dahil.`,
+    over: (n, m, p) => `${n} mesajınız hazır. Önizlemeye ücretsiz bakın; tam PDF ${p}, tüm sürümler dahil (${m} mesaja kadar ücretsiz).`,
     otherLanguages: 'Bu sayfa diğer dillerde',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
   },
@@ -118,10 +118,12 @@ export interface BuyStrings {
   bundle: string;
   /** Once paid: every version can be downloaded. */
   unlocked: string;
-  /** Label of a paid button, before "(once)". `price` is already formatted. */
+  /** Label of the buy button: the outcome, then the price. `price` is already formatted. */
   unlock: (price: string) => string;
-  /** "one-time payment", shown in brackets after `unlock`. */
-  once: string;
+  /** Title of the offer for a chat: what this file becomes. `count` is already formatted. */
+  title: (count: string) => string;
+  /** The same for screenshots. */
+  shotsTitle: (count: string) => string;
   /** Three short lines under the buy button of the purchase dialog. Each must stay true. */
   reassure: [string, string, string];
   /** After a reload by the payment page, once the chat is back. */
@@ -142,8 +144,9 @@ export const buy: Record<Locale, BuyStrings> = {
   es: {
     bundle: "Un solo pago, todas las versiones",
     unlocked: "Todo está desbloqueado: descarga la versión que quieras, tantas veces como quieras.",
-    unlock: (p) => `Desbloquear el PDF — ${p}`,
-    once: "pago único",
+    unlock: (p) => `Descargar mi PDF — ${p}`,
+    title: (n) => `Tu PDF completo: ${n} mensajes`,
+    shotsTitle: (n) => `Tu PDF: ${n} capturas`,
     reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
     restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
     guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
@@ -155,8 +158,9 @@ export const buy: Record<Locale, BuyStrings> = {
   pt: {
     bundle: "Um único pagamento, todas as versões",
     unlocked: "Tudo liberado: baixe a versão que quiser, quantas vezes quiser.",
-    unlock: (p) => `Desbloquear o PDF — ${p}`,
-    once: "pagamento único",
+    unlock: (p) => `Baixar meu PDF — ${p}`,
+    title: (n) => `Seu PDF completo: ${n} mensagens`,
+    shotsTitle: (n) => `Seu PDF: ${n} capturas`,
     reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
     restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
     guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
@@ -168,8 +172,9 @@ export const buy: Record<Locale, BuyStrings> = {
   it: {
     bundle: "Un solo pagamento, tutte le versioni",
     unlocked: "Tutto sbloccato: scarica la versione che vuoi, tutte le volte che vuoi.",
-    unlock: (p) => `Sblocca il PDF — ${p}`,
-    once: "pagamento unico",
+    unlock: (p) => `Scarica il mio PDF — ${p}`,
+    title: (n) => `Il tuo PDF completo: ${n} messaggi`,
+    shotsTitle: (n) => `Il tuo PDF: ${n} screenshot`,
     reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
     restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
     guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
@@ -181,8 +186,9 @@ export const buy: Record<Locale, BuyStrings> = {
   fr: {
     bundle: "Un seul paiement, toutes les versions",
     unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
-    unlock: (p) => `Débloquer le PDF — ${p}`,
-    once: "paiement unique",
+    unlock: (p) => `Télécharger mon PDF — ${p}`,
+    title: (n) => `Votre PDF complet : ${n} messages`,
+    shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
     reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
     restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
     guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
@@ -194,8 +200,9 @@ export const buy: Record<Locale, BuyStrings> = {
   de: {
     bundle: "Eine Zahlung, alle Versionen",
     unlocked: "Alles freigeschaltet: Lade die Version herunter, die du willst, so oft du willst.",
-    unlock: (p) => `PDF freischalten — ${p}`,
-    once: "einmalige Zahlung",
+    unlock: (p) => `Mein PDF herunterladen — ${p}`,
+    title: (n) => `Dein vollständiges PDF: ${n} Nachrichten`,
+    shotsTitle: (n) => `Dein PDF: ${n} Screenshots`,
     reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
     restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
     guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
@@ -207,8 +214,9 @@ export const buy: Record<Locale, BuyStrings> = {
   en: {
     bundle: "One payment, every version",
     unlocked: "Everything is unlocked: download the version you want, as many times as you want.",
-    unlock: (p) => `Unlock the PDF — ${p}`,
-    once: "one-time payment",
+    unlock: (p) => `Download my PDF — ${p}`,
+    title: (n) => `Your full PDF: ${n} messages`,
+    shotsTitle: (n) => `Your PDF: ${n} screenshots`,
     reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
     restored: "Payment received. Your chat was restored: the PDF is being created.",
     guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
@@ -220,8 +228,9 @@ export const buy: Record<Locale, BuyStrings> = {
   ja: {
     bundle: "1回のお支払いで、すべての版",
     unlocked: "すべてロック解除されました。好きな版を何度でもダウンロードできます。",
-    unlock: (p) => `PDFのロックを解除 — ${p}`,
-    once: "1回払い",
+    unlock: (p) => `PDFをダウンロード — ${p}`,
+    title: (n) => `完全版PDF：${n}件のメッセージ`,
+    shotsTitle: (n) => `PDF：スクリーンショット${n}枚`,
     reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
     restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
     guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
@@ -233,8 +242,9 @@ export const buy: Record<Locale, BuyStrings> = {
   ko: {
     bundle: "한 번 결제로 모든 버전",
     unlocked: "모두 잠금 해제되었습니다. 원하는 버전을 몇 번이든 다운로드하세요.",
-    unlock: (p) => `PDF 잠금 해제 — ${p}`,
-    once: "1회 결제",
+    unlock: (p) => `PDF 다운로드 — ${p}`,
+    title: (n) => `전체 PDF: 메시지 ${n}개`,
+    shotsTitle: (n) => `PDF: 스크린샷 ${n}장`,
     reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
     restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
     guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
@@ -246,8 +256,9 @@ export const buy: Record<Locale, BuyStrings> = {
   th: {
     bundle: "จ่ายครั้งเดียว ได้ทุกฉบับ",
     unlocked: "ปลดล็อกทั้งหมดแล้ว ดาวน์โหลดฉบับที่ต้องการได้กี่ครั้งก็ได้",
-    unlock: (p) => `ปลดล็อก PDF — ${p}`,
-    once: "จ่ายครั้งเดียว",
+    unlock: (p) => `ดาวน์โหลด PDF — ${p}`,
+    title: (n) => `PDF ฉบับเต็ม: ${n} ข้อความ`,
+    shotsTitle: (n) => `PDF: ภาพหน้าจอ ${n} ภาพ`,
     reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
     restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
     guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
@@ -259,8 +270,9 @@ export const buy: Record<Locale, BuyStrings> = {
   'zh-tw': {
     bundle: "一次付費，所有版本",
     unlocked: "已全部解鎖：想下載哪個版本都可以，次數不限。",
-    unlock: (p) => `解鎖 PDF — ${p}`,
-    once: "一次付費",
+    unlock: (p) => `下載我的 PDF — ${p}`,
+    title: (n) => `完整 PDF：${n} 則訊息`,
+    shotsTitle: (n) => `PDF：${n} 張截圖`,
     reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
     restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
     guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
@@ -272,8 +284,9 @@ export const buy: Record<Locale, BuyStrings> = {
   ar: {
     bundle: "دفعة واحدة، كل النسخ",
     unlocked: "تم فتح كل شيء: نزّل النسخة التي تريدها، مهما شئت من المرات.",
-    unlock: (p) => `افتح ملف PDF — ${p}`,
-    once: "دفعة واحدة",
+    unlock: (p) => `تنزيل ملف PDF — ${p}`,
+    title: (n) => `ملف PDF الكامل: ${n} رسالة`,
+    shotsTitle: (n) => `ملف PDF: ${n} لقطة شاشة`,
     reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
     restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
     guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
@@ -285,8 +298,9 @@ export const buy: Record<Locale, BuyStrings> = {
   id: {
     bundle: "Sekali bayar, semua edisi",
     unlocked: "Semua sudah terbuka: unduh edisi yang Anda mau, sesering yang Anda mau.",
-    unlock: (p) => `Buka PDF — ${p}`,
-    once: "sekali bayar",
+    unlock: (p) => `Unduh PDF saya — ${p}`,
+    title: (n) => `PDF lengkap Anda: ${n} pesan`,
+    shotsTitle: (n) => `PDF Anda: ${n} tangkapan layar`,
     reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
     restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
     guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
@@ -298,8 +312,9 @@ export const buy: Record<Locale, BuyStrings> = {
   tr: {
     bundle: "Tek ödeme, tüm sürümler",
     unlocked: "Her şeyin kilidi açıldı: istediğiniz sürümü istediğiniz kadar indirin.",
-    unlock: (p) => `PDF’in kilidini aç — ${p}`,
-    once: "tek seferlik ödeme",
+    unlock: (p) => `PDF’imi indir — ${p}`,
+    title: (n) => `Tam PDF’iniz: ${n} mesaj`,
+    shotsTitle: (n) => `PDF’iniz: ${n} ekran görüntüsü`,
     reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
     restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
     guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
