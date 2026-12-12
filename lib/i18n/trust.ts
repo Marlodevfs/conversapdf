@@ -6,7 +6,7 @@ import type { Locale } from '@/config/site';
  * The "everything stays in your browser" line is `ui(locale).hero.privacy`.
  */
 export interface TrustStrings {
-  /** Free limits and paid options in one sentence. `price` is the lowest price, already formatted. */
+  /** Free limits and the one price that unlocks every version, in one sentence. `price` is already formatted. */
   limits: (messages: number, screenshots: number, price: string, proof: string) => string;
   /** Timestamps are kept on every message. */
   times: string;
@@ -20,94 +20,381 @@ export interface TrustStrings {
 
 export const trust: Record<Locale, TrustStrings> = {
   es: {
-    limits: (m, s, p, e) => `Gratis hasta ${m} mensajes o ${s} capturas. Chats más largos: vista previa gratis y luego desde ${p}, pago único por chat. La edición ${e} siempre es de pago.`,
+    limits: (m, s, p, e) => `Gratis hasta ${m} mensajes o ${s} capturas. Chats más largos: vista previa gratis y luego ${p}, pago único por chat, con todas las versiones incluidas (también ${e}).`,
     times: 'Cada mensaje conserva su fecha y hora.',
-    over: (n, m, p) => `Este chat tiene ${n} mensajes, más de los ${m} gratuitos. La vista previa es gratis; el PDF cuesta desde ${p}.`,
+    over: (n, m, p) => `Este chat tiene ${n} mensajes, más de los ${m} gratuitos. La vista previa es gratis; el PDF cuesta ${p}, con todas las versiones.`,
     otherLanguages: 'Esta página en otros idiomas',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
   },
   pt: {
-    limits: (m, s, p, e) => `Grátis até ${m} mensagens ou ${s} capturas de tela. Conversas maiores: pré-visualização grátis e depois a partir de ${p}, pagamento único por conversa. A edição ${e} é sempre paga.`,
+    limits: (m, s, p, e) => `Grátis até ${m} mensagens ou ${s} capturas de tela. Conversas maiores: pré-visualização grátis e depois ${p}, pagamento único por conversa, com todas as versões incluídas (inclusive ${e}).`,
     times: 'Cada mensagem mantém a data e a hora.',
-    over: (n, m, p) => `Esta conversa tem ${n} mensagens, acima das ${m} gratuitas. A pré-visualização é grátis; o PDF custa a partir de ${p}.`,
+    over: (n, m, p) => `Esta conversa tem ${n} mensagens, acima das ${m} gratuitas. A pré-visualização é grátis; o PDF custa ${p}, com todas as versões.`,
     otherLanguages: 'Esta página em outros idiomas',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
   },
   it: {
-    limits: (m, s, p, e) => `Gratis fino a ${m} messaggi o ${s} screenshot. Chat più lunghe: anteprima gratuita, poi da ${p}, pagamento unico per chat. L’edizione ${e} è sempre a pagamento.`,
+    limits: (m, s, p, e) => `Gratis fino a ${m} messaggi o ${s} screenshot. Chat più lunghe: anteprima gratuita, poi ${p}, pagamento unico per chat, tutte le versioni incluse (anche ${e}).`,
     times: 'Ogni messaggio conserva data e ora.',
-    over: (n, m, p) => `Questa chat ha ${n} messaggi, oltre i ${m} gratuiti. L’anteprima è gratuita; il PDF costa da ${p}.`,
+    over: (n, m, p) => `Questa chat ha ${n} messaggi, oltre i ${m} gratuiti. L’anteprima è gratuita; il PDF costa ${p}, tutte le versioni incluse.`,
     otherLanguages: 'Questa pagina in altre lingue',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
   },
   fr: {
-    limits: (m, s, p, e) => `Gratuit jusqu’à ${m} messages ou ${s} captures d’écran. Conversations plus longues : aperçu gratuit, puis dès ${p}, paiement unique par conversation. L’édition ${e} est toujours payante.`,
+    limits: (m, s, p, e) => `Gratuit jusqu’à ${m} messages ou ${s} captures d’écran. Conversations plus longues : aperçu gratuit, puis ${p}, paiement unique par conversation, toutes les versions incluses (${e} aussi).`,
     times: 'Chaque message garde sa date et son heure.',
-    over: (n, m, p) => `Cette conversation compte ${n} messages, au-delà des ${m} gratuits. L’aperçu est gratuit ; le PDF coûte dès ${p}.`,
+    over: (n, m, p) => `Cette conversation compte ${n} messages, au-delà des ${m} gratuits. L’aperçu est gratuit ; le PDF coûte ${p}, toutes les versions incluses.`,
     otherLanguages: 'Cette page dans d’autres langues',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
   },
   de: {
-    limits: (m, s, p, e) => `Kostenlos bis ${m} Nachrichten oder ${s} Screenshots. Längere Chats: kostenlose Vorschau, danach ab ${p}, einmalige Zahlung pro Chat. Die Edition „${e}“ ist immer kostenpflichtig.`,
+    limits: (m, s, p, e) => `Kostenlos bis ${m} Nachrichten oder ${s} Screenshots. Längere Chats: kostenlose Vorschau, danach ${p}, einmalige Zahlung pro Chat, alle Versionen inklusive (auch „${e}“).`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
-    over: (n, m, p) => `Dieser Chat hat ${n} Nachrichten, mehr als die ${m} kostenlosen. Die Vorschau ist kostenlos; das PDF kostet ab ${p}.`,
+    over: (n, m, p) => `Dieser Chat hat ${n} Nachrichten, mehr als die ${m} kostenlosen. Die Vorschau ist kostenlos; das PDF kostet ${p}, alle Versionen inklusive.`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
   },
   en: {
-    limits: (m, s, p, e) => `Free up to ${m} messages or ${s} screenshots. Longer chats: free preview, then from ${p}, one-time payment per chat. The ${e} edition is always paid.`,
+    limits: (m, s, p, e) => `Free up to ${m} messages or ${s} screenshots. Longer chats: free preview, then ${p}, one-time payment per chat, every version included (${e} too).`,
     times: 'Every message keeps its date and time.',
-    over: (n, m, p) => `This chat has ${n} messages, over the ${m} free ones. The preview is free; the PDF is from ${p}.`,
+    over: (n, m, p) => `This chat has ${n} messages, over the ${m} free ones. The preview is free; the PDF is ${p}, every version included.`,
     otherLanguages: 'This page in other languages',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
   },
   ja: {
-    limits: (m, s, p, e) => `${m}メッセージ、またはスクリーンショット${s}枚までは無料。それより長いトークは、無料プレビューのあと${p}から（トークごとに1回払い）。「${e}」版は常に有料です。`,
+    limits: (m, s, p, e) => `${m}メッセージ、またはスクリーンショット${s}枚までは無料。それより長いトークは、無料プレビューのあと${p}（トークごとに1回払い、「${e}」版を含むすべての版つき）。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
-    over: (n, m, p) => `このトークは${n}件で、無料枠の${m}件を超えています。プレビューは無料、PDFは${p}からです。`,
+    over: (n, m, p) => `このトークは${n}件で、無料枠の${m}件を超えています。プレビューは無料、PDFは${p}（すべての版つき）です。`,
     otherLanguages: 'このページの他の言語',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
   },
   ko: {
-    limits: (m, s, p, e) => `메시지 ${m}개 또는 스크린샷 ${s}장까지 무료. 더 긴 대화는 무료 미리보기 후 ${p}부터, 대화당 1회 결제입니다. '${e}' 버전은 항상 유료입니다.`,
+    limits: (m, s, p, e) => `메시지 ${m}개 또는 스크린샷 ${s}장까지 무료. 더 긴 대화는 무료 미리보기 후 ${p}, 대화당 1회 결제로 '${e}' 버전을 포함한 모든 버전을 받습니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
-    over: (n, m, p) => `이 대화는 메시지가 ${n}개로 무료 한도 ${m}개를 넘습니다. 미리보기는 무료이고 PDF는 ${p}부터입니다.`,
+    over: (n, m, p) => `이 대화는 메시지가 ${n}개로 무료 한도 ${m}개를 넘습니다. 미리보기는 무료이고 PDF는 ${p}(모든 버전 포함)입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
   },
   th: {
-    limits: (m, s, p, e) => `ฟรีสูงสุด ${m} ข้อความ หรือภาพหน้าจอ ${s} ภาพ แชทที่ยาวกว่านั้นดูตัวอย่างฟรี แล้วเริ่มต้น ${p} จ่ายครั้งเดียวต่อแชท ฉบับ${e}เป็นแบบเสียเงินเสมอ`,
+    limits: (m, s, p, e) => `ฟรีสูงสุด ${m} ข้อความ หรือภาพหน้าจอ ${s} ภาพ แชทที่ยาวกว่านั้นดูตัวอย่างฟรี แล้วจ่าย ${p} ครั้งเดียวต่อแชท ได้ทุกฉบับรวมถึงฉบับ${e}`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
-    over: (n, m, p) => `แชทนี้มี ${n} ข้อความ เกินโควตาฟรี ${m} ข้อความ ดูตัวอย่างได้ฟรี ส่วน PDF เริ่มต้น ${p}`,
+    over: (n, m, p) => `แชทนี้มี ${n} ข้อความ เกินโควตาฟรี ${m} ข้อความ ดูตัวอย่างได้ฟรี ส่วน PDF ราคา ${p} รวมทุกฉบับ`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
   },
   'zh-tw': {
-    limits: (m, s, p, e) => `最多 ${m} 則訊息或 ${s} 張截圖免費。更長的聊天記錄可先免費預覽，之後 ${p} 起，每份聊天記錄一次付費。「${e}」版一律付費。`,
+    limits: (m, s, p, e) => `最多 ${m} 則訊息或 ${s} 張截圖免費。更長的聊天記錄可先免費預覽，之後每份聊天記錄一次付費 ${p}，含「${e}」版在內的所有版本。`,
     times: '每則訊息都保留日期與時間。',
-    over: (n, m, p) => `這份聊天記錄有 ${n} 則訊息，超過免費的 ${m} 則。預覽免費，PDF 從 ${p} 起。`,
+    over: (n, m, p) => `這份聊天記錄有 ${n} 則訊息，超過免費的 ${m} 則。預覽免費，PDF 為 ${p}，含所有版本。`,
     otherLanguages: '本頁的其他語言版本',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
   },
   ar: {
-    limits: (m, s, p, e) => `مجاني حتى ${m} رسالة أو ${s} لقطات شاشة. المحادثات الأطول: معاينة مجانية ثم ابتداءً من ${p}، دفعة واحدة لكل محادثة. نسخة «${e}» مدفوعة دائمًا.`,
+    limits: (m, s, p, e) => `مجاني حتى ${m} رسالة أو ${s} لقطات شاشة. المحادثات الأطول: معاينة مجانية ثم ${p}، دفعة واحدة لكل محادثة تشمل كل النسخ (ومنها «${e}»).`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
-    over: (n, m, p) => `تحتوي هذه المحادثة على ${n} رسالة، أي أكثر من ${m} المجانية. المعاينة مجانية، وملف PDF يبدأ من ${p}.`,
+    over: (n, m, p) => `تحتوي هذه المحادثة على ${n} رسالة، أي أكثر من ${m} المجانية. المعاينة مجانية، وسعر ملف PDF ${p} مع كل النسخ.`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
   },
   id: {
-    limits: (m, s, p, e) => `Gratis hingga ${m} pesan atau ${s} tangkapan layar. Obrolan lebih panjang: pratinjau gratis, lalu mulai ${p}, sekali bayar per obrolan. Edisi ${e} selalu berbayar.`,
+    limits: (m, s, p, e) => `Gratis hingga ${m} pesan atau ${s} tangkapan layar. Obrolan lebih panjang: pratinjau gratis, lalu ${p}, sekali bayar per obrolan, semua edisi termasuk (juga ${e}).`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
-    over: (n, m, p) => `Obrolan ini berisi ${n} pesan, melebihi batas gratis ${m} pesan. Pratinjau gratis; PDF mulai ${p}.`,
+    over: (n, m, p) => `Obrolan ini berisi ${n} pesan, melebihi batas gratis ${m} pesan. Pratinjau gratis; PDF seharga ${p}, semua edisi termasuk.`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
   },
   tr: {
-    limits: (m, s, p, e) => `${m} mesaja veya ${s} ekran görüntüsüne kadar ücretsiz. Daha uzun sohbetlerde ücretsiz önizleme, sonra ${p}’dan başlayan fiyatlarla, sohbet başına tek seferlik ödeme. ${e} sürümü her zaman ücretlidir.`,
+    limits: (m, s, p, e) => `${m} mesaja veya ${s} ekran görüntüsüne kadar ücretsiz. Daha uzun sohbetlerde ücretsiz önizleme, sonra sohbet başına tek seferlik ${p}; ${e} dahil tüm sürümler içinde.`,
     times: 'Her mesaj tarih ve saatini korur.',
-    over: (n, m, p) => `Bu sohbet ${n} mesaj içeriyor, ücretsiz ${m} mesaj sınırını aşıyor. Önizleme ücretsiz; PDF ${p}’dan başlıyor.`,
+    over: (n, m, p) => `Bu sohbet ${n} mesaj içeriyor, ücretsiz ${m} mesaj sınırını aşıyor. Önizleme ücretsiz; PDF ${p}, tüm sürümler dahil.`,
     otherLanguages: 'Bu sayfa diğer dillerde',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
+  },
+};
+
+/** Words around the edition cards in the converter, once a chat is loaded. */
+export interface BuyStrings {
+  /** Title over the one offer: a single payment unlocks every version. */
+  bundle: string;
+  /** Once paid: every version can be downloaded. */
+  unlocked: string;
+  /** Label of a paid button, before "(once)". `price` is already formatted. */
+  unlock: (price: string) => string;
+  /** "one-time payment", shown in brackets after `unlock`. */
+  once: string;
+  /** Three short lines under the buy button of the purchase dialog. Each must stay true. */
+  reassure: [string, string, string];
+  /** After a reload by the payment page, once the chat is back. */
+  restored: string;
+  /** Next to the buttons. Must say no more than the refund policy (lib/i18n/legal.ts). */
+  guarantee: string;
+  /** The export has no photos: the photo edition is hidden. */
+  noPhotos: string;
+  /** Summary of the folded options (whose side, dates). */
+  options: string;
+  /** Title over the first messages shown in the page. */
+  previewTitle: string;
+  /** Under them. `count` is already formatted. */
+  more: (count: string) => string;
+}
+
+export const buy: Record<Locale, BuyStrings> = {
+  es: {
+    bundle: "Un solo pago, todas las versiones",
+    unlocked: "Todo está desbloqueado: descarga la versión que quieras, tantas veces como quieras.",
+    unlock: (p) => `Desbloquear el PDF — ${p}`,
+    once: "pago único",
+    reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
+    restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
+    guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
+    noPhotos: 'Esta exportación no incluye fotos, así que ocultamos la edición con fotos. Para incluirlas, vuelve a exportar el chat con archivos multimedia.',
+    options: 'Opciones: tus mensajes a la derecha, fechas',
+    previewTitle: 'Inicio de tu PDF',
+    more: (n) => `+ ${n} mensajes más en el PDF completo`,
+  },
+  pt: {
+    bundle: "Um único pagamento, todas as versões",
+    unlocked: "Tudo liberado: baixe a versão que quiser, quantas vezes quiser.",
+    unlock: (p) => `Desbloquear o PDF — ${p}`,
+    once: "pagamento único",
+    reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
+    restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
+    guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
+    noPhotos: 'Esta exportação não tem fotos, então ocultamos a edição com fotos. Para incluí-las, exporte a conversa de novo com mídia.',
+    options: 'Opções: suas mensagens à direita, datas',
+    previewTitle: 'Início do seu PDF',
+    more: (n) => `+ ${n} mensagens no PDF completo`,
+  },
+  it: {
+    bundle: "Un solo pagamento, tutte le versioni",
+    unlocked: "Tutto sbloccato: scarica la versione che vuoi, tutte le volte che vuoi.",
+    unlock: (p) => `Sblocca il PDF — ${p}`,
+    once: "pagamento unico",
+    reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
+    restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
+    guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
+    noPhotos: 'Questa esportazione non contiene foto, quindi l’edizione con foto è nascosta. Per includerle, esporta di nuovo la chat con i media.',
+    options: 'Opzioni: i tuoi messaggi a destra, date',
+    previewTitle: 'Inizio del tuo PDF',
+    more: (n) => `+ altri ${n} messaggi nel PDF completo`,
+  },
+  fr: {
+    bundle: "Un seul paiement, toutes les versions",
+    unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
+    unlock: (p) => `Débloquer le PDF — ${p}`,
+    once: "paiement unique",
+    reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
+    restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
+    guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
+    noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
+    options: 'Options : vos messages à droite, période',
+    previewTitle: 'Début de votre PDF',
+    more: (n) => `+ ${n} autres messages dans le PDF complet`,
+  },
+  de: {
+    bundle: "Eine Zahlung, alle Versionen",
+    unlocked: "Alles freigeschaltet: Lade die Version herunter, die du willst, so oft du willst.",
+    unlock: (p) => `PDF freischalten — ${p}`,
+    once: "einmalige Zahlung",
+    reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
+    restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
+    guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
+    noPhotos: 'Dieser Export enthält keine Fotos, daher ist die Edition mit Fotos ausgeblendet. Um sie einzuschließen, exportiere den Chat erneut mit Medien.',
+    options: 'Optionen: deine Nachrichten rechts, Zeitraum',
+    previewTitle: 'Anfang deines PDFs',
+    more: (n) => `+ ${n} weitere Nachrichten im vollständigen PDF`,
+  },
+  en: {
+    bundle: "One payment, every version",
+    unlocked: "Everything is unlocked: download the version you want, as many times as you want.",
+    unlock: (p) => `Unlock the PDF — ${p}`,
+    once: "one-time payment",
+    reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
+    restored: "Payment received. Your chat was restored: the PDF is being created.",
+    guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
+    noPhotos: 'This export has no photos, so the photo edition is hidden. To include them, export the chat again with media.',
+    options: 'Options: your side of the chat, dates',
+    previewTitle: 'Start of your PDF',
+    more: (n) => `+ ${n} more messages in the full PDF`,
+  },
+  ja: {
+    bundle: "1回のお支払いで、すべての版",
+    unlocked: "すべてロック解除されました。好きな版を何度でもダウンロードできます。",
+    unlock: (p) => `PDFのロックを解除 — ${p}`,
+    once: "1回払い",
+    reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
+    restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
+    guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
+    noPhotos: 'このエクスポートには写真が含まれていないため、写真付き版は表示していません。写真を含めるには、メディア付きでもう一度エクスポートしてください。',
+    options: 'オプション：自分のメッセージを右側に、期間',
+    previewTitle: 'PDFの冒頭',
+    more: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
+  },
+  ko: {
+    bundle: "한 번 결제로 모든 버전",
+    unlocked: "모두 잠금 해제되었습니다. 원하는 버전을 몇 번이든 다운로드하세요.",
+    unlock: (p) => `PDF 잠금 해제 — ${p}`,
+    once: "1회 결제",
+    reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
+    restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
+    guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
+    noPhotos: '이 내보내기에는 사진이 없어 사진 포함 버전을 숨겼습니다. 사진을 넣으려면 미디어를 포함해 다시 내보내세요.',
+    options: '옵션: 내 메시지를 오른쪽에, 기간',
+    previewTitle: 'PDF 첫 부분',
+    more: (n) => `전체 PDF에 메시지 ${n}개 더`,
+  },
+  th: {
+    bundle: "จ่ายครั้งเดียว ได้ทุกฉบับ",
+    unlocked: "ปลดล็อกทั้งหมดแล้ว ดาวน์โหลดฉบับที่ต้องการได้กี่ครั้งก็ได้",
+    unlock: (p) => `ปลดล็อก PDF — ${p}`,
+    once: "จ่ายครั้งเดียว",
+    reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
+    restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
+    guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
+    noPhotos: 'ไฟล์ส่งออกนี้ไม่มีรูปภาพ จึงซ่อนฉบับมีรูปไว้ หากต้องการรูป ให้ส่งออกแชทใหม่พร้อมสื่อ',
+    options: 'ตัวเลือก: ข้อความของคุณอยู่ทางขวา, ช่วงวันที่',
+    previewTitle: 'ส่วนต้นของ PDF',
+    more: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
+  },
+  'zh-tw': {
+    bundle: "一次付費，所有版本",
+    unlocked: "已全部解鎖：想下載哪個版本都可以，次數不限。",
+    unlock: (p) => `解鎖 PDF — ${p}`,
+    once: "一次付費",
+    reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
+    restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
+    guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
+    noPhotos: '此匯出檔沒有照片，因此隱藏了含照片版。若要包含照片，請重新匯出並附上媒體。',
+    options: '選項：您的訊息顯示在右側、期間',
+    previewTitle: '您的 PDF 開頭',
+    more: (n) => `完整 PDF 還有 ${n} 則訊息`,
+  },
+  ar: {
+    bundle: "دفعة واحدة، كل النسخ",
+    unlocked: "تم فتح كل شيء: نزّل النسخة التي تريدها، مهما شئت من المرات.",
+    unlock: (p) => `افتح ملف PDF — ${p}`,
+    once: "دفعة واحدة",
+    reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
+    restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
+    guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
+    noPhotos: 'لا يحتوي هذا التصدير على صور، لذا أخفينا نسخة الصور. لإضافتها، صدّر المحادثة مرة أخرى مع الوسائط.',
+    options: 'خيارات: من أنت، الفترة',
+    previewTitle: 'بداية ملف PDF',
+    more: (n) => `+ ${n} رسالة أخرى في الملف الكامل`,
+  },
+  id: {
+    bundle: "Sekali bayar, semua edisi",
+    unlocked: "Semua sudah terbuka: unduh edisi yang Anda mau, sesering yang Anda mau.",
+    unlock: (p) => `Buka PDF — ${p}`,
+    once: "sekali bayar",
+    reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
+    restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
+    guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
+    noPhotos: 'Ekspor ini tidak berisi foto, jadi edisi dengan foto disembunyikan. Untuk menyertakannya, ekspor ulang obrolan dengan media.',
+    options: 'Opsi: pesan Anda di kanan, rentang tanggal',
+    previewTitle: 'Awal PDF Anda',
+    more: (n) => `+ ${n} pesan lagi di PDF lengkap`,
+  },
+  tr: {
+    bundle: "Tek ödeme, tüm sürümler",
+    unlocked: "Her şeyin kilidi açıldı: istediğiniz sürümü istediğiniz kadar indirin.",
+    unlock: (p) => `PDF’in kilidini aç — ${p}`,
+    once: "tek seferlik ödeme",
+    reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
+    restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
+    guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
+    noPhotos: 'Bu dışa aktarmada fotoğraf yok, bu yüzden fotoğraflı sürüm gizlendi. Fotoğrafları eklemek için sohbeti medyayla birlikte yeniden dışa aktarın.',
+    options: 'Seçenekler: mesajlarınız sağda, tarih aralığı',
+    previewTitle: 'PDF’inizin başı',
+    more: (n) => `Tam PDF’te ${n} mesaj daha`,
+  },
+};
+
+/** Shown instead of a bare error when the file is not a chat export: how to export it right. */
+export interface ImportHelp {
+  title: string;
+  intro: string;
+  steps: [string, string, string];
+  link: string;
+}
+
+export const importHelp: Record<Locale, ImportHelp> = {
+  es: {
+    title: "Este archivo no es una exportación de chat",
+    intro: "Casi siempre basta con volver a exportar el chat desde WhatsApp:",
+    steps: ["En WhatsApp, abre el chat, toca su nombre (iPhone) o ⋮ > Más (Android) y luego «Exportar chat».", "Elige «Adjuntar archivos» para un .zip con las fotos, o «Sin archivos» para un .txt más ligero.", "Guarda el archivo tal cual (sin descomprimirlo ni renombrarlo) y suéltalo aquí."],
+    link: "Guía paso a paso",
+  },
+  pt: {
+    title: "Este arquivo não é uma exportação de conversa",
+    intro: "Quase sempre basta exportar a conversa de novo pelo WhatsApp:",
+    steps: ["No WhatsApp, abra a conversa, toque no nome dela (iPhone) ou em ⋮ > Mais (Android) e depois em «Exportar conversa».", "Escolha «Anexar mídia» para um .zip com as fotos, ou «Sem mídia» para um .txt mais leve.", "Salve o arquivo como está (sem descompactar nem renomear) e solte-o aqui."],
+    link: "Guia passo a passo",
+  },
+  it: {
+    title: "Questo file non è un’esportazione di chat",
+    intro: "Quasi sempre basta esportare di nuovo la chat da WhatsApp:",
+    steps: ["In WhatsApp apri la chat, tocca il suo nome (iPhone) o ⋮ > Altro (Android), poi «Esporta chat».", "Scegli «Allega media» per un .zip con le foto, o «Senza media» per un .txt più leggero.", "Salva il file così com’è (senza estrarlo né rinominarlo) e trascinalo qui."],
+    link: "Guida passo passo",
+  },
+  fr: {
+    title: "Ce fichier n’est pas un export de conversation",
+    intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
+    steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
+    link: "Guide pas à pas",
+  },
+  de: {
+    title: "Diese Datei ist kein Chat-Export",
+    intro: "Meist reicht es, den Chat in WhatsApp erneut zu exportieren:",
+    steps: ["Öffne den Chat in WhatsApp, tippe auf seinen Namen (iPhone) oder ⋮ > Mehr (Android), dann auf „Chat exportieren“.", "Wähle „Medien anhängen“ für eine .zip mit Fotos oder „Ohne Medien“ für eine kleinere .txt.", "Speichere die Datei unverändert (nicht entpacken, nicht umbenennen) und zieh sie hierher."],
+    link: "Schritt-für-Schritt-Anleitung",
+  },
+  en: {
+    title: "This file isn’t a chat export",
+    intro: "Most of the time, exporting the chat again from WhatsApp fixes it:",
+    steps: ["In WhatsApp, open the chat, tap its name (iPhone) or ⋮ > More (Android), then “Export chat”.", "Choose “Attach media” for a .zip with the photos, or “Without media” for a lighter .txt.", "Save the file as it is (don’t unzip or rename it) and drop it here."],
+    link: "Step-by-step guide",
+  },
+  ja: {
+    title: "このファイルはトークのエクスポートではありません",
+    intro: "たいていは、アプリからトークをもう一度エクスポートすれば解決します：",
+    steps: ["WhatsAppでトークを開き、名前（iPhone）または ⋮ > その他（Android）をタップし、「チャットをエクスポート」を選びます。LINEはトーク設定の「トーク履歴を送信」です。", "写真も入れるなら「メディアを添付」（.zip）、軽くするなら「メディアなし」（.txt）を選びます。", "ファイルは解凍や名前の変更をせず、そのままここにドロップしてください。"],
+    link: "手順ガイド",
+  },
+  ko: {
+    title: "이 파일은 대화 내보내기 파일이 아닙니다",
+    intro: "대부분 앱에서 대화를 다시 내보내면 해결됩니다:",
+    steps: ["카카오톡은 채팅방 설정 > 대화 내용 내보내기, WhatsApp은 대화 이름(iPhone) 또는 ⋮ > 더보기(Android) > 「채팅 내보내기」를 누르세요.", "WhatsApp에서는 사진까지 넣으려면 「미디어 첨부」(.zip), 가볍게 하려면 「미디어 없이」(.txt)를 고르세요.", "파일을 압축 해제하거나 이름을 바꾸지 말고 그대로 여기에 놓으세요."],
+    link: "단계별 가이드",
+  },
+  th: {
+    title: "ไฟล์นี้ไม่ใช่ไฟล์ส่งออกแชท",
+    intro: "ส่วนใหญ่แค่ส่งออกแชทใหม่จากแอปก็แก้ได้:",
+    steps: ["LINE: เปิดแชท > เมนู > การตั้งค่า > ส่งออกประวัติแชท ส่วน WhatsApp: แตะชื่อแชท (iPhone) หรือ ⋮ > เพิ่มเติม (Android) > «ส่งออกแชท»", "ใน WhatsApp เลือก «แนบสื่อ» เพื่อได้ .zip พร้อมรูป หรือ «ไม่แนบสื่อ» เพื่อได้ .txt ที่เล็กกว่า", "บันทึกไฟล์ตามเดิม (อย่าแตกไฟล์หรือเปลี่ยนชื่อ) แล้ววางที่นี่"],
+    link: "คู่มือทีละขั้นตอน",
+  },
+  'zh-tw': {
+    title: "這個檔案不是聊天記錄的匯出檔",
+    intro: "大多數情況下，從 App 重新匯出聊天記錄就能解決：",
+    steps: ["LINE：開啟聊天室 > 選單 > 設定 > 傳送聊天記錄。WhatsApp：點聊天名稱（iPhone）或 ⋮ > 更多（Android）>「匯出對話」。", "在 WhatsApp 中，選「附加媒體」會得到含照片的 .zip，選「不含媒體」會得到較小的 .txt。", "檔案請保持原樣（不要解壓縮或改名），直接拖曳到這裡。"],
+    link: "逐步教學",
+  },
+  ar: {
+    title: "هذا الملف ليس تصديراً لمحادثة",
+    intro: "غالباً يكفي أن تصدّر المحادثة من جديد من واتساب:",
+    steps: ["في واتساب، افتح المحادثة، واضغط على اسمها (آيفون) أو ⋮ > المزيد (أندرويد)، ثم «تصدير الدردشة».", "اختر «إرفاق الوسائط» للحصول على ملف ‎.zip‎ مع الصور، أو «بدون وسائط» لملف ‎.txt‎ أخف.", "احفظ الملف كما هو (دون فك ضغطه أو إعادة تسميته) ثم ضعه هنا."],
+    link: "دليل خطوة بخطوة",
+  },
+  id: {
+    title: "File ini bukan ekspor obrolan",
+    intro: "Biasanya cukup ekspor ulang obrolan dari WhatsApp:",
+    steps: ["Di WhatsApp, buka obrolan, ketuk namanya (iPhone) atau ⋮ > Lainnya (Android), lalu «Ekspor chat».", "Pilih «Lampirkan media» untuk .zip berisi foto, atau «Tanpa media» untuk .txt yang lebih ringan.", "Simpan file apa adanya (jangan diekstrak atau diganti namanya) lalu letakkan di sini."],
+    link: "Panduan langkah demi langkah",
+  },
+  tr: {
+    title: "Bu dosya bir sohbet dışa aktarımı değil",
+    intro: "Çoğu zaman sohbeti WhatsApp’tan yeniden dışa aktarmak yeterlidir:",
+    steps: ["WhatsApp’ta sohbeti açın, adına (iPhone) veya ⋮ > Diğer (Android) dokunun, ardından «Sohbeti dışa aktar».", "Fotoğraflı bir .zip için «Medya ekle», daha hafif bir .txt için «Medya olmadan» seçin.", "Dosyayı olduğu gibi kaydedin (açmayın, adını değiştirmeyin) ve buraya bırakın."],
+    link: "Adım adım rehber",
   },
 };

@@ -83,7 +83,7 @@ export const screensTr: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: 'Ücretsiz mi?', a: `Evet, ${shots} ekran görüntüsüne kadar. Fazlası için PDF ${formatPrice('tr', 'text')} (tek seferlik ödeme); SHA-256 parmak izli Delil sürümü ${formatPrice('tr', 'proof')}.` },
+    { q: 'Ücretsiz mi?', a: `Evet, ${shots} ekran görüntüsüne kadar. Fazlası için PDF ${formatPrice('tr')} (tek seferlik ödeme); SHA-256 parmak izli Delil sürümü dahil.` },
     { q: 'Ekran görüntülerim bir sunucuya yükleniyor mu?', a: 'Hayır. PDF tarayıcınızda oluşturulur: görselleriniz cihazınızdan çıkmaz.' },
     { q: 'SMS ve iMessage ile çalışır mı?', a: 'Evet. Telefonunuzda konuşmanın ekran görüntülerini alın ve burada, aynı telefonda ya da bir bilgisayarda seçin.' },
     { q: 'Ekran görüntüleri hangi sırayla yer alır?', a: 'Alındıkları tarihe göre, en eskisi önce. İndirmeden önce sırayı oklarla değiştirebilirsiniz.' },

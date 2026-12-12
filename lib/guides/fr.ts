@@ -150,7 +150,7 @@ export const guidesFr: Guide[] = [
     metaTitle: 'Conversation WhatsApp comme preuve en justice : le guide',
     metaDescription:
       'Préparer un PDF clair d’une conversation WhatsApp pour un avocat, une procédure ou une réclamation : export complet, dates, heures et empreinte du fichier.',
-    h1: 'Conversation WhatsApp comme preuve : comment la préparer',
+    h1: 'Conversation WhatsApp comme preuve : comment la préparer',
     intro:
       'Propriétaire, entreprise, ex-conjoint, assurance : beaucoup de litiges se jouent sur ce qui s’est dit sur WhatsApp. Une pile de captures d’écran est difficile à lire et facile à contester. Un document complet et ordonné aide bien plus votre avocat.',
     sections: [
@@ -344,7 +344,7 @@ export const guidesFr: Guide[] = [
     "label": "Conversation Instagram en PDF",
     "metaTitle": "Convertir une conversation Instagram en PDF",
     "metaDescription": "Exportez vos messages privés Instagram et transformez une conversation en PDF lisible, avec dates, heures et photos. Tout se fait dans votre navigateur.",
-    "h1": "Conversation Instagram en PDF : exporter et imprimer vos DM",
+    "h1": "Conversation Instagram en PDF : exporter et imprimer vos DM",
     "intro": "Instagram ne propose pas de bouton « exporter la discussion ». Il faut passer par le téléchargement de vos informations, qui donne un fichier illisible. ConversaPDF le transforme en un PDF propre, comme la conversation sur votre téléphone.",
     "sections": [
       {
@@ -393,7 +393,7 @@ export const guidesFr: Guide[] = [
     "label": "Conversation Messenger en PDF",
     "metaTitle": "Convertir une conversation Messenger en PDF",
     "metaDescription": "Exportez une conversation Facebook Messenger et transformez-la en PDF clair, avec dates, heures et photos. Conversion privée, dans le navigateur.",
-    "h1": "Conversation Messenger en PDF : exporter et imprimer vos messages",
+    "h1": "Conversation Messenger en PDF : exporter et imprimer vos messages",
     "intro": "Facebook Messenger range vos messages dans des fichiers techniques quand vous les exportez. ConversaPDF en fait un document lisible et paginé, utile pour un dossier, un litige ou simplement pour garder une conversation qui compte.",
     "sections": [
       {

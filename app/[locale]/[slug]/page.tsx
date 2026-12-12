@@ -8,6 +8,7 @@ import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { priceValue } from '@/lib/pricing';
+import { buy } from '@/lib/i18n/trust';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
 import AnalyzerTool from '@/components/AnalyzerTool';
@@ -30,6 +31,9 @@ export function generateStaticParams() {
     ...(hasFeature(locale, 'screens') ? [{ locale, slug: screenStrings(locale).slug }] : []),
   ]);
 }
+
+// Adds the brand to a page title when it is missing and the whole still fits in a search result.
+const withBrand = (t: string) => (t.includes('ConversaPDF') || t.length + 14 > 62 ? t : `${t} | ConversaPDF`);
 
 const isLegal = (s: string): s is LegalSlug => (legalSlugs as readonly string[]).includes(s);
 
@@ -56,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
-      title: { absolute: a.metaTitle },
+      title: { absolute: withBrand(a.metaTitle) },
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
@@ -69,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
-      title: { absolute: a.metaTitle },
+      title: { absolute: withBrand(a.metaTitle) },
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
@@ -81,7 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const languages = hreflangMap((l) => guidePath(l, g.key));
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
-    title: { absolute: g.metaTitle },
+    title: { absolute: withBrand(g.metaTitle) },
     description: g.metaDescription,
     alternates: { canonical: url, languages },
     openGraph: {
@@ -289,7 +293,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
       inLanguage: locale,
       description: a.metaDescription,
       isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: priceValue(locale, 'text').priceCurrency },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: priceValue(locale).priceCurrency },
       featureList: a.what,
       publisher: organization,
     },
@@ -373,9 +377,8 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
       inLanguage: locale,
       description: a.metaDescription,
       offers: [
-        { '@type': 'Offer', name: a.freeNote(siteConfig.free.screenshots), price: '0', priceCurrency: priceValue(locale, 'text').priceCurrency },
-        { '@type': 'Offer', name: a.plans.text.name, ...priceValue(locale, 'text') },
-        { '@type': 'Offer', name: a.plans.proof.name, ...priceValue(locale, 'proof') },
+        { '@type': 'Offer', name: a.freeNote(siteConfig.free.screenshots), price: '0', priceCurrency: priceValue(locale).priceCurrency },
+        { '@type': 'Offer', name: buy[locale].bundle, description: `${a.plans.text.name}, ${a.plans.proof.name}`, ...priceValue(locale) },
       ],
       publisher: organization,
     },
