@@ -38,7 +38,7 @@ const fr: Guide[] = [
     ],
     faqs: [
       { q: 'Peut-on exporter les SMS sans captures ?', a: 'Pas directement depuis le téléphone. Des applis de sauvegarde existent sur Android, mais elles produisent des fichiers techniques peu lisibles. Les captures restent la méthode la plus simple et la plus parlante.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures. Au-delà, 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures. Au-delà, 4,99 € en paiement unique, version Preuve comprise.' },
       { q: 'Mes SMS sont-ils envoyés quelque part ?', a: 'Non, le PDF est créé dans votre navigateur. Vos captures ne quittent pas votre appareil.' },
     ],
   },
@@ -157,7 +157,7 @@ const fr: Guide[] = [
     ],
     faqs: [
       { q: 'La plateforme accepte-t-elle un PDF ?', a: 'La plupart des services clients acceptent des pièces jointes en PDF ou en images. Un seul PDF ordonné est plus simple à lire qu’une dizaine d’images.' },
-      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures, puis 4,99 € en paiement unique, ou 14,99 € pour la version Preuve.' },
+      { q: 'C’est gratuit ?', a: 'Oui jusqu’à 2 captures, puis 4,99 € en paiement unique, version Preuve comprise.' },
       { q: 'Faut-il porter plainte ?', a: 'En cas d’escroquerie, oui, et le PDF aide à exposer les faits. Pour un simple désaccord, la médiation de la plateforme suffit souvent.' },
     ],
   },
@@ -195,7 +195,7 @@ const en: Guide[] = [
     ],
     faqs: [
       { q: 'Can I export texts without screenshots?', a: 'Not directly from the phone. Backup apps exist on Android, but they produce technical files that are hard to read. Screenshots remain the simplest, clearest method.' },
-      { q: 'Is it free?', a: 'Yes, up to 2 screenshots. Beyond that, €4.99 one-time, or €14.99 for the Evidence edition.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots. Beyond that, €4.99 one-time, Evidence edition included.' },
       { q: 'Are my messages uploaded?', a: 'No, the PDF is built in your browser. Your screenshots never leave your device.' },
     ],
   },
@@ -314,7 +314,7 @@ const en: Guide[] = [
     ],
     faqs: [
       { q: 'Will the platform accept a PDF?', a: 'Most customer services accept PDF or image attachments. One ordered PDF is easier to read than ten loose images.' },
-      { q: 'Is it free?', a: 'Yes, up to 2 screenshots, then €4.99 one-time, or €14.99 for the Evidence edition.' },
+      { q: 'Is it free?', a: 'Yes, up to 2 screenshots, then €4.99 one-time, Evidence edition included.' },
       { q: 'Should I report it to the police?', a: 'For a scam, yes, and the PDF helps lay out the facts. For a simple disagreement, the platform’s resolution process is often enough.' },
     ],
   },
@@ -352,7 +352,7 @@ const es: Guide[] = [
     ],
     faqs: [
       { q: '¿Se pueden exportar los SMS sin capturas?', a: 'No directamente desde el teléfono. Hay apps de copia de seguridad en Android, pero generan archivos técnicos poco legibles. Las capturas siguen siendo lo más sencillo y claro.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas. Después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas. Después, 4,99 € en pago único, versión Prueba incluida.' },
       { q: '¿Se suben mis mensajes?', a: 'No, el PDF se crea en tu navegador. Tus capturas no salen de tu dispositivo.' },
     ],
   },
@@ -471,7 +471,7 @@ const es: Guide[] = [
     ],
     faqs: [
       { q: '¿La plataforma acepta un PDF?', a: 'La mayoría de los servicios de atención aceptan adjuntos en PDF o imagen. Un PDF ordenado se lee mejor que diez imágenes sueltas.' },
-      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único, o 14,99 € la versión Prueba.' },
+      { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único, versión Prueba incluida.' },
       { q: '¿Hay que denunciar?', a: 'Si es una estafa, sí, y el PDF ayuda a exponer los hechos. Para un simple desacuerdo, la mediación de la plataforma suele bastar.' },
     ],
   },
@@ -509,7 +509,7 @@ const pt: Guide[] = [
     ],
     faqs: [
       { q: 'Dá para exportar SMS sem prints?', a: 'Não direto do celular. Existem apps de backup no Android, mas geram arquivos técnicos difíceis de ler. Os prints continuam sendo o jeito mais simples e claro.' },
-      { q: 'É grátis?', a: 'Sim, até 2 prints. Acima disso, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints. Acima disso, 4,99 € em pagamento único, versão Prova incluída.' },
       { q: 'Minhas mensagens são enviadas?', a: 'Não, o PDF é criado no seu navegador. Seus prints não saem do seu aparelho.' },
     ],
   },
@@ -628,7 +628,7 @@ const pt: Guide[] = [
     ],
     faqs: [
       { q: 'A plataforma aceita PDF?', a: 'A maioria dos atendimentos aceita anexos em PDF ou imagem. Um PDF organizado é mais fácil de ler que dez imagens soltas.' },
-      { q: 'É grátis?', a: 'Sim, até 2 prints; depois, 4,99 € em pagamento único, ou 14,99 € a versão Prova.' },
+      { q: 'É grátis?', a: 'Sim, até 2 prints; depois, 4,99 € em pagamento único, versão Prova incluída.' },
       { q: 'Preciso registrar ocorrência?', a: 'Em caso de golpe, sim, e o PDF ajuda a expor os fatos. Para um simples desacordo, a mediação da plataforma costuma bastar.' },
     ],
   },
@@ -666,7 +666,7 @@ const it: Guide[] = [
     ],
     faqs: [
       { q: 'Si possono esportare gli SMS senza screenshot?', a: 'Non direttamente dal telefono. Su Android esistono app di backup, ma creano file tecnici poco leggibili. Gli screenshot restano il metodo più semplice e chiaro.' },
-      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot. Oltre, 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot. Oltre, 4,99 € con pagamento unico, versione Prova inclusa.' },
       { q: 'I miei messaggi vengono caricati?', a: 'No, il PDF viene creato nel browser. I tuoi screenshot non lasciano il dispositivo.' },
     ],
   },
@@ -785,7 +785,7 @@ const it: Guide[] = [
     ],
     faqs: [
       { q: 'La piattaforma accetta un PDF?', a: 'La maggior parte dei servizi clienti accetta allegati PDF o immagini. Un PDF ordinato si legge meglio di dieci immagini sparse.' },
-      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot; poi 4,99 € con pagamento unico, o 14,99 € la versione Prova.' },
+      { q: 'È gratis?', a: 'Sì, fino a 2 screenshot; poi 4,99 € con pagamento unico, versione Prova inclusa.' },
       { q: 'Bisogna fare denuncia?', a: 'In caso di truffa sì, e il PDF aiuta a esporre i fatti. Per un semplice disaccordo, spesso basta la mediazione della piattaforma.' },
     ],
   },
@@ -823,7 +823,7 @@ const de: Guide[] = [
     ],
     faqs: [
       { q: 'Kann man SMS ohne Screenshots exportieren?', a: 'Nicht direkt am Handy. Für Android gibt es Backup-Apps, die aber schwer lesbare technische Dateien erzeugen. Screenshots bleiben die einfachste und klarste Methode.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots. Darüber 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots. Darüber 4,99 € als Einmalzahlung, Beweis-Version inklusive.' },
       { q: 'Werden meine Nachrichten hochgeladen?', a: 'Nein, das PDF entsteht in deinem Browser. Deine Screenshots verlassen dein Gerät nicht.' },
     ],
   },
@@ -942,7 +942,7 @@ const de: Guide[] = [
     ],
     faqs: [
       { q: 'Nimmt die Plattform ein PDF an?', a: 'Die meisten Kundendienste akzeptieren PDF- oder Bildanhänge. Ein geordnetes PDF liest sich leichter als zehn lose Bilder.' },
-      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung oder 14,99 € für die Beweis-Version.' },
+      { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung, Beweis-Version inklusive.' },
       { q: 'Soll ich Anzeige erstatten?', a: 'Bei Betrug ja, und das PDF hilft, den Sachverhalt darzulegen. Bei einer einfachen Meinungsverschiedenheit reicht oft die Schlichtung der Plattform.' },
     ],
   },

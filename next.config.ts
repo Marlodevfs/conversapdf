@@ -6,7 +6,7 @@ import type { NextConfig } from 'next';
 // the answer in local development, where checkout is simulated.
 const paymentsEnabled =
   process.env.NODE_ENV !== 'production' ||
-  Boolean(process.env.POLAR_ACCESS_TOKEN && process.env.POLAR_PRODUCT_TEXT);
+  Boolean(process.env.POLAR_ACCESS_TOKEN && (process.env.POLAR_PRODUCT || process.env.POLAR_PRODUCT_TEXT));
 
 const nextConfig: NextConfig = {
   output: 'export',

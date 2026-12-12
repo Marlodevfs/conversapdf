@@ -95,7 +95,7 @@ export const screensZhTw: ScreenStrings = {
     },
   ],
   faqs: [
-    { q: '免費嗎？', a: `最多 ${shots} 張免費。超過的話，PDF 為 ${formatPrice('zh-tw', 'text')}（一次付費），含 SHA-256 指紋的「證據」版為 ${formatPrice('zh-tw', 'proof')}。` },
+    { q: '免費嗎？', a: `最多 ${shots} 張免費。超過的話，PDF 為 ${formatPrice('zh-tw')}（一次付費），含 SHA-256 指紋的「證據」版。` },
     { q: '我的截圖會上傳到伺服器嗎？', a: '不會。PDF 在你的瀏覽器內產生，圖片不會離開你的裝置。' },
     { q: '簡訊和 iMessage 也能用嗎？', a: '可以。在手機上替對話截圖，再用同一支手機或電腦在這裡選取。' },
     { q: '截圖會依什麼順序排列？', a: '依拍攝日期，最舊的在前。下載前可以用箭頭調整順序。' },

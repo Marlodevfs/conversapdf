@@ -89,7 +89,7 @@ export const uiId: UiStrings = {
     { title: 'Kenangan', text: 'Simpan chat dengan orang yang berarti, termasuk fotonya, untuk dibaca lagi atau dicetak.' },
   ],
   pricingTitle: 'Harga sederhana',
-  pricingIntro: 'Gratis untuk chat hingga 100 pesan. Untuk yang lebih panjang, ada pratinjau gratis, lalu Anda hanya membayar PDF yang dibutuhkan, tanpa langganan dan tanpa akun.',
+  pricingIntro: 'Gratis untuk chat hingga 100 pesan. Untuk yang lebih panjang, ada pratinjau gratis, lalu sekali bayar membuka semua edisi PDF, tanpa langganan dan tanpa akun.',
   privacySection: {
     title: 'Privasi dan keamanan',
     points: [
@@ -100,7 +100,7 @@ export const uiId: UiStrings = {
   },
   faqTitle: 'Pertanyaan yang sering diajukan',
   faqs: [
-    { q: 'Apakah gratis?', a: 'Ya untuk chat pendek: hingga 100 pesan, PDF teks dan PDF dengan foto gratis tanpa akun. Untuk chat yang lebih panjang, pratinjau gratis dan PDF mulai dari Rp 80.000 (sekali bayar).' },
+    { q: 'Apakah gratis?', a: 'Ya untuk chat pendek: hingga 100 pesan, PDF teks dan PDF dengan foto gratis tanpa akun. Untuk chat yang lebih panjang, pratinjau gratis dan PDF seharga Rp 80.000 (sekali bayar, semua edisi termasuk).' },
     { q: 'Apakah bisa untuk Instagram atau Messenger?', a: 'Bisa. Unduh pesan Instagram atau Facebook Anda dalam format JSON lalu letakkan filenya: Anda memilih percakapan dan mendapat PDF yang sama. Panduan kami menjelaskan cara mengekspornya.' },
     { q: 'Apakah chat saya diunggah ke server?', a: 'Tidak. File dibaca dan PDF dibuat langsung di browser Anda. Chat dan foto tidak pernah meninggalkan perangkat Anda.' },
     { q: 'Bagaimana mengekspor chat WhatsApp di iPhone atau Android?', a: 'Di iPhone: buka chat, ketuk nama kontak, lalu “Ekspor Chat”. Di Android: ⋮ > Lainnya > “Ekspor chat”. Pilih sertakan media untuk menyimpan foto, lalu letakkan file di sini.' },

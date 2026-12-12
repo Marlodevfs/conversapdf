@@ -8,6 +8,7 @@ import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { priceValue } from '@/lib/pricing';
+import { buy } from '@/lib/i18n/trust';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
 import AnalyzerTool from '@/components/AnalyzerTool';
@@ -292,7 +293,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
       inLanguage: locale,
       description: a.metaDescription,
       isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: priceValue(locale, 'text').priceCurrency },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: priceValue(locale).priceCurrency },
       featureList: a.what,
       publisher: organization,
     },
@@ -376,9 +377,8 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
       inLanguage: locale,
       description: a.metaDescription,
       offers: [
-        { '@type': 'Offer', name: a.freeNote(siteConfig.free.screenshots), price: '0', priceCurrency: priceValue(locale, 'text').priceCurrency },
-        { '@type': 'Offer', name: a.plans.text.name, ...priceValue(locale, 'text') },
-        { '@type': 'Offer', name: a.plans.proof.name, ...priceValue(locale, 'proof') },
+        { '@type': 'Offer', name: a.freeNote(siteConfig.free.screenshots), price: '0', priceCurrency: priceValue(locale).priceCurrency },
+        { '@type': 'Offer', name: buy[locale].bundle, description: `${a.plans.text.name}, ${a.plans.proof.name}`, ...priceValue(locale) },
       ],
       publisher: organization,
     },

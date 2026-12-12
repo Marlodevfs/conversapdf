@@ -2,21 +2,32 @@
  * Polar checkout logic, platform-agnostic (used by the Cloudflare Pages
  * Functions in /functions). Plain REST, no SDK. Environment:
  *   POLAR_ACCESS_TOKEN     organization access token (checkouts:write, checkouts:read)
- *   POLAR_PRODUCT_TEXT / POLAR_PRODUCT_PHOTOS / POLAR_PRODUCT_PROOF   product IDs
+ *   POLAR_PRODUCT         ID of the one product: a single payment unlocks every version
+ *                         (text, photos, evidence). Falls back to POLAR_PRODUCT_TEXT.
+ *   POLAR_PRODUCT_TEXT / POLAR_PRODUCT_PHOTOS / POLAR_PRODUCT_PROOF   products sold before
+ *                         the single price; still recognised, so earlier buyers keep access.
  *   POLAR_SERVER           optional: "sandbox" to use sandbox.polar.sh
  * Relative imports only: this file is bundled by Wrangler, not Next.js.
  */
 import { siteConfig, locales, publicLocales, defaultLocale } from '../config/site';
 
 type Edition = 'text' | 'photos' | 'proof';
-export type PolarEnv = Partial<Record<'POLAR_ACCESS_TOKEN' | 'POLAR_PRODUCT_TEXT' | 'POLAR_PRODUCT_PHOTOS' | 'POLAR_PRODUCT_PROOF' | 'POLAR_SERVER', string>>;
+export type PolarEnv = Partial<
+  Record<'POLAR_ACCESS_TOKEN' | 'POLAR_PRODUCT' | 'POLAR_PRODUCT_TEXT' | 'POLAR_PRODUCT_PHOTOS' | 'POLAR_PRODUCT_PROOF' | 'POLAR_SERVER', string>
+>;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-function productIds(env: PolarEnv): Record<Edition, string> {
-  return { text: env.POLAR_PRODUCT_TEXT || '', photos: env.POLAR_PRODUCT_PHOTOS || '', proof: env.POLAR_PRODUCT_PROOF || '' };
-}
+/** The product sold now: one price for every version. */
+const productId = (env: PolarEnv) => env.POLAR_PRODUCT || env.POLAR_PRODUCT_TEXT || '';
+
+/** Every product whose purchase unlocks a chat: the current one and those sold before the single price. */
+const knownProducts = (env: PolarEnv) =>
+  new Set([env.POLAR_PRODUCT, env.POLAR_PRODUCT_TEXT, env.POLAR_PRODUCT_PHOTOS, env.POLAR_PRODUCT_PROOF].filter(Boolean) as string[]);
+
+/** One payment unlocks everything: the highest edition, which includes the others. */
+const ALL: Edition = 'proof';
 
 async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
   if (!env.POLAR_ACCESS_TOKEN) throw new Error('POLAR_ACCESS_TOKEN is not set');
@@ -34,14 +45,12 @@ async function polar<T = any>(env: PolarEnv, path: string, init?: { method?: str
 const SHA = /^[a-f0-9]{64}$/;
 
 /**
- * GET -> { payments, editions }: whether paid downloads can work, read from the
- * Functions' own environment. The page asks at load time, so it does not depend
- * on the variables having been present when the site was built.
+ * GET -> { payments }: whether paid downloads can work, read from the Functions' own
+ * environment. The page asks at load time, so it does not depend on the variables
+ * having been present when the site was built.
  */
 export function handleConfig(env: PolarEnv): Response {
-  const ids = productIds(env);
-  const editions = { text: Boolean(ids.text), photos: Boolean(ids.photos), proof: Boolean(ids.proof) };
-  return json({ payments: Boolean(env.POLAR_ACCESS_TOKEN) && Object.values(editions).some(Boolean), editions });
+  return json({ payments: Boolean(env.POLAR_ACCESS_TOKEN && productId(env)) });
 }
 
 /**
@@ -55,11 +64,11 @@ export function returnPath(path: unknown, lang: string): string {
   return m && (locales as readonly string[]).includes(m[1]) ? path : `/${lang}`;
 }
 
-/** POST { edition, locale, sha, path? } -> { url, id } */
+/** POST { locale, sha, path? } -> { url, id }. One product, whatever version the visitor clicked. */
 export async function handleCheckout(request: Request, env: PolarEnv): Promise<Response> {
-  const { edition, locale, sha, path } = (await request.json().catch(() => ({}))) as { edition?: Edition; locale?: string; sha?: string; path?: string };
-  const productId = edition ? productIds(env)[edition] : '';
-  if (!productId) return json({ error: 'unknown edition' }, 400);
+  const { locale, sha, path } = (await request.json().catch(() => ({}))) as { locale?: string; sha?: string; path?: string };
+  const product = productId(env);
+  if (!product) return json({ error: 'payments are off' }, 503);
   if (typeof sha !== 'string' || !SHA.test(sha)) return json({ error: 'missing chat fingerprint' }, 400);
 
   // The embedded checkout only renders inside the exact origin given here.
@@ -72,10 +81,10 @@ export async function handleCheckout(request: Request, env: PolarEnv): Promise<R
     const checkout = await polar<{ id: string; url: string }>(env, '/v1/checkouts/', {
       method: 'POST',
       body: {
-        products: [productId],
+        products: [product],
         success_url: `${origin}${returnPath(path, lang)}?checkout_id={CHECKOUT_ID}`,
         embed_origin: origin,
-        metadata: { edition: edition!, locale: lang, sha },
+        metadata: { locale: lang, sha },
       },
     });
     return json({ url: checkout.url, id: checkout.id });
@@ -86,7 +95,7 @@ export async function handleCheckout(request: Request, env: PolarEnv): Promise<R
 }
 
 /**
- * GET ?checkout_id=...&sha=... -> { ok, edition }. Polar marks a checkout
+ * GET ?checkout_id=...&sha=... -> { ok, edition }; edition is always "proof", which includes the others. Polar marks a checkout
  * "confirmed" while the payment is processed, then "succeeded": wait a few
  * seconds for it. A purchase only unlocks the chat it was bought for: the
  * fingerprint stored in the checkout metadata must match.
@@ -96,15 +105,14 @@ export async function handleVerify(request: Request, env: PolarEnv): Promise<Res
   const id = params.get('checkout_id') || '';
   const sha = params.get('sha') || '';
   if (!/^[A-Za-z0-9_-]{8,80}$/.test(id) || !SHA.test(sha)) return json({ ok: false }, 400);
-  const ids = productIds(env);
+  const known = knownProducts(env);
   try {
     for (let attempt = 0; attempt < 8; attempt++) {
       const c = await polar<any>(env, `/v1/checkouts/${encodeURIComponent(id)}`);
       if (c?.status === 'succeeded') {
         if (c.metadata?.sha !== sha) return json({ ok: false, status: 'other_chat' }, 403);
         const pid = c.product_id || c.product?.id;
-        const edition = (Object.keys(ids) as Edition[]).find((e) => ids[e] && ids[e] === pid);
-        return edition ? json({ ok: true, edition }) : json({ ok: false }, 402);
+        return known.has(pid) ? json({ ok: true, edition: ALL }) : json({ ok: false }, 402);
       }
       if (c?.status !== 'confirmed') return json({ ok: false, status: c?.status }, 402);
       await new Promise((r) => setTimeout(r, 1500));

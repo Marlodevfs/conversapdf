@@ -10,7 +10,8 @@ entirely in the browser. Live at https://conversapdf.com.
   separators, page numbers, inline photos, emojis (self-hosted Twemoji in
   `public/emoji`), and an "evidence" edition with a cover page and the SHA-256
   fingerprint of the original file. Sample PDFs: `npm run test:pdf`.
-- **Payments**: Polar embedded checkout, one-time products (text / photos / proof).
+- **Payments**: Polar embedded checkout, one one-time product: a single price (4.99 €) unlocks every version
+  (text, photos, evidence) of that chat. Products sold before the single price are still recognised.
   Cloudflare Pages Functions (`functions/api/checkout.ts`, `functions/api/verify.ts`,
   logic in `lib/polar-core.ts`) create the session and confirm it is paid. A paid
   unlock is remembered per conversation (SHA-256) on the device. Without Polar
@@ -35,5 +36,5 @@ npm run dev
 Hosting: Cloudflare Pages, production branch `cloudflare` (static export to `out/`,
 build `npm run build`, Functions in `functions/`). Set the Polar variables in the
 Pages project. Full local test with the Functions: `npm run build && npx wrangler
-pages dev out`. Prices shown on the site live in `config/site.ts` and must match
-the Polar prices.
+pages dev out`. The price shown on the site lives in `config/site.ts` (local currencies in `lib/pricing.ts`)
+and must match the Polar product.
