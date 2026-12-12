@@ -61,10 +61,10 @@ export default function UnlockPanel({
       <div ref={ref} className="rounded-xl border-2 border-leaf p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-lg font-bold leading-snug">{title}</p>
-            <p className="mt-0.5 text-sm text-ink/75">{b.bundle}</p>
+            <p className="text-base font-bold leading-snug sm:text-lg">{title}</p>
+            <p className="mt-0.5 text-sm text-ink/80">{b.bundle}</p>
           </div>
-          <p className="shrink-0 text-2xl font-extrabold tracking-tight">{price}</p>
+          <p className="shrink-0 whitespace-nowrap text-2xl font-extrabold tracking-tight">{price}</p>
         </div>
         <ul className="mt-3 space-y-2 text-sm">
           {items.map((x) => (
@@ -81,12 +81,12 @@ export default function UnlockPanel({
           type="button"
           onClick={onUnlock}
           disabled={disabled}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-5 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
         >
-          <Download className="h-5 w-5 shrink-0" aria-hidden />
+          <Download className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden />
           {b.unlock(price)}
         </button>
-        <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-ink/70">
+        <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-ink/80">
           <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden />
           {b.methods}
         </p>
@@ -101,7 +101,7 @@ export default function UnlockPanel({
             );
           })}
         </ul>
-        <p className="mt-4 flex items-start gap-2 border-t border-sand pt-3 text-xs text-ink/75">
+        <p className="mt-4 flex items-start gap-2 border-t border-sand pt-3 text-sm text-ink/80">
           <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
           <span>
             {b.guarantee}{' '}
