@@ -1,23 +1,21 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, ChevronDown, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Upload } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
-import { ui, type UiStrings } from '@/lib/i18n/ui';
-import { intlLocale } from '@/lib/i18n/pdf';
+import type { UiStrings } from '@/lib/i18n/ui';
+import { useStrings } from '@/components/strings/context';
+import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
 import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { countPhotos, preparePhotos } from '@/lib/images';
-import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { formatPrice } from '@/lib/pricing';
-import { buy, trust } from '@/lib/i18n/trust';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 import ImportHelp from './ImportHelp';
-import { dateCheck } from '@/lib/i18n/dates';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
 import TrustStrip from './TrustStrip';
@@ -70,6 +68,7 @@ function slug(s: string) {
   );
 }
 
+/** Lays out the PDF in the Web Worker (on the page when there is none). */
 async function buildPdf(opts: {
   chat: LoadedChat;
   locale: Locale;
@@ -80,55 +79,36 @@ async function buildPdf(opts: {
   preview: boolean;
   images: Record<string, PdfImage>;
 }): Promise<Blob> {
-  const [{ pdf }, { ChatDocument }, { registerPdfFonts, fontStackFor, hanHintFor }] = await Promise.all([
-    import('@react-pdf/renderer'),
-    import('@/lib/pdf/ChatDocument'),
-    import('@/lib/pdf/fonts'),
-  ]);
-  registerPdfFonts();
+  const { runJob } = await import('@/lib/workers/heavy');
   const { chat } = opts;
   const messages = chat.messages.filter((m) => {
     const d = dayKey(m.time);
     return d >= opts.from && d <= opts.to;
   });
-  // Alphabets beyond Latin/Cyrillic/Greek (Arabic, Thai, CJK) load their own font, only when present.
-  const fonts = fontStackFor(
-    (function* () {
-      yield chat.title ?? '';
-      yield* chat.authors;
-      for (const m of messages) {
-        yield m.text;
-        if (m.author) yield m.author;
-      }
-    })(),
-    { han: hanHintFor(opts.locale) }
-  );
-  const doc = (
-    <ChatDocument
-      fonts={fonts}
-      locale={opts.locale}
-      edition={opts.edition}
-      title={chat.title}
-      authors={chat.authors}
-      messages={messages}
-      me={opts.me}
-      images={opts.images}
-      sha256={chat.sha256}
-      sourceName={chat.sourceName}
-      app={chat.app}
-      sourceSize={chat.sourceSize}
-      generatedAt={Date.now()}
-      hasSeconds={chat.hasSeconds}
-      preview={opts.preview}
-    />
-  );
-  return pdf(doc).toBlob();
+  // Only what the document draws is sent: never the media files themselves.
+  return runJob('chatPdf', {
+    locale: opts.locale,
+    edition: opts.edition,
+    title: chat.title,
+    authors: chat.authors,
+    messages,
+    me: opts.me,
+    images: opts.images,
+    sha256: chat.sha256,
+    sourceName: chat.sourceName,
+    app: chat.app,
+    sourceSize: chat.sourceSize,
+    generatedAt: Date.now(),
+    hasSeconds: chat.hasSeconds,
+    preview: opts.preview,
+  });
 }
 
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
-  const t = ui(locale);
-  const f = freeStrings(locale);
-  const b = buy[locale];
+  const S = useStrings();
+  const t = S.ui;
+  const f = S.free;
+  const b = S.buy;
   const paymentsOn = usePaymentsEnabled();
   const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
@@ -327,7 +307,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       else window.location.href = url;
       setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000); // the tab has loaded it by then
       setPhase('ready');
-    } catch {
+    } catch (e) {
+      console.error('[pdf]', e);
       win?.close();
       setError('generic');
       setPhase('ready');
@@ -395,7 +376,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       download(blob, edition);
       trackEvent('pdf_generated', `${edition}-${freeDownload ? 'free' : 'paid'}`);
       setPhase('done');
-    } catch {
+    } catch (e) {
+      console.error('[pdf]', e);
       trackEvent('export_blocked', 'error');
       setError('generic');
       setPhase('ready');
@@ -440,7 +422,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     return (
       <div id="tool" className="scroll-mt-24">
         <p role="status" className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
-          {screenStrings(locale).switched}
+          {S.screens.switched}
         </p>
         <ScreenshotTool locale={locale} initialFiles={shots} onReset={reset} />
       </div>
@@ -472,6 +454,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       {picker}
 
       {(phase === 'idle' || phase === 'loading') && !picker && (
+        <>
         <label
           onDragOver={(e) => {
             e.preventDefault();
@@ -514,6 +497,22 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             }}
           />
         </label>
+          {/* No export at hand: a five-message made-up chat shows the whole flow, free. */}
+          {phase === 'idle' && (
+            <button
+              type="button"
+              onClick={async () => {
+                trackEvent('sample_loaded', 'chat');
+                const { sampleChatFile } = await import('@/lib/sample-chat');
+                handleFiles([sampleChatFile(locale)]);
+              }}
+              className="mx-auto mt-3 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden />
+              {S.trust.sample}
+            </button>
+          )}
+        </>
       )}
 
       {chat && phase !== 'idle' && phase !== 'loading' && (
@@ -547,13 +546,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           {chat.dateOrderGuessed && (
             <div className="mb-6 flex flex-col gap-3 rounded-[10px] border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
-              <p>{dateCheck[locale].note(longDateFmt.format(chat.messages[0].time))}</p>
+              <p>{S.dateCheck.note(longDateFmt.format(chat.messages[0].time))}</p>
               <button
                 type="button"
                 onClick={swapDates}
                 className="shrink-0 rounded-[10px] border border-ink/20 bg-white px-3 py-2 font-semibold hover:bg-paper"
               >
-                {dateCheck[locale].swap}
+                {S.dateCheck.swap}
               </button>
             </div>
           )}
@@ -566,7 +565,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           {!unlocked && !isFree && (
             <>
               <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
-                {trust[locale].over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale))}
+                {S.trust.over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale))}
               </p>
               {teaser.length > 0 && (
                 <div className="mb-3 rounded-xl border border-sand bg-paper/60 p-4" aria-label={b.previewTitle}>

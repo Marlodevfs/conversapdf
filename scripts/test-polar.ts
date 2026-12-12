@@ -69,7 +69,7 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
     const verify = async (product: string, sha = SHA) => {
       globalThis.fetch = (async () =>
         new Response(JSON.stringify({ status: 'succeeded', product_id: product, metadata: { sha: SHA } }), { status: 200 })) as typeof fetch;
-      const res = await handleVerify(new Request(`https://conversapdf.com/api/verify?checkout_id=co_12345678&sha=${sha}`), one);
+      const res = await handleVerify(new Request(`https://conversapdf.com/api/verify?checkout_id=f9721126-1bff-4478-871b-f074eb030f98&sha=${sha}`), one);
       globalThis.fetch = realFetch;
       return { status: res.status, body: await res.json() };
     };
@@ -78,6 +78,32 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
     }
     assert.equal((await verify('prod_other')).status, 402);
     assert.equal((await verify('prod_all', 'b'.repeat(64))).status, 403);
+  });
+
+  await test('verify refuses malformed parameters before calling Polar, and maps Polar errors to codes', async () => {
+    const one = { ...env, POLAR_PRODUCT: 'prod_all' };
+    let calls = 0;
+    const call = async (qs: string, polarStatus = 200) => {
+      globalThis.fetch = (async () => {
+        calls++;
+        return new Response(polarStatus === 200 ? JSON.stringify({ status: 'succeeded', product_id: 'prod_all', metadata: { sha: SHA } }) : 'secret detail', { status: polarStatus });
+      }) as typeof fetch;
+      const res = await handleVerify(new Request(`https://conversapdf.com/api/verify?${qs}`), one);
+      globalThis.fetch = realFetch;
+      return { status: res.status, text: await res.text() };
+    };
+    const ID = 'f9721126-1bff-4478-871b-f074eb030f98';
+    for (const qs of [`sha=${SHA}`, `checkout_id=co_12345678&sha=${SHA}`, `checkout_id=../../v1/orders&sha=${SHA}`, `checkout_id=${ID}`, `checkout_id=${ID}&sha=${'g'.repeat(64)}`, `checkout_id=${ID}&sha=${SHA.toUpperCase()}`]) {
+      const r = await call(qs);
+      assert.equal(r.status, 400, qs);
+    }
+    assert.equal(calls, 0, 'no Polar call for a malformed request');
+    const missing = await call(`checkout_id=${ID}&sha=${SHA}`, 404);
+    assert.equal(missing.status, 404);
+    assert.deepEqual(JSON.parse(missing.text), { ok: false, error: 'not_found' });
+    const down = await call(`checkout_id=${ID}&sha=${SHA}`, 500);
+    assert.equal(down.status, 502);
+    assert.ok(!down.text.includes('secret') && !down.text.includes('Polar API'), down.text);
   });
 
   await test('checkout comes back to the page the visitor paid from, and only to a site path', async () => {

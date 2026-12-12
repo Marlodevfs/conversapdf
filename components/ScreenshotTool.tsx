@@ -3,16 +3,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, CheckCircle2, Eye, FileText, ImagePlus, Loader2, Lock, Upload, X } from 'lucide-react';
 import { siteConfig, type Locale } from '@/config/site';
-import { ui } from '@/lib/i18n/ui';
-import { intlLocale, pdfStrings } from '@/lib/i18n/pdf';
-import { freeStrings, screenStrings } from '@/lib/screens/i18n';
+import { intlLocale } from '@/lib/i18n/intl';
+import { useStrings } from '@/components/strings/context';
 import { trackEvent } from '@/lib/track';
 import { formatPrice } from '@/lib/pricing';
-import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
+import type { Edition } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
 import { PENDING, readUnlocks, rememberUnlock, sha256Hex } from '@/lib/unlocks';
-import { buy } from '@/lib/i18n/trust';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 
@@ -53,39 +51,17 @@ const PREVIEW_SHARP = siteConfig.free.screenshots;
 const PREVIEW_TOTAL = 6;
 
 /**
- * Re-encodes a screenshot as a JPEG sharp enough to read, light enough for a phone.
- * `blur`: for the preview pages past the free ones, drawn from a tiny copy so nothing can be read.
+ * Screenshots are re-encoded as JPEGs sharp enough to read, light enough for a phone.
+ * Past the free ones, preview pages are drawn from a tiny copy so nothing can be read.
  */
-async function toPdfImage(file: File, blur = false): Promise<PdfImage> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-  const width = Math.max(1, Math.round(bitmap.width * scale));
-  const height = Math.max(1, Math.round(bitmap.height * scale));
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, width, height);
-  if (blur) {
-    // Scaling a ~24px wide copy back up blurs in every browser (canvas filters are missing in some).
-    const small = document.createElement('canvas');
-    small.width = Math.max(4, Math.round(width / 40));
-    small.height = Math.max(4, Math.round(height / 40));
-    small.getContext('2d')!.drawImage(bitmap, 0, 0, small.width, small.height);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(small, 0, 0, width, height);
-  } else ctx.drawImage(bitmap, 0, 0, width, height);
-  bitmap.close();
-  return { src: canvas.toDataURL('image/jpeg', blur ? 0.5 : 0.85), width, height };
-}
+const shotImage = (file: File, blur: boolean) => ({ blob: file, maxSide: MAX_SIDE, quality: blur ? 0.5 : 0.85, blur });
 
 export default function ScreenshotTool({ locale, initialFiles, onReset }: { locale: Locale; initialFiles?: File[]; onReset?: () => void }) {
-  const t = screenStrings(locale);
-  const u = ui(locale);
-  const f = freeStrings(locale);
-  const b = buy[locale];
+  const S = useStrings();
+  const t = S.screens;
+  const u = S.ui;
+  const f = S.free;
+  const b = S.buy;
   const paymentsOn = usePaymentsEnabled();
   const [autoBuild, setAutoBuild] = useState<ShotEdition | null>(null);
   const [restored, setRestored] = useState(false);
@@ -273,40 +249,33 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   };
 
   const build = async (edition: ShotEdition, preview: boolean): Promise<Blob> => {
-    const [{ pdf }, { ScreenshotDocument }, { registerPdfFonts, fontStackFor, hanHintFor }] = await Promise.all([
-      import('@react-pdf/renderer'),
-      import('@/lib/pdf/ScreenshotDocument'),
-      import('@/lib/pdf/fonts'),
-    ]);
-    registerPdfFonts();
+    const [{ runJob }, { pdfStrings }] = await Promise.all([import('@/lib/workers/heavy'), import('@/lib/i18n/pdf')]);
     const wanted = preview ? shots.slice(0, PREVIEW_TOTAL) : shots;
-    const prepared: PdfShot[] = [];
-    for (let i = 0; i < wanted.length; i++) {
-      setStatus(u.tool.preparingPhotos(i + 1, wanted.length));
-      const x = wanted[i];
-      const img = await toPdfImage(x.file, preview && i >= PREVIEW_SHARP);
-      prepared.push({ name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img });
-    }
+    setStatus(u.tool.preparingPhotos(1, wanted.length));
+    const images = await runJob('images', wanted.map((x, i) => shotImage(x.file, preview && i >= PREVIEW_SHARP)), {
+      onProgress: (d, total) => setStatus(u.tool.preparingPhotos(Math.min(d + 1, total), total)),
+    });
+    const prepared: PdfShot[] = wanted.map((x, i) => {
+      const img = images[i];
+      if (!img) throw new Error(`unreadable screenshot: ${x.file.name}`);
+      return { name: x.file.name, date: x.date, size: x.file.size, sha256: x.sha, img };
+    });
     setStatus(preview ? u.tool.previewing : u.tool.generating);
     // The PDF's own labels, dates and notes are in the page language: their alphabet (Arabic, Thai, CJK) needs its font too.
     const pf = pdfStrings(locale);
     const when = [new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'long', timeStyle: 'short' }), new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'medium', timeStyle: 'short' })].map((d) => d.format(Date.now()));
     const own = [t.pdfTitle, t.capture(1, 2), t.captures, t.fileDate, t.fingerprint, t.setFingerprint, t.proofNote, t.annex, t.fileName, pf.proofTitle, pf.generatedOn, pf.previewWatermark, pf.previewEnd, pf.page(1, 2), ...when];
-    const fonts = fontStackFor([title, ...wanted.map((x) => x.file.name), ...own], { han: hanHintFor(locale) });
-    const doc = (
-      <ScreenshotDocument
-        fonts={fonts}
-        locale={locale}
-        edition={edition}
-        title={title || null}
-        shots={prepared}
-        totalCount={shots.length}
-        setSha256={setSha}
-        generatedAt={Date.now()}
-        preview={preview}
-      />
-    );
-    return pdf(doc).toBlob();
+    return runJob('shotsPdf', {
+      locale,
+      edition,
+      title: title || null,
+      shots: prepared,
+      totalCount: shots.length,
+      setSha256: setSha,
+      generatedAt: Date.now(),
+      preview,
+      texts: own,
+    });
   };
 
   const preview = async () => {
@@ -552,7 +521,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
               <UnlockPanel
                 locale={locale}
                 kind="screenshots"
-                title={buy[locale].shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
+                title={b.shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
                 items={PLANS.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
                 onUnlock={() => download('text')}
                 disabled={busy || !setSha || !paymentsOn}

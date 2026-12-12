@@ -8,7 +8,8 @@ import { defaultLocale, hasFeature, hiddenLocales, localeFeatures, localeInfo, l
 import sitemap from '../app/sitemap';
 import { hreflangMap } from '../lib/alternates';
 import { analyzer } from '../lib/analyzer/i18n';
-import { guideChrome, guideKeys, guidesFor } from '../lib/guides';
+import { guideByKey, guideChrome, guideKeys, guidesFor } from '../lib/guides';
+import { importGuideSlug } from '../lib/guides/import-links';
 import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
 import { legalPage, legalSlugs } from '../lib/i18n/legal';
 import { ui } from '../lib/i18n/ui';
@@ -120,6 +121,8 @@ test('every language states the free limits, the timestamps and the over-limit n
     const b = buy[l];
     assert.ok(b.unlock('€4.99').includes('€4.99') && b.more('1,240').includes('1,240'), `${l}: buy unlock / more`);
     assert.ok(b.title('1,240').includes('1,240') && b.shotsTitle('12').includes('12') && b.bundle && b.unlocked && b.restored && b.reassure.length === 3 && b.reassure.every(Boolean), `${l}: buy panel`);
+    const g = guideByKey(l, 'iphone') ?? guideByKey(l, 'line') ?? guideByKey(l, 'kakao');
+    assert.equal(importGuideSlug[l], g ? g.slug : null, `${l}: importGuideSlug matches the guides`);
     const h = importHelp[l];
     assert.ok(h.title && h.intro && h.link && h.steps.length === 3 && h.steps.every((x) => x.length > 20), `${l}: import help`);
     assert.ok(b.guarantee.includes('14') && b.methods.includes('Apple Pay') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);

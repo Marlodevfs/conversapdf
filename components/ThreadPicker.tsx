@@ -3,8 +3,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { MessageCircle, Search } from 'lucide-react';
 import type { Locale } from '@/config/site';
-import { ui } from '@/lib/i18n/ui';
-import { intlLocale } from '@/lib/i18n/pdf';
+import { useStrings } from '@/components/strings/context';
+import { intlLocale } from '@/lib/i18n/intl';
 import type { ThreadChoice } from '@/lib/whatsapp/load';
 
 type Pending = { threads: ThreadChoice[]; resolve: (id: string) => void; reject: (e: unknown) => void };
@@ -48,7 +48,7 @@ function ThreadList({
   onPick: (id: string) => void;
   onCancel: () => void;
 }) {
-  const t = ui(locale).tool;
+  const t = useStrings().ui.tool;
   const [query, setQuery] = useState('');
   const dateFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'medium' }), [locale]);
   const shown = useMemo(() => {
