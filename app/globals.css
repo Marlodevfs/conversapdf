@@ -74,3 +74,11 @@ label:has(> input.sr-only:focus-visible) {
   html { scroll-behavior: auto; }
   .animate-settle, .animate-sweep, .animate-breathe { animation: none !important; }
 }
+
+/* The sample page settles in on the first page of a visit only: replayed on every
+   page (a language change reloads it), the sheet showed blank for a moment. */
+html.cpdf-seen .animate-settle,
+html.cpdf-seen .animate-sweep {
+  animation: none;
+}
+

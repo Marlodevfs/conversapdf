@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, CreditCard, Download, Lock, Receipt, ShieldCheck } from 'lucide-react';
 import type { Locale } from '@/config/site';
-import { ui } from '@/lib/i18n/ui';
-import { buy } from '@/lib/i18n/trust';
+import { useStrings } from '@/components/strings/context';
 import { formatPrice } from '@/lib/pricing';
 import { trackEvent } from '@/lib/track';
 
@@ -34,8 +33,9 @@ export default function UnlockPanel({
   onUnlock: () => void;
   disabled?: boolean;
 }) {
-  const t = ui(locale);
-  const b = buy[locale];
+  const S = useStrings();
+  const t = S.ui;
+  const b = S.buy;
   const price = formatPrice(locale);
   const ref = useRef<HTMLDivElement>(null);
   // The bar shows only while the offer is still further down the page.

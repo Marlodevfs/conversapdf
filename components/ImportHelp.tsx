@@ -1,7 +1,7 @@
 import { FileArchive, MessageCircle, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
-import { importHelp } from '@/lib/i18n/trust';
-import { guideByKey } from '@/lib/guides';
+import { useStrings } from '@/components/strings/context';
+import { importGuideSlug } from '@/lib/guides/import-links';
 
 /**
  * Shown when the file is not a chat export (no _chat.txt in the .zip, a file of
@@ -9,8 +9,8 @@ import { guideByKey } from '@/lib/guides';
  * error that leaves the visitor stuck.
  */
 export default function ImportHelp({ locale }: { locale: Locale }) {
-  const h = importHelp[locale];
-  const guide = guideByKey(locale, 'iphone') ?? guideByKey(locale, 'line') ?? guideByKey(locale, 'kakao');
+  const h = useStrings().importHelp;
+  const slug = importGuideSlug[locale];
   return (
     <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:p-5">
       <p className="text-base font-bold">{h.title}</p>
@@ -31,7 +31,7 @@ export default function ImportHelp({ locale }: { locale: Locale }) {
           );
         })}
       </ol>
-      <a href={guide ? `/${locale}/${guide.slug}` : `/${locale}#how`} className="mt-4 inline-block font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
+      <a href={slug ? `/${locale}/${slug}` : `/${locale}#how`} className="mt-4 inline-block font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
         {h.link}
       </a>
     </div>

@@ -1,5 +1,5 @@
 import { siteConfig, type Locale } from '@/config/site';
-import { intlLocale } from '@/lib/i18n/pdf';
+import { intlLocale } from '@/lib/i18n/intl';
 
 /**
  * One price unlocks every version of a PDF (text, photos, evidence). It must match the

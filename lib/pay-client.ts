@@ -75,7 +75,11 @@ export async function verifyPurchase(checkoutId: string, sha: string): Promise<E
   if (process.env.NODE_ENV !== 'production' && checkoutId.startsWith('demo_')) {
     return (checkoutId.slice(5) || 'proof') as Edition;
   }
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // The server already waits a while for Polar; if the payment is still processing,
+  // ask again after 0.5 s, then 1 s, then 2 s.
+  const pauses = [500, 1000, 2000];
+  for (let attempt = 0; attempt <= pauses.length; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, pauses[attempt - 1]));
     const res = await fetch(`/api/verify?checkout_id=${encodeURIComponent(checkoutId)}&sha=${encodeURIComponent(sha)}`);
     if (res.status === 202) continue; // still processing
     if (!res.ok) return null;

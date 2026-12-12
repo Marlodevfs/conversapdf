@@ -6,6 +6,8 @@ import type { Locale } from '@/config/site';
  * The "everything stays in your browser" line is `ui(locale).hero.privacy`.
  */
 export interface TrustStrings {
+  /** Button under the file picker: loads a short made-up chat to show the tool at work. */
+  sample: string;
   /** Free limits and the one price that unlocks every version, in one sentence. `price` is already formatted. */
   limits: (messages: number, screenshots: number, price: string, proof: string) => string;
   /** Timestamps are kept on every message. */
@@ -18,98 +20,137 @@ export interface TrustStrings {
   a11y: { skip: string; breadcrumb: string; mainNav: string; menu: string };
 }
 
-export const trust: Record<Locale, TrustStrings> = {
-  es: {
+export const trustEs: TrustStrings = {
+    sample: "Probar con un chat de ejemplo",
     limits: (m, s, p, e) => `Gratis hasta ${m} mensajes o ${s} capturas. Chats más largos: vista previa gratis y luego ${p}, pago único por chat, con todas las versiones incluidas (también ${e}).`,
     times: 'Cada mensaje conserva su fecha y hora.',
     over: (n, m, p) => `Tus ${n} mensajes están listos. Mira la vista previa gratis; el PDF completo cuesta ${p}, con todas las versiones (gratis hasta ${m} mensajes).`,
     otherLanguages: 'Esta página en otros idiomas',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
-  },
-  pt: {
+  };
+
+export const trustPt: TrustStrings = {
+    sample: "Testar com uma conversa de exemplo",
     limits: (m, s, p, e) => `Grátis até ${m} mensagens ou ${s} capturas de tela. Conversas maiores: pré-visualização grátis e depois ${p}, pagamento único por conversa, com todas as versões incluídas (inclusive ${e}).`,
     times: 'Cada mensagem mantém a data e a hora.',
     over: (n, m, p) => `Suas ${n} mensagens estão prontas. Veja a pré-visualização grátis; o PDF completo custa ${p}, com todas as versões (grátis até ${m} mensagens).`,
     otherLanguages: 'Esta página em outros idiomas',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
-  },
-  it: {
+  };
+
+export const trustIt: TrustStrings = {
+    sample: "Prova con una chat di esempio",
     limits: (m, s, p, e) => `Gratis fino a ${m} messaggi o ${s} screenshot. Chat più lunghe: anteprima gratuita, poi ${p}, pagamento unico per chat, tutte le versioni incluse (anche ${e}).`,
     times: 'Ogni messaggio conserva data e ora.',
     over: (n, m, p) => `I tuoi ${n} messaggi sono pronti. Guarda l’anteprima gratis; il PDF completo costa ${p}, tutte le versioni incluse (gratis fino a ${m} messaggi).`,
     otherLanguages: 'Questa pagina in altre lingue',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
-  },
-  fr: {
+  };
+
+export const trustFr: TrustStrings = {
+    sample: "Tester avec un exemple",
     limits: (m, s, p, e) => `Gratuit jusqu’à ${m} messages ou ${s} captures d’écran. Conversations plus longues : aperçu gratuit, puis ${p}, paiement unique par conversation, toutes les versions incluses (${e} aussi).`,
     times: 'Chaque message garde sa date et son heure.',
     over: (n, m, p) => `Vos ${n} messages sont prêts. Regardez l’aperçu gratuitement ; le PDF complet coûte ${p}, toutes les versions incluses (gratuit jusqu’à ${m} messages).`,
     otherLanguages: 'Cette page dans d’autres langues',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
-  },
-  de: {
+  };
+
+export const trustDe: TrustStrings = {
+    sample: "Mit einem Beispiel-Chat testen",
     limits: (m, s, p, e) => `Kostenlos bis ${m} Nachrichten oder ${s} Screenshots. Längere Chats: kostenlose Vorschau, danach ${p}, einmalige Zahlung pro Chat, alle Versionen inklusive (auch „${e}“).`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
     over: (n, m, p) => `Deine ${n} Nachrichten sind bereit. Sieh dir die Vorschau kostenlos an; das vollständige PDF kostet ${p}, alle Versionen inklusive (kostenlos bis ${m} Nachrichten).`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
-  },
-  en: {
+  };
+
+export const trustEn: TrustStrings = {
+    sample: "Try it with a sample chat",
     limits: (m, s, p, e) => `Free up to ${m} messages or ${s} screenshots. Longer chats: free preview, then ${p}, one-time payment per chat, every version included (${e} too).`,
     times: 'Every message keeps its date and time.',
     over: (n, m, p) => `Your ${n} messages are ready. See the preview for free; the full PDF is ${p}, every version included (free up to ${m} messages).`,
     otherLanguages: 'This page in other languages',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
-  },
-  ja: {
+  };
+
+export const trustJa: TrustStrings = {
+    sample: "サンプルのトークで試す",
     limits: (m, s, p, e) => `${m}メッセージ、またはスクリーンショット${s}枚までは無料。それより長いトークは、無料プレビューのあと${p}（トークごとに1回払い、「${e}」版を含むすべての版つき）。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
     over: (n, m, p) => `${n}件のメッセージの準備ができました。プレビューは無料、完全版PDFは${p}（すべての版つき。${m}件までは無料）です。`,
     otherLanguages: 'このページの他の言語',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
-  },
-  ko: {
+  };
+
+export const trustKo: TrustStrings = {
+    sample: "예시 대화로 체험하기",
     limits: (m, s, p, e) => `메시지 ${m}개 또는 스크린샷 ${s}장까지 무료. 더 긴 대화는 무료 미리보기 후 ${p}, 대화당 1회 결제로 '${e}' 버전을 포함한 모든 버전을 받습니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
     over: (n, m, p) => `메시지 ${n}개가 준비되었습니다. 미리보기는 무료이고 전체 PDF는 ${p}(모든 버전 포함, ${m}개까지 무료)입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
-  },
-  th: {
+  };
+
+export const trustTh: TrustStrings = {
+    sample: "ลองด้วยแชทตัวอย่าง",
     limits: (m, s, p, e) => `ฟรีสูงสุด ${m} ข้อความ หรือภาพหน้าจอ ${s} ภาพ แชทที่ยาวกว่านั้นดูตัวอย่างฟรี แล้วจ่าย ${p} ครั้งเดียวต่อแชท ได้ทุกฉบับรวมถึงฉบับ${e}`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
     over: (n, m, p) => `${n} ข้อความของคุณพร้อมแล้ว ดูตัวอย่างได้ฟรี ส่วน PDF ฉบับเต็มราคา ${p} รวมทุกฉบับ (ฟรีไม่เกิน ${m} ข้อความ)`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
-  },
-  'zh-tw': {
+  };
+
+export const trustZhTw: TrustStrings = {
+    sample: "用範例聊天記錄試試看",
     limits: (m, s, p, e) => `最多 ${m} 則訊息或 ${s} 張截圖免費。更長的聊天記錄可先免費預覽，之後每份聊天記錄一次付費 ${p}，含「${e}」版在內的所有版本。`,
     times: '每則訊息都保留日期與時間。',
     over: (n, m, p) => `你的 ${n} 則訊息已準備好。預覽免費，完整 PDF 為 ${p}，含所有版本（${m} 則以內免費）。`,
     otherLanguages: '本頁的其他語言版本',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
-  },
-  ar: {
+  };
+
+export const trustAr: TrustStrings = {
+    sample: "جرّب بمحادثة نموذجية",
     limits: (m, s, p, e) => `مجاني حتى ${m} رسالة أو ${s} لقطات شاشة. المحادثات الأطول: معاينة مجانية ثم ${p}، دفعة واحدة لكل محادثة تشمل كل النسخ (ومنها «${e}»).`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
     over: (n, m, p) => `رسائلك البالغ عددها ${n} جاهزة. شاهد المعاينة مجانًا؛ سعر ملف PDF الكامل ${p} مع كل النسخ (مجاني حتى ${m} رسالة).`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
-  },
-  id: {
+  };
+
+export const trustId: TrustStrings = {
+    sample: "Coba dengan obrolan contoh",
     limits: (m, s, p, e) => `Gratis hingga ${m} pesan atau ${s} tangkapan layar. Obrolan lebih panjang: pratinjau gratis, lalu ${p}, sekali bayar per obrolan, semua edisi termasuk (juga ${e}).`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
     over: (n, m, p) => `${n} pesan Anda sudah siap. Lihat pratinjau gratis; PDF lengkap seharga ${p}, semua edisi termasuk (gratis hingga ${m} pesan).`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
-  },
-  tr: {
+  };
+
+export const trustTr: TrustStrings = {
+    sample: "Örnek bir sohbetle deneyin",
     limits: (m, s, p, e) => `${m} mesaja veya ${s} ekran görüntüsüne kadar ücretsiz. Daha uzun sohbetlerde ücretsiz önizleme, sonra sohbet başına tek seferlik ${p}; ${e} dahil tüm sürümler içinde.`,
     times: 'Her mesaj tarih ve saatini korur.',
     over: (n, m, p) => `${n} mesajınız hazır. Önizlemeye ücretsiz bakın; tam PDF ${p}, tüm sürümler dahil (${m} mesaja kadar ücretsiz).`,
     otherLanguages: 'Bu sayfa diğer dillerde',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
-  },
+  };
+
+export const trust: Record<Locale, TrustStrings> = {
+  es: trustEs,
+  pt: trustPt,
+  it: trustIt,
+  fr: trustFr,
+  de: trustDe,
+  en: trustEn,
+  ja: trustJa,
+  ko: trustKo,
+  th: trustTh,
+  'zh-tw': trustZhTw,
+  ar: trustAr,
+  id: trustId,
+  tr: trustTr,
 };
 
 /** Words around the edition cards in the converter, once a chat is loaded. */
@@ -142,8 +183,7 @@ export interface BuyStrings {
   more: (count: string) => string;
 }
 
-export const buy: Record<Locale, BuyStrings> = {
-  es: {
+export const buyEs: BuyStrings = {
     bundle: "Un solo pago, todas las versiones",
     unlocked: "Todo está desbloqueado: descarga la versión que quieras, tantas veces como quieras.",
     unlock: (p) => `Descargar mi PDF — ${p}`,
@@ -157,8 +197,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Opciones: tus mensajes a la derecha, fechas',
     previewTitle: 'Inicio de tu PDF',
     more: (n) => `+ ${n} mensajes más en el PDF completo`,
-  },
-  pt: {
+  };
+
+export const buyPt: BuyStrings = {
     bundle: "Um único pagamento, todas as versões",
     unlocked: "Tudo liberado: baixe a versão que quiser, quantas vezes quiser.",
     unlock: (p) => `Baixar meu PDF — ${p}`,
@@ -172,8 +213,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Opções: suas mensagens à direita, datas',
     previewTitle: 'Início do seu PDF',
     more: (n) => `+ ${n} mensagens no PDF completo`,
-  },
-  it: {
+  };
+
+export const buyIt: BuyStrings = {
     bundle: "Un solo pagamento, tutte le versioni",
     unlocked: "Tutto sbloccato: scarica la versione che vuoi, tutte le volte che vuoi.",
     unlock: (p) => `Scarica il mio PDF — ${p}`,
@@ -187,8 +229,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Opzioni: i tuoi messaggi a destra, date',
     previewTitle: 'Inizio del tuo PDF',
     more: (n) => `+ altri ${n} messaggi nel PDF completo`,
-  },
-  fr: {
+  };
+
+export const buyFr: BuyStrings = {
     bundle: "Un seul paiement, toutes les versions",
     unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
     unlock: (p) => `Télécharger mon PDF — ${p}`,
@@ -202,8 +245,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Options : vos messages à droite, période',
     previewTitle: 'Début de votre PDF',
     more: (n) => `+ ${n} autres messages dans le PDF complet`,
-  },
-  de: {
+  };
+
+export const buyDe: BuyStrings = {
     bundle: "Eine Zahlung, alle Versionen",
     unlocked: "Alles freigeschaltet: Lade die Version herunter, die du willst, so oft du willst.",
     unlock: (p) => `Mein PDF herunterladen — ${p}`,
@@ -217,8 +261,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Optionen: deine Nachrichten rechts, Zeitraum',
     previewTitle: 'Anfang deines PDFs',
     more: (n) => `+ ${n} weitere Nachrichten im vollständigen PDF`,
-  },
-  en: {
+  };
+
+export const buyEn: BuyStrings = {
     bundle: "One payment, every version",
     unlocked: "Everything is unlocked: download the version you want, as many times as you want.",
     unlock: (p) => `Download my PDF — ${p}`,
@@ -232,8 +277,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Options: your side of the chat, dates',
     previewTitle: 'Start of your PDF',
     more: (n) => `+ ${n} more messages in the full PDF`,
-  },
-  ja: {
+  };
+
+export const buyJa: BuyStrings = {
     bundle: "1回のお支払いで、すべての版",
     unlocked: "すべてロック解除されました。好きな版を何度でもダウンロードできます。",
     unlock: (p) => `PDFをダウンロード — ${p}`,
@@ -247,8 +293,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'オプション：自分のメッセージを右側に、期間',
     previewTitle: 'PDFの冒頭',
     more: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
-  },
-  ko: {
+  };
+
+export const buyKo: BuyStrings = {
     bundle: "한 번 결제로 모든 버전",
     unlocked: "모두 잠금 해제되었습니다. 원하는 버전을 몇 번이든 다운로드하세요.",
     unlock: (p) => `PDF 다운로드 — ${p}`,
@@ -262,8 +309,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: '옵션: 내 메시지를 오른쪽에, 기간',
     previewTitle: 'PDF 첫 부분',
     more: (n) => `전체 PDF에 메시지 ${n}개 더`,
-  },
-  th: {
+  };
+
+export const buyTh: BuyStrings = {
     bundle: "จ่ายครั้งเดียว ได้ทุกฉบับ",
     unlocked: "ปลดล็อกทั้งหมดแล้ว ดาวน์โหลดฉบับที่ต้องการได้กี่ครั้งก็ได้",
     unlock: (p) => `ดาวน์โหลด PDF — ${p}`,
@@ -277,8 +325,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'ตัวเลือก: ข้อความของคุณอยู่ทางขวา, ช่วงวันที่',
     previewTitle: 'ส่วนต้นของ PDF',
     more: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
-  },
-  'zh-tw': {
+  };
+
+export const buyZhTw: BuyStrings = {
     bundle: "一次付費，所有版本",
     unlocked: "已全部解鎖：想下載哪個版本都可以，次數不限。",
     unlock: (p) => `下載我的 PDF — ${p}`,
@@ -292,8 +341,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: '選項：您的訊息顯示在右側、期間',
     previewTitle: '您的 PDF 開頭',
     more: (n) => `完整 PDF 還有 ${n} 則訊息`,
-  },
-  ar: {
+  };
+
+export const buyAr: BuyStrings = {
     bundle: "دفعة واحدة، كل النسخ",
     unlocked: "تم فتح كل شيء: نزّل النسخة التي تريدها، مهما شئت من المرات.",
     unlock: (p) => `تنزيل ملف PDF — ${p}`,
@@ -307,8 +357,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'خيارات: من أنت، الفترة',
     previewTitle: 'بداية ملف PDF',
     more: (n) => `+ ${n} رسالة أخرى في الملف الكامل`,
-  },
-  id: {
+  };
+
+export const buyId: BuyStrings = {
     bundle: "Sekali bayar, semua edisi",
     unlocked: "Semua sudah terbuka: unduh edisi yang Anda mau, sesering yang Anda mau.",
     unlock: (p) => `Unduh PDF saya — ${p}`,
@@ -322,8 +373,9 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Opsi: pesan Anda di kanan, rentang tanggal',
     previewTitle: 'Awal PDF Anda',
     more: (n) => `+ ${n} pesan lagi di PDF lengkap`,
-  },
-  tr: {
+  };
+
+export const buyTr: BuyStrings = {
     bundle: "Tek ödeme, tüm sürümler",
     unlocked: "Her şeyin kilidi açıldı: istediğiniz sürümü istediğiniz kadar indirin.",
     unlock: (p) => `PDF’imi indir — ${p}`,
@@ -337,7 +389,22 @@ export const buy: Record<Locale, BuyStrings> = {
     options: 'Seçenekler: mesajlarınız sağda, tarih aralığı',
     previewTitle: 'PDF’inizin başı',
     more: (n) => `Tam PDF’te ${n} mesaj daha`,
-  },
+  };
+
+export const buy: Record<Locale, BuyStrings> = {
+  es: buyEs,
+  pt: buyPt,
+  it: buyIt,
+  fr: buyFr,
+  de: buyDe,
+  en: buyEn,
+  ja: buyJa,
+  ko: buyKo,
+  th: buyTh,
+  'zh-tw': buyZhTw,
+  ar: buyAr,
+  id: buyId,
+  tr: buyTr,
 };
 
 /** Shown instead of a bare error when the file is not a chat export: how to export it right. */
@@ -348,83 +415,109 @@ export interface ImportHelp {
   link: string;
 }
 
-export const importHelp: Record<Locale, ImportHelp> = {
-  es: {
+export const importHelpEs: ImportHelp = {
     title: "Este archivo no es una exportación de chat",
     intro: "Casi siempre basta con volver a exportar el chat desde WhatsApp:",
     steps: ["En WhatsApp, abre el chat, toca su nombre (iPhone) o ⋮ > Más (Android) y luego «Exportar chat».", "Elige «Adjuntar archivos» para un .zip con las fotos, o «Sin archivos» para un .txt más ligero.", "Guarda el archivo tal cual (sin descomprimirlo ni renombrarlo) y suéltalo aquí."],
     link: "Guía paso a paso",
-  },
-  pt: {
+  };
+
+export const importHelpPt: ImportHelp = {
     title: "Este arquivo não é uma exportação de conversa",
     intro: "Quase sempre basta exportar a conversa de novo pelo WhatsApp:",
     steps: ["No WhatsApp, abra a conversa, toque no nome dela (iPhone) ou em ⋮ > Mais (Android) e depois em «Exportar conversa».", "Escolha «Anexar mídia» para um .zip com as fotos, ou «Sem mídia» para um .txt mais leve.", "Salve o arquivo como está (sem descompactar nem renomear) e solte-o aqui."],
     link: "Guia passo a passo",
-  },
-  it: {
+  };
+
+export const importHelpIt: ImportHelp = {
     title: "Questo file non è un’esportazione di chat",
     intro: "Quasi sempre basta esportare di nuovo la chat da WhatsApp:",
     steps: ["In WhatsApp apri la chat, tocca il suo nome (iPhone) o ⋮ > Altro (Android), poi «Esporta chat».", "Scegli «Allega media» per un .zip con le foto, o «Senza media» per un .txt più leggero.", "Salva il file così com’è (senza estrarlo né rinominarlo) e trascinalo qui."],
     link: "Guida passo passo",
-  },
-  fr: {
+  };
+
+export const importHelpFr: ImportHelp = {
     title: "Ce fichier n’est pas un export de conversation",
     intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
     steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
     link: "Guide pas à pas",
-  },
-  de: {
+  };
+
+export const importHelpDe: ImportHelp = {
     title: "Diese Datei ist kein Chat-Export",
     intro: "Meist reicht es, den Chat in WhatsApp erneut zu exportieren:",
     steps: ["Öffne den Chat in WhatsApp, tippe auf seinen Namen (iPhone) oder ⋮ > Mehr (Android), dann auf „Chat exportieren“.", "Wähle „Medien anhängen“ für eine .zip mit Fotos oder „Ohne Medien“ für eine kleinere .txt.", "Speichere die Datei unverändert (nicht entpacken, nicht umbenennen) und zieh sie hierher."],
     link: "Schritt-für-Schritt-Anleitung",
-  },
-  en: {
+  };
+
+export const importHelpEn: ImportHelp = {
     title: "This file isn’t a chat export",
     intro: "Most of the time, exporting the chat again from WhatsApp fixes it:",
     steps: ["In WhatsApp, open the chat, tap its name (iPhone) or ⋮ > More (Android), then “Export chat”.", "Choose “Attach media” for a .zip with the photos, or “Without media” for a lighter .txt.", "Save the file as it is (don’t unzip or rename it) and drop it here."],
     link: "Step-by-step guide",
-  },
-  ja: {
+  };
+
+export const importHelpJa: ImportHelp = {
     title: "このファイルはトークのエクスポートではありません",
     intro: "たいていは、アプリからトークをもう一度エクスポートすれば解決します：",
     steps: ["WhatsAppでトークを開き、名前（iPhone）または ⋮ > その他（Android）をタップし、「チャットをエクスポート」を選びます。LINEはトーク設定の「トーク履歴を送信」です。", "写真も入れるなら「メディアを添付」（.zip）、軽くするなら「メディアなし」（.txt）を選びます。", "ファイルは解凍や名前の変更をせず、そのままここにドロップしてください。"],
     link: "手順ガイド",
-  },
-  ko: {
+  };
+
+export const importHelpKo: ImportHelp = {
     title: "이 파일은 대화 내보내기 파일이 아닙니다",
     intro: "대부분 앱에서 대화를 다시 내보내면 해결됩니다:",
     steps: ["카카오톡은 채팅방 설정 > 대화 내용 내보내기, WhatsApp은 대화 이름(iPhone) 또는 ⋮ > 더보기(Android) > 「채팅 내보내기」를 누르세요.", "WhatsApp에서는 사진까지 넣으려면 「미디어 첨부」(.zip), 가볍게 하려면 「미디어 없이」(.txt)를 고르세요.", "파일을 압축 해제하거나 이름을 바꾸지 말고 그대로 여기에 놓으세요."],
     link: "단계별 가이드",
-  },
-  th: {
+  };
+
+export const importHelpTh: ImportHelp = {
     title: "ไฟล์นี้ไม่ใช่ไฟล์ส่งออกแชท",
     intro: "ส่วนใหญ่แค่ส่งออกแชทใหม่จากแอปก็แก้ได้:",
     steps: ["LINE: เปิดแชท > เมนู > การตั้งค่า > ส่งออกประวัติแชท ส่วน WhatsApp: แตะชื่อแชท (iPhone) หรือ ⋮ > เพิ่มเติม (Android) > «ส่งออกแชท»", "ใน WhatsApp เลือก «แนบสื่อ» เพื่อได้ .zip พร้อมรูป หรือ «ไม่แนบสื่อ» เพื่อได้ .txt ที่เล็กกว่า", "บันทึกไฟล์ตามเดิม (อย่าแตกไฟล์หรือเปลี่ยนชื่อ) แล้ววางที่นี่"],
     link: "คู่มือทีละขั้นตอน",
-  },
-  'zh-tw': {
+  };
+
+export const importHelpZhTw: ImportHelp = {
     title: "這個檔案不是聊天記錄的匯出檔",
     intro: "大多數情況下，從 App 重新匯出聊天記錄就能解決：",
     steps: ["LINE：開啟聊天室 > 選單 > 設定 > 傳送聊天記錄。WhatsApp：點聊天名稱（iPhone）或 ⋮ > 更多（Android）>「匯出對話」。", "在 WhatsApp 中，選「附加媒體」會得到含照片的 .zip，選「不含媒體」會得到較小的 .txt。", "檔案請保持原樣（不要解壓縮或改名），直接拖曳到這裡。"],
     link: "逐步教學",
-  },
-  ar: {
+  };
+
+export const importHelpAr: ImportHelp = {
     title: "هذا الملف ليس تصديراً لمحادثة",
     intro: "غالباً يكفي أن تصدّر المحادثة من جديد من واتساب:",
     steps: ["في واتساب، افتح المحادثة، واضغط على اسمها (آيفون) أو ⋮ > المزيد (أندرويد)، ثم «تصدير الدردشة».", "اختر «إرفاق الوسائط» للحصول على ملف ‎.zip‎ مع الصور، أو «بدون وسائط» لملف ‎.txt‎ أخف.", "احفظ الملف كما هو (دون فك ضغطه أو إعادة تسميته) ثم ضعه هنا."],
     link: "دليل خطوة بخطوة",
-  },
-  id: {
+  };
+
+export const importHelpId: ImportHelp = {
     title: "File ini bukan ekspor obrolan",
     intro: "Biasanya cukup ekspor ulang obrolan dari WhatsApp:",
     steps: ["Di WhatsApp, buka obrolan, ketuk namanya (iPhone) atau ⋮ > Lainnya (Android), lalu «Ekspor chat».", "Pilih «Lampirkan media» untuk .zip berisi foto, atau «Tanpa media» untuk .txt yang lebih ringan.", "Simpan file apa adanya (jangan diekstrak atau diganti namanya) lalu letakkan di sini."],
     link: "Panduan langkah demi langkah",
-  },
-  tr: {
+  };
+
+export const importHelpTr: ImportHelp = {
     title: "Bu dosya bir sohbet dışa aktarımı değil",
     intro: "Çoğu zaman sohbeti WhatsApp’tan yeniden dışa aktarmak yeterlidir:",
     steps: ["WhatsApp’ta sohbeti açın, adına (iPhone) veya ⋮ > Diğer (Android) dokunun, ardından «Sohbeti dışa aktar».", "Fotoğraflı bir .zip için «Medya ekle», daha hafif bir .txt için «Medya olmadan» seçin.", "Dosyayı olduğu gibi kaydedin (açmayın, adını değiştirmeyin) ve buraya bırakın."],
     link: "Adım adım rehber",
-  },
+  };
+
+export const importHelp: Record<Locale, ImportHelp> = {
+  es: importHelpEs,
+  pt: importHelpPt,
+  it: importHelpIt,
+  fr: importHelpFr,
+  de: importHelpDe,
+  en: importHelpEn,
+  ja: importHelpJa,
+  ko: importHelpKo,
+  th: importHelpTh,
+  'zh-tw': importHelpZhTw,
+  ar: importHelpAr,
+  id: importHelpId,
+  tr: importHelpTr,
 };
