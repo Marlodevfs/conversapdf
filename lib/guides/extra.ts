@@ -105,7 +105,7 @@ const fr: Guide[] = [
     label: 'Garder une preuve de messages de harcèlement',
     metaTitle: 'Harcèlement par messages : comment garder une preuve',
     metaDescription: 'Messages insultants ou menaçants ? Comment les conserver proprement (captures, dates, PDF) pour une plainte ou un avocat. Gratuit jusqu’à 2 captures.',
-    h1: 'Harcèlement par messages : comment garder une preuve',
+    h1: 'Harcèlement par messages : comment garder une preuve',
     intro: 'Si vous recevez des messages insultants, menaçants ou répétés, le plus important est de les conserver avant qu’ils ne disparaissent. Voici comment les garder de façon claire et datée. Si vous êtes en danger, contactez d’abord la police.',
     sections: [
       {
@@ -140,7 +140,7 @@ const fr: Guide[] = [
     label: 'Litige Vinted, Leboncoin : prouver la conversation',
     metaTitle: 'Litige Vinted ou Leboncoin : prouver la conversation',
     metaDescription: 'Arnaque ou litige entre particuliers ? Mettez la conversation avec le vendeur ou l’acheteur en PDF clair et daté pour la plateforme, la banque ou une plainte.',
-    h1: 'Litige entre particuliers : prouver ce qui a été dit',
+    h1: 'Litige entre particuliers : prouver ce qui a été dit',
     intro: 'Colis jamais reçu, objet différent de l’annonce, paiement hors plateforme… Dans un litige, la conversation avec l’autre personne est souvent votre meilleur argument. Mettez-la en PDF pour l’envoyer proprement.',
     sections: [
       {
