@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Download, Lock, Receipt, ShieldCheck } from 'lucide-react';
+import { Check, CreditCard, Download, Lock, Receipt, ShieldCheck } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { buy } from '@/lib/i18n/trust';
@@ -86,6 +86,10 @@ export default function UnlockPanel({
           <Download className="h-5 w-5 shrink-0" aria-hidden />
           {b.unlock(price)}
         </button>
+        <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-ink/70">
+          <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          {b.methods}
+        </p>
         <ul className="mt-4 grid gap-2 text-sm text-ink/85 sm:grid-cols-3">
           {b.reassure.map((line, i) => {
             const Icon = [Receipt, Lock, Download][i];
