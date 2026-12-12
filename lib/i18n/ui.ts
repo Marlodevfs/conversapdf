@@ -149,7 +149,7 @@ const es: UiStrings = {
     { title: 'Recuerdos', text: 'Guarda las conversaciones con alguien importante, con sus fotos, para leerlas o imprimirlas.' },
   ],
   pricingTitle: 'Precios sencillos',
-  pricingIntro: 'Gratis para los chats de hasta 100 mensajes. Para los demás, vista previa gratis y pagas solo el PDF que necesitas, sin suscripción ni cuenta.',
+  pricingIntro: 'Gratis para los chats de hasta 100 mensajes. Para los demás, vista previa gratis y un solo pago desbloquea todas las versiones del PDF, sin suscripción ni cuenta.',
   privacySection: {
     title: 'Privacidad y seguridad',
     points: [
@@ -160,7 +160,7 @@ const es: UiStrings = {
   },
   faqTitle: 'Preguntas frecuentes',
   faqs: [
-    { q: '¿Es gratis?', a: 'Sí para los chats cortos: hasta 100 mensajes, el PDF de texto y el PDF con fotos son gratis, sin cuenta. Para chats más largos, la vista previa es gratis y el PDF cuesta desde 4,99 € (pago único).' },
+    { q: '¿Es gratis?', a: 'Sí para los chats cortos: hasta 100 mensajes, el PDF de texto y el PDF con fotos son gratis, sin cuenta. Para chats más largos, la vista previa es gratis y el PDF cuesta 4,99 € (pago único, todas las versiones incluidas).' },
     { q: 'Solo tengo capturas de pantalla (SMS, iMessage, Telegram…), ¿funciona?', a: 'Sí. Elige tus capturas y ConversaPDF las junta en un PDF ordenado y paginado, gratis hasta 2 capturas. Funciona con cualquier app.' },
     { q: '¿Funciona con Instagram o Messenger?', a: 'Sí. Descarga tus mensajes de Instagram o Facebook en formato JSON y suelta el archivo: eliges la conversación y obtienes el mismo PDF. Nuestras guías explican cómo exportarlos.' },
     { q: '¿Mi conversación se sube a un servidor?', a: 'No. El archivo se lee y el PDF se crea directamente en tu navegador. Tu conversación y tus fotos nunca salen de tu dispositivo.' },
@@ -266,7 +266,7 @@ const pt: UiStrings = {
     { title: 'Lembranças', text: 'Guarde as conversas com alguém importante, com as fotos, para ler ou imprimir.' },
   ],
   pricingTitle: 'Preços simples',
-  pricingIntro: 'Grátis para conversas de até 100 mensagens. Para as outras, prévia grátis e você paga só o PDF de que precisa, sem assinatura e sem conta.',
+  pricingIntro: 'Grátis para conversas de até 100 mensagens. Para as outras, prévia grátis e um único pagamento libera todas as versões do PDF, sem assinatura e sem conta.',
   privacySection: {
     title: 'Privacidade e segurança',
     points: [
@@ -277,7 +277,7 @@ const pt: UiStrings = {
   },
   faqTitle: 'Perguntas frequentes',
   faqs: [
-    { q: 'É grátis?', a: 'Sim para conversas curtas: até 100 mensagens, o PDF de texto e o PDF com fotos são grátis, sem conta. Para conversas mais longas, a prévia é grátis e o PDF custa a partir de 4,99 € (pagamento único).' },
+    { q: 'É grátis?', a: 'Sim para conversas curtas: até 100 mensagens, o PDF de texto e o PDF com fotos são grátis, sem conta. Para conversas mais longas, a prévia é grátis e o PDF custa 4,99 € (pagamento único, todas as versões incluídas).' },
     { q: 'Só tenho prints (SMS, iMessage, Telegram…), funciona?', a: 'Sim. Escolha seus prints e o ConversaPDF junta tudo num PDF organizado e paginado, grátis até 2 prints. Funciona com qualquer app.' },
     { q: 'Funciona com Instagram ou Messenger?', a: 'Sim. Baixe suas mensagens do Instagram ou do Facebook em formato JSON e solte o arquivo: você escolhe a conversa e recebe o mesmo PDF. Nossos guias explicam como exportar.' },
     { q: 'Minha conversa é enviada para um servidor?', a: 'Não. O arquivo é lido e o PDF é criado diretamente no seu navegador. Sua conversa e suas fotos nunca saem do seu aparelho.' },
@@ -383,7 +383,7 @@ const it: UiStrings = {
     { title: 'Ricordi', text: 'Conserva le chat con una persona importante, con le foto, da rileggere o stampare.' },
   ],
   pricingTitle: 'Prezzi semplici',
-  pricingIntro: 'Gratis per le chat fino a 100 messaggi. Per le altre, anteprima gratis e paghi solo il PDF che ti serve, senza abbonamento e senza account.',
+  pricingIntro: 'Gratis per le chat fino a 100 messaggi. Per le altre, anteprima gratis e un solo pagamento sblocca tutte le versioni del PDF, senza abbonamento e senza account.',
   privacySection: {
     title: 'Privacy e sicurezza',
     points: [
@@ -394,7 +394,7 @@ const it: UiStrings = {
   },
   faqTitle: 'Domande frequenti',
   faqs: [
-    { q: 'È gratis?', a: 'Sì per le chat brevi: fino a 100 messaggi, il PDF di testo e quello con foto sono gratis, senza account. Per chat più lunghe l’anteprima è gratis e il PDF costa da 4,99 € (pagamento unico).' },
+    { q: 'È gratis?', a: 'Sì per le chat brevi: fino a 100 messaggi, il PDF di testo e quello con foto sono gratis, senza account. Per chat più lunghe l’anteprima è gratis e il PDF costa 4,99 € (pagamento unico, tutte le versioni incluse).' },
     { q: 'Ho solo degli screenshot (SMS, iMessage, Telegram…), funziona?', a: 'Sì. Scegli gli screenshot e ConversaPDF li raccoglie in un PDF ordinato e impaginato, gratis fino a 2 screenshot. Funziona con qualsiasi app.' },
     { q: 'Funziona con Instagram o Messenger?', a: 'Sì. Scarica i messaggi di Instagram o Facebook in formato JSON e trascina il file: scegli la chat e ottieni lo stesso PDF. Le nostre guide spiegano come esportarli.' },
     { q: 'La mia chat viene caricata su un server?', a: 'No. Il file viene letto e il PDF viene creato direttamente nel tuo browser. La chat e le foto non lasciano mai il tuo dispositivo.' },
@@ -500,7 +500,7 @@ const fr: UiStrings = {
     { title: 'Souvenirs', text: "Gardez les conversations avec quelqu'un d'important, avec ses photos, pour les relire ou les imprimer." },
   ],
   pricingTitle: 'Des tarifs simples',
-  pricingIntro: "Gratuit pour les conversations jusqu'à 100 messages. Pour les autres, aperçu gratuit et vous payez seulement le PDF dont vous avez besoin, sans abonnement ni compte.",
+  pricingIntro: "Gratuit pour les conversations jusqu'à 100 messages. Pour les autres, aperçu gratuit et un seul paiement débloque toutes les versions du PDF, sans abonnement ni compte.",
   privacySection: {
     title: 'Confidentialité et sécurité',
     points: [
@@ -511,7 +511,7 @@ const fr: UiStrings = {
   },
   faqTitle: 'Questions fréquentes',
   faqs: [
-    { q: 'C’est gratuit ?', a: 'Oui pour les conversations courtes : jusqu’à 100 messages, le PDF texte et le PDF avec photos sont gratuits, sans compte. Pour les plus longues, l’aperçu est gratuit et le PDF coûte à partir de 4,99 € (paiement unique).' },
+    { q: 'C’est gratuit ?', a: 'Oui pour les conversations courtes : jusqu’à 100 messages, le PDF texte et le PDF avec photos sont gratuits, sans compte. Pour les plus longues, l’aperçu est gratuit et le PDF coûte 4,99 € (paiement unique, toutes les versions incluses).' },
     { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 2 captures. Ça marche avec n’importe quelle appli.' },
     { q: 'Ça marche avec Instagram ou Messenger ?', a: 'Oui. Téléchargez vos messages Instagram ou Facebook au format JSON et déposez le fichier : vous choisissez la conversation et obtenez le même PDF. Nos guides expliquent comment les exporter.' },
     { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est créé directement dans votre navigateur. Votre conversation et vos photos ne quittent jamais votre appareil.' },
@@ -617,7 +617,7 @@ const en: UiStrings = {
     { title: 'Memories', text: 'Keep the chats with someone who matters, photos included, to read again or print.' },
   ],
   pricingTitle: 'Simple pricing',
-  pricingIntro: 'Free for chats of up to 100 messages. For longer ones, a free preview, then you only pay for the PDF you need, with no subscription and no account.',
+  pricingIntro: 'Free for chats of up to 100 messages. For longer ones, a free preview, then one payment unlocks every version of the PDF, with no subscription and no account.',
   privacySection: {
     title: 'Privacy and security',
     points: [
@@ -628,7 +628,7 @@ const en: UiStrings = {
   },
   faqTitle: 'Frequently asked questions',
   faqs: [
-    { q: 'Is it free?', a: 'Yes for short chats: up to 100 messages, the text PDF and the PDF with photos are free, with no account. For longer chats the preview is free and the PDF costs from €4.99 (one-time payment).' },
+    { q: 'Is it free?', a: 'Yes for short chats: up to 100 messages, the text PDF and the PDF with photos are free, with no account. For longer chats the preview is free and the PDF costs €4.99 (one-time payment, every version included).' },
     { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 2 screenshots. It works with any app.' },
     { q: 'Does it work with Instagram or Messenger?', a: 'Yes. Download your Instagram or Facebook messages in JSON format and drop the file: you pick the conversation and get the same PDF. Our guides explain how to export them.' },
     { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is built directly in your browser. Your chat and photos never leave your device.' },
@@ -734,7 +734,7 @@ const de: UiStrings = {
     { title: 'Erinnerungen', text: 'Bewahre Gespräche mit einem wichtigen Menschen auf, mit Fotos, zum Wiederlesen oder Ausdrucken.' },
   ],
   pricingTitle: 'Einfache Preise',
-  pricingIntro: 'Kostenlos für Chats bis 100 Nachrichten. Für längere gibt es eine kostenlose Vorschau, und du zahlst nur das PDF, das du brauchst, ohne Abo und ohne Konto.',
+  pricingIntro: 'Kostenlos für Chats bis 100 Nachrichten. Für längere gibt es eine kostenlose Vorschau, und eine einzige Zahlung schaltet alle Versionen des PDFs frei, ohne Abo und ohne Konto.',
   privacySection: {
     title: 'Datenschutz und Sicherheit',
     points: [
@@ -745,7 +745,7 @@ const de: UiStrings = {
   },
   faqTitle: 'Häufige Fragen',
   faqs: [
-    { q: 'Ist das kostenlos?', a: 'Ja, für kurze Chats: Bis 100 Nachrichten sind Text-PDF und PDF mit Fotos kostenlos, ohne Konto. Für längere Chats ist die Vorschau kostenlos und das PDF kostet ab 4,99 € (Einmalzahlung).' },
+    { q: 'Ist das kostenlos?', a: 'Ja, für kurze Chats: Bis 100 Nachrichten sind Text-PDF und PDF mit Fotos kostenlos, ohne Konto. Für längere Chats ist die Vorschau kostenlos und das PDF kostet 4,99 € (Einmalzahlung, alle Versionen inklusive).' },
     { q: 'Ich habe nur Screenshots (SMS, iMessage, Telegram…). Geht das?', a: 'Ja. Wähle deine Screenshots, und ConversaPDF fügt sie zu einem geordneten PDF mit Seitenzahlen zusammen, kostenlos bis 2 Screenshots. Das klappt mit jeder App.' },
     { q: 'Funktioniert es mit Instagram oder Messenger?', a: 'Ja. Lade deine Instagram- oder Facebook-Nachrichten im JSON-Format herunter und lade die Datei hoch: Du wählst den Chat aus und bekommst dasselbe PDF. Unsere Anleitungen erklären, wie du sie exportierst.' },
     { q: 'Wird mein Chat an einen Server geschickt?', a: 'Nein. Die Datei wird direkt in deinem Browser gelesen und das PDF dort erstellt. Dein Chat und deine Fotos verlassen nie dein Gerät.' },

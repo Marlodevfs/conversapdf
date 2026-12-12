@@ -3,7 +3,7 @@
  * Run: npm run test:polar
  */
 import assert from 'node:assert/strict';
-import { handleCheckout, handleConfig, handleRoot, matchLocale } from '../lib/polar-core';
+import { handleCheckout, handleConfig, handleRoot, handleVerify, matchLocale } from '../lib/polar-core';
 
 let passed = 0;
 async function test(name: string, fn: () => void | Promise<void>) {
@@ -44,8 +44,40 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
 
   await test('checkout falls back to en for an unknown locale and rejects bad input', async () => {
     assert.ok((await checkout({ edition: 'text', locale: '../x', sha: SHA })).sent.success_url.includes('/en?'));
-    assert.equal((await checkout({ edition: 'nope', sha: SHA })).res.status, 400);
     assert.equal((await checkout({ edition: 'text', sha: 'zz' })).res.status, 400);
+  });
+
+  await test('checkout sells the one product, whatever version was clicked', async () => {
+    for (const edition of ['text', 'photos', 'proof', undefined]) {
+      assert.deepEqual((await checkout({ edition, sha: SHA })).sent.products, ['prod_text'], String(edition));
+    }
+    const one = { ...env, POLAR_PRODUCT: 'prod_all' };
+    let sent: any = null;
+    globalThis.fetch = (async (_u: any, init: any) => {
+      sent = JSON.parse(init.body);
+      return new Response(JSON.stringify({ id: 'co_12345678', url: 'https://polar.test/c' }), { status: 200 });
+    }) as typeof fetch;
+    await handleCheckout(new Request('https://conversapdf.com/api/checkout', { method: 'POST', body: JSON.stringify({ sha: SHA }) }), one);
+    globalThis.fetch = realFetch;
+    assert.deepEqual(sent.products, ['prod_all']);
+    const off = await handleCheckout(new Request('https://conversapdf.com/api/checkout', { method: 'POST', body: JSON.stringify({ sha: SHA }) }), { POLAR_ACCESS_TOKEN: 't' });
+    assert.equal(off.status, 503);
+  });
+
+  await test('a paid checkout unlocks every version, for the current product and the ones sold before', async () => {
+    const one = { ...env, POLAR_PRODUCT: 'prod_all' };
+    const verify = async (product: string, sha = SHA) => {
+      globalThis.fetch = (async () =>
+        new Response(JSON.stringify({ status: 'succeeded', product_id: product, metadata: { sha: SHA } }), { status: 200 })) as typeof fetch;
+      const res = await handleVerify(new Request(`https://conversapdf.com/api/verify?checkout_id=co_12345678&sha=${sha}`), one);
+      globalThis.fetch = realFetch;
+      return { status: res.status, body: await res.json() };
+    };
+    for (const p of ['prod_all', 'prod_text', 'prod_photos', 'prod_proof']) {
+      assert.deepEqual((await verify(p)).body, { ok: true, edition: 'proof' }, p);
+    }
+    assert.equal((await verify('prod_other')).status, 402);
+    assert.equal((await verify('prod_all', 'b'.repeat(64))).status, 403);
   });
 
   await test('checkout comes back to the page the visitor paid from, and only to a site path', async () => {
@@ -83,7 +115,8 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
 
   await test('config tells the page whether paid downloads can work, from the Functions environment', async () => {
     const on = await handleConfig(env).json();
-    assert.deepEqual(on, { payments: true, editions: { text: true, photos: true, proof: true } });
+    assert.deepEqual(on, { payments: true });
+    assert.equal((await handleConfig({ POLAR_ACCESS_TOKEN: 't', POLAR_PRODUCT: 'p' }).json()).payments, true);
     const noToken = await handleConfig({ POLAR_PRODUCT_TEXT: 'p' }).json();
     assert.equal(noToken.payments, false);
     const noProduct = await handleConfig({ POLAR_ACCESS_TOKEN: 't' }).json();

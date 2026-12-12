@@ -14,7 +14,7 @@ import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client
 import { PENDING, readUnlocks, rememberUnlock, sha256Hex } from '@/lib/unlocks';
 import { buy } from '@/lib/i18n/trust';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
-import BuyDialog, { type Tier } from './BuyDialog';
+import UnlockPanel from './UnlockPanel';
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
 
@@ -87,7 +87,6 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const f = freeStrings(locale);
   const b = buy[locale];
   const paymentsOn = usePaymentsEnabled();
-  const [dialogFor, setDialogFor] = useState<Edition | null>(null);
   const [autoBuild, setAutoBuild] = useState<ShotEdition | null>(null);
   const [restored, setRestored] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -240,7 +239,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         rememberUnlock(setSha, id);
         if (pending) {
           sessionStorage.removeItem(PENDING);
-          if (restoredRef.current && edition !== 'photos') setAutoBuild(edition);
+          if (restoredRef.current) setAutoBuild('text'); // the plain PDF first; the evidence one is a click away
         }
       })
       .catch(() => {});
@@ -391,13 +390,8 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   }, [autoBuild, unlocked, setSha]);
 
   const busy = phase === 'working' || phase === 'loading';
-  const tiers: Tier[] = PLANS.map((e) => ({
-    edition: e,
-    name: t.plans[e].name,
-    price: freePlan(e) ? f.free : formatPrice(locale, e),
-    features: [t.plans[e].desc],
-    cta: owned(e) ? (freePlan(e) ? f.download : u.tool.buy) : undefined,
-  }));
+  /** One payment unlocks both versions ("proof" includes the other). */
+  const allUnlocked = unlocked === 'proof';
 
   return (
     <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
@@ -406,21 +400,11 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
           {error}
         </p>
       )}
-      {restored && shots.length > 0 && (
+      {restored && shots.length > 0 && phase !== 'done' && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {b.restored}
         </p>
       )}
-      <BuyDialog
-        locale={locale}
-        tiers={tiers}
-        initial={dialogFor}
-        onClose={() => setDialogFor(null)}
-        onConfirm={(e) => {
-          setDialogFor(null);
-          download(e as ShotEdition);
-        }}
-      />
 
       <input
         ref={inputRef}
@@ -562,44 +546,60 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
             </div>
           )}
 
-          <p className="mb-3 text-lg font-bold">{u.tool.choosePlan}</p>
-          {!paymentsOn && !isFree && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {PLANS.map((e) => {
-              const plan = t.plans[e];
-              const has = owned(e);
-              return (
-                <div key={e} className={`relative flex flex-col rounded-xl p-4 ${e === 'text' ? 'border-2 border-leaf' : 'border border-sand'}`}>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-semibold">{plan.name}</span>
-                    <span className="text-xl font-extrabold leading-none tracking-tight">{freePlan(e) ? f.free : formatPrice(locale, e)}</span>
-                  </div>
-                  <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
-                  <button
-                    type="button"
-                    onClick={() => (has ? download(e) : setDialogFor(e))}
-                    disabled={busy || !setSha || (!paymentsOn && !has)}
-                    className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
-                      e === 'text' ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
-                    }`}
-                  >
-                    {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
-                    {has ? (
-                      freePlan(e) ? f.download : u.tool.buy
-                    ) : (
-                      <>
-                        <span>{b.unlock(formatPrice(locale, e))}</span>
-                        <span className="text-xs font-medium opacity-90">({b.once})</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-xs text-ink/80">
-            {u.oneTime.charAt(0).toUpperCase() + u.oneTime.slice(1)}. {b.guarantee}
-          </p>
+          {!allUnlocked && !isFree ? (
+            <>
+              {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
+              <UnlockPanel
+                locale={locale}
+                items={PLANS.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
+                onUnlock={() => download('text')}
+                disabled={busy || !setSha || !paymentsOn}
+              />
+            </>
+          ) : (
+            <>
+              <p className="mb-3 text-lg font-bold">{u.tool.choosePlan}</p>
+              {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
+              <div className="grid gap-3 sm:grid-cols-2">
+                {PLANS.map((e) => {
+                  const plan = t.plans[e];
+                  const has = owned(e);
+                  return (
+                    <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-semibold">{plan.name}</span>
+                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : formatPrice(locale)}</span>}
+                      </div>
+                      <p className="mt-1 flex-1 text-xs text-ink/80">{plan.desc}</p>
+                      <button
+                        type="button"
+                        onClick={() => download(e)}
+                        disabled={busy || !setSha || (!paymentsOn && !has)}
+                        className={`mt-3 flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                          has ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
+                        }`}
+                      >
+                        {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
+                        {has ? (
+                          freePlan(e) ? f.download : u.tool.buy
+                        ) : (
+                          <>
+                            <span>{b.unlock(formatPrice(locale))}</span>
+                            <span className="text-xs font-medium opacity-90">({b.once})</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              {!allUnlocked && (
+                <p className="mt-3 text-xs text-ink/80">
+                  {u.oneTime.charAt(0).toUpperCase() + u.oneTime.slice(1)}. {b.guarantee}
+                </p>
+              )}
+            </>
+          )}
           {phase !== 'working' && phase !== 'done' && (
             <button type="button" onClick={reset} className="mt-4 text-sm text-ink/80 underline">
               {t.another}
