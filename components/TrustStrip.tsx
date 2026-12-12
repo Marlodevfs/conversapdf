@@ -1,8 +1,7 @@
 import { Clock, Lock, Tag } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig, type Locale } from '@/config/site';
-import { ui } from '@/lib/i18n/ui';
-import { trust } from '@/lib/i18n/trust';
+import { useStrings } from '@/components/strings/context';
 import { formatPrice } from '@/lib/pricing';
 
 /**
@@ -10,8 +9,9 @@ import { formatPrice } from '@/lib/pricing';
  * leaves the browser, dates and times are kept, what is free and what is not.
  */
 export default function TrustStrip({ locale }: { locale: Locale }) {
-  const t = ui(locale);
-  const s = trust[locale];
+  const S = useStrings();
+  const t = S.ui;
+  const s = S.trust;
   return (
     <ul className="mt-4 space-y-2 text-sm text-ink/85">
       <li className="flex gap-2.5">

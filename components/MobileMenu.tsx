@@ -39,7 +39,7 @@ export default function MobileMenu({ label, items }: { label: string; items: Ite
     <details ref={ref} className="group relative lg:hidden">
       <summary
         aria-label={label}
-        className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-sand bg-surface text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
+        className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-sand bg-surface text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
       >
         <Menu className="h-5 w-5 group-open:hidden" aria-hidden />
         <X className="hidden h-5 w-5 group-open:block" aria-hidden />
