@@ -10,11 +10,11 @@
  */
 export const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' data: blob: https://conversapdf.goatcounter.com",
+  "connect-src 'self' data: blob: https://conversapdf.goatcounter.com https://cloudflareinsights.com",
   "worker-src 'self' blob:",
   // Polar's embedded checkout is an iframe from polar.sh (buy.polar.sh for checkout links, sandbox.polar.sh in tests).
   'frame-src https://polar.sh https://buy.polar.sh https://sandbox.polar.sh',
