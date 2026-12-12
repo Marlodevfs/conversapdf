@@ -20,6 +20,8 @@
  *   checkout_restored  the payment page reloaded the tab and the saved chat / screenshots came back (detail: chat | screenshots)
  *   pdf_generated   a PDF was built and the download started (detail: "<edition>-free" | "<edition>-paid",
  *                   "screens-<edition>-free" | "screens-<edition>-paid" for screenshots)
+ *   chat_size       size of a loaded chat, in buckets (detail: le100 | le500 | le2000 | gt2000)
+ *   paywall_seen    the one offer came on screen (detail: chat | screenshots)
  *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots | messages-analyzer)
  *   export_blocked  the visitor asked for a PDF and did not get it (detail: payment | error)
  *
@@ -38,6 +40,8 @@ export type TrackedEvent =
   | 'checkout_paid'
   | 'checkout_restored'
   | 'pdf_generated'
+  | 'chat_size'
+  | 'paywall_seen'
   | 'limit_reached'
   | 'export_blocked';
 
