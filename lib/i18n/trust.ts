@@ -114,8 +114,16 @@ export const trust: Record<Locale, TrustStrings> = {
 
 /** Words around the edition cards in the converter, once a chat is loaded. */
 export interface BuyStrings {
-  /** Label of a paid button. `price` is already formatted. */
-  pay: (price: string) => string;
+  /** Label of a paid button, before "(once)". `price` is already formatted. */
+  unlock: (price: string) => string;
+  /** "one-time payment", shown in brackets after `unlock`. */
+  once: string;
+  /** Three short lines under the buy button of the purchase dialog. Each must stay true. */
+  reassure: [string, string, string];
+  /** Why the photo edition cannot be picked. */
+  photosNone: string;
+  /** After a reload by the payment page, once the chat is back. */
+  restored: string;
   /** Badge on the edition we suggest. */
   recommended: string;
   /** Next to the buttons. Must say no more than the refund policy (lib/i18n/legal.ts). */
@@ -132,7 +140,11 @@ export interface BuyStrings {
 
 export const buy: Record<Locale, BuyStrings> = {
   es: {
-    pay: (p) => `Pagar ${p}`,
+    unlock: (p) => `Desbloquear el PDF — ${p}`,
+    once: "pago único",
+    reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
+    photosNone: "Tu exportación no trae fotos",
+    restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
     recommended: 'Recomendado',
     guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
     noPhotos: 'Esta exportación no incluye fotos, así que ocultamos la edición con fotos. Para incluirlas, vuelve a exportar el chat con archivos multimedia.',
@@ -141,7 +153,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} mensajes más en el PDF completo`,
   },
   pt: {
-    pay: (p) => `Pagar ${p}`,
+    unlock: (p) => `Desbloquear o PDF — ${p}`,
+    once: "pagamento único",
+    reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
+    photosNone: "Sua exportação não tem fotos",
+    restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
     recommended: 'Recomendado',
     guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
     noPhotos: 'Esta exportação não tem fotos, então ocultamos a edição com fotos. Para incluí-las, exporte a conversa de novo com mídia.',
@@ -150,7 +166,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} mensagens no PDF completo`,
   },
   it: {
-    pay: (p) => `Paga ${p}`,
+    unlock: (p) => `Sblocca il PDF — ${p}`,
+    once: "pagamento unico",
+    reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
+    photosNone: "La tua esportazione non contiene foto",
+    restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
     recommended: 'Consigliato',
     guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
     noPhotos: 'Questa esportazione non contiene foto, quindi l’edizione con foto è nascosta. Per includerle, esporta di nuovo la chat con i media.',
@@ -159,7 +179,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ altri ${n} messaggi nel PDF completo`,
   },
   fr: {
-    pay: (p) => `Payer ${p}`,
+    unlock: (p) => `Débloquer le PDF — ${p}`,
+    once: "paiement unique",
+    reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
+    photosNone: "Votre export ne contient pas de photos",
+    restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
     recommended: 'Recommandé',
     guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
     noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
@@ -168,7 +192,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} autres messages dans le PDF complet`,
   },
   de: {
-    pay: (p) => `${p} bezahlen`,
+    unlock: (p) => `PDF freischalten — ${p}`,
+    once: "einmalige Zahlung",
+    reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
+    photosNone: "Dein Export enthält keine Fotos",
+    restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
     recommended: 'Empfohlen',
     guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
     noPhotos: 'Dieser Export enthält keine Fotos, daher ist die Edition mit Fotos ausgeblendet. Um sie einzuschließen, exportiere den Chat erneut mit Medien.',
@@ -177,7 +205,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} weitere Nachrichten im vollständigen PDF`,
   },
   en: {
-    pay: (p) => `Pay ${p}`,
+    unlock: (p) => `Unlock the PDF — ${p}`,
+    once: "one-time payment",
+    reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
+    photosNone: "Your export has no photos",
+    restored: "Payment received. Your chat was restored: the PDF is being created.",
     recommended: 'Recommended',
     guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
     noPhotos: 'This export has no photos, so the photo edition is hidden. To include them, export the chat again with media.',
@@ -186,7 +218,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} more messages in the full PDF`,
   },
   ja: {
-    pay: (p) => `${p}を支払う`,
+    unlock: (p) => `PDFのロックを解除 — ${p}`,
+    once: "1回払い",
+    reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
+    photosNone: "このエクスポートには写真がありません",
+    restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
     recommended: 'おすすめ',
     guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
     noPhotos: 'このエクスポートには写真が含まれていないため、写真付き版は表示していません。写真を含めるには、メディア付きでもう一度エクスポートしてください。',
@@ -195,7 +231,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
   },
   ko: {
-    pay: (p) => `${p} 결제`,
+    unlock: (p) => `PDF 잠금 해제 — ${p}`,
+    once: "1회 결제",
+    reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
+    photosNone: "내보내기에 사진이 없습니다",
+    restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
     recommended: '추천',
     guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
     noPhotos: '이 내보내기에는 사진이 없어 사진 포함 버전을 숨겼습니다. 사진을 넣으려면 미디어를 포함해 다시 내보내세요.',
@@ -204,7 +244,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `전체 PDF에 메시지 ${n}개 더`,
   },
   th: {
-    pay: (p) => `ชำระ ${p}`,
+    unlock: (p) => `ปลดล็อก PDF — ${p}`,
+    once: "จ่ายครั้งเดียว",
+    reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
+    photosNone: "ไฟล์ส่งออกนี้ไม่มีรูปภาพ",
+    restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
     recommended: 'แนะนำ',
     guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
     noPhotos: 'ไฟล์ส่งออกนี้ไม่มีรูปภาพ จึงซ่อนฉบับมีรูปไว้ หากต้องการรูป ให้ส่งออกแชทใหม่พร้อมสื่อ',
@@ -213,7 +257,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
   },
   'zh-tw': {
-    pay: (p) => `支付 ${p}`,
+    unlock: (p) => `解鎖 PDF — ${p}`,
+    once: "一次付費",
+    reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
+    photosNone: "您的匯出檔沒有照片",
+    restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
     recommended: '推薦',
     guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
     noPhotos: '此匯出檔沒有照片，因此隱藏了含照片版。若要包含照片，請重新匯出並附上媒體。',
@@ -222,7 +270,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `完整 PDF 還有 ${n} 則訊息`,
   },
   ar: {
-    pay: (p) => `ادفع ${p}`,
+    unlock: (p) => `افتح ملف PDF — ${p}`,
+    once: "دفعة واحدة",
+    reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
+    photosNone: "لا يحتوي تصديرك على صور",
+    restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
     recommended: 'موصى به',
     guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
     noPhotos: 'لا يحتوي هذا التصدير على صور، لذا أخفينا نسخة الصور. لإضافتها، صدّر المحادثة مرة أخرى مع الوسائط.',
@@ -231,7 +283,11 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} رسالة أخرى في الملف الكامل`,
   },
   id: {
-    pay: (p) => `Bayar ${p}`,
+    unlock: (p) => `Buka PDF — ${p}`,
+    once: "sekali bayar",
+    reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
+    photosNone: "Ekspor Anda tidak berisi foto",
+    restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
     recommended: 'Disarankan',
     guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
     noPhotos: 'Ekspor ini tidak berisi foto, jadi edisi dengan foto disembunyikan. Untuk menyertakannya, ekspor ulang obrolan dengan media.',
@@ -240,12 +296,105 @@ export const buy: Record<Locale, BuyStrings> = {
     more: (n) => `+ ${n} pesan lagi di PDF lengkap`,
   },
   tr: {
-    pay: (p) => `${p} öde`,
+    unlock: (p) => `PDF’in kilidini aç — ${p}`,
+    once: "tek seferlik ödeme",
+    reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
+    photosNone: "Dışa aktarmanızda fotoğraf yok",
+    restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
     recommended: 'Önerilen',
     guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
     noPhotos: 'Bu dışa aktarmada fotoğraf yok, bu yüzden fotoğraflı sürüm gizlendi. Fotoğrafları eklemek için sohbeti medyayla birlikte yeniden dışa aktarın.',
     options: 'Seçenekler: mesajlarınız sağda, tarih aralığı',
     previewTitle: 'PDF’inizin başı',
     more: (n) => `Tam PDF’te ${n} mesaj daha`,
+  },
+};
+
+/** Shown instead of a bare error when the file is not a chat export: how to export it right. */
+export interface ImportHelp {
+  title: string;
+  intro: string;
+  steps: [string, string, string];
+  link: string;
+}
+
+export const importHelp: Record<Locale, ImportHelp> = {
+  es: {
+    title: "Este archivo no es una exportación de chat",
+    intro: "Casi siempre basta con volver a exportar el chat desde WhatsApp:",
+    steps: ["En WhatsApp, abre el chat, toca su nombre (iPhone) o ⋮ > Más (Android) y luego «Exportar chat».", "Elige «Adjuntar archivos» para un .zip con las fotos, o «Sin archivos» para un .txt más ligero.", "Guarda el archivo tal cual (sin descomprimirlo ni renombrarlo) y suéltalo aquí."],
+    link: "Guía paso a paso",
+  },
+  pt: {
+    title: "Este arquivo não é uma exportação de conversa",
+    intro: "Quase sempre basta exportar a conversa de novo pelo WhatsApp:",
+    steps: ["No WhatsApp, abra a conversa, toque no nome dela (iPhone) ou em ⋮ > Mais (Android) e depois em «Exportar conversa».", "Escolha «Anexar mídia» para um .zip com as fotos, ou «Sem mídia» para um .txt mais leve.", "Salve o arquivo como está (sem descompactar nem renomear) e solte-o aqui."],
+    link: "Guia passo a passo",
+  },
+  it: {
+    title: "Questo file non è un’esportazione di chat",
+    intro: "Quasi sempre basta esportare di nuovo la chat da WhatsApp:",
+    steps: ["In WhatsApp apri la chat, tocca il suo nome (iPhone) o ⋮ > Altro (Android), poi «Esporta chat».", "Scegli «Allega media» per un .zip con le foto, o «Senza media» per un .txt più leggero.", "Salva il file così com’è (senza estrarlo né rinominarlo) e trascinalo qui."],
+    link: "Guida passo passo",
+  },
+  fr: {
+    title: "Ce fichier n’est pas un export de conversation",
+    intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
+    steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
+    link: "Guide pas à pas",
+  },
+  de: {
+    title: "Diese Datei ist kein Chat-Export",
+    intro: "Meist reicht es, den Chat in WhatsApp erneut zu exportieren:",
+    steps: ["Öffne den Chat in WhatsApp, tippe auf seinen Namen (iPhone) oder ⋮ > Mehr (Android), dann auf „Chat exportieren“.", "Wähle „Medien anhängen“ für eine .zip mit Fotos oder „Ohne Medien“ für eine kleinere .txt.", "Speichere die Datei unverändert (nicht entpacken, nicht umbenennen) und zieh sie hierher."],
+    link: "Schritt-für-Schritt-Anleitung",
+  },
+  en: {
+    title: "This file isn’t a chat export",
+    intro: "Most of the time, exporting the chat again from WhatsApp fixes it:",
+    steps: ["In WhatsApp, open the chat, tap its name (iPhone) or ⋮ > More (Android), then “Export chat”.", "Choose “Attach media” for a .zip with the photos, or “Without media” for a lighter .txt.", "Save the file as it is (don’t unzip or rename it) and drop it here."],
+    link: "Step-by-step guide",
+  },
+  ja: {
+    title: "このファイルはトークのエクスポートではありません",
+    intro: "たいていは、アプリからトークをもう一度エクスポートすれば解決します：",
+    steps: ["WhatsAppでトークを開き、名前（iPhone）または ⋮ > その他（Android）をタップし、「チャットをエクスポート」を選びます。LINEはトーク設定の「トーク履歴を送信」です。", "写真も入れるなら「メディアを添付」（.zip）、軽くするなら「メディアなし」（.txt）を選びます。", "ファイルは解凍や名前の変更をせず、そのままここにドロップしてください。"],
+    link: "手順ガイド",
+  },
+  ko: {
+    title: "이 파일은 대화 내보내기 파일이 아닙니다",
+    intro: "대부분 앱에서 대화를 다시 내보내면 해결됩니다:",
+    steps: ["카카오톡은 채팅방 설정 > 대화 내용 내보내기, WhatsApp은 대화 이름(iPhone) 또는 ⋮ > 더보기(Android) > 「채팅 내보내기」를 누르세요.", "WhatsApp에서는 사진까지 넣으려면 「미디어 첨부」(.zip), 가볍게 하려면 「미디어 없이」(.txt)를 고르세요.", "파일을 압축 해제하거나 이름을 바꾸지 말고 그대로 여기에 놓으세요."],
+    link: "단계별 가이드",
+  },
+  th: {
+    title: "ไฟล์นี้ไม่ใช่ไฟล์ส่งออกแชท",
+    intro: "ส่วนใหญ่แค่ส่งออกแชทใหม่จากแอปก็แก้ได้:",
+    steps: ["LINE: เปิดแชท > เมนู > การตั้งค่า > ส่งออกประวัติแชท ส่วน WhatsApp: แตะชื่อแชท (iPhone) หรือ ⋮ > เพิ่มเติม (Android) > «ส่งออกแชท»", "ใน WhatsApp เลือก «แนบสื่อ» เพื่อได้ .zip พร้อมรูป หรือ «ไม่แนบสื่อ» เพื่อได้ .txt ที่เล็กกว่า", "บันทึกไฟล์ตามเดิม (อย่าแตกไฟล์หรือเปลี่ยนชื่อ) แล้ววางที่นี่"],
+    link: "คู่มือทีละขั้นตอน",
+  },
+  'zh-tw': {
+    title: "這個檔案不是聊天記錄的匯出檔",
+    intro: "大多數情況下，從 App 重新匯出聊天記錄就能解決：",
+    steps: ["LINE：開啟聊天室 > 選單 > 設定 > 傳送聊天記錄。WhatsApp：點聊天名稱（iPhone）或 ⋮ > 更多（Android）>「匯出對話」。", "在 WhatsApp 中，選「附加媒體」會得到含照片的 .zip，選「不含媒體」會得到較小的 .txt。", "檔案請保持原樣（不要解壓縮或改名），直接拖曳到這裡。"],
+    link: "逐步教學",
+  },
+  ar: {
+    title: "هذا الملف ليس تصديراً لمحادثة",
+    intro: "غالباً يكفي أن تصدّر المحادثة من جديد من واتساب:",
+    steps: ["في واتساب، افتح المحادثة، واضغط على اسمها (آيفون) أو ⋮ > المزيد (أندرويد)، ثم «تصدير الدردشة».", "اختر «إرفاق الوسائط» للحصول على ملف ‎.zip‎ مع الصور، أو «بدون وسائط» لملف ‎.txt‎ أخف.", "احفظ الملف كما هو (دون فك ضغطه أو إعادة تسميته) ثم ضعه هنا."],
+    link: "دليل خطوة بخطوة",
+  },
+  id: {
+    title: "File ini bukan ekspor obrolan",
+    intro: "Biasanya cukup ekspor ulang obrolan dari WhatsApp:",
+    steps: ["Di WhatsApp, buka obrolan, ketuk namanya (iPhone) atau ⋮ > Lainnya (Android), lalu «Ekspor chat».", "Pilih «Lampirkan media» untuk .zip berisi foto, atau «Tanpa media» untuk .txt yang lebih ringan.", "Simpan file apa adanya (jangan diekstrak atau diganti namanya) lalu letakkan di sini."],
+    link: "Panduan langkah demi langkah",
+  },
+  tr: {
+    title: "Bu dosya bir sohbet dışa aktarımı değil",
+    intro: "Çoğu zaman sohbeti WhatsApp’tan yeniden dışa aktarmak yeterlidir:",
+    steps: ["WhatsApp’ta sohbeti açın, adına (iPhone) veya ⋮ > Diğer (Android) dokunun, ardından «Sohbeti dışa aktar».", "Fotoğraflı bir .zip için «Medya ekle», daha hafif bir .txt için «Medya olmadan» seçin.", "Dosyayı olduğu gibi kaydedin (açmayın, adını değiştirmeyin) ve buraya bırakın."],
+    link: "Adım adım rehber",
   },
 };

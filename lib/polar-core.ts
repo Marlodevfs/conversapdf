@@ -44,9 +44,20 @@ export function handleConfig(env: PolarEnv): Response {
   return json({ payments: Boolean(env.POLAR_ACCESS_TOKEN) && Object.values(editions).some(Boolean), editions });
 }
 
-/** POST { edition, locale, sha } -> { url, id } */
+/**
+ * Page to come back to when Polar sends the whole tab to the success URL: the one the
+ * visitor paid from (a guide, the screenshots tool), so its tool can restore what they
+ * had loaded. Only a site path ("/fr" or "/fr/some-slug"), else the home page.
+ */
+export function returnPath(path: unknown, lang: string): string {
+  if (typeof path !== 'string') return `/${lang}`;
+  const m = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/[a-z0-9-]{1,80})?$/.exec(path);
+  return m && (locales as readonly string[]).includes(m[1]) ? path : `/${lang}`;
+}
+
+/** POST { edition, locale, sha, path? } -> { url, id } */
 export async function handleCheckout(request: Request, env: PolarEnv): Promise<Response> {
-  const { edition, locale, sha } = (await request.json().catch(() => ({}))) as { edition?: Edition; locale?: string; sha?: string };
+  const { edition, locale, sha, path } = (await request.json().catch(() => ({}))) as { edition?: Edition; locale?: string; sha?: string; path?: string };
   const productId = edition ? productIds(env)[edition] : '';
   if (!productId) return json({ error: 'unknown edition' }, 400);
   if (typeof sha !== 'string' || !SHA.test(sha)) return json({ error: 'missing chat fingerprint' }, 400);
@@ -62,7 +73,7 @@ export async function handleCheckout(request: Request, env: PolarEnv): Promise<R
       method: 'POST',
       body: {
         products: [productId],
-        success_url: `${origin}/${lang}?checkout_id={CHECKOUT_ID}`,
+        success_url: `${origin}${returnPath(path, lang)}?checkout_id={CHECKOUT_ID}`,
         embed_origin: origin,
         metadata: { edition: edition!, locale: lang, sha },
       },

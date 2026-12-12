@@ -48,6 +48,15 @@ const root = (al: string) => handleRoot(new Request('https://conversapdf.com/', 
     assert.equal((await checkout({ edition: 'text', sha: 'zz' })).res.status, 400);
   });
 
+  await test('checkout comes back to the page the visitor paid from, and only to a site path', async () => {
+    const back = async (path: unknown) => (await checkout({ edition: 'text', locale: 'fr', sha: SHA, path })).sent.success_url;
+    assert.equal(await back('/fr/captures-ecran-conversation-pdf'), 'https://conversapdf.com/fr/captures-ecran-conversation-pdf?checkout_id={CHECKOUT_ID}');
+    assert.equal(await back('/zh-tw'), 'https://conversapdf.com/zh-tw?checkout_id={CHECKOUT_ID}');
+    for (const bad of ['//evil.example', 'https://evil.example/fr', '/xx/page', '/fr/../admin', '/fr/a?b=1', 42, undefined]) {
+      assert.equal(await back(bad), 'https://conversapdf.com/fr?checkout_id={CHECKOUT_ID}', String(bad));
+    }
+  });
+
   await test('checkout only reflects trusted origins', async () => {
     assert.equal((await checkout({ edition: 'text', sha: SHA }, 'http://localhost:3000')).sent.embed_origin, 'http://localhost:3000');
     assert.equal((await checkout({ edition: 'text', sha: SHA }, 'http://localhost.evil.com')).sent.embed_origin, 'https://conversapdf.com');
