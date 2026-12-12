@@ -118,9 +118,9 @@ export default function UnlockPanel({
             type="button"
             onClick={onUnlock}
             disabled={disabled}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-3.5 text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-3.5 text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
           >
-            <Download className="h-5 w-5 shrink-0" aria-hidden />
+            <Download className="hidden h-5 w-5 shrink-0 min-[375px]:block" aria-hidden />
             {b.unlock(price)}
           </button>
         </div>
