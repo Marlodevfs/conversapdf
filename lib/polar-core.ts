@@ -84,6 +84,8 @@ export async function handleCheckout(request: Request, env: PolarEnv): Promise<R
         products: [product],
         success_url: `${origin}${returnPath(path, lang)}?checkout_id={CHECKOUT_ID}`,
         embed_origin: origin,
+        // A code field sends people off to look for one; there are no public codes.
+        allow_discount_codes: false,
         metadata: { locale: lang, sha },
       },
     });

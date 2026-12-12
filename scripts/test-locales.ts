@@ -122,7 +122,7 @@ test('every language states the free limits, the timestamps and the over-limit n
     assert.ok(b.title('1,240').includes('1,240') && b.shotsTitle('12').includes('12') && b.bundle && b.unlocked && b.restored && b.reassure.length === 3 && b.reassure.every(Boolean), `${l}: buy panel`);
     const h = importHelp[l];
     assert.ok(h.title && h.intro && h.link && h.steps.length === 3 && h.steps.every((x) => x.length > 20), `${l}: import help`);
-    assert.ok(b.guarantee.includes('14') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
+    assert.ok(b.guarantee.includes('14') && b.methods.includes('Apple Pay') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
   }
 });
 
