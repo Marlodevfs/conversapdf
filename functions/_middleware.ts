@@ -1,7 +1,7 @@
 import { securityHeaders } from '../lib/security-headers';
 
 /**
- * Runs before every Function (/api/*, the "/" language redirect): public/_headers
+ * Runs before every Function (the "/" language redirect): public/_headers
  * only covers static files, so the security headers are added here. Pages' default
  * "Access-Control-Allow-Origin: *" is dropped: the API is only called by the site.
  */

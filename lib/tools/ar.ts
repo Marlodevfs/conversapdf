@@ -26,6 +26,7 @@ export const analyzerAr: AnalyzerStrings = {
   weekdays: 'أكثر أيام الأسبوع نشاطًا',
   emojis: 'الرموز التعبيرية المفضلة',
   noEmojis: 'لا توجد رموز تعبيرية في هذه المحادثة.',
+  topWords: 'الكلمات الأكثر استخدامًا',
   busiestDay: 'اليوم الأكثر رسائل',
   messagesOn: (n) => `${n} رسالة`,
   streak: 'أطول سلسلة أيام متتالية',

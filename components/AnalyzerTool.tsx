@@ -9,7 +9,8 @@ import { useStrings } from '@/components/strings/context';
 import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import { useThreadPicker } from './ThreadPicker';
-import { computeStats, type ChatStats } from '@/lib/whatsapp/stats';
+import { basicStats, computeStats } from '@/lib/whatsapp/stats';
+import { useUnlocked } from '@/lib/unlocks';
 import ConverterTool from '@/components/ConverterTool';
 
 type ErrorCode = keyof UiStrings['tool']['errors'];
@@ -41,7 +42,6 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   const t = S.ui;
   const a = S.analyzer;
   const [chat, setChat] = useState<LoadedChat | null>(null);
-  const [stats, setStats] = useState<ChatStats | null>(null);
   const [loading, setLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<ErrorCode | null>(null);
@@ -62,6 +62,13 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
   const { pickThread, picker } = useThreadPicker(locale);
 
+  /** One payment for this file unlocks the full statistics and every PDF (bought here or in the converter below). */
+  const paid = useUnlocked(chat?.sha256);
+  const basic = useMemo(() => (chat ? basicStats(chat.messages) : null), [chat]);
+  const full = paid || (basic != null && basic.messages <= siteConfig.free.messages);
+  // Computed only once unlocked: hiding the sections is not what locks them.
+  const stats = useMemo(() => (chat && full ? computeStats(chat.messages) : null), [chat, full]);
+
   const handleFiles = async (list: FileList | File[]) => {
     const files = Array.from(list);
     if (!files.length) return;
@@ -79,7 +86,6 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         { pickThread }
       );
       setChat(loaded);
-      setStats(computeStats(loaded.messages));
       trackEvent('chat_loaded', `analyzer-${loaded.app}`);
       // The converter below is preloaded, so it does not count the free limit itself.
       if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages-analyzer');
@@ -97,12 +103,11 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
   const reset = () => {
     setChat(null);
-    setStats(null);
     setError(null);
     if (inputRef.current) inputRef.current.value = '';
   };
 
-  if (!chat || !stats) {
+  if (!chat || !basic) {
     return (
       <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
         {error && (
@@ -175,28 +180,16 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     );
   }
 
-  const shown = stats.authors.slice(0, MAX_AUTHORS);
-  const topAuthor = stats.authors[0]?.messages || 1;
-  const maxHour = Math.max(...stats.byHour, 1);
-  const peakHour = stats.byHour.indexOf(Math.max(...stats.byHour));
-  const maxDay = Math.max(...stats.byWeekday, 1);
 
-  return (
-    <div ref={resultsRef} className="scroll-mt-24 space-y-5">
-      <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-3">
-        {[
-          [a.messages, nf.format(stats.messages), null],
-          [a.words, nf.format(stats.words), null],
-          [a.days, nf.format(stats.spanDays), a.since(df.format(stats.first))],
-        ].map(([label, value, sub]) => (
-          <div key={label} className="bg-surface p-6">
-            <p className="text-sm font-medium text-ink/80">{label}</p>
-            <p className="mt-1 text-4xl tabular-nums font-display font-extrabold tracking-display">{value}</p>
-            {sub && <p className="mt-1 text-sm text-ink/80">{sub}</p>}
-          </div>
-        ))}
-      </div>
-
+  const renderFull = () => {
+    if (!stats) return null;
+    const shown = stats.authors.slice(0, MAX_AUTHORS);
+    const topAuthor = stats.authors[0]?.messages || 1;
+    const maxHour = Math.max(...stats.byHour, 1);
+    const peakHour = stats.byHour.indexOf(Math.max(...stats.byHour));
+    const maxDay = Math.max(...stats.byWeekday, 1);
+    return (
+      <>
       <section className="rounded-[20px] border border-sand bg-surface p-6">
         <h2 className="text-xl font-bold">{a.perPerson}</h2>
         <ul className="mt-5 space-y-5">
@@ -291,6 +284,20 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         )}
       </section>
 
+      {stats.topWords.length > 0 && (
+        <section className="rounded-[20px] border border-sand bg-surface p-6">
+          <h2 className="text-xl font-bold">{a.topWords}</h2>
+          <ol className="mt-5 flex flex-wrap gap-2">
+            {stats.topWords.map((w) => (
+              <li key={w.word} className="flex items-center gap-2 rounded-full bg-paper py-1.5 ps-3.5 pe-3">
+                <span className="font-semibold">{w.word}</span>
+                <span className="tabular-nums text-ink/70">{nf.format(w.count)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-2 lg:grid-cols-4">
         {[
           [a.busiestDay, stats.busiestDay ? df.format(stats.busiestDay.day) : '–', stats.busiestDay ? a.messagesOn(nf.format(stats.busiestDay.count)) : ''],
@@ -305,6 +312,68 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           </div>
         ))}
       </div>
+      </>
+    );
+  };
+
+  /** Before the payment: the section titles over blurred shapes (no figure of the chat is computed or drawn). */
+  const renderLocked = () => (
+    <div className="relative overflow-hidden rounded-[20px] border border-sand bg-surface">
+      <div aria-hidden className="grid select-none gap-5 p-6 blur-[3px] md:grid-cols-2">
+        {[a.perPerson, a.hours, a.weekdays, a.topWords].map((title, i) => (
+          <div key={title}>
+            <p className="text-xl font-bold">{title}</p>
+            {i === 1 ? (
+              <div className="mt-5 flex h-24 items-end gap-[3px]">
+                {[3, 2, 1, 1, 1, 2, 4, 6, 7, 6, 5, 6, 8, 7, 6, 6, 7, 8, 9, 10, 9, 7, 5, 4].map((h, k) => (
+                  <div key={k} className="flex-1 rounded-t-[3px] bg-leaf/25" style={{ height: `${h * 10}%` }} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-5 space-y-3">
+                {[90, 64, 42].map((w) => (
+                  <div key={w} className="h-3 rounded-full bg-leaf/25" style={{ width: `${w}%` }} />
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center bg-surface/40 p-4">
+        <div className="max-w-sm rounded-xl border border-sand bg-surface p-4 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,.35)]">
+          <p className="flex items-center justify-center gap-2 font-bold">
+            <Lock className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
+            {S.paywall.statsLocked}
+          </p>
+          <a href="#unlock" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-leaf px-4 text-sm font-semibold text-white hover:bg-leaf-dark">
+            {S.paywall.analyzer.cta}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div ref={resultsRef} className="scroll-mt-24 space-y-5">
+      <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-3">
+        {[
+          [a.messages, nf.format(basic.messages), null],
+          [a.words, nf.format(basic.words), null],
+          [a.days, nf.format(basic.spanDays), a.since(df.format(basic.first))],
+        ].map(([label, value, sub]) => (
+          <div key={label} className="bg-surface p-6">
+            <p className="text-sm font-medium text-ink/80">{label}</p>
+            <p className="mt-1 text-4xl tabular-nums font-display font-extrabold tracking-display">{value}</p>
+            {sub && <p className="mt-1 text-sm text-ink/80">{sub}</p>}
+          </div>
+        ))}
+      </div>
+
+      {stats ? (
+        renderFull()
+      ) : (
+        renderLocked()
+      )}
 
       <section className="rounded-[20px] border border-leaf/20 bg-leaf-light p-4 sm:p-6">
         <div className="px-2 pb-5 pt-2">

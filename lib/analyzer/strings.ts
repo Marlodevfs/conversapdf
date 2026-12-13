@@ -22,6 +22,8 @@ export interface AnalyzerStrings {
   weekdays: string;
   emojis: string;
   noEmojis: string;
+  /** Title of the most used words. */
+  topWords: string;
   busiestDay: string;
   messagesOn: (n: string) => string;
   streak: string;
@@ -63,6 +65,7 @@ const es: AnalyzerStrings = {
   weekdays: 'Los días más activos',
   emojis: 'Emojis favoritos',
   noEmojis: 'Ningún emoji en este chat.',
+  topWords: 'Palabras más usadas',
   busiestDay: 'El día con más mensajes',
   messagesOn: (n) => `${n} mensajes`,
   streak: 'La racha más larga',
@@ -107,6 +110,7 @@ const pt: AnalyzerStrings = {
   weekdays: 'Os dias mais ativos',
   emojis: 'Emojis favoritos',
   noEmojis: 'Nenhum emoji nesta conversa.',
+  topWords: 'Palavras mais usadas',
   busiestDay: 'O dia com mais mensagens',
   messagesOn: (n) => `${n} mensagens`,
   streak: 'A maior sequência',
@@ -151,6 +155,7 @@ const it: AnalyzerStrings = {
   weekdays: 'I giorni più attivi',
   emojis: 'Emoji preferite',
   noEmojis: 'Nessuna emoji in questa chat.',
+  topWords: 'Parole più usate',
   busiestDay: 'Il giorno con più messaggi',
   messagesOn: (n) => `${n} messaggi`,
   streak: 'La serie più lunga',
@@ -195,6 +200,7 @@ const fr: AnalyzerStrings = {
   weekdays: 'Les jours les plus actifs',
   emojis: 'Emojis préférés',
   noEmojis: 'Aucun emoji dans cette conversation.',
+  topWords: 'Mots les plus utilisés',
   busiestDay: 'Le jour le plus bavard',
   messagesOn: (n) => `${n} messages`,
   streak: 'La plus longue série',
@@ -239,6 +245,7 @@ const de: AnalyzerStrings = {
   weekdays: 'Die aktivsten Wochentage',
   emojis: 'Lieblings-Emojis',
   noEmojis: 'Keine Emojis in diesem Chat.',
+  topWords: 'Häufigste Wörter',
   busiestDay: 'Der gesprächigste Tag',
   messagesOn: (n) => `${n} Nachrichten`,
   streak: 'Die längste Serie',
@@ -283,6 +290,7 @@ const en: AnalyzerStrings = {
   weekdays: 'Busiest days of the week',
   emojis: 'Favourite emojis',
   noEmojis: 'No emojis in this chat.',
+  topWords: 'Most used words',
   busiestDay: 'Busiest day',
   messagesOn: (n) => `${n} messages`,
   streak: 'Longest streak',
