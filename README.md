@@ -10,18 +10,18 @@ entirely in the browser. Live at https://conversapdf.com.
   separators, page numbers, inline photos, emojis (self-hosted Twemoji in
   `public/emoji`), and an "evidence" edition with a cover page and the SHA-256
   fingerprint of the original file. Sample PDFs: `npm run test:pdf`.
-- **Payments**: Polar embedded checkout, one one-time product: a single price (4.99 €) unlocks every version
-  (text, photos, evidence) of that chat. Products sold before the single price are still recognised.
-  Cloudflare Pages Functions (`functions/api/checkout.ts`, `functions/api/verify.ts`,
-  logic in `lib/polar-core.ts`) create the session and confirm it is paid. A paid
-  unlock is remembered per conversation (SHA-256) on the device. Without Polar
-  keys, local dev simulates the purchase and production hides paid downloads. The page
-  asks `/api/config` (the Functions' own environment) whether paid downloads are on, so
-  it does not depend on the variables existing at build time.
-- **Analytics**: GoatCounter page views plus three events (`lib/track.ts`), sent only after a visitor action and never with chat content: `pdf_generated` (title: edition), `limit_reached` (messages | screenshots), `export_blocked` (payment | error).
+- **Payments** (`lib/pay-client.ts`, `lib/unlocks.ts`): no server. The Polar checkout link
+  (`checkoutUrl` in `config/site.ts`) opens in an overlay (Polar's embed script, pinned with SRI
+  in `<head>`), so mobile Safari keeps the chat in memory. Polar's `success` event unlocks the
+  file on the device, by its SHA-256: every PDF version and the full statistics. The code that
+  builds a full PDF or computes the locked statistics checks the unlock itself. Free tier:
+  25 messages (`siteConfig.free`). If the payment page reloads the tab, the chat saved before
+  the checkout (`lib/pending-store.ts`) comes back, and `?checkout_id=` in the URL unlocks it:
+  set the Polar link's success URL to `https://conversapdf.com/?checkout_id={CHECKOUT_ID}`.
+- **Analytics**: GoatCounter page views plus events listed in `lib/track.ts` (e.g. `paywall_seen`, `limit_reached`, `checkout_clicked`, `checkout_completed`), sent only after a visitor action and never with chat content.
 - **CI**: `.github/workflows/ci.yml` runs typecheck, `npm test`, the build and `audit:seo` on every pull request and on `main`.
 - **SEO check**: `npm run build && npm run audit:seo` verifies canonical, hreflang (reciprocal, with `x-default`), sitemap parity and internal links on the static export.
-- **Free analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`).
+- **Analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`): totals free; the detailed statistics are free up to 25 messages, then unlocked with the PDF.
 - **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).
 - **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`). Every language has the home page, legal pages, an export guide, the free analyzer and the screenshots tool (`lib/tools` for the languages added later).
 
@@ -29,12 +29,10 @@ entirely in the browser. Live at https://conversapdf.com.
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in Polar values
 npm run dev
 ```
 
 Hosting: Cloudflare Pages, production branch `cloudflare` (static export to `out/`,
-build `npm run build`, Functions in `functions/`). Set the Polar variables in the
-Pages project. Full local test with the Functions: `npm run build && npx wrangler
-pages dev out`. The price shown on the site lives in `config/site.ts` (local currencies in `lib/pricing.ts`)
+build `npm run build`; `functions/` holds only the "/" language redirect and the
+security headers). Full local test: `npm run build && npx wrangler pages dev out`. The price shown on the site lives in `config/site.ts` (local currencies in `lib/pricing.ts`)
 and must match the Polar product.

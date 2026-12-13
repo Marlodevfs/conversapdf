@@ -1,6 +1,6 @@
 import React from 'react';
 import { Document, Image, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { Locale } from '@/config/site';
+import { siteConfig, type Locale } from '@/config/site';
 import type { ChatMessage } from '@/lib/whatsapp/parse';
 import { appName, intlLocale, pdfStrings } from '@/lib/i18n/pdf';
 import { isRtlText, shapeArabic } from './scripts';
@@ -36,8 +36,8 @@ export interface ChatDocumentProps {
   fonts?: string[];
 }
 
-/** The preview shows only a taste of the chat (3 to 6 messages), enough to judge the layout, never enough to replace the paid PDF. */
-const previewCount = (n: number) => Math.min(6, Math.max(3, Math.ceil(n * 0.15)));
+/** The preview draws the first messages, as many as the free tier: the real layout of the visitor's own chat. */
+const previewCount = (n: number) => Math.min(n, siteConfig.free.messages);
 /** Arabic and Hebrew paragraphs run from the right. */
 const rtl = { direction: 'rtl', textAlign: 'right' } as any;
 const WATERMARK_ROWS = [150, 400, 650];
@@ -77,6 +77,7 @@ const s = StyleSheet.create({
     fontSize: 8,
     color: '#7a7f78',
   },
+  footerHash: { fontSize: 6, letterSpacing: 0.2 },
   day: {
     alignSelf: 'center',
     marginTop: 10,
@@ -273,6 +274,8 @@ export function ChatDocument(props: ChatDocumentProps) {
       </View>
       <View style={s.footer} fixed>
         <Text>conversapdf.com</Text>
+        {/* The fingerprint of the exported file on every page, so any page can be checked against it. */}
+        {!preview && <Text style={s.footerHash}>SHA-256 {props.sha256}</Text>}
         <Text render={({ pageNumber, totalPages }) => t.page(pageNumber, totalPages)} />
       </View>
     </>

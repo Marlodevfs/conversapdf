@@ -26,6 +26,7 @@ export const analyzerTr: AnalyzerStrings = {
   weekdays: 'Haftanın en yoğun günleri',
   emojis: 'Favori emojiler',
   noEmojis: 'Bu sohbette emoji yok.',
+  topWords: 'En çok kullanılan kelimeler',
   busiestDay: 'En yoğun gün',
   messagesOn: (n) => `${n} mesaj`,
   streak: 'En uzun seri',

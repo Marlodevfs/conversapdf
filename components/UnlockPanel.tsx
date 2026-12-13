@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, CreditCard, Download, Lock, Receipt, ShieldCheck } from 'lucide-react';
+import { Check, CreditCard, Download, ShieldCheck } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { useStrings } from '@/components/strings/context';
 import { formatPrice } from '@/lib/pricing';
 import { trackEvent } from '@/lib/track';
 
 /**
- * The one offer: a single payment unlocks every version of the PDF. Names what this
- * file becomes, lists what is included, puts the price on the button and three plain
- * facts about the payment under it.
+ * The one offer: a single payment unlocks this file (every PDF version, and the
+ * full statistics on the analyzer). Says what is ready, lists plain facts about
+ * what is included, then the button and three facts about the payment under it.
  *
  * On a phone the offer sits below the stats, the preview and the options: until it is
  * scrolled to, a bar pinned to the bottom of the screen carries the same button.
@@ -18,18 +18,25 @@ import { trackEvent } from '@/lib/track';
 export default function UnlockPanel({
   locale,
   title,
+  subtitle,
   kind,
-  items,
+  points,
+  cta,
+  reassure,
   onUnlock,
   disabled,
 }: {
   locale: Locale;
-  /** What the visitor gets, e.g. "Your full PDF: 1,240 messages". */
   title: string;
+  subtitle?: string;
   /** For the analytics event once the offer has been on screen. */
-  kind: 'chat' | 'screenshots';
-  /** The versions this file gets once paid. */
-  items: { name: string; desc: string }[];
+  kind: 'chat' | 'analyzer' | 'screenshots';
+  /** What the payment unlocks, one fact per line. */
+  points: string[];
+  /** Label of the buy button. */
+  cta: string;
+  /** Under the button, joined with " • ". */
+  reassure: string[];
   onUnlock: () => void;
   disabled?: boolean;
 }) {
@@ -58,22 +65,17 @@ export default function UnlockPanel({
 
   return (
     <>
-      <div ref={ref} className="rounded-xl border-2 border-leaf p-4 sm:p-5">
+      <div ref={ref} id="unlock" className="scroll-mt-24 rounded-xl border-2 border-leaf p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-base font-bold leading-snug sm:text-lg">{title}</p>
-            <p className="mt-0.5 text-sm text-ink/80">{b.bundle}</p>
-          </div>
+          <p className="text-base font-bold leading-snug sm:text-lg">{title}</p>
           <p className="shrink-0 whitespace-nowrap text-2xl font-extrabold tracking-tight">{price}</p>
         </div>
+        {subtitle && <p className="mt-1 text-sm text-ink/80">{subtitle}</p>}
         <ul className="mt-3 space-y-2 text-sm">
-          {items.map((x) => (
-            <li key={x.name} className="flex gap-2.5">
+          {points.map((x) => (
+            <li key={x} className="flex gap-2.5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-              <span>
-                <span className="font-semibold">{x.name}</span>
-                <span className="text-ink/80"> — {x.desc}</span>
-              </span>
+              <span>{x}</span>
             </li>
           ))}
         </ul>
@@ -84,23 +86,13 @@ export default function UnlockPanel({
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
         >
           <Download className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden />
-          {b.unlock(price)}
+          {cta}
         </button>
-        <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-ink/80">
+        <p className="mt-2 text-center text-sm text-ink/85">{reassure.join(' • ')}</p>
+        <p className="mt-1 flex items-center justify-center gap-1.5 text-center text-xs text-ink/70">
           <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden />
           {b.methods}
         </p>
-        <ul className="mt-4 grid gap-2 text-sm text-ink/85 sm:grid-cols-3">
-          {b.reassure.map((line, i) => {
-            const Icon = [Receipt, Lock, Download][i];
-            return (
-              <li key={line} className="flex gap-2">
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                {line}
-              </li>
-            );
-          })}
-        </ul>
         <p className="mt-4 flex items-start gap-2 border-t border-sand pt-3 text-sm text-ink/80">
           <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
           <span>
@@ -121,7 +113,8 @@ export default function UnlockPanel({
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-3.5 text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
           >
             <Download className="hidden h-5 w-5 shrink-0 min-[375px]:block" aria-hidden />
-            {b.unlock(price)}
+            <span className="truncate">{cta}</span>
+            <span className="shrink-0 opacity-90">· {price}</span>
           </button>
         </div>
       )}

@@ -7,6 +7,7 @@ import type { BuyStrings, ImportHelp, TrustStrings } from '@/lib/i18n/trust';
 import type { DateCheckStrings } from '@/lib/i18n/dates';
 import type { FreeStrings, ScreenStrings } from '@/lib/screens/strings';
 import type { AnalyzerStrings } from '@/lib/analyzer/strings';
+import type { PaywallStrings } from '@/lib/i18n/paywall';
 
 /**
  * Every string the interactive tools need, for one language. The page's layout
@@ -23,6 +24,7 @@ export interface ClientStrings {
   free: FreeStrings;
   screens: ScreenStrings;
   analyzer: AnalyzerStrings;
+  paywall: PaywallStrings;
 }
 
 export const StringsContext = createContext<ClientStrings | null>(null);
