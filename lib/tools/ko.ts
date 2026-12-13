@@ -26,6 +26,7 @@ export const analyzerKo: AnalyzerStrings = {
   weekdays: '대화가 많은 요일',
   emojis: '자주 쓰는 이모지',
   noEmojis: '이 대화에는 이모지가 없습니다.',
+  topWords: '자주 쓴 단어',
   busiestDay: '메시지가 가장 많았던 날',
   messagesOn: (n) => `메시지 ${n}개`,
   streak: '가장 긴 연속 대화',

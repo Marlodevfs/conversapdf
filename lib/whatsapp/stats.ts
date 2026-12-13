@@ -27,7 +27,18 @@ export interface ChatStats {
   /** Monday first. */
   byWeekday: number[];
   topEmojis: { emoji: string; count: number }[];
+  /** Most used words, small words of the common languages left out. */
+  topWords: { word: string; count: number }[];
   authors: AuthorStats[];
+}
+
+/** What the analyzer shows before the full statistics are unlocked. */
+export interface BasicStats {
+  messages: number;
+  words: number;
+  first: number;
+  last: number;
+  spanDays: number;
 }
 
 const NEW_CONVERSATION_GAP = 6 * 3600e3;
@@ -63,6 +74,52 @@ export const wordCount = (text: string) => {
   }
   return (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
 };
+
+/** Small words of the site's languages, never worth a place among the most used words. */
+const STOP = new Set(
+  (
+    'the and you for that this with have are was but not your just what all can get will one out about there they them then when its it’s it\'s i’m i\'m don’t don\'t yes yeah okay haha lol ' +
+    'les des une que qui est pas pour dans sur avec mais vous nous tout ça cest c’est c\'est j’ai j\'ai ton ta tes mes mon les aux ils elle elles ont été être fait bien oui non très plus ' +
+    'los las del una que por con para pero como más mis tus sus muy este esta eso está estoy sí ' +
+    'uma com para não mas como mais você está isso esse essa meu minha sim ' +
+    'che per con una non sono come anche mi ti ci della delle questo questa sì ' +
+    'und die der das ist nicht ich du sie wir ein eine mit auf für aber auch noch schon mal ja nein ' +
+    'yang dan ini itu aku kamu saya tidak ada ya sudah juga dengan untuk ' +
+    'bir ve bu da de ne mi ben sen çok için ama gibi var yok evet ' +
+    'و في من على أن إلى ما لا هذا مع ' +
+    '我們 你們 他們 就是 還是 可以 什麼 沒有 這個 那個 因為 所以 但是 如果 已經 現在 知道 不是 一個 自己 時候 真的 覺得 然後 一下 怎麼 這樣 那麼 我的 你的 ' +
+    'する して いる ある です ます それ これ あの その この から まで よう こと もの ない' +
+    ' 그래 그리고 근데 진짜 이거 그거 나는 너는 ' +
+    'ที่ และ ไม่ เป็น ได้ ให้ แล้ว จะ ก็ มี ว่า นะ ครับ ค่ะ'
+  ).split(/\s+/)
+);
+const URLS = /https?:\/\/\S+|www\.\S+/g;
+
+function topWordsOf(texts: string[], limit = 12): { word: string; count: number }[] {
+  if (!wordSegmenter) return [];
+  const count = new Map<string, number>();
+  for (const text of texts) {
+    for (const s of wordSegmenter.segment(text.replace(URLS, ' '))) {
+      if (!s.isWordLike) continue;
+      const w = s.segment.toLocaleLowerCase();
+      const cjk = NO_SPACES.test(w);
+      // One Han or kana character is a particle or a pronoun far more often than a word worth listing.
+      if ((cjk ? Array.from(w).length < 2 : w.length < 3) || /^\p{N}+$/u.test(w) || STOP.has(w)) continue;
+      count.set(w, (count.get(w) || 0) + 1);
+    }
+  }
+  return [...count].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([word, n]) => ({ word, count: n }));
+}
+
+/** The totals shown before the full statistics are unlocked: nothing else is computed. */
+export function basicStats(all: ChatMessage[]): BasicStats {
+  const msgs = all.filter((m) => m.author);
+  let words = 0;
+  for (const m of msgs) if (!m.attachment && !m.mediaOmitted && !m.deleted) words += wordCount(m.text);
+  const first = msgs[0]?.time ?? 0;
+  const last = msgs[msgs.length - 1]?.time ?? 0;
+  return { messages: msgs.length, words, first, last, spanDays: msgs.length ? Math.floor(last / DAY) - Math.floor(first / DAY) + 1 : 0 };
+}
 
 export function computeStats(all: ChatMessage[]): ChatStats {
   const msgs = all.filter((m) => m.author);
@@ -133,6 +190,7 @@ export function computeStats(all: ChatMessage[]): ChatStats {
     byHour,
     byWeekday,
     topEmojis: [...emojiCount].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([emoji, count]) => ({ emoji, count })),
+    topWords: topWordsOf(msgs.filter((m) => !m.attachment && !m.mediaOmitted && !m.deleted).map((m) => m.text)),
     authors: [...byAuthor.values()]
       .map(({ replies, ...a }) => ({ ...a, replyMs: median(replies) }))
       .sort((a, b) => b.messages - a.messages),

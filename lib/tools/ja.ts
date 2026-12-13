@@ -26,6 +26,7 @@ export const analyzerJa: AnalyzerStrings = {
   weekdays: '盛り上がる曜日',
   emojis: 'よく使う絵文字',
   noEmojis: 'このトークに絵文字はありません。',
+  topWords: 'よく使う言葉',
   busiestDay: '一番メッセージが多かった日',
   messagesOn: (n) => `${n}件のメッセージ`,
   streak: '連続でやりとりした最長日数',

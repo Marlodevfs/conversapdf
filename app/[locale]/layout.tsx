@@ -53,6 +53,8 @@ export default async function LocaleLayout({
             __html: "try{sessionStorage.getItem('cpdf-seen')?document.documentElement.classList.add('cpdf-seen'):sessionStorage.setItem('cpdf-seen','1')}catch(e){}",
           }}
         />
+        {/* Polar's checkout overlay (lib/pay-client.ts), pinned with its SRI hash. */}
+        <script src={siteConfig.polarEmbedScript.src} integrity={siteConfig.polarEmbedScript.integrity} crossOrigin="anonymous" defer data-auto-init />
       </head>
       <body>
         <a

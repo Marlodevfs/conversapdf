@@ -1,6 +1,6 @@
 /**
  * Security headers of every response. Static pages get them from public/_headers
- * (Cloudflare Pages); the Functions (/api/*, the "/" language redirect) from
+ * (Cloudflare Pages); the Functions (the "/" language redirect) from
  * functions/_middleware.ts, which uses this list. scripts/test-headers.ts checks
  * that both say the same.
  *
@@ -10,7 +10,7 @@
  */
 export const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",

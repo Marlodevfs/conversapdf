@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, ChevronDown, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
 import type { UiStrings } from '@/lib/i18n/ui';
@@ -10,9 +10,12 @@ import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
-import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
+import { openCheckout } from '@/lib/pay-client';
+import { isUnlocked, markUnlocked, PENDING, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { formatPrice } from '@/lib/pricing';
+import { estimatePages } from '@/lib/pdf/estimate';
+import { chatAppName } from '@/lib/i18n/paywall';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 import ImportHelp from './ImportHelp';
@@ -28,33 +31,12 @@ type ErrorCode = keyof UiStrings['tool']['errors'];
 const EDITIONS: Edition[] = ['text', 'photos', 'proof'];
 /** The file is not a chat export: show how to export one instead of a bare error. */
 const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'bad-zip', 'empty'];
-const RANK: Record<Edition, number> = { text: 0, photos: 1, proof: 2 };
 const MAX_BYTES = 1024 * 1024 * 1024;
 /** Phones have far less memory: past this, the tab would crash without a word. */
 const MAX_BYTES_MOBILE = 400 * 1024 * 1024;
 const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
 const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
-
-/**
- * Purchases are remembered on this device per conversation (by the export's
- * SHA-256), so a reload or a second visit does not ask to pay twice. The
- * stored checkout id is checked again with the server before unlocking.
- */
-const UNLOCKS = 'cpdf-unlocks';
-const PENDING = 'cpdf-pending-checkout';
-function readUnlocks(): Record<string, string> {
-  try {
-    return JSON.parse(localStorage.getItem(UNLOCKS) || '{}');
-  } catch {
-    return {};
-  }
-}
-function rememberUnlock(sha: string, checkoutId: string) {
-  try {
-    localStorage.setItem(UNLOCKS, JSON.stringify({ ...readUnlocks(), [sha]: checkoutId }));
-  } catch {}
-}
 
 function slug(s: string) {
   return (
@@ -109,17 +91,20 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const t = S.ui;
   const f = S.free;
   const b = S.buy;
-  const paymentsOn = usePaymentsEnabled();
+  const P = S.paywall;
+  /** On the analyzer, one payment unlocks the full statistics and every PDF: the events say where it was bought. */
+  const kind = preloaded ? 'analyzer' : 'chat';
   const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
   const [error, setError] = useState<ErrorCode | null>(null);
   const [chat, setChat] = useState<LoadedChat | null>(preloaded ?? null);
   const [me, setMe] = useState<string>('');
+  /** Paid for on this device (by the export's SHA-256), here or on the analyzer above. */
+  const paid = useUnlocked(chat?.sha256);
   const [from, setFrom] = useState(preloaded ? dayKey(preloaded.messages[0].time) : '');
   const [to, setTo] = useState(preloaded ? dayKey(preloaded.messages[preloaded.messages.length - 1].time) : '');
   const [status, setStatus] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [unlocked, setUnlocked] = useState<Edition | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const photoCache = useRef<Record<string, PdfImage> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -168,31 +153,15 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setPhase('ready');
       setRestored(true);
       trackEvent('checkout_restored', 'chat');
-      if (await restoreUnlockRef.current(saved.chat)) setAutoBuild(true);
+      // Polar sent the visitor back with ?checkout_id=: the payment went through.
+      if (takePendingCheckout()) {
+        markUnlocked(saved.chat.sha256);
+        setPaidNotice(false);
+        setAutoBuild(true);
+      }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const restoreUnlock = useCallback(async (loaded: LoadedChat): Promise<Edition | null> => {
-    let pending: string | null = null;
-    try {
-      pending = sessionStorage.getItem(PENDING);
-    } catch {}
-    const id = pending || readUnlocks()[loaded.sha256];
-    if (!id) return null;
-    const edition = await verifyPurchase(id, loaded.sha256).catch(() => null);
-    if (!edition) return null;
-    setUnlocked((u) => (u && RANK[u] >= RANK[edition] ? u : edition));
-    rememberUnlock(loaded.sha256, id);
-    if (pending) {
-      try {
-        sessionStorage.removeItem(PENDING);
-      } catch {}
-      setPaidNotice(false);
-    }
-    return edition;
-  }, []);
-  const restoreUnlockRef = useRef(restoreUnlock);
 
   const dateFmt = useMemo(
     () => new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'medium' }),
@@ -225,7 +194,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     setChat(null);
     setShots(null);
     setError(null);
-    setUnlocked(null);
     setDownloadUrl((old) => {
       if (old) URL.revokeObjectURL(old);
       return null;
@@ -258,15 +226,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setMe('');
       setFrom(dayKey(loaded.messages[0].time));
       setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
-      setUnlocked(null);
       setDownloadUrl(null);
       photoCache.current = null;
       setPhase('ready');
       trackEvent('chat_loaded', loaded.app);
       const count = loaded.messages.filter((m) => m.author).length;
-      trackEvent('chat_size', count <= 100 ? 'le100' : count <= 500 ? 'le500' : count <= 2000 ? 'le2000' : 'gt2000');
+      trackEvent('chat_size', count <= 25 ? 'le25' : count <= 100 ? 'le100' : count <= 500 ? 'le500' : count <= 2000 ? 'le2000' : 'gt2000');
       if (count > siteConfig.free.messages) trackEvent('limit_reached', 'messages');
-      if (paymentsOn) restoreUnlock(loaded);
     } catch (e: any) {
       if (e?.code !== 'cancelled') {
         setError((e?.code as ErrorCode) || 'generic');
@@ -275,7 +241,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setPhase('idle');
       if (inputRef.current) inputRef.current.value = '';
     }
-  }, [restoreUnlock, pickThread, paymentsOn]);
+  }, [pickThread]);
 
   const photos = async (edition: Edition): Promise<Record<string, PdfImage>> => {
     if (!chat || edition === 'text') return {};
@@ -293,11 +259,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     setPhase('working');
     setStatus(t.tool.previewing);
     try {
-      // The preview draws at most 6 messages: only prepare their photos.
+      // The preview draws the first messages only: only prepare their photos.
       const shown = chat.messages.filter((m) => {
         const d = dayKey(m.time);
         return d >= from && d <= to;
-      }).slice(0, 6);
+      }).slice(0, siteConfig.free.messages);
       const wanted = shown.map((m) => m.attachment).filter(Boolean) as string[];
       const images = photoCache.current ?? (await preparePhotos(chat.media, wanted));
       setStatus(t.tool.previewing);
@@ -329,53 +295,48 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     a.remove();
   };
 
+  /**
+   * Builds and downloads a full PDF. Checks the unlock itself (not only the
+   * buttons shown): free versions of a short chat, everything once paid.
+   */
+  const exportPdf = async (edition: Edition) => {
+    if (!chat) return;
+    const free = chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && edition !== 'proof';
+    const paid = isUnlocked(chat.sha256);
+    if (!free && !paid) {
+      trackEvent('export_blocked', 'payment');
+      setError('payment');
+      setPhase('ready');
+      return;
+    }
+    setPhase('working');
+    // The version asked for: a payment unlocks them all.
+    const images = await photos(edition);
+    setStatus(t.tool.generating);
+    const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images });
+    download(blob, edition);
+    trackEvent('pdf_generated', `${edition}-${paid ? 'paid' : 'free'}`);
+    setPhase('done');
+  };
+
   const purchase = async (edition: Edition) => {
     if (!chat) return;
     setError(null);
     try {
-      let granted = unlocked && RANK[unlocked] >= RANK[edition] ? unlocked : null;
-      const freeDownload = !granted && isFree && edition !== 'proof';
-      if (freeDownload) granted = edition;
-      if (!granted) {
-        // A payment already made for this chat (e.g. confirmed late by Polar) must never be charged twice.
-        const known = readUnlocks()[chat.sha256];
-        const previous = known ? await verifyPurchase(known, chat.sha256).catch(() => null) : null;
-        if (previous) {
-          setUnlocked((u) => (u && RANK[u] >= RANK[previous] ? u : previous));
-          if (RANK[previous] >= RANK[edition]) granted = previous;
-        }
-      }
-      if (!granted) {
+      const free = isFree && edition !== 'proof';
+      if (!free && !isUnlocked(chat.sha256)) {
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
         await savePending({ kind: 'chat', chat, me, from, to });
-        let txn: string | null;
+        let ok: boolean;
         try {
-          txn = await buyEdition(edition, locale, chat.sha256);
+          ok = await openCheckout(kind);
         } finally {
           await clearPending();
         }
-        if (!txn) return; // checkout closed
-        // Kept before the check: if Polar confirms late, reloading this chat unlocks it without paying again.
-        rememberUnlock(chat.sha256, txn);
-        setPhase('working');
-        setStatus(t.tool.generating);
-        granted = await verifyPurchase(txn, chat.sha256);
-        if (!granted) {
-          trackEvent('export_blocked', 'payment');
-          setError('payment');
-          setPhase('ready');
-          return;
-        }
-        setUnlocked(granted);
+        if (!ok) return; // checkout closed
+        markUnlocked(chat.sha256);
       }
-      setPhase('working');
-      // The version asked for: a payment unlocks them all, so `granted` can be higher.
-      const images = await photos(edition);
-      setStatus(t.tool.generating);
-      const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images });
-      download(blob, edition);
-      trackEvent('pdf_generated', `${edition}-${freeDownload ? 'free' : 'paid'}`);
-      setPhase('done');
+      await exportPdf(edition);
     } catch (e) {
       console.error('[pdf]', e);
       trackEvent('export_blocked', 'error');
@@ -386,25 +347,25 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
   // A chat restored after the payment page reloaded the tab: build the PDF as soon as the purchase is confirmed.
   useEffect(() => {
-    if (!autoBuild || !chat || unlocked !== 'proof') return;
+    if (!autoBuild || !chat || !paid) return;
     setAutoBuild(false);
     purchase(firstEdition);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoBuild, unlocked, chat]);
+  }, [autoBuild, paid, chat]);
 
   const attachments = chat ? (chat.messages.map((m) => m.attachment).filter(Boolean) as string[]) : [];
   const photoCount = chat ? countPhotos(chat.media, attachments) : 0;
   // LINE and KakaoTalk exports are text only: no photos to add, so the "with photos" edition would equal the text one.
   const textOnly = chat?.app === 'line' || chat?.app === 'kakao';
   // An export without photos would make the photo edition a copy of the text one: never sell it (unless already bought).
-  const noPhotos = chat != null && !textOnly && photoCount === 0 && unlocked !== 'photos';
+  const noPhotos = chat != null && !textOnly && photoCount === 0;
   const editions = textOnly || noPhotos ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
   const freePlan = (e: Edition) => isFree && e !== 'proof';
-  /** One payment unlocks every version ("proof" is the highest and includes the others). */
-  const allUnlocked = unlocked === 'proof';
+  /** One payment unlocks every version (and, on the analyzer, the full statistics). */
+  const allUnlocked = paid;
   /** Built right after the payment: the photos version when there are photos. */
   const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'text';
   const inRange = chat
@@ -414,8 +375,15 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       })
     : [];
   /** The first messages of the PDF, drawn in the page: what the visitor is about to buy, without opening anything. */
-  const teaser = inRange.slice(0, 4);
-  const hiddenCount = inRange.filter((m) => m.author).length - teaser.filter((m) => m.author).length;
+  const teaser = inRange.slice(0, siteConfig.free.messages);
+  const rangeCount = inRange.filter((m) => m.author).length;
+  const hiddenCount = rangeCount - teaser.filter((m) => m.author).length;
+  const nf = new Intl.NumberFormat(intlLocale[locale]);
+  /** The real figures of this file, for the offer and the banner over the blurred rest. */
+  const pages = chat ? estimatePages(inRange, { photos: firstEdition === 'photos' }) : 0;
+  const range = from && to ? `${dateFmt.format(Date.parse(from))} – ${dateFmt.format(Date.parse(to))}` : '';
+  const offer = kind === 'analyzer' ? P.analyzer : P.chat;
+  const app = chatAppName(chat?.app);
   const timeFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'short', timeStyle: 'short' });
 
   if (shots) {
@@ -562,54 +530,70 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{f.freeNote(siteConfig.free.messages)}</p>
           )}
 
-          {!unlocked && !isFree && (
-            <>
-              <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
-                {S.trust.over(messageCount.toLocaleString(intlLocale[locale]), siteConfig.free.messages, formatPrice(locale))}
-              </p>
-              {teaser.length > 0 && (
-                <div className="mb-3 rounded-xl border border-sand bg-paper/60 p-4" aria-label={b.previewTitle}>
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
-                  <div className="relative flex max-h-64 flex-col gap-2 overflow-hidden">
-                    {teaser.map((m, i) =>
-                      m.author ? (
-                        <div
-                          key={i}
-                          className={`max-w-[85%] rounded-[10px] px-3 py-2 text-sm ${m.author === me ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
-                        >
-                          {m.author !== me && <div className="mb-0.5 text-xs font-bold text-leaf-dark">{m.author}</div>}
-                          {m.attachment && (
-                            <div className="flex items-center gap-1.5 text-ink/70">
-                              <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                              <span className="truncate">{m.attachment}</span>
-                            </div>
-                          )}
-                          {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 220 ? `${m.text.slice(0, 220)}…` : m.text}</p>}
-                          <div className="mt-0.5 text-end text-xs text-ink/70">{timeFmt.format(m.time)}</div>
+          {!paid && !isFree && teaser.length > 0 && (
+            <section className="mb-4 rounded-xl border border-sand bg-paper/60 p-4" aria-label={b.previewTitle}>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
+              {/* The visitor's own first messages, as the PDF lays them out. */}
+              <div className="flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
+                {teaser.map((m, i) =>
+                  m.author ? (
+                    <div
+                      key={i}
+                      className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-sm ${m.author === me ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
+                    >
+                      {m.author !== me && <div className="mb-0.5 text-xs font-bold text-leaf-dark">{m.author}</div>}
+                      {m.attachment && (
+                        <div className="flex min-w-0 items-center gap-1.5 text-ink/70">
+                          <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                          <span className="min-w-0 truncate">{m.attachment}</span>
                         </div>
-                      ) : (
-                        <p key={i} className="self-center rounded-full bg-sand/60 px-3 py-0.5 text-center text-xs text-ink/70">
-                          {m.text}
-                        </p>
-                      )
-                    )}
-                    {hiddenCount > 0 && (
-                      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent" />
-                    )}
+                      )}
+                      {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 400 ? `${m.text.slice(0, 400)}…` : m.text}</p>}
+                      <div className="mt-0.5 text-end text-xs text-ink/70">{timeFmt.format(m.time)}</div>
+                    </div>
+                  ) : (
+                    <p key={i} className="self-center rounded-full bg-sand/60 px-3 py-0.5 text-center text-xs text-ink/70">
+                      {m.text}
+                    </p>
+                  )
+                )}
+              </div>
+              {hiddenCount > 0 && (
+                <div className="relative mt-2 overflow-hidden rounded-[10px]">
+                  {/* Shapes only: the other messages are not in the page, they are only drawn in the paid PDF. */}
+                  <div aria-hidden className="flex select-none flex-col gap-2 blur-[3px]">
+                    {[72, 48, 86, 58, 66, 40].map((w, i) => (
+                      <div
+                        key={i}
+                        className={`h-11 rounded-[10px] ${i % 2 ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
+                        style={{ width: `${w}%` }}
+                      />
+                    ))}
                   </div>
-                  {hiddenCount > 0 && <p className="mt-2 text-sm font-semibold">{b.more(hiddenCount.toLocaleString(intlLocale[locale]))}</p>}
-                  <button
-                    type="button"
-                    onClick={preview}
-                    disabled={phase === 'working'}
-                    className="mt-3 inline-flex items-center gap-2 rounded-lg border border-leaf bg-surface px-3 py-2 text-sm font-semibold text-leaf hover:bg-leaf-light disabled:opacity-50"
-                  >
-                    <Eye className="h-4 w-4" aria-hidden />
-                    {t.tool.preview}
-                  </button>
+                  <div className="absolute inset-0 flex items-center justify-center bg-paper/40 p-3">
+                    <div className="max-w-sm rounded-xl border border-sand bg-surface p-4 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,.35)]">
+                      <p className="flex items-center justify-center gap-2 font-bold">
+                        <Lock className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                        {P.rest(nf.format(hiddenCount))}
+                      </p>
+                      <p className="mt-1 text-sm text-ink/80">{P.metrics(nf.format(rangeCount), nf.format(pages), range)}</p>
+                      <a href="#unlock" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-leaf px-4 text-sm font-semibold text-white hover:bg-leaf-dark">
+                        {offer.cta}
+                      </a>
+                    </div>
+                  </div>
                 </div>
               )}
-            </>
+              <button
+                type="button"
+                onClick={preview}
+                disabled={phase === 'working'}
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-leaf bg-surface px-3 py-2 text-sm font-semibold text-leaf hover:bg-leaf-light disabled:opacity-50"
+              >
+                <Eye className="h-4 w-4" aria-hidden />
+                {t.tool.preview}
+              </button>
+            </section>
           )}
 
           {phase === 'working' && (
@@ -685,18 +669,31 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           {!allUnlocked && !isFree ? (
             <>
-              {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{t.tool.paymentsOff}</p>}
               <UnlockPanel
                 locale={locale}
-                kind="chat"
-                title={b.title(messageCount.toLocaleString(intlLocale[locale]))}
-                items={editions.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
+                kind={kind}
+                title={offer.title(app)}
+                subtitle={offer.subtitle(nf.format(pages))}
+                points={offer.points(nf.format(rangeCount))}
+                cta={offer.cta}
+                reassure={offer.reassure}
                 onUnlock={() => purchase(firstEdition)}
-                disabled={phase === 'working' || !paymentsOn}
+                disabled={phase === 'working'}
               />
             </>
           ) : (
             <>
+              {allUnlocked && phase !== 'working' && (
+                // After paying, Safari may block a download that no tap started: this button starts (or restarts) it.
+                <button
+                  type="button"
+                  onClick={() => purchase(firstEdition)}
+                  className="mb-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-3 text-base font-bold text-white hover:bg-leaf-dark"
+                >
+                  <Download className="h-5 w-5 shrink-0" aria-hidden />
+                  {P.downloadFull}
+                </button>
+              )}
               <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
               {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
               <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
@@ -715,7 +712,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                       <button
                         type="button"
                         onClick={() => purchase(e)}
-                        disabled={phase === 'working' || (!paymentsOn && !owned)}
+                        disabled={phase === 'working'}
                         className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
                           owned ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
