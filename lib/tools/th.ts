@@ -26,6 +26,7 @@ export const analyzerTh: AnalyzerStrings = {
   weekdays: 'วันที่คุยกันมากที่สุด',
   emojis: 'อีโมจิที่ใช้บ่อย',
   noEmojis: 'ไม่มีอีโมจิในแชทนี้',
+  topWords: 'คำที่ใช้บ่อย',
   busiestDay: 'วันที่มีข้อความมากที่สุด',
   messagesOn: (n) => `${n} ข้อความ`,
   streak: 'คุยต่อเนื่องนานที่สุด',

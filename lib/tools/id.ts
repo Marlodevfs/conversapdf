@@ -26,6 +26,7 @@ export const analyzerId: AnalyzerStrings = {
   weekdays: 'Hari tersibuk dalam seminggu',
   emojis: 'Emoji favorit',
   noEmojis: 'Tidak ada emoji di chat ini.',
+  topWords: 'Kata yang paling sering dipakai',
   busiestDay: 'Hari tersibuk',
   messagesOn: (n) => `${n} pesan`,
   streak: 'Rentetan terpanjang',

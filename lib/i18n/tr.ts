@@ -57,7 +57,6 @@ export const uiTr: UiStrings = {
     downloaded: 'PDF’iniz hazır! İndirme başladı.',
     downloadAgain: 'Tekrar indir',
     another: 'Başka bir sohbeti dönüştür',
-    paymentsOff: 'Ücretli indirmeler çok yakında.',
     paidReload: 'Ödeme alındı. PDF’inizi indirmek için sohbetinizi yeniden seçin.',
     threadsTitle: 'Hangi konuşmayı dönüştürmek istiyorsunuz?',
     threadsHint: (n) => `Dışa aktarımınızda ${n} konuşma var. Birini seçin.`,
@@ -89,7 +88,7 @@ export const uiTr: UiStrings = {
     { title: 'Anılar', text: 'Önemli biriyle yaptığınız sohbetleri fotoğraflarıyla birlikte yeniden okumak veya yazdırmak için saklayın.' },
   ],
   pricingTitle: 'Basit fiyatlandırma',
-  pricingIntro: '100 mesaja kadar sohbetler ücretsiz. Daha uzunları için ücretsiz önizleme var, sonra tek bir ödeme PDF’in tüm sürümlerini açar; abonelik ve hesap yok.',
+  pricingIntro: '25 mesaja kadar sohbetler ücretsiz. Daha uzunları için ücretsiz önizleme var, sonra tek bir ödeme PDF’in tüm sürümlerini açar; abonelik ve hesap yok.',
   privacySection: {
     title: 'Gizlilik ve güvenlik',
     points: [
@@ -100,7 +99,7 @@ export const uiTr: UiStrings = {
   },
   faqTitle: 'Sık sorulan sorular',
   faqs: [
-    { q: 'Ücretsiz mi?', a: 'Kısa sohbetler için evet: 100 mesaja kadar metin PDF’i ve fotoğraflı PDF hesap olmadan ücretsizdir. Daha uzun sohbetlerde önizleme ücretsizdir ve PDF 4,99 € (tek seferlik ödeme, tüm sürümler dahil).' },
+    { q: 'Ücretsiz mi?', a: 'Kısa sohbetler için evet: 25 mesaja kadar metin PDF’i ve fotoğraflı PDF hesap olmadan ücretsizdir. Daha uzun sohbetlerde önizleme ücretsizdir ve PDF 4,99 € (tek seferlik ödeme, tüm sürümler dahil).' },
     { q: 'Instagram veya Messenger ile çalışır mı?', a: 'Evet. Instagram veya Facebook mesajlarınızı JSON biçiminde indirip dosyayı bırakın: konuşmayı seçersiniz ve aynı PDF’i alırsınız. Rehberlerimiz nasıl dışa aktaracağınızı anlatır.' },
     { q: 'Sohbetim bir sunucuya yükleniyor mu?', a: 'Hayır. Dosya okunur ve PDF doğrudan tarayıcınızda oluşturulur. Sohbetiniz ve fotoğraflarınız cihazınızdan hiç çıkmaz.' },
     { q: 'iPhone veya Android’de WhatsApp sohbeti nasıl dışa aktarılır?', a: 'iPhone’da: sohbeti açın, kişi adına dokunun, ardından “Sohbeti Dışa Aktar”. Android’de: ⋮ > Daha fazla > “Sohbeti dışa aktar”. Fotoğrafları korumak için medyayı dahil edin, sonra dosyayı buraya bırakın.' },

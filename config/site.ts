@@ -95,7 +95,18 @@ export const siteConfig = {
    * text and photos PDFs for free; a screenshot PDF is free up to this many
    * screenshots. The evidence edition is always paid.
    */
-  free: { messages: 100, screenshots: 2 },
+  free: { messages: 25, screenshots: 2 },
+  /**
+   * Polar checkout link, opened in an overlay over the page (no redirect, so
+   * the chat loaded in memory stays there). One payment unlocks everything
+   * for the file it was made for: every PDF version and the full statistics.
+   */
+  checkoutUrl: 'https://buy.polar.sh/polar_cl_rU0bpGlK61Kbis3nUHAdCVbI1vyfrEQ4Gtlde3Tu54l',
+  /** Polar's embed script, loaded in <head>. Pinned (with its SRI hash) so a new release cannot change what runs on the payment step. */
+  polarEmbedScript: {
+    src: 'https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js',
+    integrity: 'sha384-cahoDBb6jqcy/nI95rzv3Y/qHhTMk6K/P23HB8wK8Exw/CWv659cFJycoxNkEjEs',
+  },
   /** Screenshots per PDF (phones run out of memory past this). */
   maxScreenshots: 200,
 };

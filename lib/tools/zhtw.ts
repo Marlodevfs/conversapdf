@@ -26,6 +26,7 @@ export const analyzerZhTw: AnalyzerStrings = {
   weekdays: '最常聊天的星期',
   emojis: '常用的表情符號',
   noEmojis: '這份聊天記錄沒有表情符號。',
+  topWords: '常用詞彙',
   busiestDay: '訊息最多的一天',
   messagesOn: (n) => `${n} 則訊息`,
   streak: '最長連續聊天天數',

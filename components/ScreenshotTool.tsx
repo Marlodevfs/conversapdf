@@ -9,8 +9,8 @@ import { trackEvent } from '@/lib/track';
 import { formatPrice } from '@/lib/pricing';
 import type { Edition } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
-import { buyEdition, usePaymentsEnabled, verifyPurchase } from '@/lib/pay-client';
-import { PENDING, readUnlocks, rememberUnlock, sha256Hex } from '@/lib/unlocks';
+import { openCheckout } from '@/lib/pay-client';
+import { isUnlocked, markUnlocked, PENDING, sha256Hex, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 
@@ -27,7 +27,6 @@ interface Shot {
 }
 
 const PLANS: ShotEdition[] = ['text', 'proof'];
-const RANK: Record<Edition, number> = { text: 0, photos: 1, proof: 2 };
 const MAX_SIDE = 1800;
 const IMAGE = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
 const isImage = (f: File) => f.type.startsWith('image/') || IMAGE.test(f.name);
@@ -62,7 +61,6 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const u = S.ui;
   const f = S.free;
   const b = S.buy;
-  const paymentsOn = usePaymentsEnabled();
   const [autoBuild, setAutoBuild] = useState<ShotEdition | null>(null);
   const [restored, setRestored] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -72,14 +70,15 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const [status, setStatus] = useState('');
   const [dragging, setDragging] = useState(false);
   const [setSha, setSetSha] = useState('');
-  const [unlocked, setUnlocked] = useState<Edition | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const urls = useRef<string[]>([]);
   const max = siteConfig.maxScreenshots;
+  /** Paid for on this device (by the fingerprint of the whole set). */
+  const paid = useUnlocked(setSha);
   const isFree = shots.length > 0 && shots.length <= siteConfig.free.screenshots;
   const freePlan = (e: ShotEdition) => isFree && e === 'text';
-  const owned = (e: ShotEdition) => freePlan(e) || (unlocked != null && RANK[unlocked] >= RANK[e]);
+  const owned = (e: ShotEdition) => freePlan(e) || paid;
   // One event per set of screenshots, only once the visitor has added more than the free number.
   const limitSent = useRef(false);
   useEffect(() => {
@@ -200,26 +199,14 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     };
   }, [shots]);
 
+  // Back from Polar after the payment page reloaded the tab (?checkout_id= in the URL): the restored set is paid for.
   useEffect(() => {
-    if (!setSha || !paymentsOn) return;
-    let pending: string | null = null;
-    try {
-      pending = sessionStorage.getItem(PENDING);
-    } catch {}
-    const id = pending || readUnlocks()[setSha];
-    if (!id) return;
-    verifyPurchase(id, setSha)
-      .then((edition) => {
-        if (!edition) return;
-        setUnlocked((x) => (x && RANK[x] >= RANK[edition] ? x : edition));
-        rememberUnlock(setSha, id);
-        if (pending) {
-          sessionStorage.removeItem(PENDING);
-          if (restoredRef.current) setAutoBuild('text'); // the plain PDF first; the evidence one is a click away
-        }
-      })
-      .catch(() => {});
-  }, [setSha, paymentsOn]);
+    if (!setSha || !restoredRef.current) return;
+    restoredRef.current = false;
+    if (!takePendingCheckout()) return;
+    markUnlocked(setSha);
+    setAutoBuild('text'); // the plain PDF first; the evidence one is a click away
+  }, [setSha]);
 
   const move = (i: number, d: -1 | 1) =>
     setShots((old) => {
@@ -238,7 +225,6 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const reset = () => {
     shots.forEach((x) => URL.revokeObjectURL(x.url));
     setShots([]);
-    setUnlocked(null);
     setError(null);
     setPhase('idle');
     setDownloadUrl((old) => {
@@ -299,35 +285,22 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     if (!setSha) return;
     setError(null);
     try {
-      let granted: Edition | null = owned(edition) ? (freePlan(edition) ? edition : unlocked) : null;
-      if (!granted) {
-        const known = readUnlocks()[setSha];
-        const previous = known ? await verifyPurchase(known, setSha).catch(() => null) : null;
-        if (previous) {
-          setUnlocked(previous);
-          if (RANK[previous] >= RANK[edition]) granted = previous;
-        }
-      }
-      if (!granted) {
+      if (!owned(edition) && !isUnlocked(setSha)) {
         await savePending({ kind: 'shots', files: shots.map((x) => x.file), title });
-        let txn: string | null;
+        let ok: boolean;
         try {
-          txn = await buyEdition(edition, locale, setSha);
+          ok = await openCheckout('screenshots');
         } finally {
           await clearPending();
         }
-        if (!txn) return;
-        rememberUnlock(setSha, txn);
-        setPhase('working');
-        setStatus(u.tool.generating);
-        granted = await verifyPurchase(txn, setSha);
-        if (!granted) {
-          trackEvent('export_blocked', 'payment');
-          setError(u.tool.errors.payment);
-          setPhase('ready');
-          return;
-        }
-        setUnlocked(granted);
+        if (!ok) return;
+        markUnlocked(setSha);
+      }
+      // Checked here, not only by the buttons shown: the free version, or everything once paid.
+      if (!freePlan(edition) && !isUnlocked(setSha)) {
+        trackEvent('export_blocked', 'payment');
+        setError(u.tool.errors.payment);
+        return;
       }
       setPhase('working');
       const blob = await build(edition, false);
@@ -352,15 +325,15 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   };
 
   useEffect(() => {
-    if (!autoBuild || !setSha || !unlocked || RANK[unlocked] < RANK[autoBuild]) return;
+    if (!autoBuild || !setSha || !paid) return;
     setAutoBuild(null);
     download(autoBuild);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoBuild, unlocked, setSha]);
+  }, [autoBuild, paid, setSha]);
 
   const busy = phase === 'working' || phase === 'loading';
   /** One payment unlocks both versions ("proof" includes the other). */
-  const allUnlocked = unlocked === 'proof';
+  const allUnlocked = paid;
 
   return (
     <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
@@ -482,7 +455,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
           {isFree ? (
             <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{t.freeNote(siteConfig.free.screenshots)}</p>
           ) : (
-            !unlocked && (
+            !paid && (
               <button
                 type="button"
                 onClick={preview}
@@ -517,14 +490,16 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
 
           {!allUnlocked && !isFree ? (
             <>
-              {!paymentsOn && <p className="mb-3 text-sm text-ink/80">{u.tool.paymentsOff}</p>}
               <UnlockPanel
                 locale={locale}
                 kind="screenshots"
                 title={b.shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
-                items={PLANS.map((e) => ({ name: t.plans[e].name, desc: t.plans[e].desc }))}
+                subtitle={b.bundle}
+                points={PLANS.map((e) => `${t.plans[e].name} — ${t.plans[e].desc}`)}
+                cta={b.unlock(formatPrice(locale))}
+                reassure={b.reassure}
                 onUnlock={() => download('text')}
-                disabled={busy || !setSha || !paymentsOn}
+                disabled={busy || !setSha}
               />
             </>
           ) : (
@@ -545,7 +520,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                       <button
                         type="button"
                         onClick={() => download(e)}
-                        disabled={busy || !setSha || (!paymentsOn && !has)}
+                        disabled={busy || !setSha}
                         className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
                           has ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
