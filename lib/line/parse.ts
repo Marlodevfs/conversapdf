@@ -29,10 +29,22 @@ const TIME_LINE = new RegExp(String.raw`^(?:(${AMPM})\s?)?(\d{1,2}):(\d{2})(?:\s
 /** LINE for PC/Mac separates time, sender and text with spaces: "11:24 Ana Hello". */
 const TIME_LINE_SPACED = new RegExp(String.raw`^(?:(${AMPM})\s?)?(\d{1,2}):(\d{2})(?:\s?(${AMPM}))? (\S.*)$`);
 
+/**
+ * A time, then a full-width space where the tab should be (a file re-saved by
+ * an editor or a copy-paste): read as tabs. Only the two separators after the
+ * time change, never a space inside the name or the text.
+ */
+const IDEOGRAPHIC_SEP = new RegExp(String.raw`^((?:(?:${AMPM})\s?)?\d{1,2}:\d{2}(?:\s?(?:${AMPM}))?)\u3000([^\t\u3000]+)\u3000`);
+const clean = (l: string) => l.replace(INVISIBLE, '').replace(IDEOGRAPHIC_SEP, '$1\t$2\t');
+
 const MONTHS: Record<string, number> = {
   january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4, may: 5, june: 6, jun: 6,
   july: 7, jul: 7, august: 8, aug: 8, september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12,
+  // French ("sam. 19 déc. 2026", "samedi 19 décembre 2026")
+  janvier: 1, janv: 1, 'février': 2, fevrier: 2, 'févr': 2, fevr: 2, 'fév': 2, mars: 3, avril: 4, avr: 4, mai: 5, juin: 6,
+  juillet: 7, juil: 7, 'août': 8, aout: 8, septembre: 9, octobre: 10, novembre: 11, 'décembre': 12, decembre: 12, 'déc': 12,
 };
+const month = (name: string) => MONTHS[name.toLowerCase().replace(/\.$/, '')];
 
 /** One day line. */
 interface DayLine {
@@ -58,9 +70,9 @@ function readDayLine(line: string): DayLine | null {
   // Tuesday, March 12, 2024 / Mar 12, 2024
   m = /^(?:[A-Za-z]{2,10}\.?,?\s+)?([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(s);
   if (m && MONTHS[m[1].toLowerCase()]) return { a: 0, b: 0, c: 0, kind: 'known', known: [+m[3], MONTHS[m[1].toLowerCase()], +m[2]], weekdayFirst: false };
-  // 12 March 2024
-  m = /^(?:[A-Za-z]{2,10}\.?,?\s+)?(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/.exec(s);
-  if (m && MONTHS[m[2].toLowerCase()]) return { a: 0, b: 0, c: 0, kind: 'known', known: [+m[3], MONTHS[m[2].toLowerCase()], +m[1]], weekdayFirst: false };
+  // 12 March 2024 / sam. 19 déc. 2026 / samedi 19 décembre 2026
+  m = /^(?:[A-Za-zÀ-ÿ]{2,10}\.?,?\s+)?(\d{1,2})(?:er)?\s+([A-Za-zÀ-ÿ]{3,10})\.?,?\s+(\d{4})$/.exec(s);
+  if (m && month(m[2])) return { a: 0, b: 0, c: 0, kind: 'known', known: [+m[3], month(m[2]), +m[1]], weekdayFirst: false };
   return null;
 }
 
@@ -83,6 +95,8 @@ function titleFromHeader(line: string): string | null {
   const patterns = [
     /^chat history with\s+(.+)$/i,
     /^chat with\s+(.+)$/i,
+    /^historique (?:de |des )?(?:la )?discussions? avec\s+(.+)$/i,
+    /^discussion avec\s+(.+)$/i,
     /^(.+?)\s*とのトーク(?:履歴)?$/,
     /^(?:與|与|和)\s*(.+?)\s*的(?:聊天記錄|聊天记录|對話記錄)$/,
     /^(.+?)\s*와의\s*채팅(?:\s*기록)?$/,
@@ -96,19 +110,31 @@ function titleFromHeader(line: string): string | null {
   return null;
 }
 
-/** True when the text looks like a LINE export (checked before the WhatsApp parser gives up). */
+/**
+ * True when the text looks like a LINE export (checked before the WhatsApp parser gives up).
+ * The "[LINE]" title line is enough; without it (a file trimmed by hand, some PC exports) a
+ * day line and messages under it are. One "time<TAB>name<TAB>text" line is enough there:
+ * no WhatsApp or KakaoTalk layout uses tabs.
+ */
 export function looksLikeLine(raw: string): boolean {
-  const lines = raw.replace(/^﻿/, '').split(/\r\n?|\n/).slice(0, 80);
+  const lines = raw.replace(/^\uFEFF/, '').split(/\r\n?|\n/).slice(0, 80).map(clean);
   const first = lines.find((l) => l.trim());
   if (first && /^\s*\[LINE\]/i.test(first)) return true;
   let days = 0;
   let msgs = 0;
+  let tabbed = 0;
   for (const l of lines) {
     if (readDayLine(l)) days++;
-    else if (TIME_LINE.test(l.replace(INVISIBLE, '')) || TIME_LINE_SPACED.test(l.replace(INVISIBLE, ''))) msgs++;
+    else if (TIME_LINE.test(l)) {
+      msgs++;
+      if (TIME_LINE.exec(l)![5].includes('\t')) tabbed++;
+    } else if (TIME_LINE_SPACED.test(l)) msgs++;
   }
-  return days >= 1 && msgs >= 2;
+  return days >= 1 && (msgs >= 2 || tabbed >= 1);
 }
+
+/** A quote in the text that is not doubled ("" is LINE's escaped quote). */
+const loneQuote = (s: string) => s.replace(/""/g, '').includes('"');
 
 /**
  * Sender names in the PC layout, where nothing marks where the name ends ("11:24 Ana Lee Hello").
@@ -141,7 +167,7 @@ function spacedAuthors(rests: string[]): (rest: string) => { author: string | nu
 
 export function parseLine(raw: string): ParsedChat & { title: string | null } {
   if (!raw.trim()) throw new ChatParseError('empty');
-  const lines = raw.replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(INVISIBLE, ''));
+  const lines = raw.replace(/\r\n?/g, '\n').split('\n').map(clean);
 
   // First pass: the day lines, so the day/month order of "03/12/2024" can be inferred from the whole file.
   const dayAt: (DayLine | null)[] = lines.map((l) => readDayLine(l));
@@ -215,11 +241,13 @@ export function parseLine(raw: string): ParsedChat & { title: string | null } {
       }
       let quoted = false;
       if (author && text.startsWith('"')) {
-        quoted = true;
-        text = text.slice(1);
-        if (/"\s*$/.test(text)) {
-          text = text.replace(/"\s*$/, '');
-          quoted = false;
+        const body = text.slice(1);
+        if (/"\s*$/.test(body) && !loneQuote(body.replace(/"\s*$/, ''))) text = body.replace(/"\s*$/, '');
+        // Opens a quoted multi-line text only if no lone quote follows: a one-line text that merely
+        // starts with a quote ("了解"です) must not swallow the rest of the file.
+        else if (!loneQuote(body)) {
+          quoted = true;
+          text = body;
         }
       }
       messages.push({ time: Date.UTC(year, month - 1, day, hour, Number(t[3])), author, text });

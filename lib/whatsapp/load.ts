@@ -38,11 +38,51 @@ export interface LoadedChat extends ParsedChat {
   sourceSize: number;
 }
 
+/**
+ * Why a file was refused, for anonymous analytics only (never the name, the
+ * content or the size): a photo, a PDF, a zip without a chat, another binary
+ * file, an empty or tiny file, a text file no reader recognised, or a file the
+ * browser could not read.
+ */
+export type FailReason = 'ext_img' | 'ext_pdf' | 'ext_zip' | 'ext_other' | 'empty' | 'unrecognized' | 'read_error';
+
 export class LoadError extends Error {
-  constructor(public code: 'no-chat-file' | 'bad-zip' | 'empty' | 'not-whatsapp' | 'cancelled') {
+  constructor(
+    /** What the visitor is told (a key of the tool's error strings). */
+    public code: 'no-chat-file' | 'bad-zip' | 'empty' | 'not-whatsapp' | 'not-text' | 'generic' | 'cancelled',
+    public reason?: FailReason
+  ) {
     super(code);
   }
 }
+
+const IMAGE_NAME = /\.(png|jpe?g|gif|webp|heic|heif|avif|bmp|tiff?)$/i;
+/** Office files and other formats that are zips inside but never hold a chat export. */
+const OTHER_ZIP_NAME = /\.(docx|xlsx|pptx|odt|ods|odp|epub|apk|ipa|jar|pages|numbers|key)$/i;
+
+/** What the first bytes say the file is, when it is clearly not a text export. */
+export function sniffBinary(name: string, b: Uint8Array): 'ext_img' | 'ext_pdf' | 'ext_other' | null {
+  const at = (i: number, ...v: number[]) => v.every((x, k) => b[i + k] === x);
+  const ascii = (i: number, n: number) => String.fromCharCode(...b.subarray(i, i + n));
+  if (
+    at(0, 0x89, 0x50, 0x4e, 0x47) || // PNG
+    at(0, 0xff, 0xd8, 0xff) || // JPEG
+    ascii(0, 4) === 'GIF8' ||
+    (ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') ||
+    (ascii(4, 4) === 'ftyp' && /^(heic|heix|hevc|mif1|msf1|avif)$/.test(ascii(8, 4))) ||
+    at(0, 0x42, 0x4d) && IMAGE_NAME.test(name) // BMP
+  )
+    return 'ext_img';
+  if (ascii(0, 5) === '%PDF-') return 'ext_pdf';
+  if (IMAGE_NAME.test(name)) return 'ext_img';
+  if (/\.pdf$/i.test(name)) return 'ext_pdf';
+  // UTF-16 text has NUL bytes too: it is told apart by its byte-order mark.
+  if (at(0, 0xff, 0xfe) || at(0, 0xfe, 0xff)) return null;
+  const head = b.subarray(0, 8192);
+  if (head.includes(0)) return 'ext_other'; // video, audio, archives, executables...
+  return null;
+}
+
 
 /** Zip bomb guard: refuse archives that would inflate past this many bytes (declared sizes). */
 const MAX_UNZIPPED = 2 * 1024 * 1024 * 1024;
@@ -97,9 +137,28 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
     .join('');
 }
 
-function decodeText(bytes: Uint8Array): string {
-  // Exports are UTF-8 (sometimes with a BOM, stripped by the parser).
-  return new TextDecoder('utf-8').decode(bytes);
+/**
+ * Exports are UTF-8, sometimes with a BOM (dropped by the decoder). A UTF-16
+ * file (some Windows editors) is told by its BOM. Japanese files re-saved on
+ * an old Windows PC can be Shift_JIS: when the bytes are not valid UTF-8 and
+ * decode cleanly as Shift_JIS, that reading wins. All with the browser's own
+ * TextDecoder, no library.
+ */
+export function decodeText(bytes: Uint8Array): string {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {}
+  const loose = new TextDecoder('utf-8').decode(bytes);
+  const broken = (loose.match(/\uFFFD/g) || []).length;
+  // A stray bad byte in a UTF-8 file is not a reason to read the whole file as Shift_JIS.
+  if (broken >= 3 || broken > loose.length / 200) {
+    try {
+      return new TextDecoder('shift_jis', { fatal: true }).decode(bytes);
+    } catch {}
+  }
+  return loose;
 }
 
 async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Promise<LoadedChat> {
@@ -115,18 +174,20 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
     try {
       ({ entries, bytes } = await safeUnzip(bytes));
     } catch {
-      throw new LoadError('bad-zip');
+      throw new LoadError('bad-zip', 'ext_zip');
     }
     const names = Object.keys(entries).filter((n) => !n.startsWith('__MACOSX/') && !n.endsWith('/'));
     const chatName =
       names.find((n) => baseName(n) === '_chat.txt') || names.find((n) => /\.(txt|csv)$/i.test(n));
-    if (!chatName) throw new LoadError('no-chat-file');
+    if (!chatName) throw OTHER_ZIP_NAME.test(name) ? new LoadError('not-text', 'ext_other') : new LoadError('no-chat-file', 'ext_zip');
     text = decodeText(entries[chatName]);
     title = title || titleFromFileName(chatName);
     for (const n of names) if (n !== chatName) media[baseName(n)] = entries[n];
   } else {
+    const binary = sniffBinary(name, bytes);
+    if (binary) throw new LoadError('not-text', binary);
     text = decodeText(bytes);
-    if (/^\s*$/.test(text)) throw new LoadError('empty');
+    if (/^\s*$/.test(text)) throw new LoadError('empty', 'empty');
   }
 
   let parsed: ParsedChat;
@@ -144,7 +205,9 @@ async function loadWhatsAppFile(file: { name: string; bytes: Uint8Array }): Prom
       title = k.title || title;
     } else parsed = parseChat(text);
   } catch (e: any) {
-    throw new LoadError(e?.code === 'empty' ? 'empty' : 'not-whatsapp');
+    if (e?.code === 'empty') throw new LoadError('empty', 'empty');
+    // A few characters ("ok", a copied line) are too short to be an export, whatever they say.
+    throw new LoadError('not-whatsapp', text.replace(/\s/g, '').length < 20 ? 'empty' : 'unrecognized');
   }
   if (app === 'line' && !title) title = lineTitleFromFileName(name);
 
@@ -179,7 +242,7 @@ async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Promise<Re
   }
   if (found.length === 0) return null;
   const threads = groupThreads(found);
-  if (threads.length === 0) throw new LoadError('empty');
+  if (threads.length === 0) throw new LoadError('empty', 'empty');
   let thread: MetaThread = threads[0];
   if (threads.length > 1) {
     if (!opts.pickThread) throw new LoadError('cancelled');
@@ -187,7 +250,7 @@ async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Promise<Re
     thread = threads.find((t) => t.id === id) || threads[0];
   }
   const parsed = threadToChat(thread);
-  if (parsed.messages.length === 0) throw new LoadError('empty');
+  if (parsed.messages.length === 0) throw new LoadError('empty', 'empty');
   const parts = thread.files.map((p) => found.find((f) => f.path === p)!.bytes);
   const all = new Uint8Array(parts.reduce((n, b) => n + b.length, 0));
   parts.reduce((at, b) => (all.set(b, at), at + b.length), 0);
@@ -212,7 +275,7 @@ async function loadZip(file: Source, opts: LoadOptions): Promise<LoadedChat> {
   try {
     ({ entries: json, bytes: zip } = await safeUnzip(zip, (n) => usable(n) && isJson(n)));
   } catch {
-    throw new LoadError('bad-zip');
+    throw new LoadError('bad-zip', 'ext_zip');
   }
   const meta = await loadMeta(
     Object.entries(json).map(([name, bytes]) => ({ name, bytes })),
@@ -233,7 +296,7 @@ export async function loadChatFile(file: Source, opts: LoadOptions = {}): Promis
   if (isZipBytes(file.bytes)) return loadZip(file, opts);
   if (isJson(file.name)) {
     const meta = await loadMeta([file], async () => ({}), opts);
-    if (!meta) throw new LoadError('not-whatsapp');
+    if (!meta) throw new LoadError('not-whatsapp', 'unrecognized');
     return meta;
   }
   return loadWhatsAppFile(file);
@@ -273,7 +336,12 @@ export async function loadChatFiles(files: Source[], opts: LoadOptions = {}): Pr
     files.find((f) => /^_chat\.txt$/i.test(baseName(f.name))) ||
     files.find((f) => /whatsapp/i.test(f.name) && /\.txt$/i.test(f.name)) ||
     files.find((f) => /\.(txt|csv)$/i.test(f.name));
-  if (!chat) throw new LoadError('no-chat-file');
+  if (!chat) {
+    // Only photos or PDFs: screenshots of the chat, not its export.
+    const kinds = new Set(files.map((f) => sniffBinary(f.name, f.bytes)));
+    if (kinds.size === 1 && !kinds.has(null)) throw new LoadError('not-text', [...kinds][0]!);
+    throw new LoadError('no-chat-file', 'ext_other');
+  }
   const loaded = await loadWhatsAppFile(chat);
   for (const f of files) if (f !== chat) loaded.media[baseName(f.name)] = f.bytes;
   return loaded;
