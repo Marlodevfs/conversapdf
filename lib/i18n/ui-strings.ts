@@ -17,7 +17,7 @@ export interface UiStrings {
     dropHint: string;
     choose: string;
     loading: string;
-    errors: Record<'no-chat-file' | 'bad-zip' | 'empty' | 'not-whatsapp' | 'generic' | 'payment' | 'too-big', string>;
+    errors: Record<'no-chat-file' | 'bad-zip' | 'empty' | 'not-whatsapp' | 'not-text' | 'generic' | 'payment' | 'too-big', string>;
     summary: string;
     participants: string;
     messages: string;
@@ -87,6 +87,7 @@ const es: UiStrings = {
       'bad-zip': 'No se puede abrir este .zip. Prueba a exportar de nuevo la conversación.',
       empty: 'El archivo está vacío.',
       'not-whatsapp': 'Este archivo no parece una exportación de WhatsApp, LINE, KakaoTalk, Instagram o Messenger. Consulta nuestras guías para exportar bien la conversación.',
+      'not-text': 'Es una foto, un PDF u otro documento, no una exportación del chat. Exporta la conversación como texto desde la app (WhatsApp: «Exportar chat»; LINE: «Enviar historial de chat» → «Enviar como texto») y elige ese archivo .txt o .zip.',
       generic: 'Algo ha fallado. Inténtalo de nuevo.',
       payment: 'El pago aún no está confirmado. Espera un minuto y vuelve a pulsar el botón: no se te cobrará dos veces. Si sigue fallando, escríbenos.',
       'too-big': 'El archivo es demasiado grande para este navegador. Prueba en un ordenador o exporta el chat sin archivos multimedia.',
@@ -203,6 +204,7 @@ const pt: UiStrings = {
       'bad-zip': 'Não foi possível abrir este .zip. Tente exportar a conversa novamente.',
       empty: 'O arquivo está vazio.',
       'not-whatsapp': 'Este arquivo não parece uma exportação do WhatsApp, LINE, KakaoTalk, Instagram ou Messenger. Veja nossos guias para exportar a conversa.',
+      'not-text': 'Isto é uma foto, um PDF ou outro documento, não uma exportação da conversa. Exporte a conversa como texto pelo app (WhatsApp: "Exportar conversa"; LINE: "Enviar histórico de conversa" → "Enviar como texto") e escolha esse arquivo .txt ou .zip.',
       generic: 'Algo deu errado. Tente novamente.',
       payment: 'O pagamento ainda não foi confirmado. Aguarde um minuto e clique no botão de novo: você não será cobrado duas vezes. Se continuar, fale conosco.',
       'too-big': 'O arquivo é grande demais para este navegador. Tente em um computador ou exporte a conversa sem mídia.',
@@ -319,6 +321,7 @@ const it: UiStrings = {
       'bad-zip': 'Impossibile aprire questo .zip. Prova a esportare di nuovo la chat.',
       empty: 'Il file è vuoto.',
       'not-whatsapp': 'Questo file non sembra un’esportazione di WhatsApp, LINE, KakaoTalk, Instagram o Messenger. Consulta le nostre guide per esportare la chat.',
+      'not-text': 'Questa è una foto, un PDF o un altro documento, non un’esportazione della chat. Esporta la chat come testo dall’app (WhatsApp: «Esporta chat»; LINE: «Invia cronologia chat» → «Invia come testo») e scegli quel file .txt o .zip.',
       generic: 'Qualcosa è andato storto. Riprova.',
       payment: 'Il pagamento non è ancora confermato. Attendi un minuto e premi di nuovo il pulsante: non ti verrà addebitato due volte. Se continua, scrivici.',
       'too-big': 'Il file è troppo grande per questo browser. Prova da un computer o esporta la chat senza media.',
@@ -435,6 +438,7 @@ const fr: UiStrings = {
       'bad-zip': "Impossible d'ouvrir ce .zip. Essayez d'exporter à nouveau la conversation.",
       empty: 'Le fichier est vide.',
       'not-whatsapp': "Ce fichier ne ressemble pas à un export WhatsApp, LINE, KakaoTalk, Instagram ou Messenger. Suivez nos guides pour bien exporter la conversation.",
+      'not-text': 'C’est une photo, un PDF ou un autre document, pas un export de la conversation. Exportez la conversation en texte depuis l’application (WhatsApp : « Exporter la discussion » ; LINE : « Envoyer l’historique » → « Envoyer en texte ») puis choisissez ce fichier .txt ou .zip.',
       generic: "Une erreur s'est produite. Réessayez.",
       payment: "Le paiement n'est pas encore confirmé. Attendez une minute puis recliquez sur le bouton : vous ne serez pas débité deux fois. Si ça bloque encore, écrivez-nous.",
       'too-big': 'Le fichier est trop gros pour ce navigateur. Essayez sur un ordinateur, ou exportez la conversation sans les médias.',
@@ -551,6 +555,7 @@ const en: UiStrings = {
       'bad-zip': 'This .zip cannot be opened. Try exporting the chat again.',
       empty: 'The file is empty.',
       'not-whatsapp': 'This file does not look like a WhatsApp, LINE, KakaoTalk, Instagram or Messenger export. See our guides to export the chat.',
+      'not-text': 'This is a photo, a PDF or another document, not a chat export. Export the chat as text from the app (WhatsApp: "Export chat"; LINE: "Send chat history" → "Send as text") and choose that .txt or .zip file.',
       generic: 'Something went wrong. Please try again.',
       payment: 'Your payment is not confirmed yet. Wait a minute and click the button again: you will not be charged twice. If it still fails, write to us.',
       'too-big': 'The file is too large for this browser. Try on a computer, or export the chat without media.',
@@ -667,6 +672,7 @@ const de: UiStrings = {
       'bad-zip': 'Diese .zip-Datei lässt sich nicht öffnen. Exportiere den Chat bitte erneut.',
       empty: 'Die Datei ist leer.',
       'not-whatsapp': 'Diese Datei sieht nicht wie ein WhatsApp-, LINE-, KakaoTalk-, Instagram- oder Messenger-Export aus. Folge unseren Anleitungen, um den Chat richtig zu exportieren.',
+      'not-text': 'Das ist ein Foto, ein PDF oder ein anderes Dokument, kein Chat-Export. Exportiere den Chat als Text aus der App (WhatsApp: „Chat exportieren“; LINE: „Chatverlauf senden“ → „Als Text senden“) und wähle diese .txt- oder .zip-Datei.',
       generic: 'Etwas ist schiefgelaufen. Versuch es noch einmal.',
       payment: 'Die Zahlung ist noch nicht bestätigt. Warte eine Minute und klicke dann erneut auf den Button: Du zahlst nicht doppelt. Wenn es weiter hakt, schreib uns.',
       'too-big': 'Die Datei ist zu groß für diesen Browser. Versuch es am Computer oder exportiere den Chat ohne Medien.',

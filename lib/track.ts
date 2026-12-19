@@ -10,7 +10,8 @@
  *
  *   file_added      the visitor dropped / picked files (detail: chat | screenshots | analyzer)
  *   chat_loaded     a chat was parsed and is ready to export (detail: app, "analyzer-<app>" from the analyzer)
- *   load_failed     loading the files failed (detail: error code, "analyzer-<code>" from the analyzer)
+ *   load_failed     loading the files failed (detail: error code; from the analyzer only "analyzer-too-big"
+ *                   and "analyzer-generic" now, the rest is split into the fail_analyzer_* events below)
  *   lang_suggest_accepted  the visitor clicked the language banner (detail: target language)
  *   dates_swapped   the visitor swapped day and month on a chat whose date order was guessed
  *   preview_opened  the visitor opened the free preview of a paid PDF (detail: chat | screenshots)
@@ -26,6 +27,17 @@
  *   paywall_seen    the one offer came on screen (detail: chat | analyzer | screenshots)
  *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots | messages-analyzer)
  *   export_blocked  the visitor asked for a PDF and did not get it (detail: payment | error)
+ *
+ * Why the analyzer refused a file, one event each, no detail (since December 2026; before
+ * that they were all "load_failed-analyzer-not-whatsapp"):
+ *   fail_analyzer_ext_img    a photo or screenshot
+ *   fail_analyzer_ext_pdf    a PDF
+ *   fail_analyzer_ext_zip    a zip with no chat inside, or a broken zip
+ *   fail_analyzer_ext_other  another binary file (video, audio, office document...)
+ *   fail_analyzer_empty      an empty file, or a few characters only
+ *   fail_analyzer_unrecognized_line   a text file no reader recognised, on a LINE page (ja, zh-tw)
+ *   fail_analyzer_unrecognized_other  the same on the other analyzer pages
+ *   fail_analyzer_read_error the browser could not read the file
  *
  * Nothing about the chat itself is ever sent. Silent when count.js is absent
  * (ad blocker, localhost, no GoatCounter code configured).
@@ -47,7 +59,24 @@ export type TrackedEvent =
   | 'chat_size'
   | 'paywall_seen'
   | 'limit_reached'
-  | 'export_blocked';
+  | 'export_blocked'
+  | 'fail_analyzer_ext_img'
+  | 'fail_analyzer_ext_pdf'
+  | 'fail_analyzer_ext_zip'
+  | 'fail_analyzer_ext_other'
+  | 'fail_analyzer_empty'
+  | 'fail_analyzer_unrecognized_line'
+  | 'fail_analyzer_unrecognized_other'
+  | 'fail_analyzer_read_error';
+
+/** The analyzer's event for a refused file (see the fail_analyzer_* list above). */
+export function analyzerFailEvent(
+  reason: 'ext_img' | 'ext_pdf' | 'ext_zip' | 'ext_other' | 'empty' | 'unrecognized' | 'read_error',
+  linePage: boolean
+): TrackedEvent {
+  if (reason === 'unrecognized') return linePage ? 'fail_analyzer_unrecognized_line' : 'fail_analyzer_unrecognized_other';
+  return `fail_analyzer_${reason}`;
+}
 
 export function trackEvent(name: TrackedEvent, detail?: string) {
   const path = detail ? `${name}-${detail}` : name;
