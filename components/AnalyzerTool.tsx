@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Loader2, Lock, Upload, Sparkles } from 'lucide-react';
 import { siteConfig, type Locale } from '@/config/site';
-import { trackEvent } from '@/lib/track';
+import { analyzerFailEvent, trackEvent } from '@/lib/track';
 import type { UiStrings } from '@/lib/i18n/ui';
 import { useStrings } from '@/components/strings/context';
 import { intlLocale } from '@/lib/i18n/intl';
@@ -14,6 +14,7 @@ import { useUnlocked } from '@/lib/unlocks';
 import ConverterTool from '@/components/ConverterTool';
 
 type ErrorCode = keyof UiStrings['tool']['errors'];
+
 const MAX_BYTES = 1024 * 1024 * 1024;
 const MAX_AUTHORS = 8;
 
@@ -69,6 +70,9 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   // Computed only once unlocked: hiding the sections is not what locks them.
   const stats = useMemo(() => (chat && full ? computeStats(chat.messages) : null), [chat, full]);
 
+  /** This page is about LINE (ja, zh-tw): its export steps point to the LINE guide. */
+  const linePage = a.exportHelp?.guideKey === 'line';
+
   const handleFiles = async (list: FileList | File[]) => {
     const files = Array.from(list);
     if (!files.length) return;
@@ -80,11 +84,15 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     }
     setLoading(true);
     try {
-      const { loadChatFiles } = await import('@/lib/whatsapp/load');
-      const loaded = await loadChatFiles(
-        await Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }))),
-        { pickThread }
-      );
+      const { loadChatFiles, LoadError } = await import('@/lib/whatsapp/load');
+      let sources;
+      try {
+        // A file Android hands over from a cloud app can fail to read (moved, offline, revoked).
+        sources = await Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
+      } catch {
+        throw new LoadError('generic', 'read_error');
+      }
+      const loaded = await loadChatFiles(sources, { pickThread });
       setChat(loaded);
       trackEvent('chat_loaded', `analyzer-${loaded.app}`);
       // The converter below is preloaded, so it does not count the free limit itself.
@@ -93,7 +101,8 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     } catch (e: any) {
       if (e?.code !== 'cancelled') {
         setError((e?.code as ErrorCode) || 'generic');
-        trackEvent('load_failed', `analyzer-${e?.code || 'generic'}`);
+        if (e?.reason) trackEvent(analyzerFailEvent(e.reason, linePage));
+        else trackEvent('load_failed', 'analyzer-generic'); // a bug, not the file: kept apart
       }
       if (inputRef.current) inputRef.current.value = '';
     } finally {
