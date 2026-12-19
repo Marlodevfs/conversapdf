@@ -30,7 +30,7 @@ type ErrorCode = keyof UiStrings['tool']['errors'];
 
 const EDITIONS: Edition[] = ['text', 'photos', 'proof'];
 /** The file is not a chat export: show how to export one instead of a bare error. */
-const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'bad-zip', 'empty'];
+const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'not-text', 'bad-zip', 'empty'];
 const MAX_BYTES = 1024 * 1024 * 1024;
 /** Phones have far less memory: past this, the tab would crash without a word. */
 const MAX_BYTES_MOBILE = 400 * 1024 * 1024;
@@ -213,7 +213,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     }
     trackEvent('file_added', files.every(isImage) ? 'screenshots' : 'chat');
     // Images but no screenshot tool in this language: say what is accepted instead of "no chat in the .zip".
-    if (files.every(isImage)) return setError('not-whatsapp');
+    if (files.every(isImage)) return setError('not-text');
     if (files.reduce((sum, f) => sum + f.size, 0) > (isMobile() ? MAX_BYTES_MOBILE : MAX_BYTES)) return setError('too-big');
     setPhase('loading');
     try {

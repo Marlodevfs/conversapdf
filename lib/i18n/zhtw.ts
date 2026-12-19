@@ -35,6 +35,7 @@ export const uiZhTw: UiStrings = {
       'bad-zip': '無法開啟這個 .zip 檔。請試著重新匯出聊天記錄。',
       empty: '檔案是空的。',
       'not-whatsapp': '這個檔案看起來不是 LINE、WhatsApp、Instagram 或 Messenger 的匯出檔。請參考我們的教學匯出聊天記錄。',
+      'not-text': '這是圖片、PDF 或其他文件，不是聊天記錄的匯出檔。請不要用截圖，改用 LINE 聊天室的「≡」→「其他設定」→「傳送聊天記錄」→「以文字檔傳送」儲存 .txt 檔後再選擇（WhatsApp 請用「匯出對話」的 .zip 或 .txt）。',
       generic: '發生錯誤，請再試一次。',
       payment: '尚未確認您的付款。請等一分鐘後再按一次按鈕，不會重複扣款。若仍然失敗，請與我們聯絡。',
       'too-big': '檔案對這個瀏覽器來說太大。請改用電腦，或匯出不含媒體的聊天記錄。',
