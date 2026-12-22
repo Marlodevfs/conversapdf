@@ -314,20 +314,23 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:pt-14">
-        <nav aria-label={trust[locale].a11y.breadcrumb} className="mb-4 text-sm text-ink/80">
+      <section className="mx-auto max-w-5xl px-5 pb-10 pt-6 sm:pt-14">
+        <nav aria-label={trust[locale].a11y.breadcrumb} className="mb-3 text-sm text-ink/80 sm:mb-4">
           <Link href={`/${locale}`} className="hover:text-leaf">{c.breadcrumbHome}</Link>
         </nav>
         <h1 className="max-w-[18ch] text-[clamp(2.35rem,5.2vw,4rem)] leading-[1.02] font-display font-extrabold tracking-display">{a.h1}</h1>
-        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/80">{a.intro}</p>
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-ink/80">
-          {t.nav.toPdf}
-          <Link href={`/${locale}#tool`} className="rounded-full border-2 border-leaf bg-leaf-light px-4 py-1 font-bold text-leaf-dark hover:bg-leaf hover:text-white">
-            {t.nav.convert}
-          </Link>
-        </p>
-        <div className="mt-7 sm:mt-9">
-          <AnalyzerTool locale={locale} />
+        <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{a.intro}</p>
+        {/* On phones the tool comes first, above the fold; the link to the PDF converter follows it. */}
+        <div className="flex flex-col">
+          <p className="order-2 mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-ink/80 sm:order-1">
+            {t.nav.toPdf}
+            <Link href={`/${locale}#tool`} className="rounded-full border-2 border-leaf bg-leaf-light px-4 py-1 font-bold text-leaf-dark hover:bg-leaf hover:text-white">
+              {t.nav.convert}
+            </Link>
+          </p>
+          <div className="order-1 mt-5 sm:order-2 sm:mt-9">
+            <AnalyzerTool locale={locale} />
+          </div>
         </div>
         {a.exportHelp && <ExportHelp locale={locale} help={a.exportHelp} />}
       </section>
