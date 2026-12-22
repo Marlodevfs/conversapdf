@@ -29,6 +29,7 @@ export const uiTh: UiStrings = {
     dropMobile: 'เลือกไฟล์ส่งออกแชทของคุณ',
     dropHint: 'ไฟล์ .txt ของ LINE, ไฟล์ .zip ของ WhatsApp, ไฟล์ส่งออกของ Instagram หรือ Messenger (JSON)',
     choose: 'เลือกไฟล์',
+    noExport: 'ยังไม่มีไฟล์? ดูวิธีส่งออกแชท',
     loading: 'กำลังอ่านแชท…',
     errors: {
       'no-chat-file': 'ไม่พบแชทในไฟล์ .zip โปรดส่งออกแชทอีกครั้ง',
