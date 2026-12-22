@@ -29,6 +29,7 @@ export const uiTr: UiStrings = {
     dropMobile: 'Sohbet dışa aktarım dosyanızı seçin',
     dropHint: 'WhatsApp .zip dosyası, Instagram veya Messenger dışa aktarımı (JSON) ya da ekran görüntüleri',
     choose: 'Dosya seç',
+    noExport: 'Henüz dışa aktarım yok mu? Nasıl yapılacağını görün',
     loading: 'Sohbet okunuyor…',
     errors: {
       'no-chat-file': '.zip içinde sohbet bulunamadı. Sohbeti WhatsApp’tan yeniden dışa aktarın.',

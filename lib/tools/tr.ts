@@ -55,7 +55,7 @@ export const screensTr: ScreenStrings = {
   slug: 'ekran-goruntusu-pdf',
   label: 'Sohbet ekran görüntülerini PDF’e çevir',
   chip: 'Ekran görüntüleri',
-  metaTitle: 'Sohbet Ekran Görüntülerini PDF’e Çevir, Ücretsiz | ConversaPDF',
+  metaTitle: 'Sohbet Ekran Görüntülerini PDF’e Çevir | ConversaPDF',
   metaDescription: `SMS, iMessage, Telegram veya herhangi bir sohbetin ekran görüntülerini numaralı tek bir PDF’te birleştirin. ${shots} görüntüye kadar ücretsiz, hesapsız, tarayıcınızda.`,
   h1: 'Sohbet ekran görüntülerini PDF’e çevirin',
   intro: `SMS, iMessage, Telegram, Signal ya da başka bir uygulamanın ekran görüntülerini seçin, sıraya koyun ve düzenli, numaralı bir PDF indirin. ${shots} görüntüye kadar ücretsiz. Görselleriniz cihazınızdan çıkmaz.`,

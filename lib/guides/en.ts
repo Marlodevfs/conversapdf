@@ -489,7 +489,7 @@ export const guidesEn: Guide[] = [
     key: 'kakao',
     slug: 'export-kakaotalk-chat-pdf',
     label: 'Export a KakaoTalk chat to PDF',
-    metaTitle: 'Export a KakaoTalk Chat to PDF (iPhone and Android) | ConversaPDF',
+    metaTitle: 'KakaoTalk Chat to PDF (iPhone & Android) | ConversaPDF',
     metaDescription:
       'Export a KakaoTalk chat as a text file and turn it into a clean PDF with names, dates and times. Step-by-step, nothing to install, your chat stays in your browser.',
     h1: 'How to export a KakaoTalk chat to PDF',
