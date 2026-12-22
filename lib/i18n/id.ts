@@ -29,6 +29,7 @@ export const uiId: UiStrings = {
     dropMobile: 'Pilih file ekspor chat Anda',
     dropHint: '.zip WhatsApp, ekspor Instagram atau Messenger (JSON), atau tangkapan layar',
     choose: 'Pilih file',
+    noExport: 'Belum punya file ekspornya? Lihat caranya',
     loading: 'Membaca chat…',
     errors: {
       'no-chat-file': 'Kami tidak menemukan chat di dalam file .zip. Ekspor ulang chat dari WhatsApp.',

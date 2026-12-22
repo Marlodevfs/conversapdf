@@ -360,7 +360,7 @@ const fr: ScreenStrings = {
   slug: 'captures-ecran-conversation-pdf',
   label: 'Captures d’écran d’une conversation en PDF',
   chip: 'Captures d’écran',
-  metaTitle: 'Captures d’écran de conversation en PDF, gratuit | ConversaPDF',
+  metaTitle: 'Captures d’écran de conversation en PDF | ConversaPDF',
   metaDescription:
     'Rassemblez vos captures de SMS, iMessage, Telegram ou de tout autre chat dans un PDF ordonné et paginé. Gratuit jusqu’à 2 captures, sans compte.',
   h1: 'Transformez des captures d’écran de conversation en PDF',

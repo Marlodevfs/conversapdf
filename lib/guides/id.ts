@@ -14,7 +14,7 @@ export const guidesId: Guide[] = [
     key: 'android',
     slug: 'ekspor-chat-whatsapp-ke-pdf',
     label: 'Ekspor chat WhatsApp ke PDF',
-    metaTitle: 'Ekspor Chat WhatsApp ke PDF (Android dan iPhone) | ConversaPDF',
+    metaTitle: 'Ekspor Chat WhatsApp ke PDF (Android & iPhone) | ConversaPDF',
     metaDescription: 'Ekspor chat WhatsApp dari ponsel Anda dan ubah menjadi PDF yang rapi dengan nama, tanggal, jam, dan foto. Langkah demi langkah, tanpa instal apa pun.',
     h1: 'Cara mengekspor chat WhatsApp ke PDF',
     intro:

@@ -14,7 +14,7 @@ export const guidesTh: Guide[] = [
     key: 'line',
     slug: 'line-chat-pdf',
     label: 'วิธีบันทึกแชท LINE เป็น PDF',
-    metaTitle: 'วิธีบันทึกแชท LINE เป็น PDF (iPhone และ Android) | ConversaPDF',
+    metaTitle: 'บันทึกแชท LINE เป็น PDF (iPhone และ Android) | ConversaPDF',
     metaDescription: 'ส่งออกประวัติแชท LINE แล้วแปลงเป็น PDF ที่อ่านง่าย มีชื่อ วันที่ และเวลา ไม่ต้องติดตั้งอะไร แชทของคุณอยู่ในเบราว์เซอร์เท่านั้น',
     h1: 'วิธีบันทึกแชท LINE เป็น PDF',
     intro:
