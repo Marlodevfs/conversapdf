@@ -29,6 +29,7 @@ export const uiJa: UiStrings = {
     dropMobile: 'トーク履歴のファイルを選択',
     dropHint: 'LINEの.txt、WhatsAppの.zip、InstagramまたはMessengerのエクスポート（JSON）',
     choose: 'ファイルを選択',
+    noExport: 'ファイルがまだない場合は、エクスポートの方法を見る',
     loading: 'トークを読み込み中…',
     errors: {
       'no-chat-file': 'zipファイルの中にトークが見つかりませんでした。もう一度トークをエクスポートしてください。',

@@ -29,6 +29,7 @@ export const uiKo: UiStrings = {
     dropMobile: '대화 내보내기 파일을 선택하세요',
     dropHint: '카카오톡 .txt 또는 .csv, LINE .txt, WhatsApp .zip, Instagram·Messenger 내보내기(JSON)',
     choose: '파일 선택',
+    noExport: '아직 파일이 없나요? 내보내는 방법 보기',
     loading: '대화를 읽는 중…',
     errors: {
       'no-chat-file': 'zip 파일에서 대화를 찾지 못했습니다. 대화를 다시 내보내 주세요.',

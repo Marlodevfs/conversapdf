@@ -117,13 +117,13 @@ export default async function Home({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
-          <p className="mb-4 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink/80">
+          <p className="mb-3 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm sm:mb-4 font-semibold text-ink/80">
             {f.badge(siteConfig.free.messages)} · {formatPrice(locale)}
           </p>
           <h1 className="max-w-[16ch] text-[clamp(1.85rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
-          <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+          <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
           <div className="mt-4 sm:mt-8">
             <ConverterTool locale={locale} />
           </div>

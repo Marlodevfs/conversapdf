@@ -20,6 +20,9 @@ for (const line of block.slice(1)) {
 assert.ok(block.some((l) => l.trim() === '! Access-Control-Allow-Origin'), '_headers drops Access-Control-Allow-Origin');
 assert.deepEqual(rules, securityHeaders, '_headers /* matches lib/security-headers.ts');
 
+// Share images stay out of Google's index (they filled "Crawled, not indexed"); previews still work.
+assert.match(file, /\/\*\/opengraph-image\n(?:  .*\n)*  X-Robots-Tag: noindex\n/, 'share images are noindex');
+
 const csp = securityHeaders['Content-Security-Policy'];
 for (const d of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", 'frame-src https://polar.sh', 'https://gc.zgo.at', 'https://conversapdf.goatcounter.com', "worker-src 'self' blob:"]) {
   assert.ok(csp.includes(d), `CSP has ${d}`);

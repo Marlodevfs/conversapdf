@@ -14,7 +14,7 @@ export const guidesTr: Guide[] = [
     key: 'android',
     slug: 'whatsapp-sohbeti-pdf-aktar',
     label: 'WhatsApp sohbetini PDF’e aktarma',
-    metaTitle: 'WhatsApp Sohbetini PDF’e Aktarma (Android ve iPhone) | ConversaPDF',
+    metaTitle: 'WhatsApp Sohbetini PDF’e Aktarma | ConversaPDF',
     metaDescription: 'Telefonunuzdan bir WhatsApp sohbetini dışa aktarın ve isimler, tarihler, saatler ve fotoğraflarla düzenli bir PDF’e dönüştürün. Adım adım, hiçbir şey kurmadan.',
     h1: 'WhatsApp sohbeti PDF’e nasıl aktarılır',
     intro:

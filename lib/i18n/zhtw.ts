@@ -29,6 +29,7 @@ export const uiZhTw: UiStrings = {
     dropMobile: '選擇聊天記錄匯出檔',
     dropHint: 'LINE 的 .txt、WhatsApp 的 .zip、Instagram 或 Messenger 的匯出檔（JSON）',
     choose: '選擇檔案',
+    noExport: '還沒有匯出檔？查看匯出方法',
     loading: '正在讀取聊天記錄…',
     errors: {
       'no-chat-file': '在 .zip 中找不到聊天記錄。請重新匯出聊天記錄。',

@@ -13,7 +13,7 @@ export const guidesDe: Guide[] = [
     key: 'iphone',
     slug: 'whatsapp-chat-exportieren-iphone',
     label: 'WhatsApp-Chat auf dem iPhone exportieren',
-    metaTitle: 'WhatsApp-Chat auf dem iPhone als PDF exportieren',
+    metaTitle: 'WhatsApp-Chat am iPhone als PDF exportieren',
     metaDescription:
       'Exportiere einen WhatsApp-Chat von deinem iPhone und mach daraus ein übersichtliches PDF mit Datum, Uhrzeit und Fotos. Schritt für Schritt, ohne App.',
     h1: 'WhatsApp-Chat auf dem iPhone als PDF exportieren',

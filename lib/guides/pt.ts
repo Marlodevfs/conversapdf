@@ -59,7 +59,7 @@ export const guidesPt: Guide[] = [
     key: 'android',
     slug: 'exportar-conversa-whatsapp-android',
     label: 'Exportar uma conversa do WhatsApp no Android',
-    metaTitle: 'Exportar conversa do WhatsApp em PDF no Android',
+    metaTitle: 'Exportar conversa WhatsApp em PDF no Android',
     metaDescription:
       'Exporte uma conversa do WhatsApp do seu celular Android e transforme em PDF com nomes, datas, horários e fotos. Passo a passo, sem instalar nada.',
     h1: 'Como exportar uma conversa do WhatsApp em PDF no Android',
