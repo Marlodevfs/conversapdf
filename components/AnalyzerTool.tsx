@@ -138,7 +138,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed px-6 py-9 text-center sm:py-14 transition-colors focus-within:border-leaf ${
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-14 transition-colors focus-within:border-leaf ${
             dragging ? 'border-leaf bg-leaf-light' : 'border-sand bg-paper/50 hover:border-leaf'
           }`}
         >
@@ -149,12 +149,13 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             </>
           ) : (
             <>
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-leaf-light">
+              <span className="mb-4 hidden h-14 w-14 items-center justify-center rounded-full bg-leaf-light sm:flex">
                 <Upload className="h-6 w-6 text-leaf" aria-hidden />
               </span>
               <span className="text-xl font-bold tracking-tight">{t.tool.drop}</span>
-              <span className="mt-1 text-sm text-ink/80">{t.tool.dropHint}</span>
-              <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.tool.choose}</span>
+              {/* On phones the button comes right under the title, above the fold; the list of formats follows it. */}
+              <span className="order-last mt-3 text-sm text-ink/80 sm:order-none sm:mt-1">{t.tool.dropHint}</span>
+              <span className="mt-3 rounded-full sm:mt-6 bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.tool.choose}</span>
             </>
           )}
           <input
