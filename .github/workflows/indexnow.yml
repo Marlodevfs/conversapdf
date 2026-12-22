@@ -1,0 +1,29 @@
+name: IndexNow
+
+# After each deploy to production, tell Bing and the other IndexNow engines to recrawl
+# the sitemap's pages (scripts/indexnow.mjs).
+on:
+  push:
+    branches: [cloudflare]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      # Cloudflare Pages deploys in about two minutes: wait so the engines fetch the new pages.
+      - run: sleep 300
+      - name: Submit the sitemap's URLs
+        run: node scripts/indexnow.mjs
