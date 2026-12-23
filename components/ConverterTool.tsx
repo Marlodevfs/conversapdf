@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Download, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
@@ -385,7 +385,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const range = from && to ? `${dateFmt.format(Date.parse(from))} – ${dateFmt.format(Date.parse(to))}` : '';
   const offer = kind === 'analyzer' ? P.analyzer : P.chat;
   const app = chatAppName(chat?.app);
-  const timeFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', dateStyle: 'short', timeStyle: 'short' });
+  const hourFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', timeStyle: 'short' });
 
   if (shots) {
     return (
@@ -541,32 +541,47 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           )}
 
           {!paid && !isFree && teaser.length > 0 && (
-            <section className="mb-4 rounded-xl border border-sand bg-paper/60 p-4" aria-label={b.previewTitle}>
+            <section className="mb-4 rounded-xl border border-sand bg-paper/60 p-3 sm:p-4" aria-label={b.previewTitle}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
-              {/* The visitor's own first messages, as the PDF lays them out. */}
-              <div className="flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
-                {teaser.map((m, i) =>
-                  m.author ? (
-                    <div
-                      key={i}
-                      className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-sm ${m.author === me ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
-                    >
-                      {m.author !== me && <div className="mb-0.5 text-xs font-bold text-leaf-dark">{m.author}</div>}
-                      {m.attachment && (
-                        <div className="flex min-w-0 items-center gap-1.5 text-ink/70">
-                          <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                          <span className="min-w-0 truncate">{m.attachment}</span>
-                        </div>
-                      )}
-                      {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 400 ? `${m.text.slice(0, 400)}…` : m.text}</p>}
-                      <div className="mt-0.5 text-end text-xs text-ink/70">{timeFmt.format(m.time)}</div>
-                    </div>
-                  ) : (
-                    <p key={i} className="self-center rounded-full bg-sand/60 px-3 py-0.5 text-center text-xs text-ink/70">
-                      {m.text}
-                    </p>
-                  )
-                )}
+              {/* Page 1 of the visitor's own PDF, laid out as the PDF draws it: they see what they buy before the price. */}
+              <div className="rounded-[6px] bg-sheet px-3 pb-3 pt-3 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)] sm:px-5">
+                <div className="flex items-center justify-between gap-3 border-b border-sheet-line pb-2 text-[11px] text-sheet-muted">
+                  <span className="min-w-0 truncate">{chat.title || chat.authors.join(', ')}</span>
+                  <span className="shrink-0 font-bold">ConversaPDF</span>
+                </div>
+                <div className="mt-2 flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
+                  {teaser.map((m, i) => {
+                    const day = dayKey(m.time);
+                    const newDay = i === 0 || dayKey(teaser[i - 1].time) !== day;
+                    return (
+                      <Fragment key={i}>
+                        {newDay && (
+                          <p className="my-1 self-center rounded-full bg-[#efe9de] px-3 py-0.5 text-[11px] text-sheet-muted">{longDateFmt.format(m.time)}</p>
+                        )}
+                        {m.author ? (
+                          <div
+                            className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-[13.5px] leading-snug ${m.author === me ? 'self-end bg-sheet-tint' : 'self-start border border-sheet-line bg-sheet'}`}
+                          >
+                            {m.author !== me && <div className="mb-0.5 text-[11px] font-bold text-[#155741]">{m.author}</div>}
+                            {m.attachment && (
+                              <div className="flex min-w-0 items-center gap-1.5 text-sheet-muted">
+                                <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                                <span className="min-w-0 truncate">{m.attachment}</span>
+                              </div>
+                            )}
+                            {m.text && <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.text.length > 400 ? `${m.text.slice(0, 400)}…` : m.text}</p>}
+                            <div className="mt-0.5 text-end text-[10.5px] text-sheet-muted">{hourFmt.format(m.time)}</div>
+                          </div>
+                        ) : (
+                          <p className="self-center rounded-full bg-[#efe9de] px-3 py-0.5 text-center text-[11px] text-sheet-muted">{m.text}</p>
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </div>
+                <div className="mt-2 flex justify-end border-t border-sheet-line pt-2 text-[11px] text-sheet-muted">
+                  <span dir="ltr">1 / {nf.format(Math.max(pages, 1))}</span>
+                </div>
               </div>
               {hiddenCount > 0 && (
                 <div className="relative mt-2 overflow-hidden rounded-[10px]">
