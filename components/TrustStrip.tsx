@@ -2,7 +2,7 @@ import { Clock, Lock, Tag } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig, type Locale } from '@/config/site';
 import { useStrings } from '@/components/strings/context';
-import { formatPrice } from '@/lib/pricing';
+import { useDisplayPrice } from '@/lib/use-price';
 
 /**
  * Three plain facts next to the drop zone, before any file is chosen: nothing
@@ -10,6 +10,7 @@ import { formatPrice } from '@/lib/pricing';
  */
 export default function TrustStrip({ locale }: { locale: Locale }) {
   const S = useStrings();
+  const price = useDisplayPrice(locale);
   const t = S.ui;
   const s = S.trust;
   return (
@@ -25,7 +26,7 @@ export default function TrustStrip({ locale }: { locale: Locale }) {
       <li className="flex gap-2.5">
         <Tag className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
         <span>
-          {s.limits(siteConfig.free.messages, siteConfig.free.screenshots, formatPrice(locale), t.plans.proof.name)}{' '}
+          {s.limits(siteConfig.free.messages, siteConfig.free.screenshots, price, t.plans.proof.name)}{' '}
           <Link href={`/${locale}/refund`} className="underline underline-offset-2 hover:text-ink">
             {t.footer.refund}
           </Link>
