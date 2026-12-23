@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { answerLabel, guideAnswer } from '@/lib/guides/answers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
@@ -136,12 +137,14 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   const t = ui(locale);
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   const howTo = g.sections.find((s) => s.steps);
+  const answer = guideAnswer(locale, g.key);
   const jsonLd = [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: g.h1,
       description: g.metaDescription,
+      ...(answer ? { abstract: answer } : {}),
       inLanguage: locale,
       url,
       mainEntityOfPage: url,
@@ -195,7 +198,16 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
             {new Intl.DateTimeFormat(intlLocale[locale], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(contentUpdated))}
           </time>
         </p>
-        <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
+        {/* The short answer leads (the whole method, quotable on its own); the intro moves under the tool
+            so the upload button stays as high as before. */}
+        {answer ? (
+          <p className="mt-4 rounded-[14px] border-s-4 border-leaf bg-leaf-light/60 px-4 py-3 text-[15px] leading-relaxed text-ink sm:mt-5 sm:px-5 sm:py-4 sm:text-base">
+            <strong className="font-bold text-leaf-dark">{answerLabel[locale]}{locale === 'fr' ? '\u00a0: ' : locale === 'ja' || locale === 'zh-tw' ? '：' : ': '}</strong>
+            {answer}
+          </p>
+        ) : (
+          <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
+        )}
       </article>
 
       {/* The drop zone comes right after the intro: the long explanation follows it. */}
@@ -205,6 +217,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       </section>
 
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
+        {answer && <p className="mt-8 text-lg leading-relaxed text-ink/80">{g.intro}</p>}
         {g.sections.map((s) => (
           <section key={s.h} className="mt-8">
             <h2 className="mb-3 text-2xl font-bold tracking-tight">{s.h}</h2>

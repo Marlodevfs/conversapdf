@@ -11,7 +11,7 @@
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
     "test:fonts": "tsx scripts/test-fonts.ts",
     "test:locales": "tsx scripts/test-locales.ts",
-    "test": "npm run test:parser && npm run test:line && npm run test:import && npm run test:kakao && npm run test:locales && npm run test:root && npm run test:estimate && npm run test:headers && npm run test:stats && npm run test:fonts && npm run test:pdf",
+    "test": "npm run test:parser && npm run test:line && npm run test:import && npm run test:kakao && npm run test:locales && npm run test:root && npm run test:estimate && npm run test:headers && npm run test:answers && npm run test:stats && npm run test:fonts && npm run test:pdf",
     "audit:seo": "tsx scripts/audit-seo.ts",
     "test:stats": "tsx scripts/test-stats.ts",
     "test:root": "tsx scripts/test-root.ts",
@@ -19,7 +19,8 @@
     "test:line": "tsx scripts/test-line.ts",
     "test:kakao": "tsx scripts/test-kakao.ts",
     "test:import": "tsx scripts/test-import.ts",
-    "test:headers": "tsx scripts/test-headers.ts"
+    "test:headers": "tsx scripts/test-headers.ts",
+    "test:answers": "tsx scripts/test-answers.ts"
   },
   "engines": {
     "node": ">=20.19"
