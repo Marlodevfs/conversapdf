@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site';
 /** Mise en ligne du site. */
 export const sitePublished = '2026-11-21';
 /** Dernière vraie mise à jour du contenu : à changer quand les pages changent (sitemap + dates affichées). */
-export const contentUpdated = '2026-12-04';
+export const contentUpdated = '2026-12-23';
 
 /** Comptes officiels (schema.org sameAs). */
 export const sameAs = ['https://www.tiktok.com/@conversapdf'];
