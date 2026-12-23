@@ -102,6 +102,30 @@ export const siteConfig = {
    * for the file it was made for: every PDF version and the full statistics.
    */
   checkoutUrl: 'https://buy.polar.sh/polar_cl_rU0bpGlK61Kbis3nUHAdCVbI1vyfrEQ4Gtlde3Tu54l',
+  /**
+   * Lower price for countries where 4.99 € is a lot (South and Central Asia, parts of Africa
+   * and South-East Asia): $0.99, ₹99 in India. Chosen in the browser from the device's time zone: nothing is sent
+   * anywhere. Off while checkoutUrl is empty: it needs its own Polar product and checkout link
+   * at this price (Products > new product, then Checkout links).
+   */
+  regional: {
+    checkoutUrl: '',
+    amount: 0.99,
+    currency: 'USD',
+    /**
+     * India pays in rupees: Polar only offers UPI (India's usual way to pay) when the checkout is
+     * in INR, from ₹50. The regional Polar product needs this INR price as a second currency;
+     * Polar picks it from the buyer's location.
+     */
+    local: { 'Asia/Kolkata': { amount: 99, currency: 'INR' }, 'Asia/Calcutta': { amount: 99, currency: 'INR' } } as Record<string, { amount: number; currency: string }>,
+    timeZones: [
+      'Asia/Kolkata', 'Asia/Calcutta', 'Asia/Dhaka', 'Asia/Karachi', 'Asia/Kathmandu', 'Asia/Katmandu',
+      'Asia/Colombo', 'Asia/Thimphu', 'Asia/Kabul', 'Asia/Almaty', 'Asia/Qostanay', 'Asia/Qyzylorda',
+      'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral', 'Asia/Tashkent', 'Asia/Samarkand',
+      'Asia/Bishkek', 'Asia/Dushanbe', 'Asia/Yangon', 'Asia/Rangoon', 'Asia/Manila', 'Asia/Ho_Chi_Minh',
+      'Asia/Saigon', 'Africa/Lagos', 'Africa/Nairobi', 'Africa/Cairo', 'Africa/Accra', 'Africa/Addis_Ababa',
+    ],
+  },
   /** Polar's embed script, loaded in <head>. Pinned (with its SRI hash) so a new release cannot change what runs on the payment step. */
   polarEmbedScript: {
     src: 'https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js',

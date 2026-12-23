@@ -13,7 +13,7 @@ import { useThreadPicker } from './ThreadPicker';
 import { openCheckout } from '@/lib/pay-client';
 import { isUnlocked, markUnlocked, PENDING, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { countPhotos, preparePhotos } from '@/lib/images';
-import { formatPrice } from '@/lib/pricing';
+import { useDisplayPrice } from '@/lib/use-price';
 import { estimatePages } from '@/lib/pdf/estimate';
 import { chatAppName } from '@/lib/i18n/paywall';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
@@ -88,6 +88,7 @@ async function buildPdf(opts: {
 
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
   const S = useStrings();
+  const price = useDisplayPrice(locale);
   const t = S.ui;
   const f = S.free;
   const b = S.buy;
@@ -714,7 +715,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && (
-                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : formatPrice(locale)}</span>
+                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : price}</span>
                         )}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
@@ -730,7 +731,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                         {owned ? (
                           freePlan(e) ? f.download : t.tool.buy
                         ) : (
-                          <span>{b.unlock(formatPrice(locale))}</span>
+                          <span>{b.unlock(price)}</span>
                         )}
                       </button>
                     </div>

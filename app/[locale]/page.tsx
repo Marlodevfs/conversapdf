@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Price from '@/components/Price';
 import { notFound } from 'next/navigation';
 import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-react';
 import SamplePage from '@/components/SamplePage';
 import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
-import { formatPrice, priceFor, priceValue } from '@/lib/pricing';
+import { priceFor, priceValue } from '@/lib/pricing';
 import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
@@ -120,7 +121,7 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-3 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm sm:mb-4 font-semibold text-ink/80">
-            {f.badge(siteConfig.free.messages)} · {formatPrice(locale)}
+            {f.badge(siteConfig.free.messages)} · <Price locale={locale} />
           </p>
           <h1 className="max-w-[16ch] text-[clamp(1.85rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
@@ -256,7 +257,7 @@ export default async function Home({ params }: Props) {
               <h3 className="text-xl font-bold">{b.bundle}</h3>
               <p className="mt-1 text-sm text-ink/80">{t.oneTime}</p>
             </div>
-            <p className="text-5xl tabular-nums font-display font-extrabold tracking-display">{formatPrice(locale)}</p>
+            <p className="text-5xl tabular-nums font-display font-extrabold tracking-display"><Price locale={locale} /></p>
           </div>
           <div className={`mt-8 grid gap-8 ${homeEditions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             {homeEditions.map((e) => (
