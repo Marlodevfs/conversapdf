@@ -105,11 +105,10 @@ export const siteConfig = {
   /**
    * Lower price for countries where 4.99 € is a lot (South and Central Asia, parts of Africa
    * and South-East Asia): $0.99, ₹99 in India. Chosen in the browser from the device's time zone: nothing is sent
-   * anywhere. Off while checkoutUrl is empty: it needs its own Polar product and checkout link
-   * at this price (Products > new product, then Checkout links).
+   * anywhere. Polar product « ConversaPDF – regional » (0.99 USD, 0.99 EUR, 99 INR); off if checkoutUrl is emptied.
    */
   regional: {
-    checkoutUrl: '',
+    checkoutUrl: 'https://buy.polar.sh/polar_cl_NFJpJW5JGKRVbUT6H5AjQjDv2i4UbbLZmCCyP4PwWRj',
     amount: 0.99,
     currency: 'USD',
     /**
