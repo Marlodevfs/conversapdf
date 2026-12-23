@@ -6,7 +6,7 @@ import { siteConfig, type Locale } from '@/config/site';
 import { intlLocale } from '@/lib/i18n/intl';
 import { useStrings } from '@/components/strings/context';
 import { trackEvent } from '@/lib/track';
-import { formatPrice } from '@/lib/pricing';
+import { useDisplayPrice } from '@/lib/use-price';
 import type { Edition } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { openCheckout } from '@/lib/pay-client';
@@ -57,6 +57,7 @@ const shotImage = (file: File, blur: boolean) => ({ blob: file, maxSide: MAX_SID
 
 export default function ScreenshotTool({ locale, initialFiles, onReset }: { locale: Locale; initialFiles?: File[]; onReset?: () => void }) {
   const S = useStrings();
+  const price = useDisplayPrice(locale);
   const t = S.screens;
   const u = S.ui;
   const f = S.free;
@@ -496,7 +497,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                 title={b.shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
                 subtitle={b.bundle}
                 points={PLANS.map((e) => `${t.plans[e].name} — ${t.plans[e].desc}`)}
-                cta={b.unlock(formatPrice(locale))}
+                cta={b.unlock(price)}
                 reassure={b.reassure}
                 onUnlock={() => download('text')}
                 disabled={busy || !setSha}
@@ -514,7 +515,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                     <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold">{plan.name}</span>
-                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : formatPrice(locale)}</span>}
+                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : price}</span>}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
                       <button
@@ -529,7 +530,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                         {has ? (
                           freePlan(e) ? f.download : u.tool.buy
                         ) : (
-                          <span>{b.unlock(formatPrice(locale))}</span>
+                          <span>{b.unlock(price)}</span>
                         )}
                       </button>
                     </div>
