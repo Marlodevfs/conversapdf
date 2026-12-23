@@ -33,3 +33,29 @@ export const priceValue = (locale: Locale) => {
   const { amount, currency } = priceFor(locale);
   return { price: amount % 1 ? amount.toFixed(2) : String(amount), priceCurrency: currency };
 };
+
+/**
+ * The lower regional price applies on this device (browser only; always false during the
+ * static build). See siteConfig.regional.
+ */
+export function regionalPriceApplies(): boolean {
+  const r = siteConfig.regional;
+  if (!r.checkoutUrl || typeof Intl === 'undefined' || typeof window === 'undefined') return false;
+  try {
+    return (r.timeZones as readonly string[]).includes(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch {
+    return false;
+  }
+}
+
+/** The regional price, written in the page's language ("US$0.99", "₹99"...). */
+export function formatRegionalPrice(locale: Locale): string {
+  const r = siteConfig.regional;
+  let zone = '';
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {}
+  const { amount, currency } = r.local[zone] ?? r;
+  const digits = amount % 1 ? 2 : 0;
+  return new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
+}

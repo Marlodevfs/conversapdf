@@ -7,6 +7,7 @@
  * ours: Polar's success event unlocks the file on this device.
  */
 import { siteConfig } from '@/config/site';
+import { regionalPriceApplies } from '@/lib/pricing';
 import { trackEvent } from '@/lib/track';
 
 /** Where the offer was clicked, for the analytics events. */
@@ -32,8 +33,10 @@ async function createCheckout(url: string): Promise<EmbedCheckout> {
  * the visitor closes it. The caller marks the file as unlocked.
  */
 export async function openCheckout(kind: CheckoutKind): Promise<boolean> {
-  trackEvent('checkout_clicked', kind);
-  const checkout = await createCheckout(siteConfig.checkoutUrl);
+  // A visitor shown the regional price pays it: same unlock, separate Polar product.
+  const regional = regionalPriceApplies();
+  trackEvent('checkout_clicked', regional ? `${kind}-regional` : kind);
+  const checkout = await createCheckout(regional ? siteConfig.regional.checkoutUrl : siteConfig.checkoutUrl);
   trackEvent('checkout_opened', kind);
   return new Promise((resolve) => {
     let paid = false;
@@ -41,7 +44,7 @@ export async function openCheckout(kind: CheckoutKind): Promise<boolean> {
       event.preventDefault(); // stay on the page instead of following the success URL
       if (paid) return;
       paid = true;
-      trackEvent('checkout_completed', kind);
+      trackEvent('checkout_completed', regional ? `${kind}-regional` : kind);
       checkout.close();
       resolve(true);
     });
