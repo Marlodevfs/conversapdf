@@ -36,6 +36,9 @@ export default function SampleProofLink({ locale }: { locale: Locale }) {
     }
   };
 
+  // Arabic PDFs lose some letters and scramble numeric dates (lib/pdf/ChatDocument.tsx): no showcase until fixed.
+  if (locale === 'ar') return null;
+
   return (
     <button
       type="button"
