@@ -8,12 +8,12 @@ import type { Locale } from '@/config/site';
 export interface TrustStrings {
   /** Button under the file picker: loads a short made-up chat to show the tool at work. */
   sample: string;
-  /** Free limits and the one price that unlocks every version, in one sentence. `price` is already formatted. */
-  limits: (messages: number, screenshots: number, price: string, proof: string) => string;
+  /** What is free and the one price for the rest, in a sentence or two. `price` is already formatted. */
+  limits: (screenshots: number, price: string, proof: string) => string;
   /** Timestamps are kept on every message. */
   times: string;
-  /** Shown once a loaded chat is past the free limit. `count` is already formatted. */
-  over: (count: string, max: number, price: string) => string;
+  /** Over the free text download of a loaded chat. `count` is already formatted. */
+  over: (count: string) => string;
   /** Label of the "same page in other languages" links. */
   otherLanguages: string;
   /** Accessibility labels: skip link, breadcrumb and main navigation landmarks. */
@@ -22,117 +22,117 @@ export interface TrustStrings {
 
 export const trustEs: TrustStrings = {
     sample: "Probar con un chat de ejemplo",
-    limits: (m, s, p, e) => `Gratis hasta ${m} mensajes o ${s} capturas. Chats más largos: vista previa gratis y luego ${p}, pago único por chat, con todas las versiones incluidas (también ${e}).`,
+    limits: (s, p, e) => `El PDF de texto es gratis, sin límite de mensajes (capturas: gratis hasta ${s}). Con fotos y la versión ${e}: ${p}, pago único por chat.`,
     times: 'Cada mensaje conserva su fecha y hora.',
-    over: (n, m, p) => `Tus ${n} mensajes están listos. Mira la vista previa gratis; el PDF completo cuesta ${p}, con todas las versiones (gratis hasta ${m} mensajes).`,
+    over: (n) => `Tus ${n} mensajes están listos. El PDF de texto completo es gratis.`,
     otherLanguages: 'Esta página en otros idiomas',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
   };
 
 export const trustPt: TrustStrings = {
     sample: "Testar com uma conversa de exemplo",
-    limits: (m, s, p, e) => `Grátis até ${m} mensagens ou ${s} capturas de tela. Conversas maiores: pré-visualização grátis e depois ${p}, pagamento único por conversa, com todas as versões incluídas (inclusive ${e}).`,
+    limits: (s, p, e) => `O PDF de texto é grátis, sem limite de mensagens (capturas de tela: grátis até ${s}). Com fotos e a versão ${e}: ${p}, pagamento único por conversa.`,
     times: 'Cada mensagem mantém a data e a hora.',
-    over: (n, m, p) => `Suas ${n} mensagens estão prontas. Veja a pré-visualização grátis; o PDF completo custa ${p}, com todas as versões (grátis até ${m} mensagens).`,
+    over: (n) => `Suas ${n} mensagens estão prontas. O PDF de texto completo é grátis.`,
     otherLanguages: 'Esta página em outros idiomas',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
   };
 
 export const trustIt: TrustStrings = {
     sample: "Prova con una chat di esempio",
-    limits: (m, s, p, e) => `Gratis fino a ${m} messaggi o ${s} screenshot. Chat più lunghe: anteprima gratuita, poi ${p}, pagamento unico per chat, tutte le versioni incluse (anche ${e}).`,
+    limits: (s, p, e) => `Il PDF di testo è gratis, senza limite di messaggi (screenshot: gratis fino a ${s}). Con le foto e la versione ${e}: ${p}, pagamento unico per chat.`,
     times: 'Ogni messaggio conserva data e ora.',
-    over: (n, m, p) => `I tuoi ${n} messaggi sono pronti. Guarda l’anteprima gratis; il PDF completo costa ${p}, tutte le versioni incluse (gratis fino a ${m} messaggi).`,
+    over: (n) => `I tuoi ${n} messaggi sono pronti. Il PDF di testo completo è gratis.`,
     otherLanguages: 'Questa pagina in altre lingue',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
   };
 
 export const trustFr: TrustStrings = {
     sample: "Tester avec un exemple",
-    limits: (m, s, p, e) => `Gratuit jusqu’à ${m} messages ou ${s} captures d’écran. Conversations plus longues : aperçu gratuit, puis ${p}, paiement unique par conversation, toutes les versions incluses (${e} aussi).`,
+    limits: (s, p, e) => `Le PDF texte est gratuit, sans limite de messages (captures d’écran : gratuit jusqu’à ${s}). Avec les photos et la version ${e} : ${p}, paiement unique par conversation.`,
     times: 'Chaque message garde sa date et son heure.',
-    over: (n, m, p) => `Vos ${n} messages sont prêts. Regardez l’aperçu gratuitement ; le PDF complet coûte ${p}, toutes les versions incluses (gratuit jusqu’à ${m} messages).`,
+    over: (n) => `Vos ${n} messages sont prêts. Le PDF texte complet est gratuit.`,
     otherLanguages: 'Cette page dans d’autres langues',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
   };
 
 export const trustDe: TrustStrings = {
     sample: "Mit einem Beispiel-Chat testen",
-    limits: (m, s, p, e) => `Kostenlos bis ${m} Nachrichten oder ${s} Screenshots. Längere Chats: kostenlose Vorschau, danach ${p}, einmalige Zahlung pro Chat, alle Versionen inklusive (auch „${e}“).`,
+    limits: (s, p, e) => `Das Text-PDF ist kostenlos, ohne Nachrichtenlimit (Screenshots: kostenlos bis ${s}). Mit Fotos und der Version „${e}“: ${p}, einmalige Zahlung pro Chat.`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
-    over: (n, m, p) => `Deine ${n} Nachrichten sind bereit. Sieh dir die Vorschau kostenlos an; das vollständige PDF kostet ${p}, alle Versionen inklusive (kostenlos bis ${m} Nachrichten).`,
+    over: (n) => `Deine ${n} Nachrichten sind bereit. Das vollständige Text-PDF ist kostenlos.`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
   };
 
 export const trustEn: TrustStrings = {
     sample: "Try it with a sample chat",
-    limits: (m, s, p, e) => `Free up to ${m} messages or ${s} screenshots. Longer chats: free preview, then ${p}, one-time payment per chat, every version included (${e} too).`,
+    limits: (s, p, e) => `The text PDF is free, with no message limit (screenshots: free up to ${s}). With photos and the ${e} edition: ${p}, one-time payment per chat.`,
     times: 'Every message keeps its date and time.',
-    over: (n, m, p) => `Your ${n} messages are ready. See the preview for free; the full PDF is ${p}, every version included (free up to ${m} messages).`,
+    over: (n) => `Your ${n} messages are ready. The full text PDF is free.`,
     otherLanguages: 'This page in other languages',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
   };
 
 export const trustJa: TrustStrings = {
     sample: "サンプルのトークで試す",
-    limits: (m, s, p, e) => `${m}メッセージ、またはスクリーンショット${s}枚までは無料。それより長いトークは、無料プレビューのあと${p}（トークごとに1回払い、「${e}」版を含むすべての版つき）。`,
+    limits: (s, p, e) => `テキストPDFはメッセージ数の制限なしで無料（スクリーンショットは${s}枚まで無料）。写真つきと「${e}」版は${p}、トークごとに1回払いです。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
-    over: (n, m, p) => `${n}件のメッセージの準備ができました。プレビューは無料、完全版PDFは${p}（すべての版つき。${m}件までは無料）です。`,
+    over: (n) => `${n}件のメッセージの準備ができました。全件のテキストPDFは無料です。`,
     otherLanguages: 'このページの他の言語',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
   };
 
 export const trustKo: TrustStrings = {
     sample: "예시 대화로 체험하기",
-    limits: (m, s, p, e) => `메시지 ${m}개 또는 스크린샷 ${s}장까지 무료. 더 긴 대화는 무료 미리보기 후 ${p}, 대화당 1회 결제로 '${e}' 버전을 포함한 모든 버전을 받습니다.`,
+    limits: (s, p, e) => `텍스트 PDF는 메시지 수 제한 없이 무료입니다(스크린샷은 ${s}장까지 무료). 사진 포함 및 '${e}' 버전은 ${p}, 대화당 1회 결제입니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
-    over: (n, m, p) => `메시지 ${n}개가 준비되었습니다. 미리보기는 무료이고 전체 PDF는 ${p}(모든 버전 포함, ${m}개까지 무료)입니다.`,
+    over: (n) => `메시지 ${n}개가 준비되었습니다. 전체 텍스트 PDF는 무료입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
   };
 
 export const trustTh: TrustStrings = {
     sample: "ลองด้วยแชทตัวอย่าง",
-    limits: (m, s, p, e) => `ฟรีสูงสุด ${m} ข้อความ หรือภาพหน้าจอ ${s} ภาพ แชทที่ยาวกว่านั้นดูตัวอย่างฟรี แล้วจ่าย ${p} ครั้งเดียวต่อแชท ได้ทุกฉบับรวมถึงฉบับ${e}`,
+    limits: (s, p, e) => `PDF แบบข้อความฟรี ไม่จำกัดจำนวนข้อความ (ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ) แบบพร้อมรูปภาพและฉบับ${e}ราคา ${p} จ่ายครั้งเดียวต่อแชท`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
-    over: (n, m, p) => `${n} ข้อความของคุณพร้อมแล้ว ดูตัวอย่างได้ฟรี ส่วน PDF ฉบับเต็มราคา ${p} รวมทุกฉบับ (ฟรีไม่เกิน ${m} ข้อความ)`,
+    over: (n) => `${n} ข้อความของคุณพร้อมแล้ว PDF แบบข้อความฉบับเต็มฟรี`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
   };
 
 export const trustZhTw: TrustStrings = {
     sample: "用範例聊天記錄試試看",
-    limits: (m, s, p, e) => `最多 ${m} 則訊息或 ${s} 張截圖免費。更長的聊天記錄可先免費預覽，之後每份聊天記錄一次付費 ${p}，含「${e}」版在內的所有版本。`,
+    limits: (s, p, e) => `文字版 PDF 免費，不限訊息數量（截圖 ${s} 張以內免費）。含照片版與「${e}」：${p}，每份聊天記錄一次付費。`,
     times: '每則訊息都保留日期與時間。',
-    over: (n, m, p) => `你的 ${n} 則訊息已準備好。預覽免費，完整 PDF 為 ${p}，含所有版本（${m} 則以內免費）。`,
+    over: (n) => `你的 ${n} 則訊息已準備好。完整的文字版 PDF 免費。`,
     otherLanguages: '本頁的其他語言版本',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
   };
 
 export const trustAr: TrustStrings = {
     sample: "جرّب بمحادثة نموذجية",
-    limits: (m, s, p, e) => `مجاني حتى ${m} رسالة أو ${s} لقطات شاشة. المحادثات الأطول: معاينة مجانية ثم ${p}، دفعة واحدة لكل محادثة تشمل كل النسخ (ومنها «${e}»).`,
+    limits: (s, p, e) => `ملف PDF النصي مجاني بلا حد لعدد الرسائل (لقطات الشاشة: مجانًا حتى ${s}). مع الصور ونسخة «${e}»: ${p}، دفعة واحدة لكل محادثة.`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
-    over: (n, m, p) => `رسائلك البالغ عددها ${n} جاهزة. شاهد المعاينة مجانًا؛ سعر ملف PDF الكامل ${p} مع كل النسخ (مجاني حتى ${m} رسالة).`,
+    over: (n) => `رسائلك البالغ عددها ${n} جاهزة. ملف PDF النصي الكامل مجاني.`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
   };
 
 export const trustId: TrustStrings = {
     sample: "Coba dengan obrolan contoh",
-    limits: (m, s, p, e) => `Gratis hingga ${m} pesan atau ${s} tangkapan layar. Obrolan lebih panjang: pratinjau gratis, lalu ${p}, sekali bayar per obrolan, semua edisi termasuk (juga ${e}).`,
+    limits: (s, p, e) => `PDF teks gratis, tanpa batas pesan (tangkapan layar: gratis hingga ${s}). Dengan foto dan edisi ${e}: ${p}, sekali bayar per obrolan.`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
-    over: (n, m, p) => `${n} pesan Anda sudah siap. Lihat pratinjau gratis; PDF lengkap seharga ${p}, semua edisi termasuk (gratis hingga ${m} pesan).`,
+    over: (n) => `${n} pesan Anda sudah siap. PDF teks lengkap gratis.`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
   };
 
 export const trustTr: TrustStrings = {
     sample: "Örnek bir sohbetle deneyin",
-    limits: (m, s, p, e) => `${m} mesaja veya ${s} ekran görüntüsüne kadar ücretsiz. Daha uzun sohbetlerde ücretsiz önizleme, sonra sohbet başına tek seferlik ${p}; ${e} dahil tüm sürümler içinde.`,
+    limits: (s, p, e) => `Metin PDF’i ücretsizdir, mesaj sınırı yoktur (ekran görüntüleri: ${s} adede kadar ücretsiz). Fotoğraflı PDF ve ${e} sürümü: sohbet başına tek seferlik ${p}.`,
     times: 'Her mesaj tarih ve saatini korur.',
-    over: (n, m, p) => `${n} mesajınız hazır. Önizlemeye ücretsiz bakın; tam PDF ${p}, tüm sürümler dahil (${m} mesaja kadar ücretsiz).`,
+    over: (n) => `${n} mesajınız hazır. Metin PDF’inin tamamı ücretsiz.`,
     otherLanguages: 'Bu sayfa diğer dillerde',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
   };
@@ -192,7 +192,7 @@ export const buyEs: BuyStrings = {
     methods: "Tarjeta, Apple Pay o Google Pay",
     reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
     restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
-    guarantee: 'Reembolso en 14 días si el PDF no se genera o tiene algún problema.',
+    guarantee: `Reembolso en 14 días, sea cual sea el motivo.`,
     noPhotos: 'Esta exportación no incluye fotos, así que ocultamos la edición con fotos. Para incluirlas, vuelve a exportar el chat con archivos multimedia.',
     options: 'Opciones: tus mensajes a la derecha, fechas',
     previewTitle: 'Inicio de tu PDF',
@@ -208,7 +208,7 @@ export const buyPt: BuyStrings = {
     methods: "Cartão, Apple Pay ou Google Pay",
     reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
     restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
-    guarantee: 'Reembolso em até 14 dias se o PDF não for gerado ou tiver algum problema.',
+    guarantee: `Reembolso em até 14 dias, seja qual for o motivo.`,
     noPhotos: 'Esta exportação não tem fotos, então ocultamos a edição com fotos. Para incluí-las, exporte a conversa de novo com mídia.',
     options: 'Opções: suas mensagens à direita, datas',
     previewTitle: 'Início do seu PDF',
@@ -224,7 +224,7 @@ export const buyIt: BuyStrings = {
     methods: "Carta, Apple Pay o Google Pay",
     reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
     restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
-    guarantee: 'Rimborso entro 14 giorni se il PDF non viene generato o ha un problema.',
+    guarantee: `Rimborso entro 14 giorni, qualunque sia il motivo.`,
     noPhotos: 'Questa esportazione non contiene foto, quindi l’edizione con foto è nascosta. Per includerle, esporta di nuovo la chat con i media.',
     options: 'Opzioni: i tuoi messaggi a destra, date',
     previewTitle: 'Inizio del tuo PDF',
@@ -240,7 +240,7 @@ export const buyFr: BuyStrings = {
     methods: "Carte bancaire, Apple Pay ou Google Pay",
     reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
     restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
-    guarantee: 'Remboursé sous 14 jours si votre PDF ne se génère pas ou présente un problème.',
+    guarantee: `Remboursé sous 14 jours, quelle que soit la raison.`,
     noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
     options: 'Options : vos messages à droite, période',
     previewTitle: 'Début de votre PDF',
@@ -256,7 +256,7 @@ export const buyDe: BuyStrings = {
     methods: "Karte, Apple Pay oder Google Pay",
     reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
     restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
-    guarantee: 'Geld zurück innerhalb von 14 Tagen, wenn das PDF nicht erstellt wird oder ein Problem hat.',
+    guarantee: `Geld zurück innerhalb von 14 Tagen, egal aus welchem Grund.`,
     noPhotos: 'Dieser Export enthält keine Fotos, daher ist die Edition mit Fotos ausgeblendet. Um sie einzuschließen, exportiere den Chat erneut mit Medien.',
     options: 'Optionen: deine Nachrichten rechts, Zeitraum',
     previewTitle: 'Anfang deines PDFs',
@@ -272,7 +272,7 @@ export const buyEn: BuyStrings = {
     methods: "Card, Apple Pay or Google Pay",
     reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
     restored: "Payment received. Your chat was restored: the PDF is being created.",
-    guarantee: 'Refund within 14 days if your PDF cannot be created or has a problem.',
+    guarantee: `14-day refund, whatever the reason.`,
     noPhotos: 'This export has no photos, so the photo edition is hidden. To include them, export the chat again with media.',
     options: 'Options: your side of the chat, dates',
     previewTitle: 'Start of your PDF',
@@ -288,7 +288,7 @@ export const buyJa: BuyStrings = {
     methods: "カード、Apple Pay、Google Pay",
     reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
     restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
-    guarantee: 'PDFが作成できない、または問題がある場合は14日以内なら返金します。',
+    guarantee: `14日以内なら、理由を問わず返金します。`,
     noPhotos: 'このエクスポートには写真が含まれていないため、写真付き版は表示していません。写真を含めるには、メディア付きでもう一度エクスポートしてください。',
     options: 'オプション：自分のメッセージを右側に、期間',
     previewTitle: 'PDFの冒頭',
@@ -304,7 +304,7 @@ export const buyKo: BuyStrings = {
     methods: "카드, Apple Pay, Google Pay",
     reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
     restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
-    guarantee: 'PDF를 만들 수 없거나 문제가 있으면 14일 이내 환불해 드립니다.',
+    guarantee: `14일 이내에는 이유를 불문하고 환불해 드립니다.`,
     noPhotos: '이 내보내기에는 사진이 없어 사진 포함 버전을 숨겼습니다. 사진을 넣으려면 미디어를 포함해 다시 내보내세요.',
     options: '옵션: 내 메시지를 오른쪽에, 기간',
     previewTitle: 'PDF 첫 부분',
@@ -320,7 +320,7 @@ export const buyTh: BuyStrings = {
     methods: "บัตร, Apple Pay หรือ Google Pay",
     reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
     restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
-    guarantee: 'คืนเงินภายใน 14 วัน หากสร้าง PDF ไม่ได้หรือมีปัญหา',
+    guarantee: `คืนเงินภายใน 14 วัน ไม่ว่าด้วยเหตุผลใด`,
     noPhotos: 'ไฟล์ส่งออกนี้ไม่มีรูปภาพ จึงซ่อนฉบับมีรูปไว้ หากต้องการรูป ให้ส่งออกแชทใหม่พร้อมสื่อ',
     options: 'ตัวเลือก: ข้อความของคุณอยู่ทางขวา, ช่วงวันที่',
     previewTitle: 'ส่วนต้นของ PDF',
@@ -336,7 +336,7 @@ export const buyZhTw: BuyStrings = {
     methods: "信用卡、Apple Pay 或 Google Pay",
     reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
     restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
-    guarantee: '若無法建立 PDF 或有問題，14 天內可退款。',
+    guarantee: `14 天內可退款，不問原因。`,
     noPhotos: '此匯出檔沒有照片，因此隱藏了含照片版。若要包含照片，請重新匯出並附上媒體。',
     options: '選項：您的訊息顯示在右側、期間',
     previewTitle: '您的 PDF 開頭',
@@ -352,7 +352,7 @@ export const buyAr: BuyStrings = {
     methods: "بطاقة أو Apple Pay أو Google Pay",
     reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
     restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
-    guarantee: 'استرداد المبلغ خلال 14 يوماً إذا تعذّر إنشاء ملف PDF أو كانت فيه مشكلة.',
+    guarantee: `استرداد المبلغ خلال 14 يوماً مهما كان السبب.`,
     noPhotos: 'لا يحتوي هذا التصدير على صور، لذا أخفينا نسخة الصور. لإضافتها، صدّر المحادثة مرة أخرى مع الوسائط.',
     options: 'خيارات: من أنت، الفترة',
     previewTitle: 'بداية ملف PDF',
@@ -368,7 +368,7 @@ export const buyId: BuyStrings = {
     methods: "Kartu, Apple Pay, atau Google Pay",
     reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
     restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
-    guarantee: 'Uang kembali dalam 14 hari jika PDF tidak dapat dibuat atau bermasalah.',
+    guarantee: `Uang kembali dalam 14 hari, apa pun alasannya.`,
     noPhotos: 'Ekspor ini tidak berisi foto, jadi edisi dengan foto disembunyikan. Untuk menyertakannya, ekspor ulang obrolan dengan media.',
     options: 'Opsi: pesan Anda di kanan, rentang tanggal',
     previewTitle: 'Awal PDF Anda',
@@ -384,7 +384,7 @@ export const buyTr: BuyStrings = {
     methods: "Kart, Apple Pay veya Google Pay",
     reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
     restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
-    guarantee: 'PDF oluşturulamazsa veya sorun çıkarsa 14 gün içinde iade.',
+    guarantee: `14 gün içinde, nedeni ne olursa olsun iade.`,
     noPhotos: 'Bu dışa aktarmada fotoğraf yok, bu yüzden fotoğraflı sürüm gizlendi. Fotoğrafları eklemek için sohbeti medyayla birlikte yeniden dışa aktarın.',
     options: 'Seçenekler: mesajlarınız sağda, tarih aralığı',
     previewTitle: 'PDF’inizin başı',

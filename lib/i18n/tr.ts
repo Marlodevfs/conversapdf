@@ -90,7 +90,7 @@ export const uiTr: UiStrings = {
     { title: 'Anılar', text: 'Önemli biriyle yaptığınız sohbetleri fotoğraflarıyla birlikte yeniden okumak veya yazdırmak için saklayın.' },
   ],
   pricingTitle: 'Basit fiyatlandırma',
-  pricingIntro: '25 mesaja kadar sohbetler ücretsiz. Daha uzunları için ücretsiz önizleme var, sonra tek bir ödeme PDF’in tüm sürümlerini açar; abonelik ve hesap yok.',
+  pricingIntro: `Sohbet ne kadar uzun olursa olsun metin PDF’i ücretsizdir. Tek bir ödeme fotoğrafları ve “Delil” sürümünü ekler; abonelik ve hesap yok.`,
   privacySection: {
     title: 'Gizlilik ve güvenlik',
     points: [
@@ -101,7 +101,7 @@ export const uiTr: UiStrings = {
   },
   faqTitle: 'Sık sorulan sorular',
   faqs: [
-    { q: 'Ücretsiz mi?', a: 'Kısa sohbetler için evet: 25 mesaja kadar metin PDF’i ve fotoğraflı PDF hesap olmadan ücretsizdir. Daha uzun sohbetlerde önizleme ücretsizdir ve PDF 4,99 € (tek seferlik ödeme, tüm sürümler dahil).' },
+    { q: 'Ücretsiz mi?', a: `Evet: metin PDF’i ücretsizdir; mesaj sınırı ve hesap yoktur. Fotoğraflı PDF ve “Delil” sürümü birlikte 4,99 € (tek seferlik ödeme). 25 mesaja kadar fotoğraflı PDF de ücretsizdir.` },
     { q: 'Instagram veya Messenger ile çalışır mı?', a: 'Evet. Instagram veya Facebook mesajlarınızı JSON biçiminde indirip dosyayı bırakın: konuşmayı seçersiniz ve aynı PDF’i alırsınız. Rehberlerimiz nasıl dışa aktaracağınızı anlatır.' },
     { q: 'Sohbetim bir sunucuya yükleniyor mu?', a: 'Hayır. Dosya okunur ve PDF doğrudan tarayıcınızda oluşturulur. Sohbetiniz ve fotoğraflarınız cihazınızdan hiç çıkmaz.' },
     { q: 'iPhone veya Android’de WhatsApp sohbeti nasıl dışa aktarılır?', a: 'iPhone’da: sohbeti açın, kişi adına dokunun, ardından “Sohbeti Dışa Aktar”. Android’de: ⋮ > Daha fazla > “Sohbeti dışa aktar”. Fotoğrafları korumak için medyayı dahil edin, sonra dosyayı buraya bırakın.' },
@@ -112,7 +112,7 @@ export const uiTr: UiStrings = {
     { q: 'Ses kayıtları ve videolar ne olur?', a: 'PDF ses veya video oynatamaz: bunlar dosya adıyla yerlerinde listelenir.' },
     { q: 'Telefonda çalışır mı?', a: 'Evet, iPhone ve Android’de. Çok fotoğraflı çok uzun sohbetlerde bilgisayar daha hızlı olur.' },
     { q: 'Dosyam tanınmıyor, ne yapmalıyım?', a: 'WhatsApp’ın “Sohbeti dışa aktar” seçeneğini kullandığınızdan emin olun ve .zip veya .txt dosyasını değiştirmeden bırakın. Yine olmazsa bize yazın.' },
-    { q: 'İade alabilir miyim?', a: 'Evet: PDF oluşturulamazsa veya çözemediğimiz bir sorun varsa ücretinizi iade ederiz.' },
+    { q: 'İade alabilir miyim?', a: `Evet, 14 gün içinde ve nedeni ne olursa olsun: bize yazın, ücretinizi iade edelim.` },
   ],
   footer: {
     legal: 'Yayıncı bilgileri',
@@ -149,7 +149,7 @@ export const pdfTr: PdfStrings = {
 export const freeTr: FreeStrings = {
   free: 'Ücretsiz',
   freeNote: (n) => `Bu sohbet ${n} mesaj veya daha az: metin PDF’i ve fotoğraflı PDF ücretsizdir.`,
-  badge: (n) => `${n} mesaja kadar ücretsiz`,
+  badge: `Metin PDF’i ücretsiz, mesaj sınırı yok`,
   download: 'Ücretsiz indir',
 };
 
@@ -170,7 +170,7 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
   terms: {
     title: 'Kullanım koşulları',
     sections: [
-      { h: 'Hizmet', p: ['ConversaPDF, WhatsApp’tan dışa aktarılan sohbetleri PDF’e dönüştürür. Önizleme ücretsizdir; PDF’in tamamı sohbet başına tek seferlik ödemedir.'] },
+      { h: 'Hizmet', p: ['ConversaPDF, WhatsApp’tan dışa aktarılan sohbetleri PDF’e dönüştürür. Metin PDF’i ücretsizdir; fotoğraflı PDF ve “Delil” sürümü sohbet başına tek seferlik ödemedir.'] },
       { h: 'Sorumluluğunuz', p: ['Yalnızca katılımcısı olduğunuz veya kullanma hakkınız bulunan sohbetleri dönüştürün ve diğer katılımcıların gizliliğine saygı gösterin.'] },
       { h: 'Delil olarak kullanım', p: ['ConversaPDF ne bir tasdik hizmeti ne de bir hukuk bürosudur. Bir belgenin delil olarak değerine mahkeme karar verir.'] },
       { h: 'Satın alma', p: ['Satın almalar, satıcı kuruluşumuz Polar (polar.sh) üzerinden yapılır ve Polar’ın satış koşulları da geçerlidir.'] },
@@ -179,7 +179,7 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
   refund: {
     title: 'İade politikası',
     sections: [
-      { h: 'İadeler', p: [`PDF oluşturulamazsa veya çözemediğimiz bir sorun varsa 14 gün içinde ${mail} adresine yazın, ücretinizi iade edelim.`] },
+      { h: 'İadeler', p: [`Nedeni ne olursa olsun memnun kalmadınız mı? Ödemeden sonraki 14 gün içinde ${mail} adresine yazın, ücretinizi iade edelim.`] },
       { h: 'Dijital içerik', p: ['PDF, anında teslim edilen dijital içeriktir. İndirmeyi başlatarak hizmetin ifasına başlanmasını kabul etmiş olursunuz; bu da cayma hakkını sona erdirir. Yine de yukarıdaki garantiyi uygularız.'] },
     ],
   },

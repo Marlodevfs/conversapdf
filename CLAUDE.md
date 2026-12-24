@@ -13,7 +13,7 @@ Turns exported chats (WhatsApp, LINE, KakaoTalk, Instagram, Messenger, screensho
 
 - Next.js 15 App Router, `output: 'export'`, hosted on Cloudflare Pages. `functions/` holds the middleware (security headers) and the `/` redirect; `public/_headers` covers static files.
 - 13 locales (`config/site.ts`), `/ar` is RTL. UI strings: `lib/i18n/`; guides: `lib/guides/` (short answers in `lib/guides/answers.ts`).
-- Payment: Polar overlay checkout, client-only. One price, 4.99 €. Unlocks are kept in localStorage `cpdf-unlocks`. 25 messages free, then a blurred preview.
+- Payment: Polar overlay checkout, client-only. One price, 4.99 €. Unlocks are kept in localStorage `cpdf-unlocks`. The text PDF is free at any length (site name in the footer); photos are free up to 25 messages, then paid with the Evidence edition.
 - Analytics: GoatCounter events through `lib/track.ts` (`name-detail`), never with personal data.
 - IndexNow: `.github/workflows/indexnow.yml` pings Bing after each push to `cloudflare`.
 
