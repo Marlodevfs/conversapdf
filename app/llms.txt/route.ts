@@ -22,10 +22,10 @@ const intro = `# ConversaPDF
 Evidence for lawyers and court cases, rental or insurance disputes, harassment records, marketplace disputes, printing or keeping a conversation as a souvenir.
 
 ## Pricing (one-time payment per chat)
-- Chats up to ${siteConfig.free.messages} messages: free (text and photos), no sign-up
+- Text PDF of a whole chat: free, no message limit, no sign-up (the site's name in the footer)
+- PDF with photos: free up to ${siteConfig.free.messages} messages
 - Screenshots: free up to ${siteConfig.free.screenshots}
-- Longer chats and more screenshots: ${siteConfig.price.amount} ${siteConfig.price.currency}, one price that unlocks every version:
-  text PDF, PDF with photos, and the Evidence PDF (cover page with participants and period, SHA-256 fingerprint of the original file, times with seconds)
+- PDF with photos of longer chats, and the Evidence PDF (cover page with participants and period, SHA-256 fingerprint of the original file, times with seconds): ${siteConfig.price.amount} ${siteConfig.price.currency}, one payment for both, 14-day refund whatever the reason
 
 ## Privacy
 The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, LINE, KakaoTalk, Instagram, Messenger or Meta.

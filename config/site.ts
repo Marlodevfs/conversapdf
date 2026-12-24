@@ -91,8 +91,8 @@ export const siteConfig = {
   /** The one price, shown on the site: it unlocks every version of the PDF. Must match the Polar product. */
   price: { amount: 4.99, currency: 'EUR' },
   /**
-   * Free tier, no account: a chat with at most this many messages gets the
-   * text and photos PDFs for free; a screenshot PDF is free up to this many
+   * Free tier, no account: the text PDF of any chat is free. A chat with at most this
+   * many messages gets the photos PDF for free too; a screenshot PDF is free up to this many
    * screenshots. The evidence edition is always paid.
    */
   free: { messages: 25, screenshots: 2 },

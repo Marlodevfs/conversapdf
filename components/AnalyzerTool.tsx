@@ -156,6 +156,10 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
               {/* On phones the button comes right under the title, above the fold; the list of formats follows it. */}
               <span className="order-last mt-3 text-sm text-ink/80 sm:order-none sm:mt-1">{t.tool.dropHint}</span>
               <span className="mt-3 rounded-full sm:mt-6 bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.tool.choose}</span>
+              <span className="mt-4 flex items-center justify-center gap-2 text-[15px] font-bold leading-snug text-leaf-dark">
+                <Lock className="h-4 w-4 shrink-0" aria-hidden />
+                {S.trust.local}
+              </span>
             </>
           )}
           <input

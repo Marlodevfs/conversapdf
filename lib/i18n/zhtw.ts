@@ -90,7 +90,7 @@ export const uiZhTw: UiStrings = {
     { title: '紀念', text: '把與重要的人的聊天記錄連同照片保存下來，方便重讀或列印。' },
   ],
   pricingTitle: '簡單明瞭的價格',
-  pricingIntro: '25 則訊息以內免費。較長的聊天記錄可先免費預覽，再一次付費即可取得所有版本的 PDF，不需訂閱，也不需帳號。',
+  pricingIntro: `無論聊天記錄多長，文字版 PDF 都免費。一次付費即可加上照片與「證據版」，不需訂閱，也不需帳號。`,
   privacySection: {
     title: '隱私與安全',
     points: [
@@ -101,7 +101,7 @@ export const uiZhTw: UiStrings = {
   },
   faqTitle: '常見問題',
   faqs: [
-    { q: '免費嗎？', a: '短的聊天記錄免費：25 則訊息以內，文字版與含照片的 PDF 不需帳號即可免費取得。較長的聊天記錄可免費預覽，PDF 為 NT$160（一次付費，含所有版本）。' },
+    { q: '免費嗎？', a: `是的：文字版 PDF 免費，不限訊息數量，也不需帳號。含照片的 PDF 與「證據版」合計 NT$160（一次付費）。25 則訊息以內，含照片的 PDF 也免費。` },
     { q: '支援 LINE 嗎？', a: '支援。只要拖放用 LINE「傳送聊天記錄」儲存的 .txt 檔，系統就會讀取日期、時間與傳送者並轉成 PDF。' },
     { q: '也支援 WhatsApp 和 Instagram 嗎？', a: '支援。可使用 WhatsApp 的 .zip 或 .txt，以及 Instagram、Messenger 的 JSON 匯出檔。教學中說明了匯出方式。' },
     { q: '我的聊天記錄會上傳到伺服器嗎？', a: '不會。讀取檔案和建立 PDF 都直接在您的瀏覽器中完成，聊天記錄和照片不會離開您的裝置。' },
@@ -112,7 +112,7 @@ export const uiZhTw: UiStrings = {
     { q: '貼圖和語音訊息會怎麼處理？', a: 'PDF 無法播放聲音或影片，因此會在原位標示為「檔案未包含在匯出中」等文字。' },
     { q: '可以在手機上使用嗎？', a: '可以，iPhone 和 Android 都行。照片很多的超長聊天記錄用電腦會更快。' },
     { q: '我的檔案無法辨識，怎麼辦？', a: '請確認使用的是 LINE 的「傳送聊天記錄」或 WhatsApp 的「匯出聊天記錄」，並且不要修改檔案直接拖放。若仍無法辨識，請與我們聯絡。' },
-    { q: '可以退款嗎？', a: '可以：若無法建立 PDF，或有我們無法解決的問題，我們會退款。' },
+    { q: '可以退款嗎？', a: `可以：14 天內不問原因，來信告訴我們即可退款。` },
   ],
   footer: {
     legal: '營運者資訊',
@@ -149,7 +149,7 @@ export const pdfZhTw: PdfStrings = {
 export const freeZhTw: FreeStrings = {
   free: '免費',
   freeNote: (n) => `這段聊天記錄在 ${n} 則訊息以內：文字版 PDF 與含照片 PDF 皆免費。`,
-  badge: (n) => `${n} 則訊息以內免費`,
+  badge: `文字版 PDF 免費，不限訊息數量`,
   download: '免費下載',
 };
 
@@ -170,7 +170,7 @@ export const legalZhTw: Record<LegalSlug, LegalPage> = {
   terms: {
     title: '使用條款',
     sections: [
-      { h: '服務內容', p: ['ConversaPDF 將從 LINE、WhatsApp 等匯出的聊天記錄轉成 PDF。預覽免費；完整 PDF 每段聊天記錄一次付費。'] },
+      { h: '服務內容', p: ['ConversaPDF 將從 LINE、WhatsApp 等匯出的聊天記錄轉成 PDF。文字版 PDF 免費；含照片的 PDF 與「證據版」每段聊天記錄一次付費。'] },
       { h: '您的責任', p: ['請只轉換您本身參與或有權使用的聊天記錄，並尊重其他參與者的隱私。'] },
       { h: '作為證據使用', p: ['ConversaPDF 並非認證服務，也不是律師事務所。文件作為證據的效力由法院判斷。'] },
       { h: '購買', p: ['購買透過我們的銷售代理商 Polar（polar.sh）進行，Polar 的銷售條款同樣適用。'] },
@@ -179,7 +179,7 @@ export const legalZhTw: Record<LegalSlug, LegalPage> = {
   refund: {
     title: '退款政策',
     sections: [
-      { h: '退款', p: [`若無法建立 PDF，或有我們無法解決的問題，請於 14 天內來信 ${mail}，我們將為您退款。`] },
+      { h: '退款', p: [`無論任何原因，若您不滿意，請於付款後 14 天內來信 ${mail}，我們將為您退款。`] },
       { h: '數位內容', p: ['PDF 是立即交付的數位內容。開始下載即表示您同意服務開始履行，這將終止撤回權；但我們仍適用上述退款保證。'] },
     ],
   },
