@@ -14,6 +14,7 @@ import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
 import { legalPage, legalSlugs } from '../lib/i18n/legal';
 import { ui } from '../lib/i18n/ui';
 import { buy, importHelp, trust } from '../lib/i18n/trust';
+import { splitAtPrice } from '../lib/pricing';
 import { analyzerPath, guidePath, screensPath } from '../lib/pages';
 import { freeStrings, screenStrings } from '../lib/screens/i18n';
 
@@ -45,6 +46,16 @@ test('every language has the core content: interface, PDF, legal pages, free tie
     assert.ok(freeStrings(l), `${l}: free strings`);
     assert.ok(intlLocale[l], `${l}: intl locale`);
     for (const s of legalSlugs) assert.ok(legalPage(l, s).sections.length > 0, `${l}: legal ${s}`);
+  }
+});
+
+test('the price quoted in the FAQs is found, so visitors charged another one read theirs', () => {
+  for (const l of locales) {
+    assert.ok(ui(l).faqs.some((f) => splitAtPrice(l, f.a)), `${l}: home FAQ price`);
+    if (hasFeature(l, 'screens')) assert.ok(screenStrings(l).faqs.some((f) => splitAtPrice(l, f.a)), `${l}: screenshots FAQ price`);
+    for (const g of guidesFor(l)) {
+      for (const f of g.faqs) if (/4[.,]99/.test(f.a)) assert.ok(splitAtPrice(l, f.a), `${l}: ${g.slug} FAQ price`);
+    }
   }
 });
 

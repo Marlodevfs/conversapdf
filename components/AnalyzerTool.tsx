@@ -172,8 +172,8 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             type="button"
             onClick={async () => {
               trackEvent('sample_loaded', 'analyzer');
-              const { sampleChatFile } = await import('@/lib/sample-chat');
-              handleFiles([sampleChatFile(locale)]);
+              const { sampleChatFile } = await import('@/lib/sample-file');
+              handleFiles([await sampleChatFile(locale)]);
             }}
             className="mx-auto mt-3 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
           >

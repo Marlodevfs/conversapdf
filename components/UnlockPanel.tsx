@@ -6,6 +6,8 @@ import type { Locale } from '@/config/site';
 import { useStrings } from '@/components/strings/context';
 import { useDisplayPrice } from '@/lib/use-price';
 import { trackEvent } from '@/lib/track';
+import { upiApplies } from '@/lib/pricing';
+import SampleProofLink from './SampleProofLink';
 
 /**
  * The one offer: a single payment unlocks this file (every PDF version, and the
@@ -48,6 +50,9 @@ export default function UnlockPanel({
   // The bar shows only while the offer is still further down the page.
   const [below, setBelow] = useState(false);
   const seen = useRef(false);
+  // Decided in the browser, like the price: the checkout offers UPI to buyers charged in rupees.
+  const [upi, setUpi] = useState(false);
+  useEffect(() => setUpi(upiApplies()), []);
 
   useEffect(() => {
     const el = ref.current;
@@ -79,6 +84,11 @@ export default function UnlockPanel({
             </li>
           ))}
         </ul>
+        {kind !== 'screenshots' && (
+          <div className="mt-2">
+            <SampleProofLink locale={locale} />
+          </div>
+        )}
         <button
           type="button"
           onClick={onUnlock}
@@ -91,7 +101,7 @@ export default function UnlockPanel({
         <p className="mt-2 text-center text-sm text-ink/85">{reassure.join(' • ')}</p>
         <p className="mt-1 flex items-center justify-center gap-1.5 text-center text-xs text-ink/70">
           <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          {b.methods}
+          {upi ? `UPI${locale === 'ja' || locale === 'zh-tw' ? '、' : locale === 'ar' ? '، ' : ', '}${locale === 'de' ? b.methods : b.methods.charAt(0).toLowerCase() + b.methods.slice(1)}` : b.methods}
         </p>
         <p className="mt-4 flex items-start gap-2 border-t border-sand pt-3 text-sm text-ink/80">
           <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
