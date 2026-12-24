@@ -2,8 +2,7 @@ import type { Locale } from '@/config/site';
 
 /**
  * The short landlord chat of the hero's sample page, in each language. It is also
- * the "try with a sample" file: sampleChatFile turns it into a WhatsApp export, so
- * a visitor sees the tool work in one click, before exporting anything.
+ * the start of the "try with a sample" file (lib/sample-file.ts).
  */
 export type SampleMsg = { who: string; text: string; time: string; me?: boolean; mark?: boolean; photo?: boolean };
 export type Sample = { file: string; day: string; msgs: SampleMsg[]; page: string };
@@ -167,10 +166,19 @@ export const samples: Record<Locale, Sample> = {
   },
 };
 
-/** A WhatsApp (Android) export of the sample chat. Five messages: free to convert. */
-export function sampleChatFile(locale: Locale): File {
-  const s = samples[locale];
-  const other = s.msgs.find((m) => !m.me)?.who ?? 'Contact';
-  const lines = s.msgs.map((m) => `17/09/2026, ${m.time} - ${m.who}: ${m.text}`);
-  return new File([lines.join('\n') + '\n'], `WhatsApp Chat - ${other}.txt`, { type: 'text/plain' });
-}
+/** The weeks after, only in the sample file: tenant, landlord, tenant, landlord, tenant. */
+export const sampleFollowUp: Record<Locale, [string, string, string, string, string]> = {
+  'zh-tw': ['您好，我還沒收到押金。', '不好意思，我這週處理。', '還是沒收到，可以告訴我確切日期嗎？', '10 月 5 日前會全額退還。', '好的，我會保留這段對話作為紀錄。'],
+  ar: ['مرحباً، لم يصلني مبلغ التأمين بعد.', 'أعتذر، سأحوّله هذا الأسبوع.', 'لم يصل شيء حتى الآن. هل يمكنك تأكيد الموعد؟', 'سيصلك المبلغ كاملاً قبل 5 أكتوبر.', 'شكراً، سأحتفظ بهذه المحادثة.'],
+  id: ['Halo, uang jaminannya belum saya terima.', 'Maaf, saya urus minggu ini.', 'Masih belum masuk. Bisa pastikan tanggalnya?', 'Paling lambat 5 Oktober, jumlah penuh.', 'Baik, percakapan ini saya simpan.'],
+  tr: ['Merhaba, depozito henüz gelmedi.', 'Kusura bakmayın, bu hafta hallediyorum.', 'Hâlâ gelmedi. Kesin tarihi yazar mısınız?', 'En geç 5 Ekim’de, tamamını göndereceğim.', 'Teşekkürler, bu yazışmayı saklıyorum.'],
+  th: ['สวัสดีค่ะ ยังไม่ได้รับเงินประกันเลยค่ะ', 'ขอโทษครับ จะจัดการภายในสัปดาห์นี้ครับ', 'ยังไม่ได้รับเลยค่ะ ช่วยยืนยันวันที่ได้ไหมคะ', 'ภายในวันที่ 5 ตุลาคม เต็มจำนวนครับ', 'ขอบคุณค่ะ จะเก็บแชทนี้ไว้นะคะ'],
+  ko: ['안녕하세요, 보증금이 아직 안 들어왔어요.', '죄송합니다. 이번 주 안에 처리할게요.', '아직도 못 받았습니다. 정확한 날짜를 알려 주시겠어요?', '10월 5일까지 전액 보내드리겠습니다.', '감사합니다. 이 대화는 보관해 둘게요.'],
+  ja: ['こんにちは。敷金がまだ届いていません。', '申し訳ありません。今週中に対応します。', 'まだ届いていません。日付を教えていただけますか？', '10月5日までに全額お返しします。', 'ありがとうございます。このトークは保存しておきます。'],
+  es: ['Hola, todavía no he recibido la fianza.', 'Perdona, lo hago esta semana.', 'Sigue sin llegar. ¿Me confirmas la fecha por escrito?', 'Antes del 5 de octubre, el importe completo.', 'Gracias, guardo esta conversación.'],
+  pt: ['Oi, ainda não recebi a caução.', 'Desculpe, resolvo esta semana.', 'Ainda não caiu. Pode confirmar a data por escrito?', 'Até 5 de outubro, o valor completo.', 'Obrigado, vou guardar esta conversa.'],
+  it: ['Ciao, non ho ancora ricevuto la cauzione.', 'Scusa, ci penso questa settimana.', 'Ancora niente. Mi confermi la data per iscritto?', 'Entro il 5 ottobre, l’importo completo.', 'Grazie, conservo questa chat.'],
+  fr: ['Bonjour, je n’ai toujours pas reçu la caution.', 'Désolé, je m’en occupe cette semaine.', 'Toujours rien. Pouvez-vous me confirmer la date par écrit ?', 'Avant le 5 octobre, la somme complète.', 'Merci, je garde cette conversation.'],
+  de: ['Hallo, die Kaution ist noch nicht da.', 'Tut mir leid, ich kümmere mich diese Woche darum.', 'Immer noch nichts. Kannst du mir das Datum schriftlich bestätigen?', 'Bis zum 5. Oktober, der volle Betrag.', 'Danke, ich hebe diesen Chat auf.'],
+  en: ['Hi, I still haven’t received the deposit.', 'Sorry, I’ll sort it out this week.', 'Still nothing. Can you confirm the date in writing?', 'By 5 October, the full amount.', 'Thanks, I’m keeping this chat.'],
+};

@@ -59,3 +59,43 @@ export function formatRegionalPrice(locale: Locale): string {
   const digits = amount % 1 ? 2 : 0;
   return new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
 }
+
+function deviceTimeZone(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
+}
+
+/** US visitors see dollars, once the Polar product has its USD price (siteConfig.usd). Entries ending in "/" match a whole group. */
+export function usdPriceApplies(zone = deviceTimeZone()): boolean {
+  const u = siteConfig.usd;
+  return u.enabled && u.timeZones.some((z) => (z.endsWith('/') ? zone.startsWith(z) : zone === z));
+}
+
+/** Polar offers UPI when the checkout is in rupees: only the visitors shown the rupee price are told about it. */
+export function upiApplies(): boolean {
+  return regionalPriceApplies() && siteConfig.regional.local[deviceTimeZone()]?.currency === 'INR';
+}
+
+/** The price this visitor will be charged, in the page's language (browser only; see useDisplayPrice). */
+export function formatVisitorPrice(locale: Locale): string {
+  if (regionalPriceApplies()) return formatRegionalPrice(locale);
+  if (usdPriceApplies())
+    return new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: 'USD', currencyDisplay: locale === 'en' ? 'narrowSymbol' : 'symbol' }).format(siteConfig.usd.amount);
+  return formatPrice(locale);
+}
+
+/** The standard price as the FAQs write it by hand, in every language. */
+const WRITTEN_PRICE = /4,99\s€|€4\.99|4\.99\sيورو|¥800|NT\$160|₩7,000|Rp\s?80\.000|190\sบาท/;
+
+/** A sentence cut around the standard price it quotes: [before, after], or null when it quotes none. */
+export function splitAtPrice(locale: Locale, text: string): [string, string] | null {
+  const standard = formatPrice(locale);
+  const at = text.indexOf(standard);
+  if (at >= 0) return [text.slice(0, at), text.slice(at + standard.length)];
+  const m = WRITTEN_PRICE.exec(text);
+  return m ? [text.slice(0, m.index), text.slice(m.index + m[0].length)] : null;
+}
