@@ -2,14 +2,14 @@ import type { Locale } from '@/config/site';
 import type { Faq } from '@/lib/i18n/ui';
 import type { GuideSection } from '@/lib/guides/types';
 
-/** Free downloads: short chats and a handful of screenshots need no payment. */
+/** Free downloads: the text PDF of any chat, the photos of a short one, a handful of screenshots. */
 export interface FreeStrings {
   /** Price label instead of the amount. */
   free: string;
   /** Shown above the plans when the chat is short enough. */
   freeNote: (max: number) => string;
   /** Hero badge on the home page. */
-  badge: (max: number) => string;
+  badge: string;
   /** Button on free plans. */
   download: string;
 }
@@ -66,42 +66,42 @@ export interface ScreenStrings {
 export const freeEs: FreeStrings = {
     free: 'Gratis',
     freeNote: (n) => `Este chat tiene ${n} mensajes o menos: el PDF de texto y el PDF con fotos son gratis.`,
-    badge: (n) => `Gratis hasta ${n} mensajes`,
+    badge: `PDF de texto gratis, sin límite de mensajes`,
     download: 'Descargar gratis',
   };
 
 export const freePt: FreeStrings = {
     free: 'Grátis',
     freeNote: (n) => `Esta conversa tem ${n} mensagens ou menos: o PDF de texto e o PDF com fotos são grátis.`,
-    badge: (n) => `Grátis até ${n} mensagens`,
+    badge: `PDF de texto grátis, sem limite de mensagens`,
     download: 'Baixar grátis',
   };
 
 export const freeIt: FreeStrings = {
     free: 'Gratis',
     freeNote: (n) => `Questa chat ha al massimo ${n} messaggi: il PDF di testo e quello con foto sono gratis.`,
-    badge: (n) => `Gratis fino a ${n} messaggi`,
+    badge: `PDF di testo gratis, senza limite di messaggi`,
     download: 'Scarica gratis',
   };
 
 export const freeFr: FreeStrings = {
     free: 'Gratuit',
     freeNote: (n) => `Cette conversation fait ${n} messages ou moins : le PDF texte et le PDF avec photos sont gratuits.`,
-    badge: (n) => `Gratuit jusqu’à ${n} messages`,
+    badge: `PDF texte gratuit, sans limite de messages`,
     download: 'Télécharger gratuitement',
   };
 
 export const freeDe: FreeStrings = {
     free: 'Kostenlos',
     freeNote: (n) => `Dieser Chat hat höchstens ${n} Nachrichten: Text-PDF und PDF mit Fotos sind kostenlos.`,
-    badge: (n) => `Kostenlos bis ${n} Nachrichten`,
+    badge: `Text-PDF kostenlos, ohne Nachrichtenlimit`,
     download: 'Kostenlos herunterladen',
   };
 
 export const freeEn: FreeStrings = {
     free: 'Free',
     freeNote: (n) => `This chat has ${n} messages or fewer: the text PDF and the PDF with photos are free.`,
-    badge: (n) => `Free up to ${n} messages`,
+    badge: `Free text PDF, no message limit`,
     download: 'Download for free',
   };
 

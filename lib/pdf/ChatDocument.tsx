@@ -31,6 +31,8 @@ export interface ChatDocumentProps {
   generatedAt: number;
   /** Watermarked preview: only the first messages are drawn. */
   preview?: boolean;
+  /** Free PDF: the site's name in the footer instead of the file's fingerprint. */
+  branded?: boolean;
   hasSeconds?: boolean;
   /** Font stack from fontStackFor(); Noto Sans alone when omitted. */
   fonts?: string[];
@@ -273,9 +275,9 @@ export function ChatDocument(props: ChatDocumentProps) {
         <Text>{t.conversation(app)}</Text>
       </View>
       <View style={s.footer} fixed>
-        <Text>conversapdf.com</Text>
-        {/* The fingerprint of the exported file on every page, so any page can be checked against it. */}
-        {!preview && <Text style={s.footerHash}>SHA-256 {props.sha256}</Text>}
+        <Text>{preview || props.branded ? 'ConversaPDF · conversapdf.com' : ''}</Text>
+        {/* Paid PDFs: the fingerprint of the exported file on every page, so any page can be checked against it. */}
+        {!preview && !props.branded && <Text style={s.footerHash}>SHA-256 {props.sha256}</Text>}
         <Text render={({ pageNumber, totalPages }) => t.page(pageNumber, totalPages)} />
       </View>
     </>

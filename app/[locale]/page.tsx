@@ -92,7 +92,7 @@ export default async function Home({ params }: Props) {
       featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
       publisher: { '@id': organization['@id'] },
       offers: [
-        { '@type': 'Offer', name: f.badge(siteConfig.free.messages), price: '0', priceCurrency: priceFor(locale).currency },
+        { '@type': 'Offer', name: f.badge, price: '0', priceCurrency: priceFor(locale).currency },
         { '@type': 'Offer', name: b.bundle, description: homeEditions.map((e) => t.plans[e].name).join(', '), ...priceValue(locale) },
       ],
     },
@@ -120,14 +120,18 @@ export default async function Home({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
         <div>
           <p className="mb-3 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm sm:mb-4 font-semibold text-ink/80">
-            {f.badge(siteConfig.free.messages)} · <Price locale={locale} />
+            {f.badge}
           </p>
-          <h1 className="max-w-[16ch] text-[clamp(1.85rem,5vw,3.9rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
+          <h1 className="max-w-[18ch] text-[clamp(1.85rem,4.4vw,3.3rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
           <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
-          <div className="mt-4 sm:mt-8">
+          <div className="mt-4 lg:hidden">
+            <SamplePage locale={locale} peek />
+          </div>
+          {/* Phones and tablets: the tool overlaps the page it makes. */}
+          <div className="relative -mt-3 lg:mt-6">
             <ConverterTool locale={locale} />
           </div>
           {(heroGuides.length > 0 || sc) && (
@@ -166,7 +170,7 @@ export default async function Home({ params }: Props) {
           </div>
           )}
         </div>
-        <div className="lg:pt-24">
+        <div className="hidden lg:block lg:pt-24">
           <SamplePage locale={locale} />
         </div>
       </section>
@@ -264,7 +268,10 @@ export default async function Home({ params }: Props) {
           <div className={`mt-8 grid gap-8 ${homeEditions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             {homeEditions.map((e) => (
               <div key={e}>
-                <h4 className="font-bold">{t.plans[e].name}</h4>
+                <h4 className="flex flex-wrap items-center gap-2 font-bold">
+                  {t.plans[e].name}
+                  {e === 'text' && <span className="rounded-full bg-leaf-light px-2.5 py-0.5 text-xs font-bold text-leaf-dark">{f.free}</span>}
+                </h4>
                 <p className="mt-1 text-sm text-ink/80">{t.plans[e].desc}</p>
                 <ul className="mt-3 space-y-2 text-sm">
                   {t.plans[e].features.map((x) => (

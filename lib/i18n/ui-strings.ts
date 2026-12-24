@@ -144,7 +144,7 @@ const es: UiStrings = {
     { title: 'Recuerdos', text: 'Guarda las conversaciones con alguien importante, con sus fotos, para leerlas o imprimirlas.' },
   ],
   pricingTitle: 'Precios sencillos',
-  pricingIntro: 'Gratis para los chats de hasta 25 mensajes. Para los demás, vista previa gratis y un solo pago desbloquea todas las versiones del PDF, sin suscripción ni cuenta.',
+  pricingIntro: `El PDF de texto es gratis, sea cual sea la longitud del chat. Un solo pago añade las fotos y la versión Prueba, sin suscripción ni cuenta.`,
   privacySection: {
     title: 'Privacidad y seguridad',
     points: [
@@ -155,7 +155,7 @@ const es: UiStrings = {
   },
   faqTitle: 'Preguntas frecuentes',
   faqs: [
-    { q: '¿Es gratis?', a: 'Sí para los chats cortos: hasta 25 mensajes, el PDF de texto y el PDF con fotos son gratis, sin cuenta. Para chats más largos, la vista previa es gratis y el PDF cuesta 4,99 € (pago único, todas las versiones incluidas).' },
+    { q: '¿Es gratis?', a: `Sí: el PDF de texto es gratis, sin límite de mensajes y sin cuenta. El PDF con fotos y la versión Prueba cuestan 4,99 € (pago único por los dos). Hasta 25 mensajes, las fotos también son gratis.` },
     { q: 'Solo tengo capturas de pantalla (SMS, iMessage, Telegram…), ¿funciona?', a: 'Sí. Elige tus capturas y ConversaPDF las junta en un PDF ordenado y paginado, gratis hasta 2 capturas. Funciona con cualquier app.' },
     { q: '¿Funciona con Instagram o Messenger?', a: 'Sí. Descarga tus mensajes de Instagram o Facebook en formato JSON y suelta el archivo: eliges la conversación y obtienes el mismo PDF. Nuestras guías explican cómo exportarlos.' },
     { q: '¿Mi conversación se sube a un servidor?', a: 'No. El archivo se lee y el PDF se crea directamente en tu navegador. Tu conversación y tus fotos nunca salen de tu dispositivo.' },
@@ -167,7 +167,7 @@ const es: UiStrings = {
     { q: '¿Y los audios y vídeos?', a: 'Un PDF no puede reproducir audio ni vídeo: aparecen indicados en su sitio con el nombre del archivo.' },
     { q: '¿Funciona desde el móvil?', a: 'Sí, en iPhone y Android. Para chats muy largos con muchas fotos, un ordenador irá más rápido.' },
     { q: 'Mi archivo no se reconoce, ¿qué hago?', a: 'Asegúrate de usar la opción «Exportar chat» de WhatsApp y de enviar el archivo .zip o .txt sin modificarlo. Si sigue sin funcionar, escríbenos.' },
-    { q: '¿Puedo pedir un reembolso?', a: 'Sí: si el PDF no se genera o tiene un problema que no podemos resolver, te devolvemos el dinero.' },
+    { q: '¿Puedo pedir un reembolso?', a: `Sí, en un plazo de 14 días y sea cual sea el motivo: escríbenos y te devolvemos el dinero.` },
   ],
   footer: {
     legal: 'Aviso legal',
@@ -262,7 +262,7 @@ const pt: UiStrings = {
     { title: 'Lembranças', text: 'Guarde as conversas com alguém importante, com as fotos, para ler ou imprimir.' },
   ],
   pricingTitle: 'Preços simples',
-  pricingIntro: 'Grátis para conversas de até 25 mensagens. Para as outras, prévia grátis e um único pagamento libera todas as versões do PDF, sem assinatura e sem conta.',
+  pricingIntro: `O PDF de texto é grátis, seja qual for o tamanho da conversa. Um único pagamento inclui as fotos e a versão Prova, sem assinatura e sem conta.`,
   privacySection: {
     title: 'Privacidade e segurança',
     points: [
@@ -273,7 +273,7 @@ const pt: UiStrings = {
   },
   faqTitle: 'Perguntas frequentes',
   faqs: [
-    { q: 'É grátis?', a: 'Sim para conversas curtas: até 25 mensagens, o PDF de texto e o PDF com fotos são grátis, sem conta. Para conversas mais longas, a prévia é grátis e o PDF custa 4,99 € (pagamento único, todas as versões incluídas).' },
+    { q: 'É grátis?', a: `Sim: o PDF de texto é grátis, sem limite de mensagens e sem conta. O PDF com fotos e a versão Prova custam 4,99 € (pagamento único pelos dois). Até 25 mensagens, as fotos também são grátis.` },
     { q: 'Só tenho prints (SMS, iMessage, Telegram…), funciona?', a: 'Sim. Escolha seus prints e o ConversaPDF junta tudo num PDF organizado e paginado, grátis até 2 prints. Funciona com qualquer app.' },
     { q: 'Funciona com Instagram ou Messenger?', a: 'Sim. Baixe suas mensagens do Instagram ou do Facebook em formato JSON e solte o arquivo: você escolhe a conversa e recebe o mesmo PDF. Nossos guias explicam como exportar.' },
     { q: 'Minha conversa é enviada para um servidor?', a: 'Não. O arquivo é lido e o PDF é criado diretamente no seu navegador. Sua conversa e suas fotos nunca saem do seu aparelho.' },
@@ -285,7 +285,7 @@ const pt: UiStrings = {
     { q: 'E os áudios e vídeos?', a: 'Um PDF não reproduz áudio nem vídeo: eles aparecem indicados no lugar certo com o nome do arquivo.' },
     { q: 'Funciona pelo celular?', a: 'Sim, no iPhone e no Android. Para conversas muito longas com muitas fotos, um computador será mais rápido.' },
     { q: 'Meu arquivo não é reconhecido, o que faço?', a: 'Use a opção “Exportar conversa” do WhatsApp e envie o arquivo .zip ou .txt sem modificá-lo. Se ainda não funcionar, fale conosco.' },
-    { q: 'Posso pedir reembolso?', a: 'Sim: se o PDF não for gerado ou tiver um problema que não conseguimos resolver, devolvemos o seu dinheiro.' },
+    { q: 'Posso pedir reembolso?', a: `Sim, em até 14 dias e seja qual for o motivo: escreva para nós e devolvemos o seu dinheiro.` },
   ],
   footer: {
     legal: 'Aviso legal',
@@ -380,7 +380,7 @@ const it: UiStrings = {
     { title: 'Ricordi', text: 'Conserva le chat con una persona importante, con le foto, da rileggere o stampare.' },
   ],
   pricingTitle: 'Prezzi semplici',
-  pricingIntro: 'Gratis per le chat fino a 25 messaggi. Per le altre, anteprima gratis e un solo pagamento sblocca tutte le versioni del PDF, senza abbonamento e senza account.',
+  pricingIntro: `Il PDF di testo è gratis, qualunque sia la lunghezza della chat. Un solo pagamento aggiunge le foto e la versione Prova, senza abbonamento e senza account.`,
   privacySection: {
     title: 'Privacy e sicurezza',
     points: [
@@ -391,7 +391,7 @@ const it: UiStrings = {
   },
   faqTitle: 'Domande frequenti',
   faqs: [
-    { q: 'È gratis?', a: 'Sì per le chat brevi: fino a 25 messaggi, il PDF di testo e quello con foto sono gratis, senza account. Per chat più lunghe l’anteprima è gratis e il PDF costa 4,99 € (pagamento unico, tutte le versioni incluse).' },
+    { q: 'È gratis?', a: `Sì: il PDF di testo è gratis, senza limite di messaggi e senza account. Il PDF con foto e la versione Prova costano 4,99 € (pagamento unico per entrambi). Fino a 25 messaggi sono gratis anche le foto.` },
     { q: 'Ho solo degli screenshot (SMS, iMessage, Telegram…), funziona?', a: 'Sì. Scegli gli screenshot e ConversaPDF li raccoglie in un PDF ordinato e impaginato, gratis fino a 2 screenshot. Funziona con qualsiasi app.' },
     { q: 'Funziona con Instagram o Messenger?', a: 'Sì. Scarica i messaggi di Instagram o Facebook in formato JSON e trascina il file: scegli la chat e ottieni lo stesso PDF. Le nostre guide spiegano come esportarli.' },
     { q: 'La mia chat viene caricata su un server?', a: 'No. Il file viene letto e il PDF viene creato direttamente nel tuo browser. La chat e le foto non lasciano mai il tuo dispositivo.' },
@@ -403,7 +403,7 @@ const it: UiStrings = {
     { q: 'E gli audio e i video?', a: 'Un PDF non può riprodurre audio o video: sono indicati al loro posto con il nome del file.' },
     { q: 'Funziona dal telefono?', a: 'Sì, su iPhone e Android. Per chat molto lunghe con tante foto, un computer sarà più veloce.' },
     { q: 'Il mio file non viene riconosciuto, cosa faccio?', a: 'Usa l’opzione «Esporta chat» di WhatsApp e carica il file .zip o .txt senza modificarlo. Se ancora non funziona, scrivici.' },
-    { q: 'Posso chiedere un rimborso?', a: 'Sì: se il PDF non viene generato o ha un problema che non riusciamo a risolvere, ti rimborsiamo.' },
+    { q: 'Posso chiedere un rimborso?', a: `Sì, entro 14 giorni e qualunque sia il motivo: scrivici e ti rimborsiamo.` },
   ],
   footer: {
     legal: 'Note legali',
@@ -498,7 +498,7 @@ const fr: UiStrings = {
     { title: 'Souvenirs', text: "Gardez les conversations avec quelqu'un d'important, avec ses photos, pour les relire ou les imprimer." },
   ],
   pricingTitle: 'Des tarifs simples',
-  pricingIntro: "Gratuit pour les conversations jusqu'à 25 messages. Pour les autres, aperçu gratuit et un seul paiement débloque toutes les versions du PDF, sans abonnement ni compte.",
+  pricingIntro: `Le PDF texte est gratuit, quelle que soit la longueur de la conversation. Un seul paiement ajoute les photos et la version Preuve, sans abonnement ni compte.`,
   privacySection: {
     title: 'Confidentialité et sécurité',
     points: [
@@ -509,7 +509,7 @@ const fr: UiStrings = {
   },
   faqTitle: 'Questions fréquentes',
   faqs: [
-    { q: 'C’est gratuit ?', a: 'Oui pour les conversations courtes : jusqu’à 25 messages, le PDF texte et le PDF avec photos sont gratuits, sans compte. Pour les plus longues, l’aperçu est gratuit et le PDF coûte 4,99 € (paiement unique, toutes les versions incluses).' },
+    { q: 'C’est gratuit ?', a: `Oui : le PDF texte est gratuit, sans limite de messages et sans compte. Le PDF avec photos et la version Preuve coûtent 4,99 € (paiement unique pour les deux). Jusqu’à 25 messages, les photos sont gratuites aussi.` },
     { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 2 captures. Ça marche avec n’importe quelle appli.' },
     { q: 'Ça marche avec Instagram ou Messenger ?', a: 'Oui. Téléchargez vos messages Instagram ou Facebook au format JSON et déposez le fichier : vous choisissez la conversation et obtenez le même PDF. Nos guides expliquent comment les exporter.' },
     { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est créé directement dans votre navigateur. Votre conversation et vos photos ne quittent jamais votre appareil.' },
@@ -521,7 +521,7 @@ const fr: UiStrings = {
     { q: 'Et les messages vocaux et vidéos ?', a: 'Un PDF ne peut pas lire de son ni de vidéo : ils sont indiqués à leur place avec le nom du fichier.' },
     { q: 'Ça marche sur téléphone ?', a: 'Oui, sur iPhone et Android. Pour les très longues conversations avec beaucoup de photos, un ordinateur ira plus vite.' },
     { q: "Mon fichier n'est pas reconnu, que faire ?", a: "Utilisez bien l'option « Exporter la discussion » de WhatsApp et déposez le fichier .zip ou .txt sans le modifier. Si ça ne marche toujours pas, écrivez-nous." },
-    { q: 'Puis-je être remboursé ?', a: "Oui : si le PDF ne se génère pas ou a un problème que nous ne pouvons pas résoudre, nous vous remboursons." },
+    { q: 'Puis-je être remboursé ?', a: `Oui, sous 14 jours et quelle que soit la raison : écrivez-nous et nous vous remboursons.` },
   ],
   footer: {
     legal: 'Mentions légales',
@@ -616,7 +616,7 @@ const en: UiStrings = {
     { title: 'Memories', text: 'Keep the chats with someone who matters, photos included, to read again or print.' },
   ],
   pricingTitle: 'Simple pricing',
-  pricingIntro: 'Free for chats of up to 25 messages. For longer ones, a free preview, then one payment unlocks every version of the PDF, with no subscription and no account.',
+  pricingIntro: `The text PDF is free, whatever the length of the chat. One payment adds the photos and the Evidence edition, with no subscription and no account.`,
   privacySection: {
     title: 'Privacy and security',
     points: [
@@ -627,7 +627,7 @@ const en: UiStrings = {
   },
   faqTitle: 'Frequently asked questions',
   faqs: [
-    { q: 'Is it free?', a: 'Yes for short chats: up to 25 messages, the text PDF and the PDF with photos are free, with no account. For longer chats the preview is free and the PDF costs €4.99 (one-time payment, every version included).' },
+    { q: 'Is it free?', a: `Yes: the text PDF is free, with no message limit and no account. The PDF with photos and the Evidence edition cost €4.99 (one-time payment for both). For chats of up to 25 messages, the photos are free too.` },
     { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 2 screenshots. It works with any app.' },
     { q: 'Does it work with Instagram or Messenger?', a: 'Yes. Download your Instagram or Facebook messages in JSON format and drop the file: you pick the conversation and get the same PDF. Our guides explain how to export them.' },
     { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is built directly in your browser. Your chat and photos never leave your device.' },
@@ -639,7 +639,7 @@ const en: UiStrings = {
     { q: 'What about voice notes and videos?', a: 'A PDF cannot play sound or video: they are listed in place with their file name.' },
     { q: 'Does it work on a phone?', a: 'Yes, on iPhone and Android. For very long chats with many photos, a computer will be faster.' },
     { q: 'My file is not recognized, what should I do?', a: 'Make sure you used WhatsApp’s “Export chat” option and drop the .zip or .txt file unchanged. If it still fails, write to us.' },
-    { q: 'Can I get a refund?', a: 'Yes: if the PDF cannot be created or has a problem we cannot fix, we refund you.' },
+    { q: 'Can I get a refund?', a: `Yes, within 14 days and whatever the reason: write to us and we refund you.` },
   ],
   footer: {
     legal: 'Legal notice',
@@ -734,7 +734,7 @@ const de: UiStrings = {
     { title: 'Erinnerungen', text: 'Bewahre Gespräche mit einem wichtigen Menschen auf, mit Fotos, zum Wiederlesen oder Ausdrucken.' },
   ],
   pricingTitle: 'Einfache Preise',
-  pricingIntro: 'Kostenlos für Chats bis 25 Nachrichten. Für längere gibt es eine kostenlose Vorschau, und eine einzige Zahlung schaltet alle Versionen des PDFs frei, ohne Abo und ohne Konto.',
+  pricingIntro: `Das Text-PDF ist kostenlos, egal wie lang der Chat ist. Eine einzige Zahlung ergänzt die Fotos und die Version „Beweis“, ohne Abo und ohne Konto.`,
   privacySection: {
     title: 'Datenschutz und Sicherheit',
     points: [
@@ -745,7 +745,7 @@ const de: UiStrings = {
   },
   faqTitle: 'Häufige Fragen',
   faqs: [
-    { q: 'Ist das kostenlos?', a: 'Ja, für kurze Chats: Bis 25 Nachrichten sind Text-PDF und PDF mit Fotos kostenlos, ohne Konto. Für längere Chats ist die Vorschau kostenlos und das PDF kostet 4,99 € (Einmalzahlung, alle Versionen inklusive).' },
+    { q: 'Ist das kostenlos?', a: `Ja: Das Text-PDF ist kostenlos, ohne Nachrichtenlimit und ohne Konto. Das PDF mit Fotos und die Version „Beweis“ kosten 4,99 € (eine Zahlung für beides). Bis 25 Nachrichten sind auch die Fotos kostenlos.` },
     { q: 'Ich habe nur Screenshots (SMS, iMessage, Telegram…). Geht das?', a: 'Ja. Wähle deine Screenshots, und ConversaPDF fügt sie zu einem geordneten PDF mit Seitenzahlen zusammen, kostenlos bis 2 Screenshots. Das klappt mit jeder App.' },
     { q: 'Funktioniert es mit Instagram oder Messenger?', a: 'Ja. Lade deine Instagram- oder Facebook-Nachrichten im JSON-Format herunter und lade die Datei hoch: Du wählst den Chat aus und bekommst dasselbe PDF. Unsere Anleitungen erklären, wie du sie exportierst.' },
     { q: 'Wird mein Chat an einen Server geschickt?', a: 'Nein. Die Datei wird direkt in deinem Browser gelesen und das PDF dort erstellt. Dein Chat und deine Fotos verlassen nie dein Gerät.' },
@@ -757,7 +757,7 @@ const de: UiStrings = {
     { q: 'Was ist mit Sprachnachrichten und Videos?', a: 'Ein PDF kann weder Ton noch Video abspielen: Sie werden an ihrer Stelle mit dem Dateinamen angezeigt.' },
     { q: 'Funktioniert es auf dem Handy?', a: 'Ja, auf iPhone und Android. Bei sehr langen Chats mit vielen Fotos geht es am Computer schneller.' },
     { q: 'Meine Datei wird nicht erkannt. Was tun?', a: 'Nutze die Funktion „Chat exportieren“ von WhatsApp und lade die .zip- oder .txt-Datei unverändert hoch. Wenn es immer noch nicht klappt, schreib uns.' },
-    { q: 'Bekomme ich mein Geld zurück?', a: 'Ja: Wenn das PDF nicht erstellt wird oder ein Problem hat, das wir nicht lösen können, erstatten wir dir den Betrag.' },
+    { q: 'Bekomme ich mein Geld zurück?', a: `Ja, innerhalb von 14 Tagen und egal aus welchem Grund: Schreib uns und wir erstatten dir den Betrag.` },
   ],
   footer: {
     legal: 'Impressum',
