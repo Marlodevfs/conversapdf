@@ -99,6 +99,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
   const [error, setError] = useState<ErrorCode | null>(null);
   const [chat, setChat] = useState<LoadedChat | null>(preloaded ?? null);
+  /** The made-up sample chat: every version is free, evidence included. */
+  const [isSample, setIsSample] = useState(false);
   const [me, setMe] = useState<string>('');
   /** Paid for on this device (by the export's SHA-256), here or on the analyzer above. */
   const paid = useUnlocked(chat?.sha256);
@@ -193,6 +195,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const reset = () => {
     setPhase('idle');
     setChat(null);
+    setIsSample(false);
     setShots(null);
     setError(null);
     setDownloadUrl((old) => {
@@ -203,7 +206,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     if (inputRef.current) inputRef.current.value = '';
   };
 
-  const handleFiles = useCallback(async (list: FileList | File[]) => {
+  /** `sampleSide`: set for the made-up sample only, the name the visitor plays in it. */
+  const handleFiles = useCallback(async (list: FileList | File[], sampleSide?: string) => {
     const files = Array.from(list);
     if (files.length === 0) return;
     setError(null);
@@ -224,7 +228,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
         { pickThread }
       );
       setChat(loaded);
-      setMe('');
+      setIsSample(sampleSide != null);
+      setMe(sampleSide ?? '');
       setFrom(dayKey(loaded.messages[0].time));
       setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
       setDownloadUrl(null);
@@ -302,7 +307,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
    */
   const exportPdf = async (edition: Edition) => {
     if (!chat) return;
-    const free = chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && edition !== 'proof';
+    const free = chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && (edition !== 'proof' || isSample);
     const paid = isUnlocked(chat.sha256);
     if (!free && !paid) {
       trackEvent('export_blocked', 'payment');
@@ -324,7 +329,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     if (!chat) return;
     setError(null);
     try {
-      const free = isFree && edition !== 'proof';
+      const free = freePlan(edition);
       if (!free && !isUnlocked(chat.sha256)) {
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
         await savePending({ kind: 'chat', chat, me, from, to });
@@ -364,7 +369,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: text and photos PDFs are free, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
-  const freePlan = (e: Edition) => isFree && e !== 'proof';
+  const freePlan = (e: Edition) => isFree && (e !== 'proof' || isSample);
   /** One payment unlocks every version (and, on the analyzer, the full statistics). */
   const allUnlocked = paid;
   /** Built right after the payment: the photos version when there are photos. */
@@ -467,14 +472,14 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             }}
           />
         </label>
-          {/* No export at hand: a five-message made-up chat shows the whole flow, free. */}
+          {/* No export at hand: a short made-up chat shows the whole flow and every version, free. */}
           {phase === 'idle' && (
             <button
               type="button"
               onClick={async () => {
                 trackEvent('sample_loaded', 'chat');
-                const { sampleChatFile } = await import('@/lib/sample-chat');
-                handleFiles([sampleChatFile(locale)]);
+                const { sampleChatFile, sampleMe } = await import('@/lib/sample-file');
+                handleFiles([await sampleChatFile(locale)], sampleMe(locale));
               }}
               className="mx-auto mt-3 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
             >

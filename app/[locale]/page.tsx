@@ -1,3 +1,5 @@
+import PriceText from '@/components/PriceText';
+import SampleProofLink from '@/components/SampleProofLink';
 import type { Metadata } from 'next';
 import Price from '@/components/Price';
 import { notFound } from 'next/navigation';
@@ -271,6 +273,11 @@ export default async function Home({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+                {e === 'proof' && (
+                  <div className="mt-2">
+                    <SampleProofLink locale={locale} />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -305,7 +312,7 @@ export default async function Home({ params }: Props) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80"><PriceText locale={locale} text={f.a} /></p>
             </details>
           ))}
         </div>

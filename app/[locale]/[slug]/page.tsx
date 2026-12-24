@@ -1,3 +1,4 @@
+import PriceText from '@/components/PriceText';
 import type { Metadata } from 'next';
 import { answerLabel, guideAnswer } from '@/lib/guides/answers';
 import Link from 'next/link';
@@ -247,7 +248,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80"><PriceText locale={locale} text={f.a} /></p>
             </details>
           ))}
         </div>
@@ -366,7 +367,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80"><PriceText locale={locale} text={f.a} /></p>
             </details>
           ))}
         </div>
@@ -470,7 +471,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
                 {f.q}
                 <span aria-hidden className="mt-1 text-xl leading-none text-leaf transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80">{f.a}</p>
+              <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-ink/80"><PriceText locale={locale} text={f.a} /></p>
             </details>
           ))}
         </div>

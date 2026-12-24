@@ -125,6 +125,21 @@ export const siteConfig = {
       'Asia/Saigon', 'Africa/Lagos', 'Africa/Nairobi', 'Africa/Cairo', 'Africa/Accra', 'Africa/Addis_Ababa',
     ],
   },
+  /**
+   * US visitors (by the device's time zone) see the price in dollars. Polar charges in USD only
+   * when the main product has a USD price: add it there first (same amount), then set `enabled`
+   * to true. While false, they see the euro price Polar charges.
+   */
+  usd: {
+    enabled: false as boolean,
+    amount: 4.99,
+    timeZones: [
+      'America/New_York', 'America/Detroit', 'America/Chicago', 'America/Menominee', 'America/Denver',
+      'America/Boise', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'America/Juneau',
+      'America/Sitka', 'America/Metlakatla', 'America/Yakutat', 'America/Nome', 'America/Adak', 'Pacific/Honolulu',
+      'America/Indianapolis', 'America/Louisville', 'America/Indiana/', 'America/Kentucky/', 'America/North_Dakota/',
+    ],
+  },
   /** Polar's embed script, loaded in <head>. Pinned (with its SRI hash) so a new release cannot change what runs on the payment step. */
   polarEmbedScript: {
     src: 'https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js',

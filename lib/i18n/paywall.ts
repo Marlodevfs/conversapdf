@@ -31,6 +31,8 @@ export interface PaywallStrings {
   metrics: (messages: string, pages: string, range: string) => string;
   /** On the analyzer's locked sections. */
   statsLocked: string;
+  /** Opens a made-up chat in the evidence edition: what the paid PDF looks like. */
+  proofSample: string;
 }
 
 const APPS: Record<string, string> = { whatsapp: 'WhatsApp', instagram: 'Instagram', messenger: 'Messenger', meta: 'Messenger', line: 'LINE', kakao: 'KakaoTalk' };
@@ -43,7 +45,7 @@ export const paywallEn: PaywallStrings = {
     points: (n) => [
       `Complete export: All ${n} messages in chronological order with exact dates and timestamps`,
       'Print-ready layout: Clean bubble formatting, media placeholders, and automatic page breaks',
-      'Verifiable integrity: Includes a SHA-256 file hash in the document footer',
+      'Evidence edition included: cover page with participants and dates, plus the SHA-256 fingerprint of your original file',
     ],
     cta: 'Unlock & Download PDF',
     reassure: ['One-time payment (no subscription)', 'Processed locally in your browser (never uploaded)', 'Instant download'],
@@ -63,6 +65,7 @@ export const paywallEn: PaywallStrings = {
   rest: (n) => `${n} more messages in the full PDF`,
   metrics: (m, p, r) => `${m} messages · ≈ ${p} pages · ${r}`,
   statsLocked: 'Included in the full analysis',
+  proofSample: 'See a sample Evidence PDF',
 };
 
 export const paywallFr: PaywallStrings = {
@@ -72,7 +75,7 @@ export const paywallFr: PaywallStrings = {
     points: (n) => [
       `Export intégral : les ${n} messages avec dates et heures exactes`,
       'Mise en page prête à imprimer : bulles propres et sauts de page automatiques',
-      'Intégrité vérifiable : empreinte SHA-256 incluse en pied de page',
+      'Version Preuve comprise : page de garde avec participants et période, et empreinte SHA-256 de votre fichier original',
     ],
     cta: 'Débloquer et télécharger le PDF',
     reassure: ['Paiement unique (sans abonnement)', 'Traitement 100 % local dans votre navigateur (aucun envoi sur serveur)', 'Téléchargement immédiat'],
@@ -92,6 +95,7 @@ export const paywallFr: PaywallStrings = {
   rest: (n) => `${n} autres messages dans le PDF complet`,
   metrics: (m, p, r) => `${m} messages · ≈ ${p} pages · ${r}`,
   statsLocked: 'Inclus dans l’analyse complète',
+  proofSample: 'Voir un exemple de PDF Preuve',
 };
 
 export const paywallEs: PaywallStrings = {
@@ -101,7 +105,7 @@ export const paywallEs: PaywallStrings = {
     points: (n) => [
       `Exportación completa: los ${n} mensajes en orden cronológico, con fechas y horas exactas`,
       'Listo para imprimir: burbujas claras, indicación de archivos adjuntos y saltos de página automáticos',
-      'Integridad verificable: la huella SHA-256 del archivo figura en el pie de página',
+      'Versión Prueba incluida: portada con participantes y periodo, y huella SHA-256 de tu archivo original',
     ],
     cta: 'Desbloquear y descargar el PDF',
     reassure: ['Pago único (sin suscripción)', 'Procesado en tu navegador (nunca se sube)', 'Descarga inmediata'],
@@ -121,6 +125,7 @@ export const paywallEs: PaywallStrings = {
   rest: (n) => `${n} mensajes más en el PDF completo`,
   metrics: (m, p, r) => `${m} mensajes · ≈ ${p} páginas · ${r}`,
   statsLocked: 'Incluido en el análisis completo',
+  proofSample: 'Ver un ejemplo de PDF Prueba',
 };
 
 export const paywallPt: PaywallStrings = {
@@ -130,7 +135,7 @@ export const paywallPt: PaywallStrings = {
     points: (n) => [
       `Exportação completa: as ${n} mensagens em ordem cronológica, com datas e horários exatos`,
       'Pronto para imprimir: balões limpos, indicação de anexos e quebras de página automáticas',
-      'Integridade verificável: a impressão digital SHA-256 do arquivo aparece no rodapé',
+      'Versão Prova incluída: capa com participantes e período, e impressão digital SHA-256 do seu arquivo original',
     ],
     cta: 'Desbloquear e baixar o PDF',
     reassure: ['Pagamento único (sem assinatura)', 'Processado no seu navegador (nunca enviado)', 'Download imediato'],
@@ -150,6 +155,7 @@ export const paywallPt: PaywallStrings = {
   rest: (n) => `Mais ${n} mensagens no PDF completo`,
   metrics: (m, p, r) => `${m} mensagens · ≈ ${p} páginas · ${r}`,
   statsLocked: 'Incluído na análise completa',
+  proofSample: 'Ver um exemplo de PDF Prova',
 };
 
 export const paywallIt: PaywallStrings = {
@@ -159,7 +165,7 @@ export const paywallIt: PaywallStrings = {
     points: (n) => [
       `Esportazione completa: tutti i ${n} messaggi in ordine cronologico, con date e orari esatti`,
       'Pronto per la stampa: fumetti puliti, indicazione degli allegati e interruzioni di pagina automatiche',
-      'Integrità verificabile: l’impronta SHA-256 del file è riportata a piè di pagina',
+      'Versione Prova inclusa: copertina con partecipanti e periodo, e impronta SHA-256 del tuo file originale',
     ],
     cta: 'Sblocca e scarica il PDF',
     reassure: ['Pagamento unico (nessun abbonamento)', 'Elaborato nel tuo browser (mai caricato)', 'Download immediato'],
@@ -179,6 +185,7 @@ export const paywallIt: PaywallStrings = {
   rest: (n) => `Altri ${n} messaggi nel PDF completo`,
   metrics: (m, p, r) => `${m} messaggi · ≈ ${p} pagine · ${r}`,
   statsLocked: 'Incluso nell’analisi completa',
+  proofSample: 'Vedi un esempio di PDF Prova',
 };
 
 export const paywallDe: PaywallStrings = {
@@ -188,7 +195,7 @@ export const paywallDe: PaywallStrings = {
     points: (n) => [
       `Vollständiger Export: alle ${n} Nachrichten in zeitlicher Reihenfolge, mit genauem Datum und Uhrzeit`,
       'Druckfertiges Layout: saubere Sprechblasen, Hinweise auf Anhänge und automatische Seitenumbrüche',
-      'Überprüfbare Integrität: der SHA-256-Hash der Datei steht in der Fußzeile',
+      'Beweis-Version inklusive: Deckblatt mit Teilnehmern und Zeitraum sowie SHA-256-Fingerabdruck deiner Originaldatei',
     ],
     cta: 'Freischalten und PDF herunterladen',
     reassure: ['Einmalzahlung (kein Abo)', 'Verarbeitung lokal im Browser (kein Upload)', 'Sofortiger Download'],
@@ -208,6 +215,7 @@ export const paywallDe: PaywallStrings = {
   rest: (n) => `${n} weitere Nachrichten im vollständigen PDF`,
   metrics: (m, p, r) => `${m} Nachrichten · ≈ ${p} Seiten · ${r}`,
   statsLocked: 'In der vollständigen Analyse enthalten',
+  proofSample: 'Beispiel für ein Beweis-PDF ansehen',
 };
 
 export const paywallJa: PaywallStrings = {
@@ -217,7 +225,7 @@ export const paywallJa: PaywallStrings = {
     points: (n) => [
       `完全エクスポート：${n}件すべてのメッセージを時系列で、正確な日付と時刻つきで収録`,
       '印刷できるレイアウト：見やすい吹き出し、添付ファイルの表示、自動改ページ',
-      '改ざん確認に：元ファイルのSHA-256ハッシュ値をフッターに記載',
+      '「証拠用」も込み：参加者と期間を記した表紙と、元ファイルのSHA-256ハッシュ値つき',
     ],
     cta: 'ロックを解除してPDFをダウンロード',
     reassure: ['1回払い（サブスクなし）', 'ブラウザ内で処理（アップロードなし）', 'すぐにダウンロード'],
@@ -237,6 +245,7 @@ export const paywallJa: PaywallStrings = {
   rest: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
   metrics: (m, p, r) => `${m}件のメッセージ · 約${p}ページ · ${r}`,
   statsLocked: '完全分析に含まれます',
+  proofSample: '「証拠用」PDFの見本を見る',
 };
 
 export const paywallKo: PaywallStrings = {
@@ -246,7 +255,7 @@ export const paywallKo: PaywallStrings = {
     points: (n) => [
       `전체 내보내기: 메시지 ${n}개 전부를 시간순으로, 정확한 날짜와 시간과 함께`,
       '인쇄용 레이아웃: 깔끔한 말풍선, 첨부 파일 표시, 자동 페이지 나눔',
-      '무결성 확인: 원본 파일의 SHA-256 해시값을 바닥글에 표시',
+      '‘증거용’ 버전 포함: 참여자와 기간이 적힌 표지, 원본 파일의 SHA-256 해시값',
     ],
     cta: '잠금 해제하고 PDF 다운로드',
     reassure: ['1회 결제 (구독 아님)', '브라우저에서 처리 (업로드 없음)', '즉시 다운로드'],
@@ -266,6 +275,7 @@ export const paywallKo: PaywallStrings = {
   rest: (n) => `전체 PDF에 메시지 ${n}개 더`,
   metrics: (m, p, r) => `메시지 ${m}개 · 약 ${p}페이지 · ${r}`,
   statsLocked: '전체 분석에 포함',
+  proofSample: '‘증거용’ PDF 예시 보기',
 };
 
 export const paywallTh: PaywallStrings = {
@@ -275,7 +285,7 @@ export const paywallTh: PaywallStrings = {
     points: (n) => [
       `ส่งออกครบทุกข้อความ: ทั้ง ${n} ข้อความเรียงตามเวลา พร้อมวันที่และเวลาที่แน่นอน`,
       'พร้อมพิมพ์: บับเบิลแชทสะอาดตา ระบุไฟล์แนบ และแบ่งหน้าอัตโนมัติ',
-      'ตรวจสอบความถูกต้องได้: มีค่าแฮช SHA-256 ของไฟล์ที่ท้ายกระดาษ',
+      'รวมฉบับ “หลักฐาน”: หน้าปกแสดงผู้เข้าร่วมและช่วงเวลา พร้อมค่าแฮช SHA-256 ของไฟล์ต้นฉบับ',
     ],
     cta: 'ปลดล็อกและดาวน์โหลด PDF',
     reassure: ['จ่ายครั้งเดียว (ไม่ใช่สมาชิกรายเดือน)', 'ประมวลผลในเบราว์เซอร์ (ไม่อัปโหลด)', 'ดาวน์โหลดได้ทันที'],
@@ -295,6 +305,7 @@ export const paywallTh: PaywallStrings = {
   rest: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
   metrics: (m, p, r) => `${m} ข้อความ · ประมาณ ${p} หน้า · ${r}`,
   statsLocked: 'รวมอยู่ในการวิเคราะห์ฉบับเต็ม',
+  proofSample: 'ดูตัวอย่าง PDF ฉบับ “หลักฐาน”',
 };
 
 export const paywallZhTw: PaywallStrings = {
@@ -304,7 +315,7 @@ export const paywallZhTw: PaywallStrings = {
     points: (n) => [
       `完整匯出：全部 ${n} 則訊息依時間排序，附精確日期與時間`,
       '可直接列印的版面：清楚的對話泡泡、附件標示與自動分頁',
-      '可驗證完整性：頁尾附上原始檔案的 SHA-256 雜湊值',
+      '含「證據版」：列出參與者與期間的封面，以及原始檔案的 SHA-256 雜湊值',
     ],
     cta: '解鎖並下載 PDF',
     reassure: ['一次性付費，非訂閱制', '僅在瀏覽器本機處理，不上傳伺服器', '立即下載'],
@@ -324,6 +335,7 @@ export const paywallZhTw: PaywallStrings = {
   rest: (n) => `完整 PDF 還有 ${n} 則訊息`,
   metrics: (m, p, r) => `${m} 則訊息 · 約 ${p} 頁 · ${r}`,
   statsLocked: '包含在完整分析中',
+  proofSample: '查看「證據版」PDF 範例',
 };
 
 export const paywallAr: PaywallStrings = {
@@ -333,7 +345,7 @@ export const paywallAr: PaywallStrings = {
     points: (n) => [
       `تصدير كامل: كل الرسائل (${n}) بترتيبها الزمني مع التاريخ والوقت بدقة`,
       'تنسيق جاهز للطباعة: فقاعات واضحة، إشارة إلى المرفقات، وفواصل صفحات تلقائية',
-      'سلامة قابلة للتحقق: بصمة SHA-256 للملف في تذييل الصفحات',
+      'تشمل نسخة «دليل»: غلاف بالمشاركين والفترة، وبصمة SHA-256 لملفك الأصلي',
     ],
     cta: 'افتح ونزّل ملف PDF',
     reassure: ['دفعة واحدة (بلا اشتراك)', 'المعالجة داخل متصفحك (لا رفع لأي ملف)', 'تنزيل فوري'],
@@ -353,6 +365,7 @@ export const paywallAr: PaywallStrings = {
   rest: (n) => `${n} رسالة أخرى في ملف PDF الكامل`,
   metrics: (m, p, r) => `${m} رسالة · نحو ${p} صفحة · ${r}`,
   statsLocked: 'ضمن التحليل الكامل',
+  proofSample: 'شاهد نموذجًا من نسخة «دليل»',
 };
 
 export const paywallId: PaywallStrings = {
@@ -362,7 +375,7 @@ export const paywallId: PaywallStrings = {
     points: (n) => [
       `Ekspor lengkap: semua ${n} pesan sesuai urutan waktu, dengan tanggal dan jam yang tepat`,
       'Siap cetak: gelembung chat rapi, penanda lampiran, dan pergantian halaman otomatis',
-      'Integritas dapat diperiksa: hash SHA-256 file tercantum di footer dokumen',
+      'Termasuk edisi “Bukti”: sampul berisi peserta dan periode, serta sidik jari SHA-256 file asli Anda',
     ],
     cta: 'Buka dan unduh PDF',
     reassure: ['Bayar sekali (tanpa langganan)', 'Diproses di browser Anda (tidak diunggah)', 'Unduh langsung'],
@@ -382,6 +395,7 @@ export const paywallId: PaywallStrings = {
   rest: (n) => `${n} pesan lagi di PDF lengkap`,
   metrics: (m, p, r) => `${m} pesan · ± ${p} halaman · ${r}`,
   statsLocked: 'Termasuk dalam analisis lengkap',
+  proofSample: 'Lihat contoh PDF edisi “Bukti”',
 };
 
 export const paywallTr: PaywallStrings = {
@@ -391,7 +405,7 @@ export const paywallTr: PaywallStrings = {
     points: (n) => [
       `Eksiksiz dışa aktarma: ${n} mesajın tamamı, zaman sırasıyla, tam tarih ve saatleriyle`,
       'Yazdırmaya hazır düzen: temiz baloncuklar, ek göstergeleri ve otomatik sayfa sonları',
-      'Doğrulanabilir bütünlük: dosyanın SHA-256 özeti alt bilgide yer alır',
+      '“Delil” sürümü dahil: katılımcıları ve dönemi gösteren kapak ile orijinal dosyanın SHA-256 parmak izi',
     ],
     cta: 'Kilidi aç ve PDF’i indir',
     reassure: ['Tek seferlik ödeme (abonelik yok)', 'Tarayıcında işlenir (yüklenmez)', 'Anında indirme'],
@@ -411,4 +425,5 @@ export const paywallTr: PaywallStrings = {
   rest: (n) => `Tam PDF’te ${n} mesaj daha`,
   metrics: (m, p, r) => `${m} mesaj · ≈ ${p} sayfa · ${r}`,
   statsLocked: 'Tam analize dahil',
+  proofSample: 'Örnek “Delil” PDF’ini gör',
 };
