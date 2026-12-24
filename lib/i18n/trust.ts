@@ -6,6 +6,8 @@ import type { Locale } from '@/config/site';
  * The "everything stays in your browser" line is `ui(locale).hero.privacy`.
  */
 export interface TrustStrings {
+  /** The promise under the file button, in a few words. */
+  local: string;
   /** Button under the file picker: loads a short made-up chat to show the tool at work. */
   sample: string;
   /** What is free and the one price for the rest, in a sentence or two. `price` is already formatted. */
@@ -21,6 +23,7 @@ export interface TrustStrings {
 }
 
 export const trustEs: TrustStrings = {
+    local: 'Tus mensajes nunca salen de tu dispositivo',
     sample: "Probar con un chat de ejemplo",
     limits: (s, p, e) => `El PDF de texto es gratis, sin límite de mensajes (capturas: gratis hasta ${s}). Con fotos y la versión ${e}: ${p}, pago único por chat.`,
     times: 'Cada mensaje conserva su fecha y hora.',
@@ -30,6 +33,7 @@ export const trustEs: TrustStrings = {
   };
 
 export const trustPt: TrustStrings = {
+    local: 'Suas mensagens nunca saem do seu aparelho',
     sample: "Testar com uma conversa de exemplo",
     limits: (s, p, e) => `O PDF de texto é grátis, sem limite de mensagens (capturas de tela: grátis até ${s}). Com fotos e a versão ${e}: ${p}, pagamento único por conversa.`,
     times: 'Cada mensagem mantém a data e a hora.',
@@ -39,6 +43,7 @@ export const trustPt: TrustStrings = {
   };
 
 export const trustIt: TrustStrings = {
+    local: 'I tuoi messaggi non lasciano mai il tuo dispositivo',
     sample: "Prova con una chat di esempio",
     limits: (s, p, e) => `Il PDF di testo è gratis, senza limite di messaggi (screenshot: gratis fino a ${s}). Con le foto e la versione ${e}: ${p}, pagamento unico per chat.`,
     times: 'Ogni messaggio conserva data e ora.',
@@ -48,6 +53,7 @@ export const trustIt: TrustStrings = {
   };
 
 export const trustFr: TrustStrings = {
+    local: 'Vos messages ne quittent jamais votre appareil',
     sample: "Tester avec un exemple",
     limits: (s, p, e) => `Le PDF texte est gratuit, sans limite de messages (captures d’écran : gratuit jusqu’à ${s}). Avec les photos et la version ${e} : ${p}, paiement unique par conversation.`,
     times: 'Chaque message garde sa date et son heure.',
@@ -57,6 +63,7 @@ export const trustFr: TrustStrings = {
   };
 
 export const trustDe: TrustStrings = {
+    local: 'Deine Nachrichten verlassen nie dein Gerät',
     sample: "Mit einem Beispiel-Chat testen",
     limits: (s, p, e) => `Das Text-PDF ist kostenlos, ohne Nachrichtenlimit (Screenshots: kostenlos bis ${s}). Mit Fotos und der Version „${e}“: ${p}, einmalige Zahlung pro Chat.`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
@@ -66,6 +73,7 @@ export const trustDe: TrustStrings = {
   };
 
 export const trustEn: TrustStrings = {
+    local: 'Your messages never leave your device',
     sample: "Try it with a sample chat",
     limits: (s, p, e) => `The text PDF is free, with no message limit (screenshots: free up to ${s}). With photos and the ${e} edition: ${p}, one-time payment per chat.`,
     times: 'Every message keeps its date and time.',
@@ -75,6 +83,7 @@ export const trustEn: TrustStrings = {
   };
 
 export const trustJa: TrustStrings = {
+    local: 'メッセージが端末の外に送られることはありません',
     sample: "サンプルのトークで試す",
     limits: (s, p, e) => `テキストPDFはメッセージ数の制限なしで無料（スクリーンショットは${s}枚まで無料）。写真つきと「${e}」版は${p}、トークごとに1回払いです。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
@@ -84,6 +93,7 @@ export const trustJa: TrustStrings = {
   };
 
 export const trustKo: TrustStrings = {
+    local: '메시지는 기기 밖으로 전송되지 않습니다',
     sample: "예시 대화로 체험하기",
     limits: (s, p, e) => `텍스트 PDF는 메시지 수 제한 없이 무료입니다(스크린샷은 ${s}장까지 무료). 사진 포함 및 '${e}' 버전은 ${p}, 대화당 1회 결제입니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
@@ -93,6 +103,7 @@ export const trustKo: TrustStrings = {
   };
 
 export const trustTh: TrustStrings = {
+    local: 'ข้อความของคุณไม่ถูกส่งออกจากอุปกรณ์',
     sample: "ลองด้วยแชทตัวอย่าง",
     limits: (s, p, e) => `PDF แบบข้อความฟรี ไม่จำกัดจำนวนข้อความ (ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ) แบบพร้อมรูปภาพและฉบับ${e}ราคา ${p} จ่ายครั้งเดียวต่อแชท`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
@@ -102,6 +113,7 @@ export const trustTh: TrustStrings = {
   };
 
 export const trustZhTw: TrustStrings = {
+    local: '您的訊息絕不離開您的裝置',
     sample: "用範例聊天記錄試試看",
     limits: (s, p, e) => `文字版 PDF 免費，不限訊息數量（截圖 ${s} 張以內免費）。含照片版與「${e}」：${p}，每份聊天記錄一次付費。`,
     times: '每則訊息都保留日期與時間。',
@@ -111,6 +123,7 @@ export const trustZhTw: TrustStrings = {
   };
 
 export const trustAr: TrustStrings = {
+    local: 'رسائلك لا تغادر جهازك أبدًا',
     sample: "جرّب بمحادثة نموذجية",
     limits: (s, p, e) => `ملف PDF النصي مجاني بلا حد لعدد الرسائل (لقطات الشاشة: مجانًا حتى ${s}). مع الصور ونسخة «${e}»: ${p}، دفعة واحدة لكل محادثة.`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
@@ -120,6 +133,7 @@ export const trustAr: TrustStrings = {
   };
 
 export const trustId: TrustStrings = {
+    local: 'Pesan Anda tidak pernah meninggalkan perangkat Anda',
     sample: "Coba dengan obrolan contoh",
     limits: (s, p, e) => `PDF teks gratis, tanpa batas pesan (tangkapan layar: gratis hingga ${s}). Dengan foto dan edisi ${e}: ${p}, sekali bayar per obrolan.`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
@@ -129,6 +143,7 @@ export const trustId: TrustStrings = {
   };
 
 export const trustTr: TrustStrings = {
+    local: 'Mesajlarınız cihazınızdan asla çıkmaz',
     sample: "Örnek bir sohbetle deneyin",
     limits: (s, p, e) => `Metin PDF’i ücretsizdir, mesaj sınırı yoktur (ekran görüntüleri: ${s} adede kadar ücretsiz). Fotoğraflı PDF ve ${e} sürümü: sohbet başına tek seferlik ${p}.`,
     times: 'Her mesaj tarih ve saatini korur.',
