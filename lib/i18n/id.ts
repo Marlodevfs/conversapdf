@@ -90,7 +90,7 @@ export const uiId: UiStrings = {
     { title: 'Kenangan', text: 'Simpan chat dengan orang yang berarti, termasuk fotonya, untuk dibaca lagi atau dicetak.' },
   ],
   pricingTitle: 'Harga sederhana',
-  pricingIntro: 'Gratis untuk chat hingga 25 pesan. Untuk yang lebih panjang, ada pratinjau gratis, lalu sekali bayar membuka semua edisi PDF, tanpa langganan dan tanpa akun.',
+  pricingIntro: `PDF teks gratis, berapa pun panjang chatnya. Sekali bayar menambahkan foto dan edisi “Bukti”, tanpa langganan dan tanpa akun.`,
   privacySection: {
     title: 'Privasi dan keamanan',
     points: [
@@ -101,7 +101,7 @@ export const uiId: UiStrings = {
   },
   faqTitle: 'Pertanyaan yang sering diajukan',
   faqs: [
-    { q: 'Apakah gratis?', a: 'Ya untuk chat pendek: hingga 25 pesan, PDF teks dan PDF dengan foto gratis tanpa akun. Untuk chat yang lebih panjang, pratinjau gratis dan PDF seharga Rp 80.000 (sekali bayar, semua edisi termasuk).' },
+    { q: 'Apakah gratis?', a: `Ya: PDF teks gratis, tanpa batas pesan dan tanpa akun. PDF dengan foto dan edisi “Bukti” seharga Rp 80.000 (sekali bayar untuk keduanya). Untuk chat hingga 25 pesan, PDF dengan foto juga gratis.` },
     { q: 'Apakah bisa untuk Instagram atau Messenger?', a: 'Bisa. Unduh pesan Instagram atau Facebook Anda dalam format JSON lalu letakkan filenya: Anda memilih percakapan dan mendapat PDF yang sama. Panduan kami menjelaskan cara mengekspornya.' },
     { q: 'Apakah chat saya diunggah ke server?', a: 'Tidak. File dibaca dan PDF dibuat langsung di browser Anda. Chat dan foto tidak pernah meninggalkan perangkat Anda.' },
     { q: 'Bagaimana mengekspor chat WhatsApp di iPhone atau Android?', a: 'Di iPhone: buka chat, ketuk nama kontak, lalu “Ekspor Chat”. Di Android: ⋮ > Lainnya > “Ekspor chat”. Pilih sertakan media untuk menyimpan foto, lalu letakkan file di sini.' },
@@ -112,7 +112,7 @@ export const uiId: UiStrings = {
     { q: 'Bagaimana dengan pesan suara dan video?', a: 'PDF tidak bisa memutar suara atau video: keduanya dicantumkan di tempatnya dengan nama file.' },
     { q: 'Apakah bisa di ponsel?', a: 'Bisa, di iPhone dan Android. Untuk chat yang sangat panjang dengan banyak foto, komputer akan lebih cepat.' },
     { q: 'File saya tidak dikenali, apa yang harus dilakukan?', a: 'Pastikan Anda memakai opsi “Ekspor chat” WhatsApp dan letakkan file .zip atau .txt tanpa diubah. Jika masih gagal, hubungi kami.' },
-    { q: 'Bisakah saya meminta pengembalian dana?', a: 'Bisa: jika PDF tidak dapat dibuat atau bermasalah dan tidak dapat kami perbaiki, kami mengembalikan dana Anda.' },
+    { q: 'Bisakah saya meminta pengembalian dana?', a: `Bisa, dalam 14 hari dan apa pun alasannya: tulis kepada kami dan kami kembalikan dana Anda.` },
   ],
   footer: {
     legal: 'Informasi penerbit',
@@ -149,7 +149,7 @@ export const pdfId: PdfStrings = {
 export const freeId: FreeStrings = {
   free: 'Gratis',
   freeNote: (n) => `Chat ini berisi ${n} pesan atau kurang: PDF teks dan PDF dengan foto gratis.`,
-  badge: (n) => `Gratis hingga ${n} pesan`,
+  badge: `PDF teks gratis, tanpa batas pesan`,
   download: 'Unduh gratis',
 };
 
@@ -170,7 +170,7 @@ export const legalId: Record<LegalSlug, LegalPage> = {
   terms: {
     title: 'Ketentuan penggunaan',
     sections: [
-      { h: 'Layanan', p: ['ConversaPDF mengubah chat yang diekspor dari WhatsApp menjadi PDF. Pratinjau gratis; PDF lengkap sekali bayar per chat.'] },
+      { h: 'Layanan', p: ['ConversaPDF mengubah chat yang diekspor dari WhatsApp menjadi PDF. PDF teks gratis; PDF dengan foto dan edisi “Bukti” sekali bayar per chat.'] },
       { h: 'Tanggung jawab Anda', p: ['Ubah hanya chat yang Anda ikuti atau yang berhak Anda gunakan, dan hormati privasi peserta lain.'] },
       { h: 'Penggunaan sebagai bukti', p: ['ConversaPDF bukan layanan sertifikasi maupun kantor hukum. Bobot dokumen sebagai bukti ditentukan oleh pengadilan.'] },
       { h: 'Pembelian', p: ['Pembelian dilakukan melalui Polar (polar.sh), Merchant of Record kami, dan ketentuan penjualannya juga berlaku.'] },
@@ -179,7 +179,7 @@ export const legalId: Record<LegalSlug, LegalPage> = {
   refund: {
     title: 'Kebijakan pengembalian dana',
     sections: [
-      { h: 'Pengembalian dana', p: [`Jika PDF tidak dapat dibuat atau bermasalah dan tidak dapat kami perbaiki, tulis ke ${mail} dalam 14 hari dan kami akan mengembalikan dana Anda.`] },
+      { h: 'Pengembalian dana', p: [`Tidak puas, apa pun alasannya? Tulis ke ${mail} dalam 14 hari setelah pembayaran dan kami akan mengembalikan dana Anda.`] },
       { h: 'Konten digital', p: ['PDF adalah konten digital yang dikirim seketika. Dengan memulai pengunduhan, Anda menyetujui bahwa layanan mulai dijalankan, yang mengakhiri hak penarikan; kami tetap menerapkan jaminan di atas.'] },
     ],
   },

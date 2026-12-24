@@ -60,6 +60,7 @@ async function buildPdf(opts: {
   to: string;
   preview: boolean;
   images: Record<string, PdfImage>;
+  branded?: boolean;
 }): Promise<Blob> {
   const { runJob } = await import('@/lib/workers/heavy');
   const { chat } = opts;
@@ -83,6 +84,7 @@ async function buildPdf(opts: {
     generatedAt: Date.now(),
     hasSeconds: chat.hasSeconds,
     preview: opts.preview,
+    branded: opts.branded,
   });
 }
 
@@ -303,11 +305,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
   /**
    * Builds and downloads a full PDF. Checks the unlock itself (not only the
-   * buttons shown): free versions of a short chat, everything once paid.
+   * buttons shown): the text PDF of any chat, the photos of a short one, everything once paid.
    */
   const exportPdf = async (edition: Edition) => {
     if (!chat) return;
-    const free = chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && (edition !== 'proof' || isSample);
+    const free = edition === 'text' || (chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && (edition !== 'proof' || isSample));
     const paid = isUnlocked(chat.sha256);
     if (!free && !paid) {
       trackEvent('export_blocked', 'payment');
@@ -319,7 +321,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     // The version asked for: a payment unlocks them all.
     const images = await photos(edition);
     setStatus(t.tool.generating);
-    const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images });
+    const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images, branded: !paid && edition !== 'proof' });
     download(blob, edition);
     trackEvent('pdf_generated', `${edition}-${paid ? 'paid' : 'free'}`);
     setPhase('done');
@@ -367,13 +369,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const noPhotos = chat != null && !textOnly && photoCount === 0;
   const editions = textOnly || noPhotos ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
-  /** Short chats: text and photos PDFs are free, no checkout. */
+  /** Short chats: the photos PDF is free too, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
-  const freePlan = (e: Edition) => isFree && (e !== 'proof' || isSample);
+  const freePlan = (e: Edition) => e === 'text' || (isFree && (e !== 'proof' || isSample));
   /** One payment unlocks every version (and, on the analyzer, the full statistics). */
   const allUnlocked = paid;
-  /** Built right after the payment: the photos version when there are photos. */
-  const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'text';
+  /** Built right after the payment: the photos version when there are photos, the evidence one otherwise (the text one is free). */
+  const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'proof';
   const inRange = chat
     ? chat.messages.filter((m) => {
         const d = dayKey(m.time);
@@ -554,7 +556,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   <span className="min-w-0 truncate">{chat.title || chat.authors.join(', ')}</span>
                   <span className="shrink-0 font-bold">ConversaPDF</span>
                 </div>
-                <div className="mt-2 flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
+                <div tabIndex={0} role="group" aria-label={b.previewTitle} className="mt-2 flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
                   {teaser.map((m, i) => {
                     const day = dayKey(m.time);
                     const newDay = i === 0 || dayKey(teaser[i - 1].time) !== day;
@@ -588,32 +590,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   <span dir="ltr">1 / {nf.format(Math.max(pages, 1))}</span>
                 </div>
               </div>
-              {hiddenCount > 0 && (
-                <div className="relative mt-2 overflow-hidden rounded-[10px]">
-                  {/* Shapes only: the other messages are not in the page, they are only drawn in the paid PDF. */}
-                  <div aria-hidden className="flex select-none flex-col gap-2 blur-[3px]">
-                    {[72, 48, 86, 58, 66, 40].map((w, i) => (
-                      <div
-                        key={i}
-                        className={`h-11 rounded-[10px] ${i % 2 ? 'self-end bg-leaf-light' : 'self-start border border-sand bg-surface'}`}
-                        style={{ width: `${w}%` }}
-                      />
-                    ))}
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center bg-paper/40 p-3">
-                    <div className="max-w-sm rounded-xl border border-sand bg-surface p-4 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,.35)]">
-                      <p className="flex items-center justify-center gap-2 font-bold">
-                        <Lock className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                        {P.rest(nf.format(hiddenCount))}
-                      </p>
-                      <p className="mt-1 text-sm text-ink/80">{P.metrics(nf.format(rangeCount), nf.format(pages), range)}</p>
-                      <a href="#unlock" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-leaf px-4 text-sm font-semibold text-white hover:bg-leaf-dark">
-                        {offer.cta}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )}
+              <p className="mt-3 text-center text-sm text-ink/80">
+                {hiddenCount > 0 && <span className="block font-semibold text-ink">{P.rest(nf.format(hiddenCount))}</span>}
+                {P.metrics(nf.format(rangeCount), nf.format(pages), range)}
+              </p>
+              {editions.includes('photos') && (
               <button
                 type="button"
                 onClick={preview}
@@ -623,6 +604,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 <Eye className="h-4 w-4" aria-hidden />
                 {t.tool.preview}
               </button>
+              )}
             </section>
           )}
 
@@ -699,12 +681,25 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           {!allUnlocked && !isFree ? (
             <>
+              {/* The text PDF of any chat is free: said and offered before the paid versions. */}
+              <div className="mb-4 rounded-xl border border-sand p-4 sm:p-5">
+                <p className="font-bold leading-snug">{S.trust.over(nf.format(rangeCount))}</p>
+                <button
+                  type="button"
+                  onClick={() => purchase('text')}
+                  disabled={phase === 'working'}
+                  className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-leaf bg-surface px-3 py-2.5 text-base font-bold text-leaf hover:bg-leaf-light disabled:opacity-50"
+                >
+                  <FileText className="h-5 w-5 shrink-0" aria-hidden />
+                  {f.download}
+                </button>
+              </div>
               <UnlockPanel
                 locale={locale}
                 kind={kind}
-                title={offer.title(app)}
-                subtitle={offer.subtitle(nf.format(pages))}
-                points={offer.points(nf.format(rangeCount))}
+                title={kind === 'analyzer' ? P.analyzer.title(app) : `${editions.includes('photos') ? `${t.plans.photos.name} + ` : ''}${t.plans.proof.name}`}
+                subtitle={kind === 'analyzer' ? P.analyzer.subtitle() : t.plans.proof.desc}
+                points={kind === 'analyzer' ? P.analyzer.points() : [...(editions.includes('photos') ? [t.plans.photos.desc] : []), P.chat.evidence, P.chat.clean]}
                 cta={offer.cta}
                 reassure={offer.reassure}
                 onUnlock={() => purchase(firstEdition)}

@@ -35,7 +35,7 @@ const es: Pages = {
   terms: {
     title: 'Condiciones de uso',
     sections: [
-      { h: 'El servicio', p: ['ConversaPDF convierte en PDF las conversaciones exportadas desde WhatsApp. La vista previa es gratuita; el PDF completo se paga una sola vez por conversación.'] },
+      { h: 'El servicio', p: ['ConversaPDF convierte en PDF las conversaciones exportadas desde WhatsApp. El PDF de texto es gratuito; el PDF con fotos y la versión Prueba se pagan una sola vez por conversación.'] },
       { h: 'Tu responsabilidad', p: ['Solo debes convertir conversaciones de las que formas parte o que tienes derecho a usar, y respetar la privacidad de los demás participantes.'] },
       { h: 'Uso como prueba', p: ['ConversaPDF no es un servicio de certificación ni un despacho de abogados. El valor de un documento como prueba lo decide el tribunal.'] },
       { h: 'Compra', p: ['Las compras se realizan a través de Polar (polar.sh), vendedor oficial, cuyas condiciones de compra también se aplican.'] },
@@ -44,7 +44,7 @@ const es: Pages = {
   refund: {
     title: 'Política de reembolso',
     sections: [
-      { h: 'Reembolso', p: [`Si el PDF no se genera o tiene un problema que no podemos resolver, escríbenos a ${mail} en un plazo de 14 días y te devolvemos el importe.`] },
+      { h: 'Reembolso', p: [`¿No te convence, sea cual sea el motivo? Escríbenos a ${mail} en los 14 días siguientes al pago y te devolvemos el importe.`] },
       { h: 'Contenido digital', p: ['El PDF es un contenido digital que se entrega de inmediato. Al iniciar la descarga, aceptas que comience la ejecución, lo que pone fin al derecho de desistimiento; aun así, aplicamos la garantía anterior.'] },
     ],
   },
@@ -72,7 +72,7 @@ const pt: Pages = {
   terms: {
     title: 'Termos de uso',
     sections: [
-      { h: 'O serviço', p: ['O ConversaPDF converte em PDF as conversas exportadas do WhatsApp. A prévia é grátis; o PDF completo é pago uma única vez por conversa.'] },
+      { h: 'O serviço', p: ['O ConversaPDF converte em PDF as conversas exportadas do WhatsApp. O PDF de texto é grátis; o PDF com fotos e a versão Prova são pagos uma única vez por conversa.'] },
       { h: 'Sua responsabilidade', p: ['Converta apenas conversas das quais você participa ou que tem o direito de usar, e respeite a privacidade dos outros participantes.'] },
       { h: 'Uso como prova', p: ['O ConversaPDF não é um serviço de certificação nem um escritório de advocacia. O valor de um documento como prova é decidido pelo tribunal.'] },
       { h: 'Compra', p: ['As compras são feitas pela Polar (polar.sh), revendedora oficial, cujos termos de compra também se aplicam.'] },
@@ -81,7 +81,7 @@ const pt: Pages = {
   refund: {
     title: 'Política de reembolso',
     sections: [
-      { h: 'Reembolso', p: [`Se o PDF não for gerado ou tiver um problema que não conseguimos resolver, escreva para ${mail} em até 14 dias e devolvemos o valor.`] },
+      { h: 'Reembolso', p: [`Não ficou satisfeito, seja qual for o motivo? Escreva para ${mail} em até 14 dias após o pagamento e devolvemos o valor.`] },
       { h: 'Conteúdo digital', p: ['O PDF é um conteúdo digital entregue na hora. Ao iniciar o download, você concorda com o início da execução, o que encerra o direito de arrependimento; mesmo assim, aplicamos a garantia acima.'] },
     ],
   },
@@ -109,7 +109,7 @@ const it: Pages = {
   terms: {
     title: 'Condizioni d’uso',
     sections: [
-      { h: 'Il servizio', p: ['ConversaPDF converte in PDF le chat esportate da WhatsApp. L’anteprima è gratuita; il PDF completo si paga una sola volta per chat.'] },
+      { h: 'Il servizio', p: ['ConversaPDF converte in PDF le chat esportate da WhatsApp. Il PDF di testo è gratuito; il PDF con foto e la versione Prova si pagano una sola volta per chat.'] },
       { h: 'La tua responsabilità', p: ['Converti solo chat di cui fai parte o che hai il diritto di usare, rispettando la privacy degli altri partecipanti.'] },
       { h: 'Uso come prova', p: ['ConversaPDF non è un servizio di certificazione né uno studio legale. Il valore di un documento come prova è deciso dal giudice.'] },
       { h: 'Acquisto', p: ['Gli acquisti avvengono tramite Polar (polar.sh), rivenditore ufficiale, le cui condizioni di acquisto si applicano anch’esse.'] },
@@ -118,7 +118,7 @@ const it: Pages = {
   refund: {
     title: 'Politica di rimborso',
     sections: [
-      { h: 'Rimborso', p: [`Se il PDF non viene generato o ha un problema che non riusciamo a risolvere, scrivici a ${mail} entro 14 giorni e ti rimborsiamo.`] },
+      { h: 'Rimborso', p: [`Non sei soddisfatto, qualunque sia il motivo? Scrivici a ${mail} entro 14 giorni dal pagamento e ti rimborsiamo.`] },
       { h: 'Contenuto digitale', p: ['Il PDF è un contenuto digitale consegnato subito. Avviando il download accetti l’inizio dell’esecuzione, che fa venir meno il diritto di recesso; applichiamo comunque la garanzia qui sopra.'] },
     ],
   },
@@ -146,7 +146,7 @@ const fr: Pages = {
   terms: {
     title: "Conditions d'utilisation",
     sections: [
-      { h: 'Le service', p: ["ConversaPDF convertit en PDF les conversations exportées depuis WhatsApp. L'aperçu est gratuit ; le PDF complet se paie une seule fois par conversation."] },
+      { h: 'Le service', p: ["ConversaPDF convertit en PDF les conversations exportées depuis WhatsApp. Le PDF texte est gratuit ; le PDF avec photos et la version Preuve se paient une seule fois par conversation."] },
       { h: 'Votre responsabilité', p: ['Ne convertissez que des conversations auxquelles vous participez ou que vous avez le droit d’utiliser, en respectant la vie privée des autres participants.'] },
       { h: 'Usage comme preuve', p: ["ConversaPDF n'est ni un service de certification ni un cabinet d'avocats. La valeur de preuve d'un document est appréciée par le juge."] },
       { h: 'Achat', p: ["Les achats se font via Polar (polar.sh), revendeur officiel, dont les conditions d'achat s'appliquent également."] },
@@ -155,7 +155,7 @@ const fr: Pages = {
   refund: {
     title: 'Politique de remboursement',
     sections: [
-      { h: 'Remboursement', p: [`Si le PDF ne se génère pas ou présente un problème que nous ne pouvons pas résoudre, écrivez-nous à ${mail} sous 14 jours et nous vous remboursons.`] },
+      { h: 'Remboursement', p: [`Vous n’êtes pas satisfait, quelle que soit la raison ? Écrivez-nous à ${mail} dans les 14 jours suivant le paiement et nous vous remboursons.`] },
       { h: 'Contenu numérique', p: ["Le PDF est un contenu numérique livré immédiatement. En lançant le téléchargement, vous acceptez le début de l'exécution, ce qui met fin au droit de rétractation ; nous appliquons malgré tout la garantie ci-dessus."] },
     ],
   },
@@ -183,7 +183,7 @@ const de: Pages = {
   terms: {
     title: 'Allgemeine Geschäftsbedingungen',
     sections: [
-      { h: 'Der Dienst', p: ['ConversaPDF wandelt aus WhatsApp exportierte Chats in PDF um. Die Vorschau ist kostenlos; das vollständige PDF wird einmalig pro Chat bezahlt.'] },
+      { h: 'Der Dienst', p: ['ConversaPDF wandelt aus WhatsApp exportierte Chats in PDF um. Das Text-PDF ist kostenlos; das PDF mit Fotos und die Version „Beweis“ werden einmalig pro Chat bezahlt.'] },
       { h: 'Deine Verantwortung', p: ['Wandle nur Chats um, an denen du teilnimmst oder die du verwenden darfst, und achte die Privatsphäre der anderen Teilnehmer.'] },
       { h: 'Verwendung als Beweis', p: ['ConversaPDF ist weder ein Beglaubigungsdienst noch eine Anwaltskanzlei. Über den Beweiswert eines Dokuments entscheidet das Gericht.'] },
       { h: 'Kauf', p: ['Käufe erfolgen über Polar (polar.sh), den offiziellen Verkäufer, dessen Kaufbedingungen ebenfalls gelten.'] },
@@ -192,7 +192,7 @@ const de: Pages = {
   refund: {
     title: 'Erstattungsrichtlinie',
     sections: [
-      { h: 'Erstattung', p: [`Wenn das PDF nicht erstellt wird oder ein Problem hat, das wir nicht lösen können, schreib uns innerhalb von 14 Tagen an ${mail} und wir erstatten dir den Betrag.`] },
+      { h: 'Erstattung', p: [`Nicht zufrieden, egal aus welchem Grund? Schreib uns innerhalb von 14 Tagen nach der Zahlung an ${mail} und wir erstatten dir den Betrag.`] },
       { h: 'Digitale Inhalte', p: ['Das PDF ist ein digitaler Inhalt, der sofort geliefert wird. Mit dem Start des Downloads stimmst du dem Beginn der Ausführung zu, wodurch das Widerrufsrecht erlischt; die obige Garantie gilt trotzdem.'] },
     ],
   },
@@ -220,7 +220,7 @@ const en: Pages = {
   terms: {
     title: 'Terms of use',
     sections: [
-      { h: 'The service', p: ['ConversaPDF turns chats exported from WhatsApp into PDF. The preview is free; the full PDF is a one-time payment per chat.'] },
+      { h: 'The service', p: ['ConversaPDF turns chats exported from WhatsApp into PDF. The text PDF is free; the PDF with photos and the Evidence edition are a one-time payment per chat.'] },
       { h: 'Your responsibility', p: ['Only convert chats you are part of or have the right to use, and respect the privacy of the other participants.'] },
       { h: 'Use as evidence', p: ['ConversaPDF is neither a certification service nor a law firm. The weight of a document as evidence is for the court to decide.'] },
       { h: 'Purchases', p: ['Purchases are made through Polar (polar.sh), our Merchant of Record, whose terms of sale also apply.'] },
@@ -229,7 +229,7 @@ const en: Pages = {
   refund: {
     title: 'Refund policy',
     sections: [
-      { h: 'Refunds', p: [`If the PDF cannot be created or has a problem we cannot fix, write to ${mail} within 14 days and we will refund you.`] },
+      { h: 'Refunds', p: [`Not happy, whatever the reason? Write to ${mail} within 14 days of your payment and we will refund you.`] },
       { h: 'Digital content', p: ['The PDF is digital content delivered immediately. By starting the download you agree that performance begins, which ends the right of withdrawal; we still apply the guarantee above.'] },
     ],
   },

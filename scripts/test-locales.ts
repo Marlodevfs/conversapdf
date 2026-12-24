@@ -120,15 +120,15 @@ test('a page lists only the languages that have it, includes itself, and x-defau
   assert.equal(Object.keys(hreflangMap(screensPath)).length, publicLocales.filter(screensPath).length + 1);
 });
 
-test('every language states the free limits, the timestamps and the over-limit notice with real numbers', () => {
+test('every language states the free limits, the timestamps and the free download notice with real numbers', () => {
   for (const l of locales) {
     const t = trust[l];
-    const limits = t.limits(100, 5, '€4.99', ui(l).plans.proof.name);
-    assert.ok(limits.includes('100') && limits.includes('5') && limits.includes('€4.99'), `${l}: limits`);
+    const limits = t.limits(5, '€4.99', ui(l).plans.proof.name);
+    assert.ok(limits.includes('5') && limits.includes('€4.99'), `${l}: limits`);
     assert.ok(t.times.length > 10 && t.otherLanguages.length > 3, `${l}: times / otherLanguages`);
     assert.ok(t.a11y.skip && t.a11y.breadcrumb && t.a11y.mainNav && t.a11y.menu, `${l}: accessibility labels`);
-    const over = t.over('1,240', 100, '€4.99');
-    assert.ok(over.includes('1,240') && over.includes('100') && over.includes('€4.99'), `${l}: over`);
+    const over = t.over('1,240');
+    assert.ok(over.includes('1,240'), `${l}: over`);
     const b = buy[l];
     assert.ok(b.unlock('€4.99').includes('€4.99') && b.more('1,240').includes('1,240'), `${l}: buy unlock / more`);
     assert.ok(b.title('1,240').includes('1,240') && b.shotsTitle('12').includes('12') && b.bundle && b.unlocked && b.restored && b.reassure.length === 3 && b.reassure.every(Boolean), `${l}: buy panel`);
