@@ -496,7 +496,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                 kind="screenshots"
                 title={b.shotsTitle(shots.length.toLocaleString(intlLocale[locale]))}
                 subtitle={b.bundle}
-                points={PLANS.map((e) => `${t.plans[e].name} — ${t.plans[e].desc}`)}
+                points={PLANS.map((e) => `${t.plans[e].name} · ${t.plans[e].desc}`)}
                 cta={b.unlock(price)}
                 reassure={b.reassure}
                 onUnlock={() => download('text')}
