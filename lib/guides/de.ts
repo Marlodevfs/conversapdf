@@ -167,7 +167,7 @@ export const guidesDe: Guide[] = [
         steps: [
           'Exportiere den ganzen Chat aus WhatsApp, mit Medien, wenn die Fotos wichtig sind.',
           'Bewahre die exportierte Datei unverändert auf, ohne sie zu öffnen oder zu bearbeiten, und behalte auch das Handy.',
-          'Wähle auf ConversaPDF die Version „Beweis“: Deckblatt mit Teilnehmern und Zeitraum, Uhrzeit auf die Sekunde und SHA-256-Fingerabdruck der Originaldatei.',
+          'Wähle auf ConversaPDF die Version „Beweis“: Deckblatt mit Teilnehmern und Zeitraum, nummerierte Nachrichten, Uhrzeit auf die Sekunde und SHA-256-Fingerabdruck der Originaldatei.',
           'Gib deinem Anwalt das PDF und die Originaldatei: Dank des Fingerabdrucks lässt sich prüfen, dass die Datei nicht verändert wurde.',
         ],
       },

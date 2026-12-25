@@ -14,6 +14,7 @@ import { openCheckout } from '@/lib/pay-client';
 import { isUnlocked, markUnlocked, PENDING, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { useDisplayPrice } from '@/lib/use-price';
+import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
 import { estimatePages } from '@/lib/pdf/estimate';
 import { chatAppName } from '@/lib/i18n/paywall';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
@@ -61,6 +62,7 @@ async function buildPdf(opts: {
   preview: boolean;
   images: Record<string, PdfImage>;
   branded?: boolean;
+  hidePhones: boolean;
 }): Promise<Blob> {
   const { runJob } = await import('@/lib/workers/heavy');
   const { chat } = opts;
@@ -69,16 +71,14 @@ async function buildPdf(opts: {
     return d >= opts.from && d <= opts.to;
   });
   // Only what the document draws is sent: never the media files themselves.
+  const drawn = { title: chat.title, authors: chat.authors, messages, me: opts.me, sourceName: chat.sourceName };
   return runJob('chatPdf', {
+    ...(opts.hidePhones ? maskChat(drawn) : drawn),
+    phonesHidden: opts.hidePhones,
     locale: opts.locale,
     edition: opts.edition,
-    title: chat.title,
-    authors: chat.authors,
-    messages,
-    me: opts.me,
     images: opts.images,
     sha256: chat.sha256,
-    sourceName: chat.sourceName,
     app: chat.app,
     sourceSize: chat.sourceSize,
     generatedAt: Date.now(),
@@ -104,6 +104,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   /** The made-up sample chat: every version is free, evidence included. */
   const [isSample, setIsSample] = useState(false);
   const [me, setMe] = useState<string>('');
+  const [hidePhones, setHidePhones] = useState(false);
   /** Paid for on this device (by the export's SHA-256), here or on the analyzer above. */
   const paid = useUnlocked(chat?.sha256);
   const [from, setFrom] = useState(preloaded ? dayKey(preloaded.messages[0].time) : '');
@@ -153,6 +154,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       }
       setChat(saved.chat);
       setMe(saved.me);
+      setHidePhones(saved.hidePhones ?? false);
       setFrom(saved.from);
       setTo(saved.to);
       setPhase('ready');
@@ -232,6 +234,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       setChat(loaded);
       setIsSample(sampleSide != null);
       setMe(sampleSide ?? '');
+      setHidePhones(false);
       setFrom(dayKey(loaded.messages[0].time));
       setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
       setDownloadUrl(null);
@@ -275,7 +278,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       const wanted = shown.map((m) => m.attachment).filter(Boolean) as string[];
       const images = photoCache.current ?? (await preparePhotos(chat.media, wanted));
       setStatus(t.tool.previewing);
-      const blob = await buildPdf({ chat, locale, edition: 'photos', me: me || null, from, to, preview: true, images });
+      const blob = await buildPdf({ chat, locale, edition: 'photos', me: me || null, from, to, preview: true, images, hidePhones });
       const url = URL.createObjectURL(blob);
       if (win) win.location.href = url;
       else window.location.href = url;
@@ -297,7 +300,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     });
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${slug(chat?.title || chat?.authors.join('-') || 'conversation')}-${edition}.pdf`;
+    const name = chat?.title || chat?.authors.join(' ') || 'conversation';
+    a.download = `${slug(hidePhones ? maskPhones(name) : name)}-${edition}.pdf`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -321,7 +325,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     // The version asked for: a payment unlocks them all.
     const images = await photos(edition);
     setStatus(t.tool.generating);
-    const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images, branded: !paid && edition !== 'proof' });
+    const blob = await buildPdf({ chat, locale, edition, me: me || null, from, to, preview: false, images, branded: !paid && edition !== 'proof', hidePhones });
     download(blob, edition);
     trackEvent('pdf_generated', `${edition}-${paid ? 'paid' : 'free'}`);
     setPhase('done');
@@ -334,7 +338,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       const free = freePlan(edition);
       if (!free && !isUnlocked(chat.sha256)) {
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
-        await savePending({ kind: 'chat', chat, me, from, to });
+        await savePending({ kind: 'chat', chat, me, from, to, hidePhones });
         let ok: boolean;
         try {
           ok = await openCheckout(kind);
@@ -679,6 +683,16 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   className="w-full rounded-lg border border-sand px-3 py-2"
                   disabled={phase === 'working'}
                 />
+              </label>
+              <label className="flex min-h-11 items-center gap-3 text-sm font-medium sm:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={hidePhones}
+                  onChange={(e) => setHidePhones(e.target.checked)}
+                  className="h-5 w-5 shrink-0 accent-leaf"
+                  disabled={phase === 'working'}
+                />
+                {b.hidePhones}
               </label>
             </div>
           </details>
