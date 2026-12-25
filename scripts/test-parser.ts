@@ -241,6 +241,66 @@ async function main() {
     await assert.rejects(loadChatFile({ name: 'ig.zip', bytes: igZip }), (e: any) => e.code === 'cancelled');
   });
 
+  const snap = (From: string, sec: number, type: string, Content: string, extra: object = {}) => ({
+    From, 'Media Type': type, Created: `2026-10-21 19:20:${String(sec).padStart(2, '0')} UTC`, Content, 'Conversation Title': null, IsSender: From === 'marc_b', 'Created(microseconds)': Date.UTC(2026, 9, 21, 19, 20, sec), IsSaved: true, 'Media IDs': '', ...extra,
+  });
+  const uuid = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed';
+  const snapChats = {
+    lea_k: [
+      snap('lea_k', 9, 'STATUSERASEDMESSAGE', ''),
+      snap('marc_b', 8, 'STATUSCALLMISSEDAUDIO', ''),
+      snap('lea_k', 7, 'NOTE', '', { 'Media IDs': 'b~absent' }),
+      snap('marc_b', 5, 'MEDIA', '', { 'Media IDs': 'b~one | b~two' }),
+      snap('marc_b', 3, 'TEXT', 'À demain 😀'),
+      snap('lea_k', 1, 'TEXT', 'Coucou'),
+    ],
+    [uuid]: [snap('tom', 0, 'TEXT', 'Vieux', { 'Conversation Title': 'Ski', Created: '2025-01-01 10:00:00 UTC' })],
+  };
+  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+  const snapMain = () => zipSync({
+    'json/chat_history.json': strToU8(JSON.stringify(snapChats)),
+    'json/snap_history.json': strToU8(JSON.stringify({ zoe: [snap('zoe', 1, 'IMAGE', '')] })),
+    'json/friends.json': strToU8(JSON.stringify({ Friends: [{ Username: 'lea_k', 'Display Name': 'Léa' }, { Username: 'tom', 'Display Name': 'Tom' }] })),
+    'chat_media/2026-10-21_b~one.jpg': jpg,
+    'chat_media/2026-10-21_b~other.jpg': jpg,
+  });
+  const snapPart2 = () => zipSync({ 'chat_media/2026-10-21_b~two.jpeg': jpg });
+  const pick = (title: string) => ({ pickThread: async (l: any[]) => l.find((t) => t.title === title)!.id });
+
+  await test('Snapchat export: conversations, order, names, media, missing files, events', async () => {
+    let offered: any[] = [];
+    const c = await loadChatFile({ name: 'mydata~1.zip', bytes: snapMain() }, { pickThread: async (l) => ((offered = l), l[0].id) });
+    assert.deepEqual(offered.map((t) => t.title), ['Léa', 'Ski']);
+    assert.equal(c.app, 'snapchat');
+    assert.deepEqual(c.authors, ['Léa (lea_k)', 'marc_b']);
+    assert.equal(c.me, 'marc_b');
+    assert.deepEqual(c.messages.map((m) => m.text || m.attachment || (m.deleted ? 'deleted' : m.mediaOmitted ? 'missing' : '?')), [
+      'Coucou', 'À demain 😀', '2026-10-21_b~one.jpg', 'missing', 'missing', '[STATUSCALLMISSEDAUDIO]', 'deleted',
+    ]);
+    assert.deepEqual(Object.keys(c.media), ['2026-10-21_b~one.jpg']);
+    assert.equal(new Date(c.messages[0].time + new Date(Date.UTC(2026, 9, 21, 19, 20, 1)).getTimezoneOffset() * 60_000).toISOString(), '2026-10-21T19:20:01.000Z');
+  });
+
+  await test('Snapchat export in several parts, in any order', async () => {
+    const c = await loadChatFiles([{ name: 'mydata~1-2.zip', bytes: snapPart2() }, { name: 'mydata~1.zip', bytes: snapMain() }], pick('Léa'));
+    assert.deepEqual(Object.keys(c.media).sort(), ['2026-10-21_b~one.jpg', '2026-10-21_b~two.jpeg']);
+  });
+
+  await test('Snapchat: same file fingerprint, one payment per conversation', async () => {
+    const a = await loadChatFile({ name: 'm.zip', bytes: snapMain() }, pick('Léa'));
+    const b = await loadChatFile({ name: 'm.zip', bytes: snapMain() }, pick('Ski'));
+    assert.equal(a.sha256, b.sha256);
+    assert.notEqual(a.unlockId, b.unlockId);
+    const lone = await loadChatFile({ name: 'chat_history.json', bytes: strToU8(JSON.stringify(snapChats)) }, pick('lea_k'));
+    assert.equal(lone.sha256, a.sha256);
+    assert.equal(lone.unlockId, a.unlockId);
+    assert.equal(lone.messages.filter((m) => m.mediaOmitted).length, 3);
+  });
+
+  await test('Snapchat export without any saved chat', async () => {
+    await assert.rejects(loadChatFile({ name: 'm.zip', bytes: zipSync({ 'json/chat_history.json': strToU8('{}') }) }), (e: any) => e.code === 'empty');
+  });
+
   await test('Titles from Android file names', () => {
     assert.equal(titleFromFileName('WhatsApp Chat with Ana.txt'), 'Ana');
     assert.equal(titleFromFileName('Chat de WhatsApp con Juan Pérez.txt'), 'Juan Pérez');

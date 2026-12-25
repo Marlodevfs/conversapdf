@@ -8,10 +8,11 @@ import { runJob } from '../workers/heavy';
 import { parseChat, ParsedChat } from './parse';
 import { looksLikeLine, parseLine } from '../line/parse';
 import { looksLikeKakao, parseKakao } from '../kakao/parse';
+import { idOfMediaFile, mediaIds, readSnapChats, readSnapNames, snapThreads, snapToChat } from '../snapchat/parse';
 import { groupThreads, readMetaJson, threadMedia, threadToChat, type MetaThread } from '../meta/parse';
 
 /** Where the conversation comes from. "meta": Instagram or Messenger, could not tell which. */
-export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta' | 'line' | 'kakao';
+export type ChatApp = 'whatsapp' | 'instagram' | 'messenger' | 'meta' | 'line' | 'kakao' | 'snapchat';
 
 /** A conversation offered for choice when an export holds several. */
 export interface ThreadChoice {
@@ -36,7 +37,12 @@ export interface LoadedChat extends ParsedChat {
   sha256: string;
   sourceName: string;
   sourceSize: number;
+  /** What a payment unlocks, when the original file holds several chats (Snapchat). Otherwise `sha256`. */
+  unlockId?: string;
+  /** Whose export it is, when the file says so: their messages go on the right. */
+  me?: string | null;
 }
+
 
 /**
  * Why a file was refused, for anonymous analytics only (never the name, the
@@ -267,6 +273,97 @@ async function loadMeta(json: Source[], mediaFor: (uris: string[]) => Promise<Re
   };
 }
 
+/**
+ * Snapchat: every saved conversation is in one chat_history.json, so the
+ * fingerprint covers that whole file while a payment covers the chosen
+ * conversation. `mediaNames` lists the export's files; `mediaFor` inflates some.
+ */
+async function loadSnapchat(
+  json: Source[],
+  mediaNames: string[],
+  mediaFor: (paths: string[]) => Promise<Record<string, Uint8Array>>,
+  opts: LoadOptions
+): Promise<LoadedChat | null> {
+  let chats: Record<string, any[]> | null = null;
+  let source: Source | null = null;
+  for (const f of json) {
+    chats = readSnapChats(f.name, decodeText(f.bytes));
+    if (chats) {
+      source = f;
+      break;
+    }
+  }
+  if (!chats || !source) return null;
+  const friends = json.find((f) => /^friends\.json$/i.test(baseName(f.name)));
+  const names = readSnapNames(friends ? decodeText(friends.bytes) : '');
+  const threads = snapThreads(chats, names);
+  if (threads.length === 0) throw new LoadError('empty', 'empty');
+  let thread = threads[0];
+  if (threads.length > 1) {
+    if (!opts.pickThread) throw new LoadError('cancelled');
+    const id = await opts.pickThread(threads.map(({ id, title, count, last }) => ({ id, title, count, last })));
+    thread = threads.find((t) => t.id === id) || threads[0];
+  }
+  const wanted = new Set(thread.raw.flatMap(mediaIds));
+  const paths = new Map<string, string>();
+  for (const n of mediaNames) {
+    const id = idOfMediaFile(n);
+    if (id && wanted.has(id) && !paths.has(id)) paths.set(id, n);
+  }
+  const parsed = snapToChat(thread, names, (id) => (paths.has(id) ? baseName(paths.get(id)!) : undefined));
+  if (parsed.messages.length === 0) throw new LoadError('empty', 'empty');
+  const sha256 = await sha256Hex(source.bytes);
+  return {
+    ...parsed,
+    app: 'snapchat',
+    media: paths.size ? await mediaFor([...paths.values()]) : {},
+    title: thread.title,
+    sha256,
+    unlockId: await sha256Hex(new TextEncoder().encode(`${sha256}:${thread.id}`)),
+    sourceName: baseName(source.name),
+    sourceSize: source.bytes.length,
+  };
+}
+
+/** A Snapchat export, in one zip or in the several parts Snapchat cuts large ones into. */
+async function loadSnapchatZips(files: Source[], opts: LoadOptions): Promise<LoadedChat | null> {
+  const zips = files.map((f) => f.bytes);
+  const names: string[][] = [];
+  try {
+    for (const z of zips) names.push(listZip(z).map((e) => e.name).filter(usable));
+  } catch {
+    return null;
+  }
+  const main = names.findIndex((list) => list.some((n) => /(^|\/)chat_history\.json$/i.test(n)));
+  if (main < 0) return null;
+  let json: Record<string, Uint8Array>;
+  try {
+    ({ entries: json, bytes: zips[main] } = await safeUnzip(zips[main], (n) => /(^|\/)(chat_history|friends)\.json$/i.test(n)));
+  } catch {
+    throw new LoadError('bad-zip', 'ext_zip');
+  }
+  // The caller may still need these files: a zip moved to the worker comes back as a new array.
+  const keep = () => files.forEach((f, i) => (f.bytes = zips[i]));
+  keep();
+  return loadSnapchat(
+    Object.entries(json).map(([name, bytes]) => ({ name, bytes })),
+    names.flat(),
+    async (paths) => {
+      const wanted = new Set(paths);
+      const media: Record<string, Uint8Array> = {};
+      for (let i = 0; i < zips.length; i++) {
+        if (!names[i].some((n) => wanted.has(n))) continue;
+        let entries: Record<string, Uint8Array>;
+        ({ entries, bytes: zips[i] } = await safeUnzip(zips[i], (n) => wanted.has(n)));
+        for (const [n, b] of Object.entries(entries)) media[baseName(n)] = b;
+      }
+      keep();
+      return media;
+    },
+    opts
+  );
+}
+
 const matchesUri = (path: string, uris: string[]) => uris.some((u) => path.endsWith(u) || u.endsWith('/' + path) || u === path);
 
 async function loadZip(file: Source, opts: LoadOptions): Promise<LoadedChat> {
@@ -293,8 +390,13 @@ async function loadZip(file: Source, opts: LoadOptions): Promise<LoadedChat> {
 
 /** One file: a WhatsApp .zip or .txt, an Instagram/Messenger export .zip, or one of its message_1.json files. */
 export async function loadChatFile(file: Source, opts: LoadOptions = {}): Promise<LoadedChat> {
-  if (isZipBytes(file.bytes)) return loadZip(file, opts);
+  if (isZipBytes(file.bytes)) {
+    const own = { ...file };
+    return (await loadSnapchatZips([own], opts)) || loadZip(own, opts);
+  }
   if (isJson(file.name)) {
+    const snap = await loadSnapchat([file], [], async () => ({}), opts);
+    if (snap) return snap;
     const meta = await loadMeta([file], async () => ({}), opts);
     if (!meta) throw new LoadError('not-whatsapp', 'unrecognized');
     return meta;
@@ -311,7 +413,12 @@ export async function loadChatFile(file: Source, opts: LoadOptions = {}): Promis
  */
 export async function loadChatFiles(files: Source[], opts: LoadOptions = {}): Promise<LoadedChat> {
   if (files.length === 1) return loadChatFile(files[0], opts);
-  const zip = files.find((f) => isZipBytes(f.bytes));
+  const zips = files.filter((f) => isZipBytes(f.bytes));
+  if (zips.length > 1) {
+    const snap = await loadSnapchatZips(zips, opts);
+    if (snap) return snap;
+  }
+  const zip = zips[0];
   if (zip) {
     const loaded = await loadChatFile(zip, opts);
     for (const f of files) if (f !== zip) loaded.media[baseName(f.name)] ||= f.bytes;
@@ -320,6 +427,13 @@ export async function loadChatFiles(files: Source[], opts: LoadOptions = {}): Pr
   const json = files.filter((f) => isJson(f.name));
   if (json.length) {
     const others = files.filter((f) => !isJson(f.name));
+    const snap = await loadSnapchat(
+      json,
+      others.map((f) => f.name),
+      async (paths) => Object.fromEntries(others.filter((f) => paths.includes(f.name)).map((f) => [baseName(f.name), f.bytes])),
+      opts
+    );
+    if (snap) return snap;
     const meta = await loadMeta(
       json,
       async (uris) => {

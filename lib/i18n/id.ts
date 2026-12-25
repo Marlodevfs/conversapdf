@@ -119,7 +119,7 @@ export const uiId: UiStrings = {
     privacy: 'Privasi',
     terms: 'Ketentuan',
     refund: 'Pengembalian dana',
-    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta. Semuanya adalah merek dagang Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta. Semuanya adalah merek dagang Meta Platforms, Inc. Snapchat™: Snap Inc.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Bahasa',
   },
@@ -144,7 +144,7 @@ export const pdfId: PdfStrings = {
   previewWatermark: 'PRATINJAU',
   previewEnd: 'Akhir pratinjau. Unduh PDF lengkap di conversapdf.com',
   phonesHidden: 'Nomor telepon disembunyikan sebagian atas permintaan pembuat dokumen ini. File asli tidak diubah.',
-  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta.',
+  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Snapchat, Instagram, Messenger, atau Meta.',
 };
 
 export const freeId: FreeStrings = {
