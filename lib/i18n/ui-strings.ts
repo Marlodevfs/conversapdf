@@ -427,10 +427,10 @@ const fr: UiStrings = {
   hero: {
     also: ['Marche aussi avec ', ' et ', '.'],
     kicker: 'Conversation WhatsApp → PDF',
-    title: 'Convertissez votre conversation WhatsApp en PDF clair et ordonné',
+    title: 'Convertissez votre conversation WhatsApp en PDF',
     subtitle:
-      'Noms, dates, heures et photos à leur place, sans rien envoyer en ligne. Pour un avocat, une procédure, un propriétaire ou simplement pour la garder.',
-    privacy: 'Votre conversation ne quitte jamais votre appareil : tout est traité dans votre navigateur.',
+      'Avec les noms, les dates, les heures et les photos, dans l’ordre. Pour la montrer à un avocat ou à un propriétaire, ou pour la garder.',
+    privacy: 'Votre conversation reste sur votre appareil : le PDF est créé dans votre navigateur.',
   },
   tool: {
     drop: "Déposez ici l'export de votre conversation",
@@ -475,8 +475,8 @@ const fr: UiStrings = {
     threadsCancel: 'Annuler',
   },
   plans: {
-    text: { name: 'Texte', desc: 'Toute la conversation, ordonnée et paginée.', features: ['Noms, dates et heures', 'Numéros de page', 'Pièces jointes indiquées par leur nom'] },
-    photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Idéal pour garder des souvenirs'] },
+    text: { name: 'Texte', desc: 'Toute la conversation, dans l’ordre.', features: ['Noms, dates et heures', 'Numéros de page', 'Pièces jointes indiquées par leur nom'] },
+    photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Pratique pour garder des souvenirs'] },
     proof: { name: 'Preuve', desc: 'Pour un avocat, une procédure ou une réclamation.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes'] },
   },
   oneTime: 'paiement unique par conversation',
@@ -493,14 +493,14 @@ const fr: UiStrings = {
   howTip: "Ensuite, déposez le fichier .zip ou .txt sur ConversaPDF, depuis votre téléphone ou votre ordinateur.",
   usesTitle: 'À quoi ça sert',
   uses: [
-    { title: 'Procédures et avocats', text: "Un PDF ordonné, paginé et avec l'empreinte du fichier original, bien plus clair qu'une pile de captures d'écran." },
+    { title: 'Procédures et avocats', text: "Un PDF daté et paginé, avec l'empreinte du fichier original. Votre avocat peut citer une page au lieu de fouiller dans des captures d'écran." },
     { title: 'Location, assurances et réclamations', text: 'Montrez ce qui a été convenu avec un propriétaire, une entreprise ou une assurance, avec dates et heures.' },
-    { title: 'Souvenirs', text: "Gardez les conversations avec quelqu'un d'important, avec ses photos, pour les relire ou les imprimer." },
+    { title: 'Souvenirs', text: "Relisez ou imprimez vos échanges avec quelqu'un qui compte, photos comprises." },
   ],
-  pricingTitle: 'Des tarifs simples',
+  pricingTitle: 'Combien ça coûte',
   pricingIntro: `Le PDF texte est gratuit, quelle que soit la longueur de la conversation. Un seul paiement ajoute les photos et la version Preuve, sans abonnement ni compte.`,
   privacySection: {
-    title: 'Confidentialité et sécurité',
+    title: 'Vos messages restent chez vous',
     points: [
       { title: 'Traité sur votre appareil', text: 'Le fichier est lu et le PDF est créé dans votre navigateur. Votre conversation n\'est jamais envoyée sur nos serveurs.' },
       { title: 'Sans compte, rien de stocké', text: 'Pas d\'inscription. Nous ne gardons ni vos messages ni vos photos : fermez l\'onglet et il ne reste rien.' },
@@ -510,13 +510,13 @@ const fr: UiStrings = {
   faqTitle: 'Questions fréquentes',
   faqs: [
     { q: 'C’est gratuit ?', a: `Oui : le PDF texte est gratuit, sans limite de messages et sans compte. Le PDF avec photos et la version Preuve coûtent 4,99 € (paiement unique pour les deux). Jusqu’à 25 messages, les photos sont gratuites aussi.` },
-    { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 2 captures. Ça marche avec n’importe quelle appli.' },
+    { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les met dans un seul PDF, avec des pages numérotées. C’est gratuit jusqu’à 2 captures, et ça marche avec n’importe quelle appli.' },
     { q: 'Ça marche avec Instagram ou Messenger ?', a: 'Oui. Téléchargez vos messages Instagram ou Facebook au format JSON et déposez le fichier : vous choisissez la conversation et obtenez le même PDF. Nos guides expliquent comment les exporter.' },
     { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est créé directement dans votre navigateur. Votre conversation et vos photos ne quittent jamais votre appareil.' },
     { q: 'Comment exporter une conversation WhatsApp sur iPhone ou Android ?', a: 'Sur iPhone : ouvrez la conversation, touchez le nom du contact, puis « Exporter la discussion ». Sur Android : ⋮ > Plus > « Exporter la discussion ». Choisissez avec médias pour garder les photos, puis déposez le fichier ici.' },
     { q: 'Les photos sont-elles incluses dans le PDF ?', a: 'Oui, avec les versions « Avec photos » et « Preuve », à condition d\'avoir exporté la discussion avec les médias. Chaque photo apparaît à sa place dans la conversation.' },
     { q: "L'autre personne sait-elle que j'exporte la conversation ?", a: "Non. Exporter une discussion depuis WhatsApp n'envoie aucune notification aux autres participants." },
-    { q: 'Est-ce valable comme preuve devant un tribunal ?', a: "Un PDF clair et complet est bien plus utile que des captures d'écran, et la version « Preuve » contient l'empreinte SHA-256 du fichier original pour montrer qu'il n'a pas été modifié. Mais c'est le juge qui apprécie la valeur d'une preuve : demandez toujours conseil à votre avocat." },
+    { q: 'Est-ce valable comme preuve devant un tribunal ?', a: "Vous pouvez le présenter, mais c'est le juge qui apprécie la valeur d'une preuve. La version « Preuve » contient l'empreinte SHA-256 du fichier original, pour montrer qu'il n'a pas été modifié. Demandez toujours conseil à votre avocat." },
     { q: 'Ça marche avec les groupes ?', a: 'Oui. Chaque participant apparaît avec son nom et une couleur différente.' },
     { q: 'Et les messages vocaux et vidéos ?', a: 'Un PDF ne peut pas lire de son ni de vidéo : ils sont indiqués à leur place avec le nom du fichier.' },
     { q: 'Ça marche sur téléphone ?', a: 'Oui, sur iPhone et Android. Pour les très longues conversations avec beaucoup de photos, un ordinateur ira plus vite.' },
@@ -545,10 +545,10 @@ const en: UiStrings = {
   hero: {
     also: ['Also works with ', ' and ', '.'],
     kicker: 'WhatsApp chat → PDF',
-    title: 'Convert your WhatsApp chat to a clear, tidy PDF',
+    title: 'Convert your WhatsApp chat to PDF',
     subtitle:
-      'Names, dates, times and photos where they belong, without uploading anything. For a lawyer, a court case, a landlord, or just to keep it.',
-    privacy: 'Your chat never leaves your device: everything runs in your browser.',
+      'With names, dates, times and photos, all in order. Show it to a lawyer or a landlord, or keep it for yourself.',
+    privacy: 'Your chat stays on your device: the PDF is made in your browser.',
   },
   tool: {
     drop: 'Drop your chat export here',
@@ -593,8 +593,8 @@ const en: UiStrings = {
     threadsCancel: 'Cancel',
   },
   plans: {
-    text: { name: 'Text', desc: 'The whole chat, in order and paginated.', features: ['Names, dates and times', 'Page numbers', 'Attachments listed by name'] },
-    photos: { name: 'With photos', desc: 'Photos appear in place inside the chat.', features: ['Everything in “Text”', 'Photos inside the chat', 'Great for keeping memories'] },
+    text: { name: 'Text', desc: 'The whole chat, in order.', features: ['Names, dates and times', 'Page numbers', 'Attachments listed by name'] },
+    photos: { name: 'With photos', desc: 'Photos appear in place inside the chat.', features: ['Everything in “Text”', 'Photos inside the chat', 'Handy for keeping memories'] },
     proof: { name: 'Evidence', desc: 'For a lawyer, a court case or a claim.', features: ['Everything in “With photos”', 'Cover page with participants and period', 'SHA-256 fingerprint of the original file', 'Times with seconds'] },
   },
   oneTime: 'one-time payment per chat',
@@ -611,14 +611,14 @@ const en: UiStrings = {
   howTip: 'Then drop the .zip or .txt file on ConversaPDF, from your phone or your computer.',
   usesTitle: 'What it is for',
   uses: [
-    { title: 'Court cases and lawyers', text: 'A tidy, paginated PDF with the fingerprint of the original file, far clearer than a pile of screenshots.' },
+    { title: 'Court cases and lawyers', text: 'A dated PDF with page numbers and the fingerprint of the original file. Your lawyer can cite a page instead of digging through screenshots.' },
     { title: 'Rentals, insurance and claims', text: 'Show what was agreed with a landlord, a company or an insurer, with dates and times.' },
-    { title: 'Memories', text: 'Keep the chats with someone who matters, photos included, to read again or print.' },
+    { title: 'Memories', text: 'Reread or print your chats with someone who matters, photos included.' },
   ],
-  pricingTitle: 'Simple pricing',
+  pricingTitle: 'What it costs',
   pricingIntro: `The text PDF is free, whatever the length of the chat. One payment adds the photos and the Evidence edition, with no subscription and no account.`,
   privacySection: {
-    title: 'Privacy and security',
+    title: 'Your messages stay with you',
     points: [
       { title: 'Processed on your device', text: 'The file is read and the PDF is built in your browser. Your chat is never sent to our servers.' },
       { title: 'No account, nothing stored', text: 'No sign-up. We keep none of your messages or photos: close the tab and nothing is left.' },
@@ -628,13 +628,13 @@ const en: UiStrings = {
   faqTitle: 'Frequently asked questions',
   faqs: [
     { q: 'Is it free?', a: `Yes: the text PDF is free, with no message limit and no account. The PDF with photos and the Evidence edition cost €4.99 (one-time payment for both). For chats of up to 25 messages, the photos are free too.` },
-    { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 2 screenshots. It works with any app.' },
+    { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one PDF with page numbers. It’s free up to 2 screenshots and works with any app.' },
     { q: 'Does it work with Instagram or Messenger?', a: 'Yes. Download your Instagram or Facebook messages in JSON format and drop the file: you pick the conversation and get the same PDF. Our guides explain how to export them.' },
     { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is built directly in your browser. Your chat and photos never leave your device.' },
     { q: 'How do I export a WhatsApp chat on iPhone or Android?', a: 'On iPhone: open the chat, tap the contact name, then “Export Chat”. On Android: ⋮ > More > “Export chat”. Choose to include media to keep the photos, then drop the file here.' },
     { q: 'Are photos included in the PDF?', a: 'Yes, with the “With photos” and “Evidence” editions, as long as you exported the chat with media. Each photo appears in place in the conversation.' },
     { q: 'Will the other person know I exported the chat?', a: 'No. Exporting a chat from WhatsApp does not notify the other participants.' },
-    { q: 'Can I use it as evidence in court?', a: 'A clear, complete PDF is far more useful than screenshots, and the “Evidence” edition includes the SHA-256 fingerprint of the original file to show it was not changed. But whether evidence is admitted is for the court to decide: always check with your lawyer.' },
+    { q: 'Can I use it as evidence in court?', a: 'You can present it, but whether evidence is admitted is for the court to decide. The “Evidence” edition includes the SHA-256 fingerprint of the original file, to show it was not changed. Always check with your lawyer.' },
     { q: 'Does it work with group chats?', a: 'Yes. Each participant appears with their name in a different color.' },
     { q: 'What about voice notes and videos?', a: 'A PDF cannot play sound or video: they are listed in place with their file name.' },
     { q: 'Does it work on a phone?', a: 'Yes, on iPhone and Android. For very long chats with many photos, a computer will be faster.' },

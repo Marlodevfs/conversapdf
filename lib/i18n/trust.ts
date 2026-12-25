@@ -201,7 +201,7 @@ export interface BuyStrings {
 export const buyEs: BuyStrings = {
     bundle: "Un solo pago, todas las versiones",
     unlocked: "Todo está desbloqueado: descarga la versión que quieras, tantas veces como quieras.",
-    unlock: (p) => `Descargar mi PDF — ${p}`,
+    unlock: (p) => `Descargar mi PDF (${p})`,
     title: (n) => `Tu PDF completo: ${n} mensajes`,
     shotsTitle: (n) => `Tu PDF: ${n} capturas`,
     methods: "Tarjeta, Apple Pay o Google Pay",
@@ -217,7 +217,7 @@ export const buyEs: BuyStrings = {
 export const buyPt: BuyStrings = {
     bundle: "Um único pagamento, todas as versões",
     unlocked: "Tudo liberado: baixe a versão que quiser, quantas vezes quiser.",
-    unlock: (p) => `Baixar meu PDF — ${p}`,
+    unlock: (p) => `Baixar meu PDF (${p})`,
     title: (n) => `Seu PDF completo: ${n} mensagens`,
     shotsTitle: (n) => `Seu PDF: ${n} capturas`,
     methods: "Cartão, Apple Pay ou Google Pay",
@@ -233,7 +233,7 @@ export const buyPt: BuyStrings = {
 export const buyIt: BuyStrings = {
     bundle: "Un solo pagamento, tutte le versioni",
     unlocked: "Tutto sbloccato: scarica la versione che vuoi, tutte le volte che vuoi.",
-    unlock: (p) => `Scarica il mio PDF — ${p}`,
+    unlock: (p) => `Scarica il mio PDF (${p})`,
     title: (n) => `Il tuo PDF completo: ${n} messaggi`,
     shotsTitle: (n) => `Il tuo PDF: ${n} screenshot`,
     methods: "Carta, Apple Pay o Google Pay",
@@ -249,7 +249,7 @@ export const buyIt: BuyStrings = {
 export const buyFr: BuyStrings = {
     bundle: "Un seul paiement, toutes les versions",
     unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
-    unlock: (p) => `Télécharger mon PDF — ${p}`,
+    unlock: (p) => `Télécharger mon PDF (${p})`,
     title: (n) => `Votre PDF complet : ${n} messages`,
     shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
     methods: "Carte bancaire, Apple Pay ou Google Pay",
@@ -265,7 +265,7 @@ export const buyFr: BuyStrings = {
 export const buyDe: BuyStrings = {
     bundle: "Eine Zahlung, alle Versionen",
     unlocked: "Alles freigeschaltet: Lade die Version herunter, die du willst, so oft du willst.",
-    unlock: (p) => `Mein PDF herunterladen — ${p}`,
+    unlock: (p) => `Mein PDF herunterladen (${p})`,
     title: (n) => `Dein vollständiges PDF: ${n} Nachrichten`,
     shotsTitle: (n) => `Dein PDF: ${n} Screenshots`,
     methods: "Karte, Apple Pay oder Google Pay",
@@ -281,7 +281,7 @@ export const buyDe: BuyStrings = {
 export const buyEn: BuyStrings = {
     bundle: "One payment, every version",
     unlocked: "Everything is unlocked: download the version you want, as many times as you want.",
-    unlock: (p) => `Download my PDF — ${p}`,
+    unlock: (p) => `Download my PDF (${p})`,
     title: (n) => `Your full PDF: ${n} messages`,
     shotsTitle: (n) => `Your PDF: ${n} screenshots`,
     methods: "Card, Apple Pay or Google Pay",
@@ -297,7 +297,7 @@ export const buyEn: BuyStrings = {
 export const buyJa: BuyStrings = {
     bundle: "1回のお支払いで、すべての版",
     unlocked: "すべてロック解除されました。好きな版を何度でもダウンロードできます。",
-    unlock: (p) => `PDFをダウンロード — ${p}`,
+    unlock: (p) => `PDFをダウンロード (${p})`,
     title: (n) => `完全版PDF：${n}件のメッセージ`,
     shotsTitle: (n) => `PDF：スクリーンショット${n}枚`,
     methods: "カード、Apple Pay、Google Pay",
@@ -313,7 +313,7 @@ export const buyJa: BuyStrings = {
 export const buyKo: BuyStrings = {
     bundle: "한 번 결제로 모든 버전",
     unlocked: "모두 잠금 해제되었습니다. 원하는 버전을 몇 번이든 다운로드하세요.",
-    unlock: (p) => `PDF 다운로드 — ${p}`,
+    unlock: (p) => `PDF 다운로드 (${p})`,
     title: (n) => `전체 PDF: 메시지 ${n}개`,
     shotsTitle: (n) => `PDF: 스크린샷 ${n}장`,
     methods: "카드, Apple Pay, Google Pay",
@@ -329,7 +329,7 @@ export const buyKo: BuyStrings = {
 export const buyTh: BuyStrings = {
     bundle: "จ่ายครั้งเดียว ได้ทุกฉบับ",
     unlocked: "ปลดล็อกทั้งหมดแล้ว ดาวน์โหลดฉบับที่ต้องการได้กี่ครั้งก็ได้",
-    unlock: (p) => `ดาวน์โหลด PDF — ${p}`,
+    unlock: (p) => `ดาวน์โหลด PDF (${p})`,
     title: (n) => `PDF ฉบับเต็ม: ${n} ข้อความ`,
     shotsTitle: (n) => `PDF: ภาพหน้าจอ ${n} ภาพ`,
     methods: "บัตร, Apple Pay หรือ Google Pay",
@@ -345,7 +345,7 @@ export const buyTh: BuyStrings = {
 export const buyZhTw: BuyStrings = {
     bundle: "一次付費，所有版本",
     unlocked: "已全部解鎖：想下載哪個版本都可以，次數不限。",
-    unlock: (p) => `下載我的 PDF — ${p}`,
+    unlock: (p) => `下載我的 PDF (${p})`,
     title: (n) => `完整 PDF：${n} 則訊息`,
     shotsTitle: (n) => `PDF：${n} 張截圖`,
     methods: "信用卡、Apple Pay 或 Google Pay",
@@ -361,7 +361,7 @@ export const buyZhTw: BuyStrings = {
 export const buyAr: BuyStrings = {
     bundle: "دفعة واحدة، كل النسخ",
     unlocked: "تم فتح كل شيء: نزّل النسخة التي تريدها، مهما شئت من المرات.",
-    unlock: (p) => `تنزيل ملف PDF — ${p}`,
+    unlock: (p) => `تنزيل ملف PDF (${p})`,
     title: (n) => `ملف PDF الكامل: ${n} رسالة`,
     shotsTitle: (n) => `ملف PDF: ${n} لقطة شاشة`,
     methods: "بطاقة أو Apple Pay أو Google Pay",
@@ -377,7 +377,7 @@ export const buyAr: BuyStrings = {
 export const buyId: BuyStrings = {
     bundle: "Sekali bayar, semua edisi",
     unlocked: "Semua sudah terbuka: unduh edisi yang Anda mau, sesering yang Anda mau.",
-    unlock: (p) => `Unduh PDF saya — ${p}`,
+    unlock: (p) => `Unduh PDF saya (${p})`,
     title: (n) => `PDF lengkap Anda: ${n} pesan`,
     shotsTitle: (n) => `PDF Anda: ${n} tangkapan layar`,
     methods: "Kartu, Apple Pay, atau Google Pay",
@@ -393,7 +393,7 @@ export const buyId: BuyStrings = {
 export const buyTr: BuyStrings = {
     bundle: "Tek ödeme, tüm sürümler",
     unlocked: "Her şeyin kilidi açıldı: istediğiniz sürümü istediğiniz kadar indirin.",
-    unlock: (p) => `PDF’imi indir — ${p}`,
+    unlock: (p) => `PDF’imi indir (${p})`,
     title: (n) => `Tam PDF’iniz: ${n} mesaj`,
     shotsTitle: (n) => `PDF’iniz: ${n} ekran görüntüsü`,
     methods: "Kart, Apple Pay veya Google Pay",

@@ -27,7 +27,7 @@ const fr: Guide[] = [
         ],
       },
       {
-        h: 'Astuces pour des captures propres',
+        h: 'Astuces pour des captures lisibles',
         bullets: [
           'Gardez un peu de chevauchement entre deux captures pour ne perdre aucun message.',
           'Touchez un message pour afficher son heure exacte avant la capture si besoin.',
@@ -141,7 +141,7 @@ const fr: Guide[] = [
     metaTitle: 'Litige Vinted ou Leboncoin : prouver la conversation',
     metaDescription: 'Arnaque ou litige entre particuliers ? Mettez la conversation avec le vendeur ou l’acheteur en PDF clair et daté pour la plateforme, la banque ou une plainte.',
     h1: 'Litige entre particuliers : prouver ce qui a été dit',
-    intro: 'Colis jamais reçu, objet différent de l’annonce, paiement hors plateforme… Dans un litige, la conversation avec l’autre personne est souvent votre meilleur argument. Mettez-la en PDF pour l’envoyer proprement.',
+    intro: 'Colis jamais reçu, objet différent de l’annonce, paiement hors plateforme… Dans un litige, la conversation avec l’autre personne est souvent votre meilleur argument. Mettez-la en PDF pour l’envoyer en un seul fichier.',
     sections: [
       {
         h: 'Préparer le dossier',
@@ -184,7 +184,7 @@ const en: Guide[] = [
         ],
       },
       {
-        h: 'Tips for clean screenshots',
+        h: 'Tips for readable screenshots',
         bullets: [
           'Keep a little overlap between screenshots so no message is lost.',
           'Tap a message to show its exact time before capturing if needed.',
@@ -298,7 +298,7 @@ const en: Guide[] = [
     metaTitle: 'Marketplace Dispute: Prove What a Seller Said',
     metaDescription: 'Scam or dispute on Facebook Marketplace, eBay or Vinted? Turn the chat with the seller or buyer into a clear, dated PDF for the platform, your bank or the police.',
     h1: 'Marketplace dispute: prove what was said',
-    intro: 'Parcel never arrived, item not as described, payment outside the platform… In a dispute, your conversation with the other person is often your best argument. Put it in a PDF to send it cleanly.',
+    intro: 'Parcel never arrived, item not as described, payment outside the platform… In a dispute, your conversation with the other person is often your best argument. Put it in a PDF so you can send it as one file.',
     sections: [
       {
         h: 'Prepare your file',
