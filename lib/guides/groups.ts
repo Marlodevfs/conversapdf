@@ -23,6 +23,7 @@ export const guideGroup: Record<GuideKey, GuideGroupId> = {
   sms: 'apps',
   imessage: 'apps',
   telegram: 'apps',
+  snapchat: 'apps',
   evidence: 'proof',
   harassment: 'proof',
   dispute: 'proof',

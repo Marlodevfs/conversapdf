@@ -39,7 +39,7 @@ export interface PaywallStrings {
   proofSample: string;
 }
 
-const APPS: Record<string, string> = { whatsapp: 'WhatsApp', instagram: 'Instagram', messenger: 'Messenger', meta: 'Messenger', line: 'LINE', kakao: 'KakaoTalk' };
+const APPS: Record<string, string> = { whatsapp: 'WhatsApp', instagram: 'Instagram', messenger: 'Messenger', meta: 'Messenger', line: 'LINE', kakao: 'KakaoTalk', snapchat: 'Snapchat' };
 export const chatAppName = (app: string | undefined) => APPS[app || 'whatsapp'] || 'WhatsApp';
 
 export const paywallEn: PaywallStrings = {

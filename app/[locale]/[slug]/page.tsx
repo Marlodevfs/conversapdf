@@ -457,7 +457,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
         ))}
         <p className="mt-8">
           <Link href={`/${locale}#tool`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
-            {t.nav.convert} (WhatsApp, Instagram, Messenger)
+            {t.nav.convert} (WhatsApp, Snapchat, Instagram, Messenger)
           </Link>
         </p>
       </article>

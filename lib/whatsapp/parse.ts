@@ -36,7 +36,7 @@ export interface ChatMessage {
 export interface ParsedChat {
   messages: ChatMessage[];
   authors: string[];
-  format: 'ios' | 'android' | 'meta' | 'line' | 'kakao';
+  format: 'ios' | 'android' | 'meta' | 'line' | 'kakao' | 'snapchat';
   dateOrder: DateOrder;
   /**
    * True when nothing in the file settles day/month order (every day is <= 12) and the

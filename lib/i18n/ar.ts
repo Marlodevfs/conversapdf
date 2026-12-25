@@ -119,7 +119,7 @@ export const uiAr: UiStrings = {
     privacy: 'الخصوصية',
     terms: 'الشروط',
     refund: 'الاسترداد',
-    notAffiliated: 'ConversaPDF غير تابع لواتساب أو إنستغرام أو ماسنجر أو Meta. وهي علامات تجارية لشركة Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF غير تابع لواتساب أو إنستغرام أو ماسنجر أو Meta. وهي علامات تجارية لشركة Meta Platforms, Inc. Snapchat™: Snap Inc.',
     twemoji: 'الرموز التعبيرية: Twemoji (CC-BY 4.0).',
     languages: 'اللغات',
   },
@@ -144,7 +144,7 @@ export const pdfAr: PdfStrings = {
   previewWatermark: 'معاينة',
   previewEnd: 'نهاية المعاينة. نزّل ملف PDF الكامل من conversapdf.com',
   phonesHidden: 'أُخفيت أرقام الهاتف جزئيًا بناءً على طلب من أنشأ هذا المستند. لم يُعدَّل الملف الأصلي.',
-  notAffiliated: 'ConversaPDF غير تابع لواتساب أو إنستغرام أو ماسنجر أو Meta.',
+  notAffiliated: 'ConversaPDF غير تابع لواتساب أو Snapchat أو إنستغرام أو ماسنجر أو Meta.',
 };
 
 export const freeAr: FreeStrings = {
