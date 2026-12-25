@@ -26,6 +26,8 @@ export interface PdfStrings {
   previewWatermark: string;
   previewEnd: string;
   notAffiliated: string;
+  /** Cover page, when the visitor chose to hide phone numbers. */
+  phonesHidden: string;
 }
 
 const strings: Record<Locale, PdfStrings> = {
@@ -55,6 +57,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Mensaje eliminado',
     previewWatermark: 'VISTA PREVIA',
     previewEnd: 'Fin de la vista previa. Descarga el PDF completo en conversapdf.com',
+    phonesHidden: 'Los números de teléfono se han ocultado en parte a petición de quien generó este documento. El archivo original no se ha modificado.',
     notAffiliated: 'ConversaPDF no está afiliado a WhatsApp, Instagram, Messenger ni Meta.',
   },
   pt: {
@@ -76,6 +79,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Mensagem apagada',
     previewWatermark: 'PRÉ-VISUALIZAÇÃO',
     previewEnd: 'Fim da pré-visualização. Baixe o PDF completo em conversapdf.com',
+    phonesHidden: 'Os números de telefone foram parcialmente ocultados a pedido de quem gerou este documento. O arquivo original não foi modificado.',
     notAffiliated: 'O ConversaPDF não é afiliado ao WhatsApp, Instagram, Messenger nem à Meta.',
   },
   it: {
@@ -97,6 +101,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Messaggio eliminato',
     previewWatermark: 'ANTEPRIMA',
     previewEnd: "Fine dell'anteprima. Scarica il PDF completo su conversapdf.com",
+    phonesHidden: 'I numeri di telefono sono stati in parte nascosti su richiesta di chi ha generato il documento. Il file originale non è stato modificato.',
     notAffiliated: 'ConversaPDF non è affiliato a WhatsApp, Instagram, Messenger né a Meta.',
   },
   fr: {
@@ -118,6 +123,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Message supprimé',
     previewWatermark: 'APERÇU',
     previewEnd: "Fin de l'aperçu. Téléchargez le PDF complet sur conversapdf.com",
+    phonesHidden: 'Les numéros de téléphone ont été masqués en partie à la demande de la personne qui a généré ce document. Le fichier d’origine n’a pas été modifié.',
     notAffiliated: "ConversaPDF n'est affilié ni à WhatsApp, ni à Instagram, ni à Messenger, ni à Meta.",
   },
   de: {
@@ -139,6 +145,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Nachricht gelöscht',
     previewWatermark: 'VORSCHAU',
     previewEnd: 'Ende der Vorschau. Lade das vollständige PDF auf conversapdf.com herunter',
+    phonesHidden: 'Telefonnummern wurden auf Wunsch der Person, die dieses Dokument erstellt hat, teilweise verborgen. Die Originaldatei wurde nicht verändert.',
     notAffiliated: 'ConversaPDF ist weder mit WhatsApp noch mit Instagram, Messenger oder Meta verbunden.',
   },
   en: {
@@ -160,6 +167,7 @@ const strings: Record<Locale, PdfStrings> = {
     deleted: 'Deleted message',
     previewWatermark: 'PREVIEW',
     previewEnd: 'End of preview. Download the full PDF at conversapdf.com',
+    phonesHidden: 'Phone numbers were partly hidden at the request of the person who generated this document. The original file was not changed.',
     notAffiliated: 'ConversaPDF is not affiliated with WhatsApp, Instagram, Messenger or Meta.',
   },
 };

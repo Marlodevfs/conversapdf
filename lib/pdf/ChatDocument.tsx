@@ -34,6 +34,8 @@ export interface ChatDocumentProps {
   /** Free PDF: the site's name in the footer instead of the file's fingerprint. */
   branded?: boolean;
   hasSeconds?: boolean;
+  /** Phone numbers were hidden before drawing: the cover page says so. */
+  phonesHidden?: boolean;
   /** Font stack from fontStackFor(); Noto Sans alone when omitted. */
   fonts?: string[];
 }
@@ -205,6 +207,7 @@ export function ChatDocument(props: ChatDocumentProps) {
     if (m.author == null) {
       body.push(
         <Text key={`m${i}`} style={[s.system, isRtlText(m.text) && rtl]}>
+          {edition === 'proof' ? `#${i + 1}  ` : ''}
           {shapeArabic(m.text)}
         </Text>
       );
@@ -255,7 +258,8 @@ export function ChatDocument(props: ChatDocumentProps) {
           <Text style={[s.author, { color: colorOf(m.author) }]}>{shapeArabic(m.author)}</Text>
         )}
         {content}
-        <Text style={s.time}>{timeFmt.format(m.time)}</Text>
+        {/* Evidence: every entry has a number to cite; the last one is the count on the cover page. */}
+        <Text style={s.time}>{edition === 'proof' ? `#${i + 1} · ` : ''}{timeFmt.format(m.time)}</Text>
       </View>
     );
   });
@@ -325,7 +329,7 @@ export function ChatDocument(props: ChatDocumentProps) {
             <Text style={s.value}>{generatedFmt.format(props.generatedAt)}</Text>
           </View>
           <Text style={s.note}>
-            {t.proofNote(app)} {t.notAffiliated}
+            {t.proofNote(app)} {props.phonesHidden ? `${t.phonesHidden} ` : ''}{t.notAffiliated}
           </Text>
         </Page>
       )}

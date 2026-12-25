@@ -19,7 +19,7 @@ const MAX_AGE = 60 * 60 * 1000;
 /** Past this, writing would delay the checkout (and phones may refuse the space): skip it. */
 export const MAX_PENDING_BYTES = 300 * 1024 * 1024;
 
-export type PendingChat = { kind: 'chat'; chat: LoadedChat; me: string; from: string; to: string };
+export type PendingChat = { kind: 'chat'; chat: LoadedChat; me: string; from: string; to: string; hidePhones?: boolean };
 export type PendingShots = { kind: 'shots'; files: File[]; title: string };
 export type Pending = PendingChat | PendingShots;
 

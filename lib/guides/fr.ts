@@ -167,7 +167,7 @@ export const guidesFr: Guide[] = [
         steps: [
           'Exportez toute la conversation depuis WhatsApp, avec médias si les photos comptent.',
           'Gardez le fichier exporté tel quel, sans l’ouvrir ni le modifier, et conservez aussi le téléphone.',
-          'Sur ConversaPDF, choisissez la version « Preuve » : page de garde avec participants et période, heures à la seconde et empreinte SHA-256 du fichier d’origine.',
+          'Sur ConversaPDF, choisissez la version « Preuve » : page de garde avec participants et période, messages numérotés, heures à la seconde et empreinte SHA-256 du fichier d’origine.',
           'Remettez à votre avocat le PDF et le fichier d’origine : grâce à l’empreinte, on peut vérifier que le fichier n’a pas changé.',
         ],
       },

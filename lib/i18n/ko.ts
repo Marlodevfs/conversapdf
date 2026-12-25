@@ -69,7 +69,7 @@ export const uiKo: UiStrings = {
   plans: {
     text: { name: '텍스트', desc: '전체 대화를 순서대로, 페이지 번호와 함께.', features: ['이름, 날짜, 시간', '페이지 번호', '첨부 파일은 파일 이름으로 표시'] },
     photos: { name: '사진 포함', desc: '사진이 대화 속 원래 위치에 표시됩니다.', features: ['‘텍스트’의 모든 기능', '대화 속에 사진 표시', '추억 보관에 최적'] },
-    proof: { name: '증거용', desc: '변호사 제출, 소송, 청구를 위해.', features: ['‘텍스트’의 모든 기능', '참여자와 기간이 적힌 표지', '원본 파일의 SHA-256 해시값', '초 단위 시간 (원본에 있는 경우)'] },
+    proof: { name: '증거용', desc: '변호사 제출, 소송, 청구를 위해.', features: ['‘텍스트’의 모든 기능', '참여자와 기간이 적힌 표지', '원본 파일의 SHA-256 해시값', '초 단위 시간 (원본에 있는 경우)', '인용하기 쉬운 메시지 번호'] },
   },
   oneTime: '대화 1건당 1회 결제',
   howTitle: '카카오톡 대화를 내보내는 방법',
@@ -143,6 +143,7 @@ export const pdfKo: PdfStrings = {
   deleted: '삭제된 메시지',
   previewWatermark: '미리보기',
   previewEnd: '미리보기가 끝났습니다. 전체 PDF는 conversapdf.com에서 다운로드하세요.',
+  phonesHidden: '문서를 생성한 사람의 요청에 따라 전화번호 일부를 가렸습니다. 원본 파일은 변경되지 않았습니다.',
   notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta와 제휴 관계가 아닙니다.',
 };
 
