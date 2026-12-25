@@ -119,7 +119,7 @@ export const uiKo: UiStrings = {
     privacy: '개인정보 처리방침',
     terms: '이용약관',
     refund: '환불 정책',
-    notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta와 제휴 관계가 아닙니다. 각 명칭은 해당 권리자의 상표입니다.',
+    notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Snapchat, Instagram, Messenger, Meta와 제휴 관계가 아닙니다. 각 명칭은 해당 권리자의 상표입니다.',
     twemoji: '이모지: Twemoji (CC-BY 4.0)',
     languages: '언어',
   },
@@ -144,7 +144,7 @@ export const pdfKo: PdfStrings = {
   previewWatermark: '미리보기',
   previewEnd: '미리보기가 끝났습니다. 전체 PDF는 conversapdf.com에서 다운로드하세요.',
   phonesHidden: '문서를 생성한 사람의 요청에 따라 전화번호 일부를 가렸습니다. 원본 파일은 변경되지 않았습니다.',
-  notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta와 제휴 관계가 아닙니다.',
+  notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Snapchat, Instagram, Messenger, Meta와 제휴 관계가 아닙니다.',
 };
 
 export const freeKo: FreeStrings = {

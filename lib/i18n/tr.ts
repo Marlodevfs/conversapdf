@@ -119,7 +119,7 @@ export const uiTr: UiStrings = {
     privacy: 'Gizlilik',
     terms: 'Koşullar',
     refund: 'İadeler',
-    notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır.',
+    notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır. Snapchat™: Snap Inc.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Diller',
   },
@@ -144,7 +144,7 @@ export const pdfTr: PdfStrings = {
   previewWatermark: 'ÖNİZLEME',
   previewEnd: 'Önizleme sonu. PDF’in tamamını conversapdf.com adresinden indirin',
   phonesHidden: 'Telefon numaraları, bu belgeyi oluşturan kişinin isteğiyle kısmen gizlendi. Orijinal dosya değiştirilmedi.',
-  notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir.',
+  notAffiliated: 'ConversaPDF; WhatsApp, Snapchat, Instagram, Messenger veya Meta ile bağlantılı değildir.',
 };
 
 export const freeTr: FreeStrings = {

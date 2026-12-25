@@ -9,12 +9,13 @@ export const dynamic = 'force-static';
 // Généré au build depuis les guides : plus besoin de le tenir à jour à la main.
 const intro = `# ConversaPDF
 
-> ConversaPDF (conversapdf.com) converts exported chats into clean, paginated PDFs with names, dates, times and page numbers. Works with WhatsApp, LINE, KakaoTalk, Instagram, Messenger and screenshots from any messaging app. Everything is processed in the browser: the chat is never uploaded to a server. No account, no subscription.
+> ConversaPDF (conversapdf.com) converts exported chats into clean, paginated PDFs with names, dates, times and page numbers. Works with WhatsApp, LINE, KakaoTalk, Snapchat, Instagram, Messenger and screenshots from any messaging app. Everything is processed in the browser: the chat is never uploaded to a server. No account, no subscription.
 
 ## What it does
 - WhatsApp chat to PDF (.zip or .txt export), with or without photos
 - LINE and KakaoTalk chats to PDF (.txt export, text only)
 - Instagram DMs and Messenger chats to PDF (JSON export)
+- Snapchat saved chats to PDF (My Data export with JSON files)
 - Chat screenshots from any app (SMS, iMessage, Telegram...) combined into one ordered, numbered PDF
 - Free WhatsApp chat analyzer (message stats)
 
@@ -28,7 +29,7 @@ Evidence for lawyers and court cases, rental or insurance disputes, harassment r
 - PDF with photos of longer chats, and the Evidence PDF (cover page with participants and period, SHA-256 fingerprint of the original file, numbered messages, times with seconds): ${siteConfig.price.amount} ${siteConfig.price.currency}, one payment for both, 14-day refund whatever the reason
 
 ## Privacy
-The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, LINE, KakaoTalk, Instagram, Messenger or Meta.
+The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, LINE, KakaoTalk, Snapchat, Instagram, Messenger or Meta.
 
 ## Languages
 English (/en), Español (/es), Português (/pt), Italiano (/it), Français (/fr), Deutsch (/de)`;

@@ -8,6 +8,7 @@ import type { UiStrings } from '@/lib/i18n/ui';
 import { useStrings } from '@/components/strings/context';
 import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
+import { unlockKey } from '@/lib/unlock-key';
 import { useThreadPicker } from './ThreadPicker';
 import { basicStats, computeStats } from '@/lib/whatsapp/stats';
 import { useUnlocked } from '@/lib/unlocks';
@@ -64,7 +65,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   const { pickThread, picker } = useThreadPicker(locale);
 
   /** One payment for this file unlocks the full statistics and every PDF (bought here or in the converter below). */
-  const paid = useUnlocked(chat?.sha256);
+  const paid = useUnlocked(unlockKey(chat));
   const basic = useMemo(() => (chat ? basicStats(chat.messages) : null), [chat]);
   const full = paid || (basic != null && basic.messages <= siteConfig.free.messages);
   // Computed only once unlocked: hiding the sections is not what locks them.
@@ -395,7 +396,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           <p className="mt-2 max-w-[60ch] text-ink/80">{a.ctaText}</p>
         </div>
         <div className="text-ink">
-          <ConverterTool key={chat.sha256} locale={locale} preloaded={chat} />
+          <ConverterTool key={unlockKey(chat)} locale={locale} preloaded={chat} />
         </div>
       </section>
 

@@ -50,6 +50,8 @@ const fr: Answers = {
     'Le téléphone ne permet pas d’exporter des SMS en fichier. Le plus simple : faites des captures d’écran de toute la conversation, puis choisissez-les toutes d’un coup sur ConversaPDF. Elles sont triées par date et réunies dans un seul PDF, avec le titre de votre choix.',
   imessage:
     'L’iPhone ne permet pas d’exporter une conversation iMessage en fichier. Faites des captures (bouton latéral + volume haut) en faisant défiler la conversation, puis choisissez-les depuis Photos sur ConversaPDF : elles sont mises dans l’ordre et réunies dans un PDF enregistré dans Fichiers.',
+  snapchat:
+    'Pour mettre une conversation Snapchat en PDF, demandez vos données dans Réglages › Mes données, avec l’historique des chats et les fichiers JSON. Déposez ensuite le mydata.zip sur ConversaPDF et choisissez la conversation. Seuls les messages enregistrés dans le chat figurent dans l’export.',
   telegram:
     'Pour mettre une conversation Telegram en PDF depuis le téléphone, faites des captures d’écran en descendant écran par écran, puis choisissez-les sur ConversaPDF : vérifiez l’ordre, ajoutez un titre et téléchargez un seul PDF.',
   harassment:
@@ -87,6 +89,8 @@ const en: Answers = {
     'Phones can’t export text messages as a file. The simplest way: screenshot the whole conversation, then pick all the screenshots at once on ConversaPDF. They are sorted by date and put into a single PDF with the title of your choice.',
   imessage:
     'iPhone can’t export an iMessage conversation as a file. Take screenshots (side button + volume up) as you scroll through the conversation, then pick them from Photos on ConversaPDF: they are put in order and combined into one PDF saved to Files.',
+  snapchat:
+    'To save a Snapchat chat as a PDF, request your data in Settings › My Data with chat history and JSON files turned on. Then drop the mydata.zip onto ConversaPDF and pick the conversation. Only messages that were saved in the chat are in the export.',
   telegram:
     'To turn a Telegram chat into a PDF from your phone, take screenshots as you scroll down one screen at a time, then pick them on ConversaPDF: check the order, add a title and download a single PDF.',
   harassment:
@@ -120,6 +124,8 @@ const es: Answers = {
     'El móvil no permite exportar los SMS en un archivo. Lo más sencillo: haz capturas de pantalla de toda la conversación y elígelas todas a la vez en ConversaPDF. Se ordenan por fecha y se juntan en un solo PDF, con el título que quieras.',
   imessage:
     'El iPhone no permite exportar una conversación de iMessage en un archivo. Haz capturas (botón lateral + subir volumen) mientras bajas por la conversación y elígelas desde Fotos en ConversaPDF: se ponen en orden y se juntan en un PDF que se guarda en Archivos.',
+  snapchat:
+    'Para pasar una conversación de Snapchat a PDF, pide tus datos en Ajustes › Mis datos con el historial de chats y los archivos JSON. Después suelta el mydata.zip en ConversaPDF y elige la conversación. La exportación solo incluye los mensajes guardados en el chat.',
   telegram:
     'Para pasar un chat de Telegram a PDF desde el móvil, haz capturas de pantalla bajando pantalla a pantalla y elígelas en ConversaPDF: revisa el orden, pon un título y descarga un solo PDF.',
   harassment:
@@ -219,6 +225,8 @@ const de: Answers = {
     'Das Handy kann SMS nicht als Datei exportieren. Am einfachsten: Mach Screenshots vom ganzen Verlauf und wähle sie bei ConversaPDF alle auf einmal aus. Sie werden nach Datum sortiert und zu einem einzigen PDF mit dem Titel deiner Wahl zusammengefügt.',
   imessage:
     'Das iPhone kann einen iMessage-Chat nicht als Datei exportieren. Mach Screenshots (Seitentaste + Lauter), während du durch den Chat scrollst, und wähle sie bei ConversaPDF aus Fotos aus: Sie werden sortiert und zu einem PDF zusammengefügt, das in „Dateien“ gespeichert wird.',
+  snapchat:
+    'Um einen Snapchat-Chat als PDF zu speichern, fordere unter Einstellungen › Meine Daten deinen Chatverlauf mit JSON-Dateien an. Zieh dann die mydata.zip auf ConversaPDF und wähle den Chat. Im Export stehen nur Nachrichten, die im Chat gespeichert wurden.',
   telegram:
     'Um einen Telegram-Chat am Handy als PDF zu speichern, mach Screenshots, während du Bildschirm für Bildschirm nach unten scrollst, und wähle sie bei ConversaPDF aus: Prüfe die Reihenfolge, gib einen Titel ein und lade ein einziges PDF herunter.',
   harassment:

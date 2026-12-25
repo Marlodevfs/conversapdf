@@ -119,7 +119,7 @@ export const uiJa: UiStrings = {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     refund: '返金ポリシー',
-    notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
+    notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Snapchat、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
     twemoji: '絵文字：Twemoji（CC-BY 4.0）',
     languages: '言語',
   },
@@ -144,7 +144,7 @@ export const pdfJa: PdfStrings = {
   previewWatermark: 'プレビュー',
   previewEnd: 'プレビューはここまでです。完全なPDFは conversapdf.com でダウンロードできます。',
   phonesHidden: 'この文書の作成者の希望により、電話番号の一部を伏せています。元のファイルは変更されていません。',
-  notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Instagram、Messenger、Metaとは提携していません。',
+  notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Snapchat、Instagram、Messenger、Metaとは提携していません。',
 };
 
 export const freeJa: FreeStrings = {

@@ -58,7 +58,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'VISTA PREVIA',
     previewEnd: 'Fin de la vista previa. Descarga el PDF completo en conversapdf.com',
     phonesHidden: 'Los números de teléfono se han ocultado en parte a petición de quien generó este documento. El archivo original no se ha modificado.',
-    notAffiliated: 'ConversaPDF no está afiliado a WhatsApp, Instagram, Messenger ni Meta.',
+    notAffiliated: 'ConversaPDF no está afiliado a WhatsApp, Snapchat, Instagram, Messenger ni Meta.',
   },
   pt: {
     page: (n, t) => `Página ${n} de ${t}`,
@@ -80,7 +80,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'PRÉ-VISUALIZAÇÃO',
     previewEnd: 'Fim da pré-visualização. Baixe o PDF completo em conversapdf.com',
     phonesHidden: 'Os números de telefone foram parcialmente ocultados a pedido de quem gerou este documento. O arquivo original não foi modificado.',
-    notAffiliated: 'O ConversaPDF não é afiliado ao WhatsApp, Instagram, Messenger nem à Meta.',
+    notAffiliated: 'O ConversaPDF não é afiliado ao WhatsApp, Snapchat, Instagram, Messenger nem à Meta.',
   },
   it: {
     page: (n, t) => `Pagina ${n} di ${t}`,
@@ -102,7 +102,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'ANTEPRIMA',
     previewEnd: "Fine dell'anteprima. Scarica il PDF completo su conversapdf.com",
     phonesHidden: 'I numeri di telefono sono stati in parte nascosti su richiesta di chi ha generato il documento. Il file originale non è stato modificato.',
-    notAffiliated: 'ConversaPDF non è affiliato a WhatsApp, Instagram, Messenger né a Meta.',
+    notAffiliated: 'ConversaPDF non è affiliato a WhatsApp, Snapchat, Instagram, Messenger né a Meta.',
   },
   fr: {
     page: (n, t) => `Page ${n} sur ${t}`,
@@ -124,7 +124,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'APERÇU',
     previewEnd: "Fin de l'aperçu. Téléchargez le PDF complet sur conversapdf.com",
     phonesHidden: 'Les numéros de téléphone ont été masqués en partie à la demande de la personne qui a généré ce document. Le fichier d’origine n’a pas été modifié.',
-    notAffiliated: "ConversaPDF n'est affilié ni à WhatsApp, ni à Instagram, ni à Messenger, ni à Meta.",
+    notAffiliated: "ConversaPDF n'est affilié ni à WhatsApp, ni à Snapchat, ni à Instagram, ni à Messenger, ni à Meta.",
   },
   de: {
     page: (n, t) => `Seite ${n} von ${t}`,
@@ -146,7 +146,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'VORSCHAU',
     previewEnd: 'Ende der Vorschau. Lade das vollständige PDF auf conversapdf.com herunter',
     phonesHidden: 'Telefonnummern wurden auf Wunsch der Person, die dieses Dokument erstellt hat, teilweise verborgen. Die Originaldatei wurde nicht verändert.',
-    notAffiliated: 'ConversaPDF ist weder mit WhatsApp noch mit Instagram, Messenger oder Meta verbunden.',
+    notAffiliated: 'ConversaPDF ist weder mit WhatsApp noch mit Snapchat, Instagram, Messenger oder Meta verbunden.',
   },
   en: {
     page: (n, t) => `Page ${n} of ${t}`,
@@ -168,7 +168,7 @@ const strings: Record<Locale, PdfStrings> = {
     previewWatermark: 'PREVIEW',
     previewEnd: 'End of preview. Download the full PDF at conversapdf.com',
     phonesHidden: 'Phone numbers were partly hidden at the request of the person who generated this document. The original file was not changed.',
-    notAffiliated: 'ConversaPDF is not affiliated with WhatsApp, Instagram, Messenger or Meta.',
+    notAffiliated: 'ConversaPDF is not affiliated with WhatsApp, Snapchat, Instagram, Messenger or Meta.',
   },
 };
 
@@ -180,4 +180,4 @@ export function pdfStrings(locale: Locale): PdfStrings {
 export { intlLocale } from './intl';
 
 export const appName = (app: string | undefined) =>
-  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : app === 'line' ? 'LINE' : app === 'kakao' ? 'KakaoTalk' : 'WhatsApp';
+  app === 'instagram' ? 'Instagram' : app === 'messenger' ? 'Messenger' : app === 'meta' ? 'Instagram / Messenger' : app === 'line' ? 'LINE' : app === 'kakao' ? 'KakaoTalk' : app === 'snapchat' ? 'Snapchat' : 'WhatsApp';

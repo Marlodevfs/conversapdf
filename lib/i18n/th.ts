@@ -119,7 +119,7 @@ export const uiTh: UiStrings = {
     privacy: 'นโยบายความเป็นส่วนตัว',
     terms: 'ข้อกำหนดการใช้งาน',
     refund: 'นโยบายการคืนเงิน',
-    notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, WhatsApp, Instagram, Messenger หรือ Meta ชื่อเหล่านี้เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย',
+    notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, WhatsApp, Snapchat, Instagram, Messenger หรือ Meta ชื่อเหล่านี้เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย',
     twemoji: 'อีโมจิ: Twemoji (CC-BY 4.0)',
     languages: 'ภาษา',
   },
@@ -144,7 +144,7 @@ export const pdfTh: PdfStrings = {
   previewWatermark: 'ตัวอย่าง',
   previewEnd: 'จบตัวอย่าง ดาวน์โหลด PDF ฉบับเต็มได้ที่ conversapdf.com',
   phonesHidden: 'หมายเลขโทรศัพท์ถูกซ่อนบางส่วนตามคำขอของผู้สร้างเอกสารนี้ ไฟล์ต้นฉบับไม่ได้ถูกแก้ไข',
-  notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, WhatsApp, Instagram, Messenger หรือ Meta',
+  notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, WhatsApp, Snapchat, Instagram, Messenger หรือ Meta',
 };
 
 export const freeTh: FreeStrings = {

@@ -99,6 +99,54 @@ const fr: Guide[] = [
     ],
   },
   {
+    key: 'snapchat',
+    slug: 'conversation-snapchat-pdf',
+    label: 'Conversation Snapchat en PDF',
+    metaTitle: 'Conversation Snapchat en PDF : exporter ses chats',
+    metaDescription: 'Mettez une conversation Snapchat en PDF avec les noms, dates et heures, depuis l’export officiel « Mes données ». PDF texte gratuit, rien n’est envoyé en ligne.',
+    h1: 'Mettre une conversation Snapchat en PDF',
+    intro: 'Snapchat permet de télécharger vos messages enregistrés, mais dans un fichier JSON illisible. Déposez ce fichier ici, choisissez la conversation et téléchargez un PDF clair.',
+    sections: [
+      {
+        h: 'Demander vos données à Snapchat',
+        steps: [
+          'Ouvrez votre profil Snapchat, puis Réglages > Mes données, ou connectez-vous sur accounts.snapchat.com.',
+          'Activez l’export des fichiers JSON : sans lui, ConversaPDF ne peut pas lire la conversation.',
+          'Cochez l’historique des chats, et les médias des chats si vous voulez les photos.',
+          'Laissez les Souvenirs (Memories) décochés : ils ne servent pas ici et rendent le fichier énorme.',
+          'Choisissez la période, confirmez votre adresse e-mail et envoyez la demande.',
+          'Quand Snapchat vous prévient, téléchargez le ou les fichiers mydata.zip.',
+        ],
+      },
+      {
+        h: 'Créer le PDF',
+        steps: [
+          'Déposez le fichier .zip sur ConversaPDF, sans le décompresser. S’il y en a plusieurs, sélectionnez-les tous ensemble.',
+          'Choisissez la conversation dans la liste.',
+          'Vérifiez la période, puis téléchargez le PDF.',
+        ],
+      },
+      {
+        h: 'Ce que l’export contient, et ce qu’il ne contient pas',
+        p: [
+          'Snapchat n’exporte que les messages enregistrés dans le chat. Les messages éphémères déjà effacés n’y sont pas, et aucun outil ne peut les faire revenir.',
+          'Si une photo ou un vocal ne figure pas dans l’export, le PDF indique qu’un fichier manque à cet endroit. Le nom d’utilisateur reste affiché à côté du nom de chaque personne, car un nom d’affichage peut changer.',
+        ],
+      },
+      {
+        h: 'Il manque des messages ?',
+        p: [
+          'Enregistrez dans le chat les messages importants avant de demander vos données. Pour des messages qui vont disparaître, faites des captures d’écran : ConversaPDF les met aussi en PDF, mais Snapchat prévient l’autre personne.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'C’est gratuit ?', a: 'Le PDF texte est gratuit, quelle que soit la longueur. Les photos et la version Preuve coûtent 4,99 € en paiement unique, par conversation.' },
+      { q: 'Mes messages sont-ils envoyés sur un serveur ?', a: 'Non. Le fichier est lu dans votre navigateur et ne quitte pas votre appareil.' },
+      { q: 'Mon fichier est trop gros, que faire ?', a: 'Refaites la demande sans les Souvenirs, ou sur une période plus courte. Un ordinateur accepte aussi des fichiers plus lourds qu’un téléphone.' },
+    ],
+  },
+  {
     key: 'harassment',
     tool: 'screens',
     slug: 'preuve-harcelement-messages',
@@ -256,6 +304,54 @@ const en: Guide[] = [
     ],
   },
   {
+    key: 'snapchat',
+    slug: 'snapchat-chat-to-pdf',
+    label: 'Snapchat chat to PDF',
+    metaTitle: 'Snapchat Chat to PDF: Export Your Saved Chats',
+    metaDescription: 'Turn a Snapchat conversation into a PDF with names, dates and times, from the official My Data export. Free text PDF, and nothing is uploaded.',
+    h1: 'Save a Snapchat chat as a PDF',
+    intro: 'Snapchat lets you download your saved messages, but as a JSON file nobody can read. Drop that file here, pick the conversation and download a clean PDF.',
+    sections: [
+      {
+        h: 'Ask Snapchat for your data',
+        steps: [
+          'Open your Snapchat profile, then Settings > My Data, or sign in at accounts.snapchat.com.',
+          'Turn on the JSON files export: without it, ConversaPDF cannot read the chat.',
+          'Tick chat history, and chat media if you want the photos.',
+          'Leave Memories unticked: they are not needed here and make the file huge.',
+          'Choose the dates, confirm your email address and submit the request.',
+          'When Snapchat tells you it is ready, download the mydata.zip file or files.',
+        ],
+      },
+      {
+        h: 'Make the PDF',
+        steps: [
+          'Drop the .zip on ConversaPDF without unzipping it. If there are several, select them all together.',
+          'Pick the conversation in the list.',
+          'Check the dates, then download the PDF.',
+        ],
+      },
+      {
+        h: 'What the export has, and what it does not',
+        p: [
+          'Snapchat only exports messages that were saved in the chat. Disappearing messages that are already gone are not in it, and no tool can bring them back.',
+          'If a photo or voice note is not in the export, the PDF says a file is missing at that point. The username stays next to each person’s name, because a display name can change.',
+        ],
+      },
+      {
+        h: 'Some messages are missing?',
+        p: [
+          'Save the important messages in the chat before you request your data. For messages about to disappear, take screenshots: ConversaPDF turns those into a PDF too, but Snapchat tells the other person.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is it free?', a: 'The text PDF is free at any length. Photos and the Evidence edition cost €4.99 one-time, per conversation.' },
+      { q: 'Are my messages uploaded?', a: 'No. The file is read in your browser and does not leave your device.' },
+      { q: 'My file is too big. What can I do?', a: 'Request it again without Memories, or for a shorter period. A computer also accepts larger files than a phone.' },
+    ],
+  },
+  {
     key: 'harassment',
     tool: 'screens',
     slug: 'harassment-messages-evidence',
@@ -410,6 +506,54 @@ const es: Guide[] = [
       { q: '¿Telegram avisa de las capturas?', a: 'En un chat normal, no. En un chat secreto, Telegram puede avisar a la otra persona.' },
       { q: '¿Es gratis?', a: 'Sí, hasta 2 capturas; después, 4,99 € en pago único.' },
       { q: '¿Funciona con Signal o Snapchat?', a: 'Sí, el método de capturas funciona con cualquier app de mensajería.' },
+    ],
+  },
+  {
+    key: 'snapchat',
+    slug: 'conversacion-snapchat-pdf',
+    label: 'Conversación de Snapchat en PDF',
+    metaTitle: 'Conversación de Snapchat en PDF: exporta tus chats',
+    metaDescription: 'Convierte una conversación de Snapchat en PDF con nombres, fechas y horas, desde la exportación oficial «Mis datos». PDF de texto gratis y sin subir nada.',
+    h1: 'Pasar una conversación de Snapchat a PDF',
+    intro: 'Snapchat te deja descargar tus mensajes guardados, pero en un archivo JSON imposible de leer. Suelta ese archivo aquí, elige la conversación y descarga un PDF claro.',
+    sections: [
+      {
+        h: 'Pide tus datos a Snapchat',
+        steps: [
+          'Abre tu perfil de Snapchat y ve a Ajustes > Mis datos, o inicia sesión en accounts.snapchat.com.',
+          'Activa la exportación de archivos JSON: sin ella, ConversaPDF no puede leer el chat.',
+          'Marca el historial de chats, y los archivos multimedia de los chats si quieres las fotos.',
+          'Deja sin marcar los Recuerdos (Memories): aquí no hacen falta y hacen que el archivo sea enorme.',
+          'Elige las fechas, confirma tu correo y envía la solicitud.',
+          'Cuando Snapchat te avise, descarga el archivo o los archivos mydata.zip.',
+        ],
+      },
+      {
+        h: 'Crea el PDF',
+        steps: [
+          'Suelta el .zip en ConversaPDF sin descomprimirlo. Si hay varios, selecciónalos todos a la vez.',
+          'Elige la conversación en la lista.',
+          'Revisa las fechas y descarga el PDF.',
+        ],
+      },
+      {
+        h: 'Qué incluye la exportación y qué no',
+        p: [
+          'Snapchat solo exporta los mensajes guardados en el chat. Los mensajes efímeros que ya se borraron no están, y ninguna herramienta puede recuperarlos.',
+          'Si una foto o un audio no está en la exportación, el PDF indica que falta un archivo en ese punto. El nombre de usuario aparece junto al nombre de cada persona, porque el nombre visible puede cambiar.',
+        ],
+      },
+      {
+        h: '¿Faltan mensajes?',
+        p: [
+          'Guarda en el chat los mensajes importantes antes de pedir tus datos. Si van a desaparecer, haz capturas: ConversaPDF también las pasa a PDF, pero Snapchat avisa a la otra persona.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Es gratis?', a: 'El PDF de texto es gratis, sea cual sea la longitud. Las fotos y la versión Prueba cuestan 4,99 € en un pago único por conversación.' },
+      { q: '¿Se suben mis mensajes a un servidor?', a: 'No. El archivo se lee en tu navegador y no sale de tu dispositivo.' },
+      { q: 'Mi archivo es demasiado grande, ¿qué hago?', a: 'Pídelo de nuevo sin los Recuerdos o con un periodo más corto. Un ordenador también acepta archivos más grandes que un teléfono.' },
     ],
   },
   {
@@ -881,6 +1025,54 @@ const de: Guide[] = [
       { q: 'Meldet Telegram Screenshots?', a: 'In normalen Chats nicht. In geheimen Chats kann Telegram die andere Person informieren.' },
       { q: 'Ist das kostenlos?', a: 'Ja, bis 2 Screenshots, danach 4,99 € als Einmalzahlung.' },
       { q: 'Geht das auch mit Signal oder Snapchat?', a: 'Ja, die Screenshot-Methode funktioniert mit jeder Messenger-App.' },
+    ],
+  },
+  {
+    key: 'snapchat',
+    slug: 'snapchat-chat-als-pdf',
+    label: 'Snapchat-Chat als PDF',
+    metaTitle: 'Snapchat-Chat als PDF speichern: so geht’s',
+    metaDescription: 'Speichere einen Snapchat-Chat als PDF mit Namen, Datum und Uhrzeit, aus dem offiziellen Export „Meine Daten“. Text-PDF kostenlos, nichts wird hochgeladen.',
+    h1: 'Snapchat-Chat als PDF speichern',
+    intro: 'Snapchat lässt dich gespeicherte Nachrichten herunterladen, aber nur als unlesbare JSON-Datei. Zieh die Datei hierher, wähle den Chat und lade ein übersichtliches PDF herunter.',
+    sections: [
+      {
+        h: 'Daten bei Snapchat anfordern',
+        steps: [
+          'Öffne dein Snapchat-Profil und dann Einstellungen > Meine Daten, oder melde dich auf accounts.snapchat.com an.',
+          'Aktiviere den Export der JSON-Dateien: Ohne ihn kann ConversaPDF den Chat nicht lesen.',
+          'Wähle den Chatverlauf aus, und die Chat-Medien, wenn du die Fotos möchtest.',
+          'Lass Memories abgewählt: Sie werden hier nicht gebraucht und machen die Datei riesig.',
+          'Wähle den Zeitraum, bestätige deine E-Mail-Adresse und sende die Anfrage ab.',
+          'Sobald Snapchat sich meldet, lade die Datei oder Dateien mydata.zip herunter.',
+        ],
+      },
+      {
+        h: 'PDF erstellen',
+        steps: [
+          'Zieh die .zip-Datei auf ConversaPDF, ohne sie zu entpacken. Sind es mehrere, wähle alle zusammen aus.',
+          'Wähle den Chat in der Liste.',
+          'Prüfe den Zeitraum und lade das PDF herunter.',
+        ],
+      },
+      {
+        h: 'Was der Export enthält und was nicht',
+        p: [
+          'Snapchat exportiert nur Nachrichten, die im Chat gespeichert wurden. Bereits gelöschte Nachrichten sind nicht dabei, und kein Tool kann sie zurückholen.',
+          'Fehlt ein Foto oder eine Sprachnachricht im Export, steht das im PDF an der passenden Stelle. Der Benutzername bleibt neben dem Namen sichtbar, weil sich Anzeigenamen ändern können.',
+        ],
+      },
+      {
+        h: 'Es fehlen Nachrichten?',
+        p: [
+          'Speichere wichtige Nachrichten im Chat, bevor du deine Daten anforderst. Von Nachrichten, die bald verschwinden, kannst du Screenshots machen: ConversaPDF macht auch daraus ein PDF, aber Snapchat informiert die andere Person.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Ist das kostenlos?', a: 'Das Text-PDF ist in jeder Länge kostenlos. Fotos und die Beweis-Version kosten 4,99 € als Einmalzahlung pro Chat.' },
+      { q: 'Werden meine Nachrichten hochgeladen?', a: 'Nein. Die Datei wird in deinem Browser gelesen und verlässt dein Gerät nicht.' },
+      { q: 'Meine Datei ist zu groß. Was tun?', a: 'Fordere sie ohne Memories oder für einen kürzeren Zeitraum neu an. Ein Computer schafft außerdem größere Dateien als ein Handy.' },
     ],
   },
   {

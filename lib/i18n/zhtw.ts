@@ -119,7 +119,7 @@ export const uiZhTw: UiStrings = {
     privacy: '隱私權政策',
     terms: '使用條款',
     refund: '退款政策',
-    notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
+    notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Snapchat、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
     twemoji: '表情符號：Twemoji（CC-BY 4.0）。',
     languages: '語言',
   },
@@ -144,7 +144,7 @@ export const pdfZhTw: PdfStrings = {
   previewWatermark: '預覽',
   previewEnd: '預覽結束。請至 conversapdf.com 下載完整 PDF。',
   phonesHidden: '應文件產生者的要求，電話號碼已部分隱藏。原始檔案並未變更。',
-  notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Instagram、Messenger 或 Meta 無關聯。',
+  notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Snapchat、Instagram、Messenger 或 Meta 無關聯。',
 };
 
 export const freeZhTw: FreeStrings = {
