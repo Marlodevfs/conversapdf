@@ -123,7 +123,7 @@ const es: UiStrings = {
   plans: {
     text: { name: 'Texto', desc: 'Toda la conversación, ordenada y paginada.', features: ['Nombres, fechas y horas', 'Números de página', 'Adjuntos indicados por su nombre'] },
     photos: { name: 'Con fotos', desc: 'Las fotos aparecen en su sitio dentro del chat.', features: ['Todo lo de «Texto»', 'Fotos dentro de la conversación', 'Ideal para guardar recuerdos'] },
-    proof: { name: 'Prueba', desc: 'Para un abogado, un juicio o una reclamación.', features: ['Todo lo de «Con fotos»', 'Portada con participantes y periodo', 'Huella SHA-256 del archivo original', 'Horas con segundos'] },
+    proof: { name: 'Prueba', desc: 'Para un abogado, un juicio o una reclamación.', features: ['Todo lo de «Con fotos»', 'Portada con participantes y periodo', 'Huella SHA-256 del archivo original', 'Horas con segundos', 'Mensajes numerados, fáciles de citar'] },
   },
   oneTime: 'pago único por conversación',
   howTitle: 'Cómo exportar tu chat de WhatsApp',
@@ -241,7 +241,7 @@ const pt: UiStrings = {
   plans: {
     text: { name: 'Texto', desc: 'A conversa inteira, organizada e paginada.', features: ['Nomes, datas e horas', 'Números de página', 'Anexos indicados pelo nome'] },
     photos: { name: 'Com fotos', desc: 'As fotos aparecem no lugar certo dentro da conversa.', features: ['Tudo do plano “Texto”', 'Fotos dentro da conversa', 'Ideal para guardar lembranças'] },
-    proof: { name: 'Prova', desc: 'Para um advogado, um processo ou uma reclamação.', features: ['Tudo do plano “Com fotos”', 'Capa com participantes e período', 'Impressão digital SHA-256 do arquivo original', 'Horários com segundos'] },
+    proof: { name: 'Prova', desc: 'Para um advogado, um processo ou uma reclamação.', features: ['Tudo do plano “Com fotos”', 'Capa com participantes e período', 'Impressão digital SHA-256 do arquivo original', 'Horários com segundos', 'Mensagens numeradas, fáceis de citar'] },
   },
   oneTime: 'pagamento único por conversa',
   howTitle: 'Como exportar sua conversa do WhatsApp',
@@ -359,7 +359,7 @@ const it: UiStrings = {
   plans: {
     text: { name: 'Testo', desc: 'Tutta la chat, ordinata e impaginata.', features: ['Nomi, date e orari', 'Numeri di pagina', 'Allegati indicati per nome'] },
     photos: { name: 'Con foto', desc: 'Le foto compaiono al loro posto nella chat.', features: ['Tutto di «Testo»', 'Foto dentro la chat', 'Ideale per conservare i ricordi'] },
-    proof: { name: 'Prova', desc: 'Per un avvocato, una causa o un reclamo.', features: ['Tutto di «Con foto»', 'Copertina con partecipanti e periodo', 'Impronta SHA-256 del file originale', 'Orari con i secondi'] },
+    proof: { name: 'Prova', desc: 'Per un avvocato, una causa o un reclamo.', features: ['Tutto di «Con foto»', 'Copertina con partecipanti e periodo', 'Impronta SHA-256 del file originale', 'Orari con i secondi', 'Messaggi numerati, facili da citare'] },
   },
   oneTime: 'pagamento unico per chat',
   howTitle: 'Come esportare la tua chat WhatsApp',
@@ -477,7 +477,7 @@ const fr: UiStrings = {
   plans: {
     text: { name: 'Texte', desc: 'Toute la conversation, ordonnée et paginée.', features: ['Noms, dates et heures', 'Numéros de page', 'Pièces jointes indiquées par leur nom'] },
     photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Idéal pour garder des souvenirs'] },
-    proof: { name: 'Preuve', desc: 'Pour un avocat, une procédure ou une réclamation.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes'] },
+    proof: { name: 'Preuve', desc: 'Pour un avocat, une procédure ou une réclamation.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes', 'Messages numérotés, faciles à citer'] },
   },
   oneTime: 'paiement unique par conversation',
   howTitle: 'Comment exporter votre conversation WhatsApp',
@@ -595,7 +595,7 @@ const en: UiStrings = {
   plans: {
     text: { name: 'Text', desc: 'The whole chat, in order and paginated.', features: ['Names, dates and times', 'Page numbers', 'Attachments listed by name'] },
     photos: { name: 'With photos', desc: 'Photos appear in place inside the chat.', features: ['Everything in “Text”', 'Photos inside the chat', 'Great for keeping memories'] },
-    proof: { name: 'Evidence', desc: 'For a lawyer, a court case or a claim.', features: ['Everything in “With photos”', 'Cover page with participants and period', 'SHA-256 fingerprint of the original file', 'Times with seconds'] },
+    proof: { name: 'Evidence', desc: 'For a lawyer, a court case or a claim.', features: ['Everything in “With photos”', 'Cover page with participants and period', 'SHA-256 fingerprint of the original file', 'Times with seconds', 'Numbered messages, easy to cite'] },
   },
   oneTime: 'one-time payment per chat',
   howTitle: 'How to export your WhatsApp chat',
@@ -713,7 +713,7 @@ const de: UiStrings = {
   plans: {
     text: { name: 'Text', desc: 'Der ganze Chat, chronologisch und mit Seitenzahlen.', features: ['Namen, Datum und Uhrzeit', 'Seitenzahlen', 'Anhänge mit Dateinamen'] },
     photos: { name: 'Mit Fotos', desc: 'Die Fotos erscheinen an ihrer Stelle im Chat.', features: ['Alles aus „Text“', 'Fotos im Chat', 'Ideal als Erinnerung'] },
-    proof: { name: 'Beweis', desc: 'Für den Anwalt, ein Verfahren oder eine Reklamation.', features: ['Alles aus „Mit Fotos“', 'Deckblatt mit Teilnehmern und Zeitraum', 'SHA-256-Fingerabdruck der Originaldatei', 'Uhrzeit mit Sekunden'] },
+    proof: { name: 'Beweis', desc: 'Für den Anwalt, ein Verfahren oder eine Reklamation.', features: ['Alles aus „Mit Fotos“', 'Deckblatt mit Teilnehmern und Zeitraum', 'SHA-256-Fingerabdruck der Originaldatei', 'Uhrzeit mit Sekunden', 'Nummerierte Nachrichten, leicht zu zitieren'] },
   },
   oneTime: 'Einmalzahlung pro Chat',
   howTitle: 'So exportierst du deinen WhatsApp-Chat',

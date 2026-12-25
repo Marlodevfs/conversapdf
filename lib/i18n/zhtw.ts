@@ -69,7 +69,7 @@ export const uiZhTw: UiStrings = {
   plans: {
     text: { name: '文字版', desc: '完整聊天記錄，依序排列並附頁碼。', features: ['姓名、日期與時間', '頁碼', '附件以檔名標示'] },
     photos: { name: '含照片', desc: '照片顯示在聊天記錄中的原位。', features: ['包含「文字版」的一切', '照片直接顯示在聊天中', '最適合保存回憶'] },
-    proof: { name: '證據版', desc: '適用於律師、訴訟或求償。', features: ['包含「文字版」的一切', '列出參與者與期間的封面', '原始檔案的 SHA-256 雜湊值', '精確到秒的時間（原始檔有提供時）'] },
+    proof: { name: '證據版', desc: '適用於律師、訴訟或求償。', features: ['包含「文字版」的一切', '列出參與者與期間的封面', '原始檔案的 SHA-256 雜湊值', '精確到秒的時間（原始檔有提供時）', '訊息編號，方便引用'] },
   },
   oneTime: '每段聊天記錄一次付費',
   howTitle: '如何匯出 LINE 聊天記錄',
@@ -143,6 +143,7 @@ export const pdfZhTw: PdfStrings = {
   deleted: '已刪除的訊息',
   previewWatermark: '預覽',
   previewEnd: '預覽結束。請至 conversapdf.com 下載完整 PDF。',
+  phonesHidden: '應文件產生者的要求，電話號碼已部分隱藏。原始檔案並未變更。',
   notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Instagram、Messenger 或 Meta 無關聯。',
 };
 

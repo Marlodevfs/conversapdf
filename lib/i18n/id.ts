@@ -69,7 +69,7 @@ export const uiId: UiStrings = {
   plans: {
     text: { name: 'Teks', desc: 'Seluruh chat, berurutan dan berhalaman.', features: ['Nama, tanggal, dan jam', 'Nomor halaman', 'Lampiran dicantumkan dengan namanya'] },
     photos: { name: 'Dengan foto', desc: 'Foto muncul di tempatnya di dalam chat.', features: ['Semua yang ada di “Teks”', 'Foto di dalam chat', 'Cocok untuk menyimpan kenangan'] },
-    proof: { name: 'Bukti', desc: 'Untuk pengacara, perkara hukum, atau klaim.', features: ['Semua yang ada di “Dengan foto”', 'Sampul berisi peserta dan periode', 'Sidik jari SHA-256 dari file asli', 'Jam sampai detik (jika ada di file asli)'] },
+    proof: { name: 'Bukti', desc: 'Untuk pengacara, perkara hukum, atau klaim.', features: ['Semua yang ada di “Dengan foto”', 'Sampul berisi peserta dan periode', 'Sidik jari SHA-256 dari file asli', 'Jam sampai detik (jika ada di file asli)', 'Pesan bernomor, mudah dikutip'] },
   },
   oneTime: 'sekali bayar per chat',
   howTitle: 'Cara mengekspor chat WhatsApp Anda',
@@ -143,6 +143,7 @@ export const pdfId: PdfStrings = {
   deleted: 'Pesan dihapus',
   previewWatermark: 'PRATINJAU',
   previewEnd: 'Akhir pratinjau. Unduh PDF lengkap di conversapdf.com',
+  phonesHidden: 'Nomor telepon disembunyikan sebagian atas permintaan pembuat dokumen ini. File asli tidak diubah.',
   notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta.',
 };
 
