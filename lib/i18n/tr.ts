@@ -69,7 +69,7 @@ export const uiTr: UiStrings = {
   plans: {
     text: { name: 'Metin', desc: 'Tüm sohbet, sıralı ve sayfalı.', features: ['İsimler, tarihler ve saatler', 'Sayfa numaraları', 'Ekler dosya adıyla belirtilir'] },
     photos: { name: 'Fotoğraflı', desc: 'Fotoğraflar sohbetin içinde yerinde görünür.', features: ['“Metin”deki her şey', 'Sohbetin içinde fotoğraflar', 'Anıları saklamak için ideal'] },
-    proof: { name: 'Delil', desc: 'Avukat, dava veya talep için.', features: ['“Fotoğraflı”daki her şey', 'Katılımcıları ve dönemi gösteren kapak', 'Orijinal dosyanın SHA-256 parmak izi', 'Saniyeli saatler (orijinal dosyada varsa)'] },
+    proof: { name: 'Delil', desc: 'Avukat, dava veya talep için.', features: ['“Fotoğraflı”daki her şey', 'Katılımcıları ve dönemi gösteren kapak', 'Orijinal dosyanın SHA-256 parmak izi', 'Saniyeli saatler (orijinal dosyada varsa)', 'Numaralı mesajlar, atıf yapması kolay'] },
   },
   oneTime: 'sohbet başına tek seferlik ödeme',
   howTitle: 'WhatsApp sohbetinizi nasıl dışa aktarırsınız',
@@ -143,6 +143,7 @@ export const pdfTr: PdfStrings = {
   deleted: 'Silinen mesaj',
   previewWatermark: 'ÖNİZLEME',
   previewEnd: 'Önizleme sonu. PDF’in tamamını conversapdf.com adresinden indirin',
+  phonesHidden: 'Telefon numaraları, bu belgeyi oluşturan kişinin isteğiyle kısmen gizlendi. Orijinal dosya değiştirilmedi.',
   notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir.',
 };
 
