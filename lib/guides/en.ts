@@ -18,7 +18,7 @@ export const guidesEn: Guide[] = [
       'Export a WhatsApp conversation from your iPhone and turn it into a clean PDF with dates, times and photos. Step-by-step, nothing to install.',
     h1: 'How to export a WhatsApp chat to PDF on iPhone',
     intro:
-      'WhatsApp has no “Save as PDF” button, but your iPhone can export any conversation as a .zip file. ConversaPDF turns that file into a tidy PDF in seconds, right in your browser.',
+      'WhatsApp has no “Save as PDF” button, but your iPhone can export any conversation as a .zip file. ConversaPDF turns that file into a PDF, in your browser.',
     sections: [
       {
         h: 'Export the chat from your iPhone',
@@ -64,7 +64,7 @@ export const guidesEn: Guide[] = [
       'Export a WhatsApp conversation from your Android phone and turn it into a PDF with names, dates, times and photos. Step-by-step, nothing to install.',
     h1: 'How to export a WhatsApp chat to PDF on Android',
     intro:
-      'On Android, WhatsApp exports a chat as a text file (.txt), sometimes together with the photos. ConversaPDF turns those files into a clear, paginated PDF without your chat ever leaving your device.',
+      'On Android, WhatsApp exports a chat as a text file (.txt), sometimes together with the photos. ConversaPDF turns those files into a PDF with page numbers, and your chat stays on your device.',
     sections: [
       {
         h: 'Export the chat from Android',
@@ -109,10 +109,10 @@ export const guidesEn: Guide[] = [
       'How to get a PDF of a WhatsApp conversation with every photo in place, next to the messages. Exporting with media on iPhone and Android.',
     h1: 'Export a WhatsApp chat to PDF with photos',
     intro:
-      'A conversation without its photos loses its context: the flat you were renting, the damage to the car, the receipt… ConversaPDF puts every photo exactly where it was sent in the chat.',
+      'The flat you were renting, the damage to the car, the receipt… Without the photos, nobody can tell what you were talking about. ConversaPDF puts each photo back where it was sent.',
     sections: [
       {
-        h: 'The key step: export “with media”',
+        h: 'Export “with media”',
         p: [
           'Photos only reach the PDF if WhatsApp includes them in the export. When you tap “Export chat”, pick the media option (“Attach Media” on iPhone, “Include media” on Android).',
           'If you choose “Without media”, the PDF still shows where a photo was, just without the image.',
@@ -152,7 +152,7 @@ export const guidesEn: Guide[] = [
       'How to prepare a clear PDF of a WhatsApp conversation for a lawyer, a court case or a complaint: full export, dates, times and a file fingerprint.',
     h1: 'WhatsApp chat as evidence: how to prepare it',
     intro:
-      'Landlords, employers, ex-partners, insurers: plenty of disputes come down to what was said on WhatsApp. A pile of screenshots is hard to read and easy to challenge. A complete, ordered document is far more useful to your lawyer.',
+      'Landlords, employers, ex-partners, insurers: plenty of disputes come down to what was said on WhatsApp. A pile of screenshots is hard to read and easy to challenge. Give your lawyer the whole conversation instead, in order.',
     sections: [
       {
         h: 'Why screenshots aren’t enough',
@@ -163,7 +163,7 @@ export const guidesEn: Guide[] = [
         ],
       },
       {
-        h: 'How to prepare a solid document',
+        h: 'How to prepare the document',
         steps: [
           'Export the full conversation from WhatsApp, with media if the photos matter.',
           'Keep the exported file exactly as it is, unopened and unedited, and keep the phone too.',
@@ -174,7 +174,7 @@ export const guidesEn: Guide[] = [
       {
         h: 'What a PDF doesn’t replace',
         p: [
-          'Whether evidence is admitted, and how much weight it carries, is up to the court. If the other side disputes the chat, a forensic examination of the phone by an expert is the usual next step. ConversaPDF gives you a clear, verifiable document, but it is not a certification or legal advice: always check with your lawyer.',
+          'Whether evidence is admitted, and how much weight it carries, is up to the court. If the other side disputes the chat, a forensic examination of the phone by an expert is the usual next step. The PDF from ConversaPDF is not a certification or legal advice: always check with your lawyer.',
         ],
       },
     ],
@@ -193,7 +193,7 @@ export const guidesEn: Guide[] = [
       'Turn a WhatsApp group conversation into a readable PDF: each participant with their name and color, group notices, dates and photos.',
     h1: 'Export a WhatsApp group chat to PDF',
     intro:
-      'Neighbors, school parents, work or family: a group chat piles up thousands of messages fast. ConversaPDF turns them into a clear document where you can see who said what, and when.',
+      'Neighbors, school parents, work or family: a group chat piles up thousands of messages fast. In the PDF you can see who said what, and when.',
     sections: [
       {
         h: 'Export the group',
@@ -271,7 +271,7 @@ export const guidesEn: Guide[] = [
       'Exported a WhatsApp chat and ended up with an unreadable _chat.txt? Here’s how to open it and turn it into a clear PDF with dates, names and photos.',
     h1: 'How to open a WhatsApp _chat.txt file',
     intro:
-      'When you export a chat, WhatsApp creates a text file: _chat.txt on iPhone or “WhatsApp Chat with Name.txt” on Android. Any text editor can open it, but it’s an endless wall of lines that’s hard to read.',
+      'When you export a chat, WhatsApp creates a text file: _chat.txt on iPhone or “WhatsApp Chat with Name.txt” on Android. Any text editor can open it, but the lines run on one after another and it’s hard to read.',
     sections: [
       {
         h: 'What’s inside the file',
@@ -293,7 +293,7 @@ export const guidesEn: Guide[] = [
       {
         h: 'What about a text editor?',
         p: [
-          'On Windows, Notepad will open it; on Mac, TextEdit. That’s fine for searching for a phrase, but for reading, printing or sending to someone, a well-laid-out PDF is much easier.',
+          'On Windows, Notepad will open it; on Mac, TextEdit. That’s fine for searching for a phrase, but for reading, printing or sending to someone, a PDF is easier.',
         ],
       },
     ],
@@ -312,12 +312,12 @@ export const guidesEn: Guide[] = [
       'Keep your important WhatsApp conversations as a PDF you can read on any device, photos included, even if you switch phones or delete the app.',
     h1: 'How to save a WhatsApp chat forever',
     intro:
-      'WhatsApp backups (iCloud or Google Drive) only restore the app: you can’t read them like a document. To truly keep a conversation with someone who matters, the best option is to turn it into a PDF.',
+      'WhatsApp backups (iCloud or Google Drive) only restore the app: you can’t read them like a document. To keep a conversation that matters, turn it into a PDF.',
     sections: [
       {
         h: 'Why a PDF',
         bullets: [
-          'It opens on any computer, phone or tablet, today and decades from now.',
+          'It opens on any computer, phone or tablet.',
           'It doesn’t depend on WhatsApp or on your phone.',
           'You can print it, bind it or share it with family.',
         ],
@@ -345,7 +345,7 @@ export const guidesEn: Guide[] = [
     "metaTitle": "Instagram DMs to PDF: export and print a conversation",
     "metaDescription": "Export your Instagram direct messages and turn a conversation into a readable PDF with dates, times and photos. Everything runs in your browser.",
     "h1": "Instagram DMs to PDF: export and print a conversation",
-    "intro": "Instagram has no \"export chat\" button. You have to download your information, which gives you files nobody can read. ConversaPDF turns them into a clean PDF that looks like the conversation on your phone.",
+    "intro": "Instagram has no \"export chat\" button. You have to download your information, which gives you files nobody can read. ConversaPDF turns them into a PDF that looks like the conversation on your phone.",
     "sections": [
       {
         "h": "1. Request your messages",
@@ -394,7 +394,7 @@ export const guidesEn: Guide[] = [
     "metaTitle": "Messenger chat to PDF: export and print your messages",
     "metaDescription": "Export a Facebook Messenger conversation and turn it into a clear PDF with dates, times and photos. Private conversion, right in your browser.",
     "h1": "Messenger chat to PDF: export and print your messages",
-    "intro": "When you export Facebook Messenger, your messages end up in technical files. ConversaPDF turns them into a readable, paginated document, for a case, a dispute or simply to keep a conversation that matters.",
+    "intro": "When you export Facebook Messenger, your messages end up in technical files. ConversaPDF turns them into a PDF with page numbers, to add to a case file or to keep.",
     "sections": [
       {
         "h": "1. Encrypted chats (most private conversations)",
