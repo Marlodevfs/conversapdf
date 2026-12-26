@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
-import { htmlDir, isHidden, isLocale, localeInfo, locales, publicLocales, siteConfig } from '@/config/site';
+import { googleHiddenLocales, htmlDir, isHidden, isLocale, localeInfo, locales, noGoogle, publicLocales, siteConfig } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { trust } from '@/lib/i18n/trust';
 import Logo from '@/components/Logo';
@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: siteConfig.name,
     robots: isHidden(locale)
       ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : googleHiddenLocales.includes(locale)
+      ? noGoogle
       : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
     formatDetection: { telephone: false, email: false, address: false },
   };

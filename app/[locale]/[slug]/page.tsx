@@ -4,7 +4,7 @@ import { answerLabel, guideAnswer } from '@/lib/guides/answers';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
+import { hasFeature, isLocale, locales, noGoogle, siteConfig, type Locale } from '@/config/site';
 import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
 import { hreflangMap } from '@/lib/alternates';
 import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (first.length < 50) first = `${page.title} · ConversaPDF · ${page.sections.map((x) => x.h).join(', ')}`;
     return {
       title: `${page.title} | ConversaPDF`,
+      robots: noGoogle,
       description: first.length > 155 ? `${first.slice(0, 152).replace(/\s+\S*$/, '')}…` : first,
       alternates: {
         canonical: `${siteConfig.url}/${locale}/${slug}`,
