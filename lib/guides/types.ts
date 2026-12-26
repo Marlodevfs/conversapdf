@@ -8,6 +8,8 @@ export interface GuideSection {
   p?: string[];
   steps?: string[];
   bullets?: string[];
+  /** Official sources quoted by the section. */
+  links?: { label: string; href: string }[];
 }
 
 export interface Guide {
@@ -23,6 +25,10 @@ export interface Guide {
   faqs: Faq[];
   /** Which tool the guide shows: the chat converter (default) or the screenshot tool. */
   tool?: 'screens';
+  /** Date of the last real change of this guide, when it is later than the site's. */
+  updated?: string;
+  /** A guide that also sells the Evidence edition: a sample to open above the tool, what is included and the price under it. */
+  offer?: { lead: string; title: string; included: string[]; price: string; cta: string };
 }
 
 export interface GuideChrome {
