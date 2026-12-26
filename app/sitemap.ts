@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locales.flatMap((l) =>
       guidesFor(l).map((g) => ({
         url: `${siteConfig.url}/${l}/${g.slug}`,
-        lastModified: updated,
+        lastModified: g.updated ? new Date(g.updated) : updated,
         changeFrequency: 'monthly' as const,
         priority: 0.8,
         alternates: { languages: hreflangMap((x) => guidePath(x, g.key)) },

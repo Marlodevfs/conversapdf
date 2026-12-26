@@ -39,6 +39,15 @@ export const publicLocales: readonly Locale[] = locales.filter((l) => !hiddenLoc
 export const isHidden = (locale: Locale) => hiddenLocales.includes(locale);
 
 /**
+ * Languages kept out of Google only (`googlebot: noindex`): online for visitors, Bing and the
+ * AI assistants, still in the sitemap so Google comes back and reads the tag. Since 26 December
+ * 2026, when Google showed none of the site's pages: fewer, stronger pages. The legal pages of
+ * every language are treated the same way. Empty the list to undo.
+ */
+export const googleHiddenLocales: readonly Locale[] = ['ko', 'th', 'ar', 'id', 'tr'];
+export const noGoogle = { index: true, follow: true, googleBot: { index: false, follow: true } } as const;
+
+/**
  * Languages whose main messenger (LINE, KakaoTalk) exports text only, with no photos: the home page
  * pricing then shows just the text and evidence editions. Someone who loads a WhatsApp .zip with
  * photos still gets all three editions in the converter.
