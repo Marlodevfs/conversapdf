@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { Loader2, Lock, Upload, Sparkles } from 'lucide-react';
-import { siteConfig, type Locale } from '@/config/site';
+import type { Locale } from '@/config/site';
 import { analyzerFailEvent, trackEvent } from '@/lib/track';
 import type { UiStrings } from '@/lib/i18n/ui';
 import { useStrings } from '@/components/strings/context';
@@ -10,8 +10,8 @@ import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
 import { useThreadPicker } from './ThreadPicker';
 import { basicStats, computeStats } from '@/lib/whatsapp/stats';
-import { useUnlocked } from '@/lib/unlocks';
-import ConverterTool from '@/components/ConverterTool';
+import ConverterTool, { IMPORT_ERRORS } from '@/components/ConverterTool';
+import ImportHelp from '@/components/ImportHelp';
 
 type ErrorCode = keyof UiStrings['tool']['errors'];
 
@@ -63,12 +63,9 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
   const { pickThread, picker } = useThreadPicker(locale);
 
-  /** One payment for this file unlocks the full statistics and every PDF (bought here or in the converter below). */
-  const paid = useUnlocked(chat?.sha256);
   const basic = useMemo(() => (chat ? basicStats(chat.messages) : null), [chat]);
-  const full = paid || (basic != null && basic.messages <= siteConfig.free.messages);
-  // Computed only once unlocked: hiding the sections is not what locks them.
-  const stats = useMemo(() => (chat && full ? computeStats(chat.messages) : null), [chat, full]);
+  /** The statistics are free at any length: only the photos and evidence PDFs below are paid. */
+  const stats = useMemo(() => (chat ? computeStats(chat.messages) : null), [chat]);
 
   /** This page is about LINE (ja, zh-tw): its export steps point to the LINE guide. */
   const linePage = a.exportHelp?.guideKey === 'line';
@@ -95,8 +92,6 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       const loaded = await loadChatFiles(sources, { pickThread });
       setChat(loaded);
       trackEvent('chat_loaded', `analyzer-${loaded.app}`);
-      // The converter below is preloaded, so it does not count the free limit itself.
-      if (loaded.messages.filter((m) => m.author).length > siteConfig.free.messages) trackEvent('limit_reached', 'messages-analyzer');
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (e: any) {
       if (e?.code !== 'cancelled') {
@@ -119,10 +114,14 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
   if (!chat || !basic) {
     return (
       <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
-        {error && (
-          <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
-            {t.tool.errors[error]}
-          </p>
+        {error && IMPORT_ERRORS.includes(error) ? (
+          <ImportHelp locale={locale} />
+        ) : (
+          error && (
+            <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+              {t.tool.errors[error]}
+            </p>
+          )
         )}
         {picker}
         {!picker && (
@@ -330,43 +329,6 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     );
   };
 
-  /** Before the payment: the section titles over blurred shapes (no figure of the chat is computed or drawn). */
-  const renderLocked = () => (
-    <div className="relative overflow-hidden rounded-[20px] border border-sand bg-surface">
-      <div aria-hidden className="grid select-none gap-5 p-6 blur-[3px] md:grid-cols-2">
-        {[a.perPerson, a.hours, a.weekdays, a.topWords].map((title, i) => (
-          <div key={title}>
-            <p className="text-xl font-bold">{title}</p>
-            {i === 1 ? (
-              <div className="mt-5 flex h-24 items-end gap-[3px]">
-                {[3, 2, 1, 1, 1, 2, 4, 6, 7, 6, 5, 6, 8, 7, 6, 6, 7, 8, 9, 10, 9, 7, 5, 4].map((h, k) => (
-                  <div key={k} className="flex-1 rounded-t-[3px] bg-leaf/25" style={{ height: `${h * 10}%` }} />
-                ))}
-              </div>
-            ) : (
-              <div className="mt-5 space-y-3">
-                {[90, 64, 42].map((w) => (
-                  <div key={w} className="h-3 rounded-full bg-leaf/25" style={{ width: `${w}%` }} />
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center bg-surface/40 p-4">
-        <div className="max-w-sm rounded-xl border border-sand bg-surface p-4 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,.35)]">
-          <p className="flex items-center justify-center gap-2 font-bold">
-            <Lock className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
-            {S.paywall.statsLocked}
-          </p>
-          <a href="#unlock" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-leaf px-4 text-sm font-semibold text-white hover:bg-leaf-dark">
-            {S.paywall.analyzer.cta}
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <div ref={resultsRef} className="scroll-mt-24 space-y-5">
       <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-3">
@@ -383,11 +345,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      {stats ? (
-        renderFull()
-      ) : (
-        renderLocked()
-      )}
+      {renderFull()}
 
       <section className="rounded-[20px] border border-leaf/20 bg-leaf-light p-4 sm:p-6">
         <div className="px-2 pb-5 pt-2">

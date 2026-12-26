@@ -443,6 +443,8 @@ export interface ImportHelp {
   intro: string;
   steps: [string, string, string];
   link: string;
+  /** The way out for someone who cannot export: the screenshots tool. */
+  shots: string;
 }
 
 export const importHelpEs: ImportHelp = {
@@ -450,6 +452,7 @@ export const importHelpEs: ImportHelp = {
     intro: "Casi siempre basta con volver a exportar el chat desde WhatsApp:",
     steps: ["En WhatsApp, abre el chat, toca su nombre (iPhone) o ⋮ > Más (Android) y luego «Exportar chat».", "Elige «Adjuntar archivos» para un .zip con las fotos, o «Sin archivos» para un .txt más ligero.", "Guarda el archivo tal cual (sin descomprimirlo ni renombrarlo) y suéltalo aquí."],
     link: "Guía paso a paso",
+    shots: "¿No puedes exportar el chat? Convierte capturas de pantalla en PDF",
   };
 
 export const importHelpPt: ImportHelp = {
@@ -457,6 +460,7 @@ export const importHelpPt: ImportHelp = {
     intro: "Quase sempre basta exportar a conversa de novo pelo WhatsApp:",
     steps: ["No WhatsApp, abra a conversa, toque no nome dela (iPhone) ou em ⋮ > Mais (Android) e depois em «Exportar conversa».", "Escolha «Anexar mídia» para um .zip com as fotos, ou «Sem mídia» para um .txt mais leve.", "Salve o arquivo como está (sem descompactar nem renomear) e solte-o aqui."],
     link: "Guia passo a passo",
+    shots: "Não consegue exportar a conversa? Converta capturas de tela em PDF",
   };
 
 export const importHelpIt: ImportHelp = {
@@ -464,6 +468,7 @@ export const importHelpIt: ImportHelp = {
     intro: "Quasi sempre basta esportare di nuovo la chat da WhatsApp:",
     steps: ["In WhatsApp apri la chat, tocca il suo nome (iPhone) o ⋮ > Altro (Android), poi «Esporta chat».", "Scegli «Allega media» per un .zip con le foto, o «Senza media» per un .txt più leggero.", "Salva il file così com’è (senza estrarlo né rinominarlo) e trascinalo qui."],
     link: "Guida passo passo",
+    shots: "Non riesci a esportare la chat? Converti gli screenshot in PDF",
   };
 
 export const importHelpFr: ImportHelp = {
@@ -471,6 +476,7 @@ export const importHelpFr: ImportHelp = {
     intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
     steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
     link: "Guide pas à pas",
+    shots: "Impossible d’exporter la conversation ? Convertissez des captures d’écran en PDF",
   };
 
 export const importHelpDe: ImportHelp = {
@@ -478,6 +484,7 @@ export const importHelpDe: ImportHelp = {
     intro: "Meist reicht es, den Chat in WhatsApp erneut zu exportieren:",
     steps: ["Öffne den Chat in WhatsApp, tippe auf seinen Namen (iPhone) oder ⋮ > Mehr (Android), dann auf „Chat exportieren“.", "Wähle „Medien anhängen“ für eine .zip mit Fotos oder „Ohne Medien“ für eine kleinere .txt.", "Speichere die Datei unverändert (nicht entpacken, nicht umbenennen) und zieh sie hierher."],
     link: "Schritt-für-Schritt-Anleitung",
+    shots: "Export klappt nicht? Wandle Screenshots in ein PDF um",
   };
 
 export const importHelpEn: ImportHelp = {
@@ -485,6 +492,7 @@ export const importHelpEn: ImportHelp = {
     intro: "Most of the time, exporting the chat again from WhatsApp fixes it:",
     steps: ["In WhatsApp, open the chat, tap its name (iPhone) or ⋮ > More (Android), then “Export chat”.", "Choose “Attach media” for a .zip with the photos, or “Without media” for a lighter .txt.", "Save the file as it is (don’t unzip or rename it) and drop it here."],
     link: "Step-by-step guide",
+    shots: "Can’t export the chat? Turn screenshots into a PDF",
   };
 
 export const importHelpJa: ImportHelp = {
@@ -492,6 +500,7 @@ export const importHelpJa: ImportHelp = {
     intro: "たいていは、アプリからトークをもう一度エクスポートすれば解決します：",
     steps: ["WhatsAppでトークを開き、名前（iPhone）または ⋮ > その他（Android）をタップし、「チャットをエクスポート」を選びます。LINEはトーク設定の「トーク履歴を送信」です。", "写真も入れるなら「メディアを添付」（.zip）、軽くするなら「メディアなし」（.txt）を選びます。", "ファイルは解凍や名前の変更をせず、そのままここにドロップしてください。"],
     link: "手順ガイド",
+    shots: "エクスポートできない場合は、スクリーンショットをPDFに変換できます",
   };
 
 export const importHelpKo: ImportHelp = {
@@ -499,6 +508,7 @@ export const importHelpKo: ImportHelp = {
     intro: "대부분 앱에서 대화를 다시 내보내면 해결됩니다:",
     steps: ["카카오톡은 채팅방 설정 > 대화 내용 내보내기, WhatsApp은 대화 이름(iPhone) 또는 ⋮ > 더보기(Android) > 「채팅 내보내기」를 누르세요.", "WhatsApp에서는 사진까지 넣으려면 「미디어 첨부」(.zip), 가볍게 하려면 「미디어 없이」(.txt)를 고르세요.", "파일을 압축 해제하거나 이름을 바꾸지 말고 그대로 여기에 놓으세요."],
     link: "단계별 가이드",
+    shots: "대화를 내보낼 수 없나요? 스크린샷을 PDF로 변환하세요",
   };
 
 export const importHelpTh: ImportHelp = {
@@ -506,6 +516,7 @@ export const importHelpTh: ImportHelp = {
     intro: "ส่วนใหญ่แค่ส่งออกแชทใหม่จากแอปก็แก้ได้:",
     steps: ["LINE: เปิดแชท > เมนู > การตั้งค่า > ส่งออกประวัติแชท ส่วน WhatsApp: แตะชื่อแชท (iPhone) หรือ ⋮ > เพิ่มเติม (Android) > «ส่งออกแชท»", "ใน WhatsApp เลือก «แนบสื่อ» เพื่อได้ .zip พร้อมรูป หรือ «ไม่แนบสื่อ» เพื่อได้ .txt ที่เล็กกว่า", "บันทึกไฟล์ตามเดิม (อย่าแตกไฟล์หรือเปลี่ยนชื่อ) แล้ววางที่นี่"],
     link: "คู่มือทีละขั้นตอน",
+    shots: "ส่งออกแชทไม่ได้ใช่ไหม แปลงภาพหน้าจอเป็น PDF แทนได้",
   };
 
 export const importHelpZhTw: ImportHelp = {
@@ -513,6 +524,7 @@ export const importHelpZhTw: ImportHelp = {
     intro: "大多數情況下，從 App 重新匯出聊天記錄就能解決：",
     steps: ["LINE：開啟聊天室 > 選單 > 設定 > 傳送聊天記錄。WhatsApp：點聊天名稱（iPhone）或 ⋮ > 更多（Android）>「匯出對話」。", "在 WhatsApp 中，選「附加媒體」會得到含照片的 .zip，選「不含媒體」會得到較小的 .txt。", "檔案請保持原樣（不要解壓縮或改名），直接拖曳到這裡。"],
     link: "逐步教學",
+    shots: "無法匯出聊天記錄嗎？可以改用截圖轉成 PDF",
   };
 
 export const importHelpAr: ImportHelp = {
@@ -520,6 +532,7 @@ export const importHelpAr: ImportHelp = {
     intro: "غالباً يكفي أن تصدّر المحادثة من جديد من واتساب:",
     steps: ["في واتساب، افتح المحادثة، واضغط على اسمها (آيفون) أو ⋮ > المزيد (أندرويد)، ثم «تصدير الدردشة».", "اختر «إرفاق الوسائط» للحصول على ملف ‎.zip‎ مع الصور، أو «بدون وسائط» لملف ‎.txt‎ أخف.", "احفظ الملف كما هو (دون فك ضغطه أو إعادة تسميته) ثم ضعه هنا."],
     link: "دليل خطوة بخطوة",
+    shots: "لا يمكنك تصدير المحادثة؟ حوّل لقطات الشاشة إلى PDF",
   };
 
 export const importHelpId: ImportHelp = {
@@ -527,6 +540,7 @@ export const importHelpId: ImportHelp = {
     intro: "Biasanya cukup ekspor ulang obrolan dari WhatsApp:",
     steps: ["Di WhatsApp, buka obrolan, ketuk namanya (iPhone) atau ⋮ > Lainnya (Android), lalu «Ekspor chat».", "Pilih «Lampirkan media» untuk .zip berisi foto, atau «Tanpa media» untuk .txt yang lebih ringan.", "Simpan file apa adanya (jangan diekstrak atau diganti namanya) lalu letakkan di sini."],
     link: "Panduan langkah demi langkah",
+    shots: "Tidak bisa mengekspor obrolan? Ubah tangkapan layar menjadi PDF",
   };
 
 export const importHelpTr: ImportHelp = {
@@ -534,6 +548,7 @@ export const importHelpTr: ImportHelp = {
     intro: "Çoğu zaman sohbeti WhatsApp’tan yeniden dışa aktarmak yeterlidir:",
     steps: ["WhatsApp’ta sohbeti açın, adına (iPhone) veya ⋮ > Diğer (Android) dokunun, ardından «Sohbeti dışa aktar».", "Fotoğraflı bir .zip için «Medya ekle», daha hafif bir .txt için «Medya olmadan» seçin.", "Dosyayı olduğu gibi kaydedin (açmayın, adını değiştirmeyin) ve buraya bırakın."],
     link: "Adım adım rehber",
+    shots: "Sohbeti dışa aktaramıyor musunuz? Ekran görüntülerini PDF’e dönüştürün",
   };
 
 export const importHelp: Record<Locale, ImportHelp> = {
