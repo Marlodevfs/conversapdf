@@ -95,7 +95,9 @@ export const siteConfig = {
    * many messages gets the photos PDF for free too; a screenshot PDF is free up to this many
    * screenshots. The evidence edition is always paid.
    */
-  free: { messages: 25, screenshots: 2 },
+  free: { messages: 100, screenshots: 2 },
+  /** Messages shown before the payment (in the page and in the preview PDF), whatever the free limit. */
+  previewMessages: 25,
   /**
    * Polar checkout link, opened in an overlay over the page (no redirect, so
    * the chat loaded in memory stays there). One payment unlocks everything

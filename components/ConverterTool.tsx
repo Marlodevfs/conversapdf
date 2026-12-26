@@ -273,7 +273,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       const shown = chat.messages.filter((m) => {
         const d = dayKey(m.time);
         return d >= from && d <= to;
-      }).slice(0, siteConfig.free.messages);
+      }).slice(0, siteConfig.previewMessages);
       const wanted = shown.map((m) => m.attachment).filter(Boolean) as string[];
       const images = photoCache.current ?? (await preparePhotos(chat.media, wanted));
       setStatus(t.tool.previewing);
@@ -386,7 +386,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       })
     : [];
   /** The first messages of the PDF, drawn in the page: what the visitor is about to buy, without opening anything. */
-  const teaser = inRange.slice(0, siteConfig.free.messages);
+  const teaser = inRange.slice(0, siteConfig.previewMessages);
   const rangeCount = inRange.filter((m) => m.author).length;
   const hiddenCount = rangeCount - teaser.filter((m) => m.author).length;
   const nf = new Intl.NumberFormat(intlLocale[locale]);
