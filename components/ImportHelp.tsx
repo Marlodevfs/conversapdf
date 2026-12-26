@@ -1,5 +1,5 @@
 import { FileArchive, MessageCircle, Upload } from 'lucide-react';
-import type { Locale } from '@/config/site';
+import { hasFeature, type Locale } from '@/config/site';
 import { useStrings } from '@/components/strings/context';
 import { importGuideSlug } from '@/lib/guides/import-links';
 
@@ -9,7 +9,7 @@ import { importGuideSlug } from '@/lib/guides/import-links';
  * error that leaves the visitor stuck.
  */
 export default function ImportHelp({ locale }: { locale: Locale }) {
-  const h = useStrings().importHelp;
+  const { importHelp: h, screens } = useStrings();
   const slug = importGuideSlug[locale];
   return (
     <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:p-5">
@@ -34,6 +34,13 @@ export default function ImportHelp({ locale }: { locale: Locale }) {
       <a href={slug ? `/${locale}/${slug}` : `/${locale}#how`} className="mt-4 inline-block font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
         {h.link}
       </a>
+      {hasFeature(locale, 'screens') && (
+        <p className="mt-2">
+          <a href={`/${locale}/${screens.slug}`} className="inline-flex min-h-11 items-center font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
+            {h.shots}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

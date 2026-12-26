@@ -15,13 +15,13 @@ entirely in the browser. Live at https://conversapdf.com.
   in `<head>`), so mobile Safari keeps the chat in memory. Polar's `success` event unlocks the
   file on the device, by its SHA-256: every PDF version and the full statistics. The code that
   builds a full PDF or computes the locked statistics checks the unlock itself. Free tier:
-  the text PDF of any chat, and the photos up to 25 messages (`siteConfig.free`). If the payment page reloads the tab, the chat saved before
+  the text PDF of any chat, and the photos up to 100 messages (`siteConfig.free`). If the payment page reloads the tab, the chat saved before
   the checkout (`lib/pending-store.ts`) comes back, and `?checkout_id=` in the URL unlocks it:
   set the Polar link's success URL to `https://conversapdf.com/?checkout_id={CHECKOUT_ID}`.
 - **Analytics**: GoatCounter page views plus events listed in `lib/track.ts` (e.g. `paywall_seen`, `limit_reached`, `checkout_clicked`, `checkout_completed`), sent only after a visitor action and never with chat content.
 - **CI**: `.github/workflows/ci.yml` runs typecheck, `npm test`, the build and `audit:seo` on every pull request and on `main`.
 - **SEO check**: `npm run build && npm run audit:seo` verifies canonical, hreflang (reciprocal, with `x-default`), sitemap parity and internal links on the static export.
-- **Analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`): totals free; the detailed statistics are free up to 25 messages, then unlocked with the PDF.
+- **Analyzer** (`components/AnalyzerTool.tsx`, `lib/whatsapp/stats.ts`): every statistic is free at any length; the same PDF offer as the converter follows.
 - **Guides**: SEO guides per language (`lib/guides`); LINE and KakaoTalk exports are read too (`lib/line`, `lib/kakao`), as are Instagram/Messenger (`lib/meta`).
 - **Languages**: es, pt, it, fr, de, en, ja, ko, th, zh-tw, ar, id, tr (`lib/i18n`, `config/site.ts`; see `docs/LOCALES.md`). Every language has the home page, legal pages, an export guide, the free analyzer and the screenshots tool (`lib/tools` for the languages added later).
 

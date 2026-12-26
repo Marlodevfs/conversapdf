@@ -10,12 +10,12 @@ import { upiApplies } from '@/lib/pricing';
 import SampleProofLink from './SampleProofLink';
 
 /**
- * The one offer: a single payment unlocks this file (every PDF version, and the
- * full statistics on the analyzer). Says what is ready, lists plain facts about
+ * The one offer: a single payment unlocks every PDF version of this file. Says what is ready, lists plain facts about
  * what is included, then the button and three facts about the payment under it.
  *
  * On a phone the offer sits below the stats, the preview and the options: until it is
- * scrolled to, a bar pinned to the bottom of the screen carries the same button.
+ * scrolled to, a bar pinned to the bottom of the screen carries the same button. Not on the
+ * analyzer: a price over the free statistics would read as if they were paid.
  */
 export default function UnlockPanel({
   locale,
@@ -114,7 +114,7 @@ export default function UnlockPanel({
         </p>
       </div>
 
-      {below && (
+      {below && kind !== 'analyzer' && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-surface/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(15,23,42,.35)] backdrop-blur sm:hidden">
           <button
             type="button"
