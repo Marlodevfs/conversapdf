@@ -25,7 +25,8 @@
  *   sample_loaded   the visitor tried the made-up sample chat (detail: chat | analyzer), or opened the sample evidence PDF (detail: proof)
  *   chat_size       size of a loaded chat, in buckets (detail: le25 | le100 | le500 | le2000 | gt2000)
  *   paywall_seen    the one offer came on screen (detail: chat | analyzer | screenshots)
- *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots | messages-analyzer)
+ *   limit_reached   the loaded chat / screenshots are past the free limit (detail: messages | screenshots; messages-analyzer until
+ *                   December 2026, when the statistics became free at any length)
  *   export_blocked  the visitor asked for a PDF and did not get it (detail: payment | error)
  *
  * Why the analyzer refused a file, one event each, no detail (since December 2026; before

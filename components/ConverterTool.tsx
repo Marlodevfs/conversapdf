@@ -16,7 +16,6 @@ import { countPhotos, preparePhotos } from '@/lib/images';
 import { useDisplayPrice } from '@/lib/use-price';
 import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
 import { estimatePages } from '@/lib/pdf/estimate';
-import { chatAppName } from '@/lib/i18n/paywall';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 import ImportHelp from './ImportHelp';
@@ -31,7 +30,7 @@ type ErrorCode = keyof UiStrings['tool']['errors'];
 
 const EDITIONS: Edition[] = ['text', 'photos', 'proof'];
 /** The file is not a chat export: show how to export one instead of a bare error. */
-const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'not-text', 'bad-zip', 'empty'];
+export const IMPORT_ERRORS: ErrorCode[] = ['no-chat-file', 'not-whatsapp', 'not-text', 'bad-zip', 'empty'];
 const MAX_BYTES = 1024 * 1024 * 1024;
 /** Phones have far less memory: past this, the tab would crash without a word. */
 const MAX_BYTES_MOBILE = 400 * 1024 * 1024;
@@ -95,7 +94,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const f = S.free;
   const b = S.buy;
   const P = S.paywall;
-  /** On the analyzer, one payment unlocks the full statistics and every PDF: the events say where it was bought. */
+  /** The offer is the same under the analyzer's free statistics: the events say where it was bought. */
   const kind = preloaded ? 'analyzer' : 'chat';
   const [shots, setShots] = useState<File[] | null>(null);
   const [phase, setPhase] = useState<Phase>(preloaded ? 'ready' : 'idle');
@@ -376,7 +375,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   /** Short chats: the photos PDF is free too, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
   const freePlan = (e: Edition) => e === 'text' || (isFree && (e !== 'proof' || isSample));
-  /** One payment unlocks every version (and, on the analyzer, the full statistics). */
+  /** One payment unlocks every version. */
   const allUnlocked = paid;
   /** Built right after the payment: the photos version when there are photos, the evidence one otherwise (the text one is free). */
   const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'proof';
@@ -394,8 +393,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   /** The real figures of this file, for the offer and the banner over the blurred rest. */
   const pages = chat ? estimatePages(inRange, { photos: firstEdition === 'photos' }) : 0;
   const range = from && to ? `${dateFmt.format(Date.parse(from))} – ${dateFmt.format(Date.parse(to))}` : '';
-  const offer = kind === 'analyzer' ? P.analyzer : P.chat;
-  const app = chatAppName(chat?.app);
   const hourFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', timeStyle: 'short' });
 
   if (shots) {
@@ -715,11 +712,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               <UnlockPanel
                 locale={locale}
                 kind={kind}
-                title={kind === 'analyzer' ? P.analyzer.title(app) : `${editions.includes('photos') ? `${t.plans.photos.name} + ` : ''}${t.plans.proof.name}`}
-                subtitle={kind === 'analyzer' ? P.analyzer.subtitle() : t.plans.proof.desc}
-                points={kind === 'analyzer' ? P.analyzer.points() : [...(editions.includes('photos') ? [t.plans.photos.desc] : []), P.chat.evidence, P.chat.clean]}
-                cta={offer.cta}
-                reassure={offer.reassure}
+                title={`${editions.includes('photos') ? `${t.plans.photos.name} + ` : ''}${t.plans.proof.name}`}
+                subtitle={t.plans.proof.desc}
+                points={[...(editions.includes('photos') ? [t.plans.photos.desc] : []), P.chat.evidence, P.chat.clean]}
+                cta={P.chat.cta}
+                reassure={P.chat.reassure}
                 onUnlock={() => purchase(firstEdition)}
                 disabled={phase === 'working'}
               />

@@ -99,7 +99,7 @@ export const siteConfig = {
   /**
    * Polar checkout link, opened in an overlay over the page (no redirect, so
    * the chat loaded in memory stays there). One payment unlocks everything
-   * for the file it was made for: every PDF version and the full statistics.
+   * for the file it was made for: every PDF version.
    */
   checkoutUrl: 'https://buy.polar.sh/polar_cl_rU0bpGlK61Kbis3nUHAdCVbI1vyfrEQ4Gtlde3Tu54l',
   /**
