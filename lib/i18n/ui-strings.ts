@@ -122,7 +122,7 @@ const es: UiStrings = {
   },
   plans: {
     text: { name: 'Texto', desc: 'Toda la conversación, ordenada y paginada.', features: ['Nombres, fechas y horas', 'Números de página', 'Adjuntos indicados por su nombre'] },
-    photos: { name: 'Con fotos', desc: 'Las fotos aparecen en su sitio dentro del chat.', features: ['Todo lo de «Texto»', 'Fotos dentro de la conversación', 'Ideal para guardar recuerdos'] },
+    photos: { name: 'Con fotos', desc: 'Las fotos aparecen en su sitio dentro del chat.', features: ['Todo lo de «Texto»', 'Fotos dentro de la conversación', 'Ideal para guardar recuerdos', 'Gratis hasta 100 mensajes'] },
     proof: { name: 'Prueba', desc: 'Para un abogado, un juicio o una reclamación.', features: ['Todo lo de «Con fotos»', 'Portada con participantes y periodo', 'Huella SHA-256 del archivo original', 'Horas con segundos', 'Mensajes numerados, fáciles de citar'] },
   },
   oneTime: 'pago único por conversación',
@@ -155,7 +155,7 @@ const es: UiStrings = {
   },
   faqTitle: 'Preguntas frecuentes',
   faqs: [
-    { q: '¿Es gratis?', a: `Sí: el PDF de texto es gratis, sin límite de mensajes y sin cuenta. El PDF con fotos y la versión Prueba cuestan 4,99 € (pago único por los dos). Hasta 25 mensajes, las fotos también son gratis.` },
+    { q: '¿Es gratis?', a: `Sí: el PDF de texto es gratis, sin límite de mensajes y sin cuenta. El PDF con fotos y la versión Prueba cuestan 4,99 € (pago único por los dos). Hasta 100 mensajes, las fotos también son gratis.` },
     { q: 'Solo tengo capturas de pantalla (SMS, iMessage, Telegram…), ¿funciona?', a: 'Sí. Elige tus capturas y ConversaPDF las junta en un PDF ordenado y paginado, gratis hasta 2 capturas. Funciona con cualquier app.' },
     { q: '¿Funciona con Instagram o Messenger?', a: 'Sí. Descarga tus mensajes de Instagram o Facebook en formato JSON y suelta el archivo: eliges la conversación y obtienes el mismo PDF. Nuestras guías explican cómo exportarlos.' },
     { q: '¿Mi conversación se sube a un servidor?', a: 'No. El archivo se lee y el PDF se crea directamente en tu navegador. Tu conversación y tus fotos nunca salen de tu dispositivo.' },
@@ -240,7 +240,7 @@ const pt: UiStrings = {
   },
   plans: {
     text: { name: 'Texto', desc: 'A conversa inteira, organizada e paginada.', features: ['Nomes, datas e horas', 'Números de página', 'Anexos indicados pelo nome'] },
-    photos: { name: 'Com fotos', desc: 'As fotos aparecem no lugar certo dentro da conversa.', features: ['Tudo do plano “Texto”', 'Fotos dentro da conversa', 'Ideal para guardar lembranças'] },
+    photos: { name: 'Com fotos', desc: 'As fotos aparecem no lugar certo dentro da conversa.', features: ['Tudo do plano “Texto”', 'Fotos dentro da conversa', 'Ideal para guardar lembranças', 'Grátis até 100 mensagens'] },
     proof: { name: 'Prova', desc: 'Para um advogado, um processo ou uma reclamação.', features: ['Tudo do plano “Com fotos”', 'Capa com participantes e período', 'Impressão digital SHA-256 do arquivo original', 'Horários com segundos', 'Mensagens numeradas, fáceis de citar'] },
   },
   oneTime: 'pagamento único por conversa',
@@ -273,7 +273,7 @@ const pt: UiStrings = {
   },
   faqTitle: 'Perguntas frequentes',
   faqs: [
-    { q: 'É grátis?', a: `Sim: o PDF de texto é grátis, sem limite de mensagens e sem conta. O PDF com fotos e a versão Prova custam 4,99 € (pagamento único pelos dois). Até 25 mensagens, as fotos também são grátis.` },
+    { q: 'É grátis?', a: `Sim: o PDF de texto é grátis, sem limite de mensagens e sem conta. O PDF com fotos e a versão Prova custam 4,99 € (pagamento único pelos dois). Até 100 mensagens, as fotos também são grátis.` },
     { q: 'Só tenho prints (SMS, iMessage, Telegram…), funciona?', a: 'Sim. Escolha seus prints e o ConversaPDF junta tudo num PDF organizado e paginado, grátis até 2 prints. Funciona com qualquer app.' },
     { q: 'Funciona com Instagram ou Messenger?', a: 'Sim. Baixe suas mensagens do Instagram ou do Facebook em formato JSON e solte o arquivo: você escolhe a conversa e recebe o mesmo PDF. Nossos guias explicam como exportar.' },
     { q: 'Minha conversa é enviada para um servidor?', a: 'Não. O arquivo é lido e o PDF é criado diretamente no seu navegador. Sua conversa e suas fotos nunca saem do seu aparelho.' },
@@ -358,7 +358,7 @@ const it: UiStrings = {
   },
   plans: {
     text: { name: 'Testo', desc: 'Tutta la chat, ordinata e impaginata.', features: ['Nomi, date e orari', 'Numeri di pagina', 'Allegati indicati per nome'] },
-    photos: { name: 'Con foto', desc: 'Le foto compaiono al loro posto nella chat.', features: ['Tutto di «Testo»', 'Foto dentro la chat', 'Ideale per conservare i ricordi'] },
+    photos: { name: 'Con foto', desc: 'Le foto compaiono al loro posto nella chat.', features: ['Tutto di «Testo»', 'Foto dentro la chat', 'Ideale per conservare i ricordi', 'Gratis fino a 100 messaggi'] },
     proof: { name: 'Prova', desc: 'Per un avvocato, una causa o un reclamo.', features: ['Tutto di «Con foto»', 'Copertina con partecipanti e periodo', 'Impronta SHA-256 del file originale', 'Orari con i secondi', 'Messaggi numerati, facili da citare'] },
   },
   oneTime: 'pagamento unico per chat',
@@ -391,7 +391,7 @@ const it: UiStrings = {
   },
   faqTitle: 'Domande frequenti',
   faqs: [
-    { q: 'È gratis?', a: `Sì: il PDF di testo è gratis, senza limite di messaggi e senza account. Il PDF con foto e la versione Prova costano 4,99 € (pagamento unico per entrambi). Fino a 25 messaggi sono gratis anche le foto.` },
+    { q: 'È gratis?', a: `Sì: il PDF di testo è gratis, senza limite di messaggi e senza account. Il PDF con foto e la versione Prova costano 4,99 € (pagamento unico per entrambi). Fino a 100 messaggi sono gratis anche le foto.` },
     { q: 'Ho solo degli screenshot (SMS, iMessage, Telegram…), funziona?', a: 'Sì. Scegli gli screenshot e ConversaPDF li raccoglie in un PDF ordinato e impaginato, gratis fino a 2 screenshot. Funziona con qualsiasi app.' },
     { q: 'Funziona con Instagram o Messenger?', a: 'Sì. Scarica i messaggi di Instagram o Facebook in formato JSON e trascina il file: scegli la chat e ottieni lo stesso PDF. Le nostre guide spiegano come esportarli.' },
     { q: 'La mia chat viene caricata su un server?', a: 'No. Il file viene letto e il PDF viene creato direttamente nel tuo browser. La chat e le foto non lasciano mai il tuo dispositivo.' },
@@ -476,7 +476,7 @@ const fr: UiStrings = {
   },
   plans: {
     text: { name: 'Texte', desc: 'Toute la conversation, ordonnée et paginée.', features: ['Noms, dates et heures', 'Numéros de page', 'Pièces jointes indiquées par leur nom'] },
-    photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Idéal pour garder des souvenirs'] },
+    photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Idéal pour garder des souvenirs', 'Gratuit jusqu’à 100 messages'] },
     proof: { name: 'Preuve', desc: 'Pour un avocat, une procédure ou une réclamation.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes', 'Messages numérotés, faciles à citer'] },
   },
   oneTime: 'paiement unique par conversation',
@@ -509,7 +509,7 @@ const fr: UiStrings = {
   },
   faqTitle: 'Questions fréquentes',
   faqs: [
-    { q: 'C’est gratuit ?', a: `Oui : le PDF texte est gratuit, sans limite de messages et sans compte. Le PDF avec photos et la version Preuve coûtent 4,99 € (paiement unique pour les deux). Jusqu’à 25 messages, les photos sont gratuites aussi.` },
+    { q: 'C’est gratuit ?', a: `Oui : le PDF texte est gratuit, sans limite de messages et sans compte. Le PDF avec photos et la version Preuve coûtent 4,99 € (paiement unique pour les deux). Jusqu’à 100 messages, les photos sont gratuites aussi.` },
     { q: 'Je n’ai que des captures d’écran (SMS, iMessage, Telegram…), ça marche ?', a: 'Oui. Choisissez vos captures et ConversaPDF les rassemble dans un PDF ordonné et paginé, gratuit jusqu’à 2 captures. Ça marche avec n’importe quelle appli.' },
     { q: 'Ça marche avec Instagram ou Messenger ?', a: 'Oui. Téléchargez vos messages Instagram ou Facebook au format JSON et déposez le fichier : vous choisissez la conversation et obtenez le même PDF. Nos guides expliquent comment les exporter.' },
     { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est créé directement dans votre navigateur. Votre conversation et vos photos ne quittent jamais votre appareil.' },
@@ -594,7 +594,7 @@ const en: UiStrings = {
   },
   plans: {
     text: { name: 'Text', desc: 'The whole chat, in order and paginated.', features: ['Names, dates and times', 'Page numbers', 'Attachments listed by name'] },
-    photos: { name: 'With photos', desc: 'Photos appear in place inside the chat.', features: ['Everything in “Text”', 'Photos inside the chat', 'Great for keeping memories'] },
+    photos: { name: 'With photos', desc: 'Photos appear in place inside the chat.', features: ['Everything in “Text”', 'Photos inside the chat', 'Great for keeping memories', 'Free for chats of up to 100 messages'] },
     proof: { name: 'Evidence', desc: 'For a lawyer, a court case or a claim.', features: ['Everything in “With photos”', 'Cover page with participants and period', 'SHA-256 fingerprint of the original file', 'Times with seconds', 'Numbered messages, easy to cite'] },
   },
   oneTime: 'one-time payment per chat',
@@ -627,7 +627,7 @@ const en: UiStrings = {
   },
   faqTitle: 'Frequently asked questions',
   faqs: [
-    { q: 'Is it free?', a: `Yes: the text PDF is free, with no message limit and no account. The PDF with photos and the Evidence edition cost €4.99 (one-time payment for both). For chats of up to 25 messages, the photos are free too.` },
+    { q: 'Is it free?', a: `Yes: the text PDF is free, with no message limit and no account. The PDF with photos and the Evidence edition cost €4.99 (one-time payment for both). For chats of up to 100 messages, the photos are free too.` },
     { q: 'I only have screenshots (texts, iMessage, Telegram…). Does it work?', a: 'Yes. Pick your screenshots and ConversaPDF puts them into one ordered, numbered PDF, free up to 2 screenshots. It works with any app.' },
     { q: 'Does it work with Instagram or Messenger?', a: 'Yes. Download your Instagram or Facebook messages in JSON format and drop the file: you pick the conversation and get the same PDF. Our guides explain how to export them.' },
     { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is built directly in your browser. Your chat and photos never leave your device.' },
@@ -712,7 +712,7 @@ const de: UiStrings = {
   },
   plans: {
     text: { name: 'Text', desc: 'Der ganze Chat, chronologisch und mit Seitenzahlen.', features: ['Namen, Datum und Uhrzeit', 'Seitenzahlen', 'Anhänge mit Dateinamen'] },
-    photos: { name: 'Mit Fotos', desc: 'Die Fotos erscheinen an ihrer Stelle im Chat.', features: ['Alles aus „Text“', 'Fotos im Chat', 'Ideal als Erinnerung'] },
+    photos: { name: 'Mit Fotos', desc: 'Die Fotos erscheinen an ihrer Stelle im Chat.', features: ['Alles aus „Text“', 'Fotos im Chat', 'Ideal als Erinnerung', 'Kostenlos bis 100 Nachrichten'] },
     proof: { name: 'Beweis', desc: 'Für den Anwalt, ein Verfahren oder eine Reklamation.', features: ['Alles aus „Mit Fotos“', 'Deckblatt mit Teilnehmern und Zeitraum', 'SHA-256-Fingerabdruck der Originaldatei', 'Uhrzeit mit Sekunden', 'Nummerierte Nachrichten, leicht zu zitieren'] },
   },
   oneTime: 'Einmalzahlung pro Chat',
@@ -745,7 +745,7 @@ const de: UiStrings = {
   },
   faqTitle: 'Häufige Fragen',
   faqs: [
-    { q: 'Ist das kostenlos?', a: `Ja: Das Text-PDF ist kostenlos, ohne Nachrichtenlimit und ohne Konto. Das PDF mit Fotos und die Version „Beweis“ kosten 4,99 € (eine Zahlung für beides). Bis 25 Nachrichten sind auch die Fotos kostenlos.` },
+    { q: 'Ist das kostenlos?', a: `Ja: Das Text-PDF ist kostenlos, ohne Nachrichtenlimit und ohne Konto. Das PDF mit Fotos und die Version „Beweis“ kosten 4,99 € (eine Zahlung für beides). Bis 100 Nachrichten sind auch die Fotos kostenlos.` },
     { q: 'Ich habe nur Screenshots (SMS, iMessage, Telegram…). Geht das?', a: 'Ja. Wähle deine Screenshots, und ConversaPDF fügt sie zu einem geordneten PDF mit Seitenzahlen zusammen, kostenlos bis 2 Screenshots. Das klappt mit jeder App.' },
     { q: 'Funktioniert es mit Instagram oder Messenger?', a: 'Ja. Lade deine Instagram- oder Facebook-Nachrichten im JSON-Format herunter und lade die Datei hoch: Du wählst den Chat aus und bekommst dasselbe PDF. Unsere Anleitungen erklären, wie du sie exportierst.' },
     { q: 'Wird mein Chat an einen Server geschickt?', a: 'Nein. Die Datei wird direkt in deinem Browser gelesen und das PDF dort erstellt. Dein Chat und deine Fotos verlassen nie dein Gerät.' },

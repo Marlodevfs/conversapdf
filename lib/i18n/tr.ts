@@ -68,7 +68,7 @@ export const uiTr: UiStrings = {
   },
   plans: {
     text: { name: 'Metin', desc: 'Tüm sohbet, sıralı ve sayfalı.', features: ['İsimler, tarihler ve saatler', 'Sayfa numaraları', 'Ekler dosya adıyla belirtilir'] },
-    photos: { name: 'Fotoğraflı', desc: 'Fotoğraflar sohbetin içinde yerinde görünür.', features: ['“Metin”deki her şey', 'Sohbetin içinde fotoğraflar', 'Anıları saklamak için ideal'] },
+    photos: { name: 'Fotoğraflı', desc: 'Fotoğraflar sohbetin içinde yerinde görünür.', features: ['“Metin”deki her şey', 'Sohbetin içinde fotoğraflar', 'Anıları saklamak için ideal', '100 mesaja kadar ücretsiz'] },
     proof: { name: 'Delil', desc: 'Avukat, dava veya talep için.', features: ['“Fotoğraflı”daki her şey', 'Katılımcıları ve dönemi gösteren kapak', 'Orijinal dosyanın SHA-256 parmak izi', 'Saniyeli saatler (orijinal dosyada varsa)', 'Numaralı mesajlar, atıf yapması kolay'] },
   },
   oneTime: 'sohbet başına tek seferlik ödeme',
@@ -101,7 +101,7 @@ export const uiTr: UiStrings = {
   },
   faqTitle: 'Sık sorulan sorular',
   faqs: [
-    { q: 'Ücretsiz mi?', a: `Evet: metin PDF’i ücretsizdir; mesaj sınırı ve hesap yoktur. Fotoğraflı PDF ve “Delil” sürümü birlikte 4,99 € (tek seferlik ödeme). 25 mesaja kadar fotoğraflı PDF de ücretsizdir.` },
+    { q: 'Ücretsiz mi?', a: `Evet: metin PDF’i ücretsizdir; mesaj sınırı ve hesap yoktur. Fotoğraflı PDF ve “Delil” sürümü birlikte 4,99 € (tek seferlik ödeme). 100 mesaja kadar fotoğraflı PDF de ücretsizdir.` },
     { q: 'Instagram veya Messenger ile çalışır mı?', a: 'Evet. Instagram veya Facebook mesajlarınızı JSON biçiminde indirip dosyayı bırakın: konuşmayı seçersiniz ve aynı PDF’i alırsınız. Rehberlerimiz nasıl dışa aktaracağınızı anlatır.' },
     { q: 'Sohbetim bir sunucuya yükleniyor mu?', a: 'Hayır. Dosya okunur ve PDF doğrudan tarayıcınızda oluşturulur. Sohbetiniz ve fotoğraflarınız cihazınızdan hiç çıkmaz.' },
     { q: 'iPhone veya Android’de WhatsApp sohbeti nasıl dışa aktarılır?', a: 'iPhone’da: sohbeti açın, kişi adına dokunun, ardından “Sohbeti Dışa Aktar”. Android’de: ⋮ > Daha fazla > “Sohbeti dışa aktar”. Fotoğrafları korumak için medyayı dahil edin, sonra dosyayı buraya bırakın.' },

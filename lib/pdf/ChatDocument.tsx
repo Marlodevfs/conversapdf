@@ -40,8 +40,8 @@ export interface ChatDocumentProps {
   fonts?: string[];
 }
 
-/** The preview draws the first messages, as many as the free tier: the real layout of the visitor's own chat. */
-const previewCount = (n: number) => Math.min(n, siteConfig.free.messages);
+/** The preview draws the first messages only: the real layout of the visitor's own chat. */
+const previewCount = (n: number) => Math.min(n, siteConfig.previewMessages);
 /** Arabic and Hebrew paragraphs run from the right. */
 const rtl = { direction: 'rtl', textAlign: 'right' } as any;
 const WATERMARK_ROWS = [150, 400, 650];
