@@ -101,11 +101,11 @@ export const siteConfig = {
   price: { amount: 4.99, currency: 'EUR' },
   /**
    * How Polar treats taxes on that price (Settings > Payments > Default tax behavior, and the product's own setting).
-   * 'added': on top of it, as seen on 26 December 2026 (France: 4.99 + 1.00 = 5.99). Once Polar is set to
-   * « Inclusive », change `mode` to 'included': every price on the site then reads as the final one.
-   * The « Your purchase » section of the terms (lib/i18n/legal.ts) also mentions taxes.
+   * 'included': the price shown is the final one (checked in Polar's window on 27 December 2026: France, total 4.99, taxes 0.83).
+   * 'added': taxes come on top of it, and every price on the site says so. Change it with the setting in Polar, and with
+   * the tax sentence in the terms (lib/i18n/legal.ts and the seven language files).
    */
-  tax: { mode: 'added' as 'added' | 'included', exampleTotal: 5.99 },
+  tax: { mode: 'included' as 'added' | 'included', exampleTotal: 5.99 },
   /** Polar's window follows the page's language: true once Polar has turned its translation (beta) on for this shop. */
   checkoutTranslated: false as boolean,
   /**
