@@ -7,6 +7,7 @@ import type { BuyStrings, ImportHelp, TrustStrings } from '@/lib/i18n/trust';
 import type { DateCheckStrings } from '@/lib/i18n/dates';
 import type { FreeStrings, ScreenStrings } from '@/lib/screens/strings';
 import type { AnalyzerStrings } from '@/lib/analyzer/strings';
+import type { CheckoutStrings } from '@/lib/i18n/checkout';
 import type { PaywallStrings } from '@/lib/i18n/paywall';
 
 /**
@@ -25,6 +26,7 @@ export interface ClientStrings {
   screens: ScreenStrings;
   analyzer: AnalyzerStrings;
   paywall: PaywallStrings;
+  checkout: CheckoutStrings;
 }
 
 export const StringsContext = createContext<ClientStrings | null>(null);

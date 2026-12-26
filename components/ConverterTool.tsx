@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, ChevronDown, Download, Eye, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
 import type { UiStrings } from '@/lib/i18n/ui';
@@ -17,7 +17,11 @@ import { useDisplayPrice } from '@/lib/use-price';
 import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
 import { estimatePages } from '@/lib/pdf/estimate';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
+import { firstPhotoIndex } from '@/lib/preview-photo';
 import UnlockPanel from './UnlockPanel';
+import PaidPreview from './PaidPreview';
+import Price from './Price';
+import { useCheckoutIntro } from './CheckoutIntro';
 import ImportHelp from './ImportHelp';
 import ReviewAsk from './ReviewAsk';
 import { trackEvent } from '@/lib/track';
@@ -119,6 +123,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const [autoBuild, setAutoBuild] = useState(false);
   const [restored, setRestored] = useState(false);
   const { pickThread, picker } = useThreadPicker(locale);
+  const { ask, intro } = useCheckoutIntro(locale, kind);
 
   // Back from a payment page (checkout_id in the URL): the chat in memory was
   // lost, so keep the id and unlock as soon as the chat is selected again.
@@ -267,22 +272,20 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   };
 
   const preview = async () => {
-    if (!chat) return;
+    if (!chat || !previewEdition) return;
     // Open the tab now (inside the click) so pop-up blockers allow it.
     const win = window.open('', '_blank');
     trackEvent('preview_opened', 'chat');
     setPhase('working');
     setStatus(t.tool.previewing);
     try {
-      // The preview draws the first messages only: only prepare their photos.
-      const shown = chat.messages.filter((m) => {
-        const d = dayKey(m.time);
-        return d >= from && d <= to;
-      }).slice(0, siteConfig.previewMessages);
+      // The preview draws the first messages, and the first photo when it comes later: only prepare those.
+      const shown = inRange.slice(0, siteConfig.previewMessages);
+      if (firstPhoto) shown.push(firstPhoto);
       const wanted = shown.map((m) => m.attachment).filter(Boolean) as string[];
       const images = photoCache.current ?? (await preparePhotos(chat.media, wanted));
       setStatus(t.tool.previewing);
-      const blob = await buildPdf({ chat, locale, edition: 'photos', me: me || null, from, to, preview: true, images, hidePhones });
+      const blob = await buildPdf({ chat, locale, edition: previewEdition, me: me || null, from, to, preview: true, images, hidePhones });
       const url = URL.createObjectURL(blob);
       if (win) win.location.href = url;
       else window.location.href = url;
@@ -341,6 +344,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     try {
       const free = freePlan(edition);
       if (!free && !isUnlocked(chat.sha256)) {
+        if (!(await ask(offer))) return;
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
         await savePending({ kind: 'chat', chat, me, from, to, hidePhones });
         rememberCheckout(chat.sha256);
@@ -378,6 +382,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   // An export without photos would make the photo edition a copy of the text one: never sell it (unless already bought).
   const noPhotos = chat != null && !textOnly && photoCount === 0;
   const editions = textOnly || noPhotos ? EDITIONS.filter((e) => e !== 'photos') : EDITIONS;
+  /** What one payment buys for this file. */
+  const offer = `${editions.includes('photos') ? `${t.plans.photos.name} + ` : ''}${t.plans.proof.name}`;
   const messageCount = chat ? chat.messages.filter((m) => m.author).length : 0;
   /** Short chats: the photos PDF is free too, no checkout. */
   const isFree = chat != null && messageCount <= siteConfig.free.messages;
@@ -399,6 +405,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
     ? maskChat({ title: chat.title, authors: chat.authors, messages: firstMessages, me: me || null, sourceName: chat.sourceName })
     : { title: chat?.title ?? null, authors: chat?.authors ?? [], messages: firstMessages, me: me || null };
   const teaser = shown.messages;
+  /** The first photo of the export, for the preview of the paid version. */
+  const photoAt = editions.includes('photos') && chat ? firstPhotoIndex(inRange, (n) => !!chat.media[n]) : -1;
+  const firstPhoto = photoAt >= 0 ? inRange[photoAt] : null;
+  /** The evidence edition shows everything the payment adds. In Arabic its PDF still has drawing faults: the photos one, as before. */
+  const previewEdition: Edition | null = locale !== 'ar' ? 'proof' : editions.includes('photos') ? 'photos' : null;
   const rangeCount = inRange.filter((m) => m.author).length;
   const hiddenCount = rangeCount - teaser.filter((m) => m.author).length;
   const nf = new Intl.NumberFormat(intlLocale[locale]);
@@ -406,6 +417,30 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const pages = chat ? estimatePages(inRange, { photos: firstEdition === 'photos' }) : 0;
   const range = from && to ? `${dateFmt.format(Date.parse(from))} – ${dateFmt.format(Date.parse(to))}` : '';
   const hourFmt = new Intl.DateTimeFormat(intlLocale[locale], { timeZone: 'UTC', timeStyle: 'short' });
+
+  /** Drawn next to the offer: long chats before it, short ones (photos already free) under the versions. */
+  const paidPreview = chat && !paid && !isSample && inRange.length > 0 && (
+    <PaidPreview
+      locale={locale}
+      title={shown.title || shown.authors.join(', ')}
+      authors={shown.authors}
+      sourceName={hidePhones ? maskPhones(chat.sourceName) : chat.sourceName}
+      sha256={chat.sha256}
+      range={range}
+      count={nf.format(inRange.length)}
+      photo={
+        firstPhoto?.attachment && !isFree
+          ? {
+              file: firstPhoto.attachment,
+              message: hidePhones ? maskChat({ title: null, authors: chat.authors, messages: [firstPhoto], me: null, sourceName: '' }).messages[0] : firstPhoto,
+            }
+          : null
+      }
+      media={chat.media}
+      onOpen={previewEdition ? preview : undefined}
+      disabled={phase === 'working'}
+    />
+  );
 
   if (shots) {
     return (
@@ -441,6 +476,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       )}
 
       {picker}
+      {intro}
 
       {(phase === 'idle' || phase === 'loading') && !picker && (
         <>
@@ -611,17 +647,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 {hiddenCount > 0 && <span className="block font-semibold text-ink">{P.rest(nf.format(hiddenCount))}</span>}
                 {P.metrics(nf.format(rangeCount), nf.format(pages), range)}
               </p>
-              {editions.includes('photos') && (
-              <button
-                type="button"
-                onClick={preview}
-                disabled={phase === 'working'}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-leaf bg-surface px-3 py-2 text-sm font-semibold text-leaf hover:bg-leaf-light disabled:opacity-50"
-              >
-                <Eye className="h-4 w-4" aria-hidden />
-                {t.tool.preview}
-              </button>
-              )}
             </section>
           )}
 
@@ -722,10 +747,11 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   {f.download}
                 </button>
               </div>
+              {paidPreview}
               <UnlockPanel
                 locale={locale}
                 kind={kind}
-                title={`${editions.includes('photos') ? `${t.plans.photos.name} + ` : ''}${t.plans.proof.name}`}
+                title={offer}
                 subtitle={t.plans.proof.desc}
                 points={[...(editions.includes('photos') ? [t.plans.photos.desc] : []), P.chat.evidence, P.chat.clean]}
                 cta={P.chat.cta}
@@ -755,10 +781,10 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   const owned = allUnlocked || freePlan(e);
                   return (
                     <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
-                      <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && (
-                          <span className="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : price}</span>
+                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : <Price locale={locale} />}</span>
                         )}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
@@ -781,6 +807,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   );
                 })}
               </div>
+              {paidPreview && <div className="mt-4">{paidPreview}</div>}
               {/* The sample is free in every version: say what a real chat costs instead of the payment terms. */}
               {isSample && <p className="mt-3 text-sm text-ink/80">{S.trust.limits(siteConfig.free.screenshots, price, t.plans.proof.name)}</p>}
               {!allUnlocked && !isSample && (

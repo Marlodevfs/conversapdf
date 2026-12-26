@@ -28,10 +28,37 @@ export function formatPrice(locale: Locale): string {
   return new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency, maximumFractionDigits: amount % 1 ? 2 : 0, minimumFractionDigits: amount % 1 ? 2 : 0 }).format(amount);
 }
 
+/** Written after the price while Polar adds the taxes on top of it (siteConfig.tax). */
+const plusTax: Record<Locale, string> = {
+  es: ' + impuestos',
+  pt: ' + impostos',
+  it: ' + tasse',
+  fr: '\u00a0+\u00a0taxes',
+  de: ' + Steuern',
+  en: ' + tax',
+  ja: '（税別）',
+  ko: ' (세금 별도)',
+  th: ' + ภาษี',
+  'zh-tw': '（未稅）',
+  ar: ' + الضرائب',
+  id: ' + pajak',
+  tr: ' + vergi',
+};
+export const taxSuffix = (locale: Locale): string => (siteConfig.tax.mode === 'added' ? plusTax[locale] : '');
+
+/** The total a buyer in France sees in Polar's window, for the pages priced in euros. */
+export const taxExampleTotal = (locale: Locale): string =>
+  new Intl.NumberFormat(intlLocale[locale], { style: 'currency', currency: 'EUR' }).format(siteConfig.tax.exampleTotal);
+
 /** Decimal string for structured data (JSON-LD Offer.price). */
 export const priceValue = (locale: Locale) => {
   const { amount, currency } = priceFor(locale);
-  return { price: amount % 1 ? amount.toFixed(2) : String(amount), priceCurrency: currency };
+  const price = amount % 1 ? amount.toFixed(2) : String(amount);
+  return {
+    price,
+    priceCurrency: currency,
+    priceSpecification: { '@type': 'PriceSpecification', price, priceCurrency: currency, valueAddedTaxIncluded: siteConfig.tax.mode === 'included' },
+  };
 };
 
 /**
@@ -98,4 +125,10 @@ export function splitAtPrice(locale: Locale, text: string): [string, string] | n
   if (at >= 0) return [text.slice(0, at), text.slice(at + standard.length)];
   const m = WRITTEN_PRICE.exec(text);
   return m ? [text.slice(0, m.index), text.slice(m.index + m[0].length)] : null;
+}
+
+/** The same sentence with `price` in place of the standard one, taxes mentioned. Unchanged when it quotes none. */
+export function quotePrice(locale: Locale, text: string, price = formatPrice(locale)): string {
+  const parts = splitAtPrice(locale, text);
+  return parts ? parts[0] + price + taxSuffix(locale) + parts[1] : text;
 }

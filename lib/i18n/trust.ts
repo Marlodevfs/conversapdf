@@ -180,8 +180,6 @@ export interface BuyStrings {
   title: (count: string) => string;
   /** The same for screenshots. */
   shotsTitle: (count: string) => string;
-  /** Under the buy button: the payment methods the Polar checkout offers (card; Apple Pay and Google Pay on devices that have them). */
-  methods: string;
   /** Three short lines under the buy button of the purchase dialog. Each must stay true. */
   reassure: [string, string, string];
   /** After a reload by the payment page, once the chat is back. */
@@ -209,7 +207,6 @@ export const buyEs: BuyStrings = {
     unlock: (p) => `Descargar mi PDF — ${p}`,
     title: (n) => `Tu PDF completo: ${n} mensajes`,
     shotsTitle: (n) => `Tu PDF: ${n} capturas`,
-    methods: "Tarjeta, Apple Pay o Google Pay",
     reassure: ["Pago único, sin suscripción", "Procesado en tu navegador: ningún archivo se envía a un servidor", "Descarga inmediata tras el pago"],
     restored: "Pago recibido. Recuperamos tu chat: el PDF se está creando.",
     guarantee: `Reembolso en 14 días, sea cual sea el motivo.`,
@@ -228,7 +225,6 @@ export const buyPt: BuyStrings = {
     unlock: (p) => `Baixar meu PDF — ${p}`,
     title: (n) => `Seu PDF completo: ${n} mensagens`,
     shotsTitle: (n) => `Seu PDF: ${n} capturas`,
-    methods: "Cartão, Apple Pay ou Google Pay",
     reassure: ["Pagamento único, sem assinatura", "Processado no seu navegador: nenhum arquivo é enviado a um servidor", "Download imediato após o pagamento"],
     restored: "Pagamento recebido. Recuperamos sua conversa: o PDF está sendo criado.",
     guarantee: `Reembolso em até 14 dias, seja qual for o motivo.`,
@@ -247,7 +243,6 @@ export const buyIt: BuyStrings = {
     unlock: (p) => `Scarica il mio PDF — ${p}`,
     title: (n) => `Il tuo PDF completo: ${n} messaggi`,
     shotsTitle: (n) => `Il tuo PDF: ${n} screenshot`,
-    methods: "Carta, Apple Pay o Google Pay",
     reassure: ["Pagamento unico, nessun abbonamento", "Elaborato nel tuo browser: nessun file inviato a un server", "Download immediato dopo il pagamento"],
     restored: "Pagamento ricevuto. Abbiamo recuperato la chat: il PDF è in preparazione.",
     guarantee: `Rimborso entro 14 giorni, qualunque sia il motivo.`,
@@ -266,7 +261,6 @@ export const buyFr: BuyStrings = {
     unlock: (p) => `Télécharger mon PDF — ${p}`,
     title: (n) => `Votre PDF complet : ${n} messages`,
     shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
-    methods: "Carte bancaire, Apple Pay ou Google Pay",
     reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
     restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
     guarantee: `Remboursé sous 14 jours, quelle que soit la raison.`,
@@ -285,7 +279,6 @@ export const buyDe: BuyStrings = {
     unlock: (p) => `Mein PDF herunterladen — ${p}`,
     title: (n) => `Dein vollständiges PDF: ${n} Nachrichten`,
     shotsTitle: (n) => `Dein PDF: ${n} Screenshots`,
-    methods: "Karte, Apple Pay oder Google Pay",
     reassure: ["Einmalige Zahlung, kein Abo", "Verarbeitung in deinem Browser: keine Datei wird an einen Server gesendet", "Sofortiger Download nach der Zahlung"],
     restored: "Zahlung erhalten. Dein Chat wurde wiederhergestellt: das PDF wird erstellt.",
     guarantee: `Geld zurück innerhalb von 14 Tagen, egal aus welchem Grund.`,
@@ -304,7 +297,6 @@ export const buyEn: BuyStrings = {
     unlock: (p) => `Download my PDF — ${p}`,
     title: (n) => `Your full PDF: ${n} messages`,
     shotsTitle: (n) => `Your PDF: ${n} screenshots`,
-    methods: "Card, Apple Pay or Google Pay",
     reassure: ["One-time payment, no subscription", "Processed in your browser: no file is sent to a server", "Instant download after payment"],
     restored: "Payment received. Your chat was restored: the PDF is being created.",
     guarantee: `14-day refund, whatever the reason.`,
@@ -323,7 +315,6 @@ export const buyJa: BuyStrings = {
     unlock: (p) => `PDFをダウンロード — ${p}`,
     title: (n) => `完全版PDF：${n}件のメッセージ`,
     shotsTitle: (n) => `PDF：スクリーンショット${n}枚`,
-    methods: "カード、Apple Pay、Google Pay",
     reassure: ["1回払い、サブスクなし", "ブラウザ内で処理：ファイルはサーバーに送信されません", "支払い後すぐにダウンロード"],
     restored: "お支払いを確認しました。トークを復元し、PDFを作成しています。",
     guarantee: `14日以内なら、理由を問わず返金します。`,
@@ -342,7 +333,6 @@ export const buyKo: BuyStrings = {
     unlock: (p) => `PDF 다운로드 — ${p}`,
     title: (n) => `전체 PDF: 메시지 ${n}개`,
     shotsTitle: (n) => `PDF: 스크린샷 ${n}장`,
-    methods: "카드, Apple Pay, Google Pay",
     reassure: ["1회 결제, 구독 없음", "브라우저에서 처리: 서버로 파일을 보내지 않습니다", "결제 후 바로 다운로드"],
     restored: "결제가 확인되었습니다. 대화를 복구했고 PDF를 만드는 중입니다.",
     guarantee: `14일 이내에는 이유를 불문하고 환불해 드립니다.`,
@@ -361,7 +351,6 @@ export const buyTh: BuyStrings = {
     unlock: (p) => `ดาวน์โหลด PDF — ${p}`,
     title: (n) => `PDF ฉบับเต็ม: ${n} ข้อความ`,
     shotsTitle: (n) => `PDF: ภาพหน้าจอ ${n} ภาพ`,
-    methods: "บัตร, Apple Pay หรือ Google Pay",
     reassure: ["จ่ายครั้งเดียว ไม่มีการสมัครสมาชิก", "ประมวลผลในเบราว์เซอร์ของคุณ ไม่มีไฟล์ถูกส่งไปยังเซิร์ฟเวอร์", "ดาวน์โหลดได้ทันทีหลังชำระเงิน"],
     restored: "ได้รับการชำระเงินแล้ว กู้คืนแชทของคุณแล้ว กำลังสร้าง PDF",
     guarantee: `คืนเงินภายใน 14 วัน ไม่ว่าด้วยเหตุผลใด`,
@@ -380,7 +369,6 @@ export const buyZhTw: BuyStrings = {
     unlock: (p) => `下載我的 PDF — ${p}`,
     title: (n) => `完整 PDF：${n} 則訊息`,
     shotsTitle: (n) => `PDF：${n} 張截圖`,
-    methods: "信用卡、Apple Pay 或 Google Pay",
     reassure: ["一次付費，無需訂閱", "在您的瀏覽器中處理：不會將任何檔案傳送到伺服器", "付款後立即下載"],
     restored: "已收到付款。已恢復您的聊天記錄，正在建立 PDF。",
     guarantee: `14 天內可退款，不問原因。`,
@@ -399,7 +387,6 @@ export const buyAr: BuyStrings = {
     unlock: (p) => `تنزيل ملف PDF — ${p}`,
     title: (n) => `ملف PDF الكامل: ${n} رسالة`,
     shotsTitle: (n) => `ملف PDF: ${n} لقطة شاشة`,
-    methods: "بطاقة أو Apple Pay أو Google Pay",
     reassure: ["دفعة واحدة، بلا اشتراك", "المعالجة داخل متصفحك: لا يُرسَل أي ملف إلى خادم", "تنزيل فوري بعد الدفع"],
     restored: "تم استلام الدفع. استعدنا محادثتك، ويجري الآن إنشاء ملف PDF.",
     guarantee: `استرداد المبلغ خلال 14 يوماً مهما كان السبب.`,
@@ -418,7 +405,6 @@ export const buyId: BuyStrings = {
     unlock: (p) => `Unduh PDF saya — ${p}`,
     title: (n) => `PDF lengkap Anda: ${n} pesan`,
     shotsTitle: (n) => `PDF Anda: ${n} tangkapan layar`,
-    methods: "Kartu, Apple Pay, atau Google Pay",
     reassure: ["Sekali bayar, tanpa langganan", "Diproses di browser Anda: tidak ada file yang dikirim ke server", "Unduh langsung setelah pembayaran"],
     restored: "Pembayaran diterima. Obrolan Anda dipulihkan: PDF sedang dibuat.",
     guarantee: `Uang kembali dalam 14 hari, apa pun alasannya.`,
@@ -437,7 +423,6 @@ export const buyTr: BuyStrings = {
     unlock: (p) => `PDF’imi indir — ${p}`,
     title: (n) => `Tam PDF’iniz: ${n} mesaj`,
     shotsTitle: (n) => `PDF’iniz: ${n} ekran görüntüsü`,
-    methods: "Kart, Apple Pay veya Google Pay",
     reassure: ["Tek seferlik ödeme, abonelik yok", "Tarayıcınızda işlenir: hiçbir dosya sunucuya gönderilmez", "Ödemeden hemen sonra indirme"],
     restored: "Ödeme alındı. Sohbetiniz geri yüklendi: PDF oluşturuluyor.",
     guarantee: `14 gün içinde, nedeni ne olursa olsun iade.`,
