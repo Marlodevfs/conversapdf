@@ -2,6 +2,7 @@ import PriceText from '@/components/PriceText';
 import type { Metadata } from 'next';
 import { answerLabel, guideAnswer } from '@/lib/guides/answers';
 import Link from 'next/link';
+import { Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { hasFeature, isLocale, locales, siteConfig, type Locale } from '@/config/site';
 import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
@@ -13,6 +14,7 @@ import { priceValue } from '@/lib/pricing';
 import { buy } from '@/lib/i18n/trust';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
+import SampleProofLink from '@/components/SampleProofLink';
 import AnalyzerTool from '@/components/AnalyzerTool';
 import { analyzer, type AnalyzerStrings } from '@/lib/analyzer/i18n';
 import ScreenshotTool from '@/components/ScreenshotTool';
@@ -139,6 +141,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   const howTo = g.sections.find((s) => s.steps);
   const answer = guideAnswer(locale, g.key);
+  const updated = g.updated ?? contentUpdated;
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -151,7 +154,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       mainEntityOfPage: url,
       image: `${siteConfig.url}/${locale}/opengraph-image`,
       datePublished: sitePublished,
-      dateModified: contentUpdated,
+      dateModified: updated,
       author: { '@id': organization['@id'] },
       publisher: organization,
     },
@@ -183,6 +186,13 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   ];
   const related = guidesFor(locale).filter((x) => x.key !== g.key);
 
+  const answerBox = (
+    <p className="mt-4 rounded-[14px] border-s-4 border-leaf bg-leaf-light/60 px-4 py-3 text-[15px] leading-relaxed text-ink sm:mt-5 sm:px-5 sm:py-4 sm:text-base">
+      <strong className="font-bold text-leaf-dark">{answerLabel[locale]}{locale === 'fr' ? '\u00a0: ' : locale === 'ja' || locale === 'zh-tw' ? '：' : ': '}</strong>
+      {answer}
+    </p>
+  );
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -195,17 +205,21 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
         <h1 className="text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.05] font-display font-extrabold tracking-display">{g.h1}</h1>
         <p className="mt-3 text-sm text-ink/70">
           {updatedLabel[locale]}{' '}
-          <time dateTime={contentUpdated}>
-            {new Intl.DateTimeFormat(intlLocale[locale], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(contentUpdated))}
+          <time dateTime={updated}>
+            {new Intl.DateTimeFormat(intlLocale[locale], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(updated))}
           </time>
         </p>
         {/* The short answer leads (the whole method, quotable on its own); the intro moves under the tool
             so the upload button stays as high as before. */}
-        {answer ? (
-          <p className="mt-4 rounded-[14px] border-s-4 border-leaf bg-leaf-light/60 px-4 py-3 text-[15px] leading-relaxed text-ink sm:mt-5 sm:px-5 sm:py-4 sm:text-base">
-            <strong className="font-bold text-leaf-dark">{answerLabel[locale]}{locale === 'fr' ? '\u00a0: ' : locale === 'ja' || locale === 'zh-tw' ? '：' : ': '}</strong>
-            {answer}
-          </p>
+        {g.offer ? (
+          <>
+            <p className="mt-4 text-lg leading-relaxed text-ink/80">{g.offer.lead}</p>
+            <div className="mt-2">
+              <SampleProofLink locale={locale} />
+            </div>
+          </>
+        ) : answer ? (
+          answerBox
         ) : (
           <p className="mt-5 text-lg leading-relaxed text-ink/80">{g.intro}</p>
         )}
@@ -218,6 +232,24 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       </section>
 
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
+        {g.offer && (
+          <section className="mt-4 rounded-[20px] border border-leaf/20 bg-leaf-light p-5 sm:p-7">
+            <h2 className="text-2xl font-bold tracking-tight">{g.offer.title}</h2>
+            <ul className="mt-4 space-y-2.5">
+              {g.offer.included.map((x) => (
+                <li key={x} className="flex gap-2.5">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-ink/80"><PriceText locale={locale} text={g.offer.price} /></p>
+            <a href="#tool" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-leaf px-6 py-3 font-semibold text-white hover:bg-leaf-dark">
+              {g.offer.cta}
+            </a>
+          </section>
+        )}
+        {g.offer && answer && <div className="mt-8">{answerBox}</div>}
         {answer && <p className="mt-8 text-lg leading-relaxed text-ink/80">{g.intro}</p>}
         {g.sections.map((s) => (
           <section key={s.h} className="mt-8">
@@ -235,6 +267,11 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
                 {s.bullets.map((x) => <li key={x}>{x}</li>)}
               </ul>
             )}
+            {s.links?.map((l) => (
+              <a key={l.href} href={l.href} rel="noopener" className="inline-flex min-h-11 items-center font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
+                {l.label}
+              </a>
+            ))}
           </section>
         ))}
       </article>

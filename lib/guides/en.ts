@@ -147,41 +147,80 @@ export const guidesEn: Guide[] = [
     key: 'evidence',
     slug: 'whatsapp-chat-as-evidence',
     label: 'Use a WhatsApp chat as evidence',
-    metaTitle: 'WhatsApp Chat as Evidence: How to Present It | ConversaPDF',
+    updated: '2026-12-26',
+    metaTitle: 'WhatsApp Chat as Evidence: PDF for Lawyers | ConversaPDF',
     metaDescription:
-      'How to prepare a clear PDF of a WhatsApp conversation for a lawyer, a court case or a complaint: full export, dates, times and a file fingerprint.',
-    h1: 'WhatsApp chat as evidence: how to prepare it',
+      'Turn a WhatsApp chat into a PDF your lawyer can read and cite: numbered messages, dates, times, photos and a file fingerprint. Nothing is uploaded.',
+    h1: 'WhatsApp chat as evidence: a PDF your lawyer can read and cite',
+    offer: {
+      lead: 'Every message gets a number, a date and a time, in one document. The file is read on your device, so your private messages are never uploaded.',
+      title: 'What the Evidence PDF contains',
+      included: [
+        'A number on every message, so your lawyer can write “see message 214”',
+        'A cover page with the participants, the period and the number of messages',
+        'Dates and times, to the second when your export has them',
+        'Your photos, at the point in the chat where they were sent',
+        'The SHA-256 fingerprint of your original export file',
+        'An option to hide phone numbers',
+      ],
+      price: 'The Evidence PDF costs €4.99 per chat, paid once. You see the start of your own PDF before you pay, and you can ask for a refund within 14 days, whatever the reason. The text PDF of the whole chat is free.',
+      cta: 'Choose my chat export',
+    },
     intro:
-      'Landlords, employers, ex-partners, insurers: plenty of disputes come down to what was said on WhatsApp. A pile of screenshots is hard to read and easy to challenge. A complete, ordered document is far more useful to your lawyer.',
+      'Landlords, employers, ex-partners, insurers: many disputes come down to what was said on WhatsApp. A lawyer can work much faster from one complete, numbered document than from forty screenshots.',
     sections: [
       {
-        h: 'Why screenshots aren’t enough',
+        h: 'Why screenshots cause problems',
         bullets: [
-          'They don’t show the full context and can look cherry-picked.',
-          'Dates aren’t always visible and the order gets lost easily.',
-          'They’re awkward to print and to reference (“see page 4, the 7:20 pm message”).',
+          'They leave out what came before and after, so the other side can say you picked the parts that suit you.',
+          'The date is often missing, and the order gets lost.',
+          'Nobody can point to a precise message in a pile of images.',
         ],
       },
       {
-        h: 'How to prepare a solid document',
+        h: 'How to prepare the document',
         steps: [
-          'Export the full conversation from WhatsApp, with media if the photos matter.',
-          'Keep the exported file exactly as it is, unopened and unedited, and keep the phone too.',
-          'In ConversaPDF, choose the Evidence edition: a cover page with participants and period, times to the second, and the SHA-256 fingerprint of the original file.',
-          'Give your lawyer both the PDF and the original file: the fingerprint lets anyone check the file hasn’t changed.',
+          'Export the whole conversation from WhatsApp, with media if the photos matter.',
+          'Keep the exported file exactly as it is. Don’t rename, unzip or edit it. Keep the phone and the chat too.',
+          'Choose that file on this page and pick the Evidence edition.',
+          'Give your lawyer the PDF and the original export file, and tell them which message numbers matter.',
         ],
       },
       {
-        h: 'What a PDF doesn’t replace',
+        h: 'What the fingerprint shows, and what it doesn’t',
         p: [
-          'Whether evidence is admitted, and how much weight it carries, is up to the court. If the other side disputes the chat, a forensic examination of the phone by an expert is the usual next step. ConversaPDF gives you a clear, verifiable document, but it is not a certification or legal advice: always check with your lawyer.',
+          'The SHA-256 fingerprint is a code calculated from your export file. Anyone can calculate it again: if the code matches the one on the cover page, the file is the same one the PDF was made from. Change one letter in the file and the code changes.',
+          'It does not show who typed a message, or that nothing was changed before the export. That is why the phone matters: if the chat is disputed, an expert can examine it.',
+        ],
+      },
+      {
+        h: 'In the United States',
+        p: [
+          'In federal courts, Rule 902(14) of the Federal Rules of Evidence allows a qualified person to certify a copy of electronic data, usually by comparing fingerprints (hash values). It covers authenticity only: the other side can still object, for example on hearsay or relevance. The fingerprint on your PDF is not that certification. State courts have their own rules.',
+        ],
+        links: [{ label: 'Rule 902, Cornell Law School', href: 'https://www.law.cornell.edu/rules/fre/rule_902' }],
+      },
+      {
+        h: 'In family courts in England and Wales',
+        p: [
+          'WhatsApp messages must not go in the court bundle unless the court directs otherwise, and an electronic bundle is limited to 350 pages without permission (Practice Direction 27A, paragraphs 5.2 and 11.2). Ask your solicitor or the court before adding a long chat, and use the date filter to keep the period that matters.',
+        ],
+        links: [{ label: 'Practice Direction 27A, Ministry of Justice', href: 'https://www.justice.gov.uk/courts/procedure-rules/family/practice_directions/pd_part_27a' }],
+      },
+      {
+        h: 'What this PDF doesn’t replace',
+        p: [
+          'The court decides whether a chat is admitted and how much weight it carries. ConversaPDF is not a law firm, and the PDF is neither a certification nor legal advice: check with your lawyer what your court expects.',
         ],
       },
     ],
     faqs: [
-      { q: 'What is the SHA-256 fingerprint?', a: 'A code computed from the exported file. Change a single letter in the file and the code changes. It shows the original hasn’t been altered.' },
-      { q: 'Can I keep only a date range?', a: 'Yes, you can set a start and end date. For legal use, it’s usually better to export everything and point to the key parts.' },
+      { q: 'Will a court accept this PDF?', a: 'No tool can promise that: the judge decides, and the rules depend on the country and the court. The PDF gives your lawyer a complete, numbered document, with a fingerprint to check the original file against.' },
+      { q: 'Is my chat uploaded to a server?', a: 'No. The file is read and the PDF is made in your browser. Your messages and photos never leave your device.' },
+      { q: 'What is the SHA-256 fingerprint?', a: 'A code calculated from the exported file. Change a single letter in the file and the code changes, so anyone can check that a file is the one the PDF was made from.' },
+      { q: 'Can I keep only a date range?', a: 'Yes, you can set a start and end date. Keep the full export file as well, so your lawyer can check the context.' },
       { q: 'Will the other person know I exported the chat?', a: 'No, WhatsApp doesn’t notify participants.' },
+      { q: 'I only have screenshots. Can I use them?', a: 'Yes. Choose your screenshots in the tool above: they are put in order in one PDF, and the Evidence edition adds a cover page and the fingerprint of each image.' },
     ],
   },
   {
