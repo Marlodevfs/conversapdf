@@ -176,7 +176,7 @@ export const legalId: Record<LegalSlug, LegalPage> = {
       { h: 'Layanan', p: ["ConversaPDF mengubah chat yang diekspor dari WhatsApp, Instagram, Messenger, LINE, dan KakaoTalk menjadi PDF, begitu juga screenshot dari aplikasi pesan apa pun. PDF teks gratis. PDF dengan foto gratis hingga 100 pesan, lalu berbayar. Edisi “Bukti” berbayar. Untuk screenshot, PDF biasa gratis hingga 2 gambar. Satu pembelian berlaku untuk satu chat."] },
       { h: 'Tanggung jawab Anda', p: ['Ubah hanya chat yang Anda ikuti atau yang berhak Anda gunakan, dan hormati privasi peserta lain.'] },
       { h: 'Penggunaan sebagai bukti', p: ['ConversaPDF bukan layanan sertifikasi maupun kantor hukum. Bobot dokumen sebagai bukti ditentukan oleh pengadilan.'] },
-      { h: 'Pembelian', p: ['Pembelian dilakukan melalui Polar (polar.sh), Merchant of Record kami, dan ketentuan penjualannya juga berlaku.', "Harga ditampilkan sebelum Anda membeli. Tergantung negara Anda, pajak mungkin ditambahkan: total pastinya muncul di jendela pembayaran sebelum Anda membayar."] },
+      { h: 'Pembelian', p: ['Pembelian dilakukan melalui Polar (polar.sh), Merchant of Record kami, dan ketentuan penjualannya juga berlaku.', "Harga ditampilkan sebelum Anda membeli dan sudah termasuk pajak: itulah jumlah yang Anda bayar."] },
       { h: "Pembelian Anda", p: ["Pembelian Anda disimpan di browser ini, khusus untuk file ini. Anda bisa membuat ulang PDF sebanyak yang Anda mau, dengan tanggal atau opsi lain. Pembelian tidak ikut ke perangkat atau browser lain, dan hilang jika Anda menghapus data browser atau mengekspor ulang chat. Simpan PDF dan file aslinya. Ada masalah? Hubungi kami."] },
     ],
   },

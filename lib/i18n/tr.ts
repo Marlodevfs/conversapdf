@@ -176,7 +176,7 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
       { h: 'Hizmet', p: ["ConversaPDF; WhatsApp, Instagram, Messenger, LINE ve KakaoTalk’tan dışa aktarılan sohbetleri ve herhangi bir mesajlaşma uygulamasının ekran görüntülerini PDF’e dönüştürür. Metin PDF’i ücretsizdir. Fotoğraflı PDF 100 mesaja kadar ücretsiz, üzeri ücretlidir. “Delil” sürümü ücretlidir. Ekran görüntülerinde sade PDF 2 görsele kadar ücretsizdir. Bir satın alma bir sohbet için geçerlidir."] },
       { h: 'Sorumluluğunuz', p: ['Yalnızca katılımcısı olduğunuz veya kullanma hakkınız bulunan sohbetleri dönüştürün ve diğer katılımcıların gizliliğine saygı gösterin.'] },
       { h: 'Delil olarak kullanım', p: ['ConversaPDF ne bir tasdik hizmeti ne de bir hukuk bürosudur. Bir belgenin delil olarak değerine mahkeme karar verir.'] },
-      { h: 'Satın alma', p: ['Satın almalar, satıcı kuruluşumuz Polar (polar.sh) üzerinden yapılır ve Polar’ın satış koşulları da geçerlidir.', "Fiyat satın almadan önce gösterilir. Ülkenize göre vergi eklenebilir: kesin toplam, ödemeden önce ödeme penceresinde görünür."] },
+      { h: 'Satın alma', p: ['Satın almalar, satıcı kuruluşumuz Polar (polar.sh) üzerinden yapılır ve Polar’ın satış koşulları da geçerlidir.', "Fiyat satın almadan önce vergiler dahil gösterilir: ödeyeceğiniz tutar budur."] },
       { h: "Satın alımınız", p: ["Satın alımınız bu tarayıcıda, yalnızca bu dosya için kaydedilir. PDF’i başka tarih veya seçeneklerle istediğiniz kadar yeniden oluşturabilirsiniz. Satın alım başka bir cihaza veya tarayıcıya geçmez; tarayıcı verilerini siler veya sohbeti yeniden dışa aktarırsanız kaybolur. PDF’inizi ve orijinal dosyayı saklayın. Bir sorun mu var? Bize yazın."] },
     ],
   },
