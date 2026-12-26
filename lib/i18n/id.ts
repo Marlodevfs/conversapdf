@@ -95,7 +95,7 @@ export const uiId: UiStrings = {
     title: 'Privasi dan keamanan',
     points: [
       { title: 'Diproses di perangkat Anda', text: 'File dibaca dan PDF dibuat di browser Anda. Chat Anda tidak pernah dikirim ke server kami.' },
-      { title: 'Tanpa akun, tanpa penyimpanan', text: 'Tanpa pendaftaran. Kami tidak menyimpan pesan atau foto Anda: tutup tab dan tidak ada yang tersisa.' },
+      { title: 'Tanpa akun, tanpa penyimpanan', text: "Tanpa pendaftaran. Kami tidak menyimpan pesan atau foto Anda." },
       { title: 'Pembayaran aman', text: 'Pembayaran ditangani oleh Polar, reseller resmi kami. Kami tidak pernah melihat data kartu Anda.' },
     ],
   },
@@ -107,11 +107,12 @@ export const uiId: UiStrings = {
     { q: 'Bagaimana mengekspor chat WhatsApp di iPhone atau Android?', a: 'Di iPhone: buka chat, ketuk nama kontak, lalu “Ekspor Chat”. Di Android: ⋮ > Lainnya > “Ekspor chat”. Pilih sertakan media untuk menyimpan foto, lalu letakkan file di sini.' },
     { q: 'Apakah foto ikut masuk ke PDF?', a: 'Ya, pada edisi “Dengan foto” dan “Bukti”, selama Anda mengekspor chat dengan media. Setiap foto muncul di tempatnya di dalam percakapan.' },
     { q: 'Apakah lawan bicara tahu saya mengekspor chat?', a: 'Tidak. Mengekspor chat dari WhatsApp tidak mengirim pemberitahuan ke peserta lain.' },
-    { q: 'Bisakah dipakai sebagai bukti di pengadilan?', a: 'PDF yang jelas dan lengkap jauh lebih berguna daripada tangkapan layar, dan edisi “Bukti” menyertakan sidik jari SHA-256 dari file asli untuk menunjukkan bahwa file tidak diubah. Namun diterima atau tidaknya sebuah bukti adalah keputusan pengadilan: selalu konsultasikan dengan pengacara Anda.' },
+    { q: 'Bisakah dipakai sebagai bukti di pengadilan?', a: 'PDF yang jelas dan lengkap jauh lebih berguna daripada tangkapan layar, dan edisi “Bukti” menyertakan sidik jari SHA-256 dari file asli untuk memeriksa bahwa sebuah file adalah file yang dipakai membuat PDF. Namun diterima atau tidaknya sebuah bukti adalah keputusan pengadilan: selalu konsultasikan dengan pengacara Anda.' },
     { q: 'Apakah bisa untuk chat grup?', a: 'Bisa. Setiap peserta tampil dengan namanya dalam warna yang berbeda.' },
     { q: 'Bagaimana dengan pesan suara dan video?', a: 'PDF tidak bisa memutar suara atau video: keduanya dicantumkan di tempatnya dengan nama file.' },
     { q: 'Apakah bisa di ponsel?', a: 'Bisa, di iPhone dan Android. Untuk chat yang sangat panjang dengan banyak foto, komputer akan lebih cepat.' },
     { q: 'File saya tidak dikenali, apa yang harus dilakukan?', a: 'Pastikan Anda memakai opsi “Ekspor chat” WhatsApp dan letakkan file .zip atau .txt tanpa diubah. Jika masih gagal, hubungi kami.' },
+    { q: "Bisakah saya membuat PDF lagi setelah membeli?", a: "Pembelian Anda disimpan di browser ini, khusus untuk file ini. Anda bisa membuat ulang PDF sebanyak yang Anda mau, dengan tanggal atau opsi lain. Pembelian tidak ikut ke perangkat atau browser lain, dan hilang jika Anda menghapus data browser atau mengekspor ulang chat. Simpan PDF dan file aslinya. Ada masalah? Hubungi kami." },
     { q: 'Bisakah saya meminta pengembalian dana?', a: `Bisa, dalam 14 hari dan apa pun alasannya: tulis kepada kami dan kami kembalikan dana Anda.` },
   ],
   footer: {
@@ -136,7 +137,7 @@ export const pdfId: PdfStrings = {
   generatedOn: 'Dokumen dibuat pada',
   proofTitle: 'Catatan percakapan',
   proofNote: (a) =>
-    `Dokumen ini mereproduksi dengan setia file yang diekspor dari ${a}. Sidik jari SHA-256 memungkinkan pemeriksaan bahwa file sumber tidak diubah: jika dihitung ulang pada file yang sama, hasilnya identik. Dokumen ini bukan sertifikasi maupun nasihat hukum; bobotnya sebagai bukti ditentukan oleh pengadilan.`,
+    `Dokumen ini mereproduksi dengan setia file yang diekspor dari ${a}. Sidik jari SHA-256 memungkinkan pemeriksaan bahwa file sumber tidak diubah sejak dokumen ini dibuat: jika dihitung ulang pada file yang sama, hasilnya identik. Dokumen ini bukan sertifikasi maupun nasihat hukum; bobotnya sebagai bukti ditentukan oleh pengadilan.`,
   attachment: 'Lampiran',
   photoMissing: 'Foto tidak disertakan dalam ekspor',
   mediaOmitted: 'File tidak disertakan dalam ekspor',
@@ -162,19 +163,21 @@ export const legalId: Record<LegalSlug, LegalPage> = {
   privacy: {
     title: 'Kebijakan privasi',
     sections: [
-      { h: 'Chat Anda tidak pernah keluar dari perangkat', p: ['File yang Anda ekspor dari WhatsApp dibaca dan PDF dibuat langsung di browser Anda. Kami tidak mengunggah, menyimpan, atau melihat chat maupun foto Anda.'] },
-      { h: 'Pembayaran', p: ['Pembayaran ditangani oleh Polar (polar.sh), Merchant of Record kami. Polar memproses data pembayaran dan email Anda sesuai kebijakan privasinya sendiri. Kami hanya menerima konfirmasi pembayaran.'] },
-      { h: 'Data teknis', p: ['Penyedia hosting kami (Cloudflare) mencatat data teknis seperti alamat IP untuk menjalankan dan mengamankan situs. Kami mengukur kunjungan secara anonim dan tanpa cookie dengan GoatCounter.'] },
-      { h: 'Hak Anda', p: [`Anda dapat menggunakan hak akses, koreksi, dan penghapusan dengan menulis ke ${mail}.`] },
+      { h: 'Chat Anda tidak pernah keluar dari perangkat', p: ["File yang Anda pilih dibaca dan PDF dibuat di browser Anda. Kami tidak mengunggah, menyimpan, atau melihat chat maupun foto Anda."] },
+      { h: "Yang tersimpan di perangkat Anda", p: ["Browser Anda mengingat file yang sudah dibayar sebagai kode yang dihitung dari file, bukan isinya. Selama pembayaran, chat juga disimpan di perangkat Anda untuk berjaga-jaga jika halaman dimuat ulang. Chat dihapus saat pembayaran selesai atau, jika Anda menutup halaman sebelumnya, pada kunjungan berikutnya. Anda bisa menghapus semuanya dengan menghapus data situs ini di browser."] },
+      { h: 'Pembayaran', p: ["Pembayaran ditangani oleh Polar (polar.sh), Merchant of Record kami, sesuai kebijakan privasinya sendiri. Kami tidak pernah melihat kartu Anda. Di Polar, kami dapat melihat pesanan dan alamat email Anda."] },
+      { h: 'Data teknis', p: ["Penyedia hosting kami (Cloudflare) mencatat data teknis seperti alamat IP untuk menjalankan dan mengamankan situs. Program yang membuka jendela pembayaran dimuat dari jsDelivr, yang karena itu juga menerima alamat IP Anda. GoatCounter menghitung kunjungan dan beberapa tindakan (file ditambahkan, PDF dibuat, klik beli), tanpa cookie dan tanpa menyimpan alamat IP. Isi chat Anda tidak pernah dikirim."], links: true },
+      { h: 'Hak Anda', p: [`Anda dapat menggunakan hak akses, koreksi, dan penghapusan dengan menulis ke ${mail}.`, "Anda juga dapat menghubungi otoritas perlindungan data di negara Anda."] },
     ],
   },
   terms: {
     title: 'Ketentuan penggunaan',
     sections: [
-      { h: 'Layanan', p: ['ConversaPDF mengubah chat yang diekspor dari WhatsApp menjadi PDF. PDF teks gratis; PDF dengan foto dan edisi “Bukti” sekali bayar per chat.'] },
+      { h: 'Layanan', p: ["ConversaPDF mengubah chat yang diekspor dari WhatsApp, Instagram, Messenger, LINE, dan KakaoTalk menjadi PDF, begitu juga screenshot dari aplikasi pesan apa pun. PDF teks gratis. PDF dengan foto gratis hingga 100 pesan, lalu berbayar. Edisi “Bukti” berbayar. Untuk screenshot, PDF biasa gratis hingga 2 gambar. Satu pembelian berlaku untuk satu chat."] },
       { h: 'Tanggung jawab Anda', p: ['Ubah hanya chat yang Anda ikuti atau yang berhak Anda gunakan, dan hormati privasi peserta lain.'] },
       { h: 'Penggunaan sebagai bukti', p: ['ConversaPDF bukan layanan sertifikasi maupun kantor hukum. Bobot dokumen sebagai bukti ditentukan oleh pengadilan.'] },
-      { h: 'Pembelian', p: ['Pembelian dilakukan melalui Polar (polar.sh), Merchant of Record kami, dan ketentuan penjualannya juga berlaku.'] },
+      { h: 'Pembelian', p: ['Pembelian dilakukan melalui Polar (polar.sh), Merchant of Record kami, dan ketentuan penjualannya juga berlaku.', "Harga ditampilkan sebelum Anda membeli. Tergantung negara Anda, pajak mungkin ditambahkan: total pastinya muncul di jendela pembayaran sebelum Anda membayar."] },
+      { h: "Pembelian Anda", p: ["Pembelian Anda disimpan di browser ini, khusus untuk file ini. Anda bisa membuat ulang PDF sebanyak yang Anda mau, dengan tanggal atau opsi lain. Pembelian tidak ikut ke perangkat atau browser lain, dan hilang jika Anda menghapus data browser atau mengekspor ulang chat. Simpan PDF dan file aslinya. Ada masalah? Hubungi kami."] },
     ],
   },
   refund: {

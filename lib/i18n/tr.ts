@@ -95,7 +95,7 @@ export const uiTr: UiStrings = {
     title: 'Gizlilik ve güvenlik',
     points: [
       { title: 'Cihazınızda işlenir', text: 'Dosya okunur ve PDF tarayıcınızda oluşturulur. Sohbetiniz sunucularımıza asla gönderilmez.' },
-      { title: 'Hesap yok, saklama yok', text: 'Kayıt yok. Mesajlarınızı veya fotoğraflarınızı saklamayız: sekmeyi kapatın, geriye hiçbir şey kalmaz.' },
+      { title: 'Hesap yok, saklama yok', text: "Kayıt yok. Mesajlarınızı veya fotoğraflarınızı saklamayız." },
       { title: 'Güvenli ödeme', text: 'Ödemeyi yetkili satıcımız Polar yönetir. Kart bilgilerinizi hiçbir zaman görmeyiz.' },
     ],
   },
@@ -107,11 +107,12 @@ export const uiTr: UiStrings = {
     { q: 'iPhone veya Android’de WhatsApp sohbeti nasıl dışa aktarılır?', a: 'iPhone’da: sohbeti açın, kişi adına dokunun, ardından “Sohbeti Dışa Aktar”. Android’de: ⋮ > Daha fazla > “Sohbeti dışa aktar”. Fotoğrafları korumak için medyayı dahil edin, sonra dosyayı buraya bırakın.' },
     { q: 'Fotoğraflar PDF’e dahil mi?', a: 'Evet, sohbeti medyayla dışa aktardıysanız “Fotoğraflı” ve “Delil” sürümlerinde. Her fotoğraf konuşmada yerinde görünür.' },
     { q: 'Karşı taraf sohbeti dışa aktardığımı öğrenir mi?', a: 'Hayır. WhatsApp’ta sohbeti dışa aktarmak diğer katılımcılara bildirim göndermez.' },
-    { q: 'Mahkemede delil olarak kullanabilir miyim?', a: 'Net ve eksiksiz bir PDF, ekran görüntülerinden çok daha faydalıdır; “Delil” sürümü değiştirilmediğini göstermek için orijinal dosyanın SHA-256 parmak izini içerir. Ancak bir delilin kabul edilip edilmeyeceğine mahkeme karar verir: her zaman avukatınıza danışın.' },
+    { q: 'Mahkemede delil olarak kullanabilir miyim?', a: 'Net ve eksiksiz bir PDF, ekran görüntülerinden çok daha faydalıdır; “Delil” sürümü bir dosyanın PDF’in oluşturulduğu dosya olduğunu kontrol etmek için orijinal dosyanın SHA-256 parmak izini içerir. Ancak bir delilin kabul edilip edilmeyeceğine mahkeme karar verir: her zaman avukatınıza danışın.' },
     { q: 'Grup sohbetleriyle çalışır mı?', a: 'Evet. Her katılımcı farklı bir renkte kendi adıyla görünür.' },
     { q: 'Ses kayıtları ve videolar ne olur?', a: 'PDF ses veya video oynatamaz: bunlar dosya adıyla yerlerinde listelenir.' },
     { q: 'Telefonda çalışır mı?', a: 'Evet, iPhone ve Android’de. Çok fotoğraflı çok uzun sohbetlerde bilgisayar daha hızlı olur.' },
     { q: 'Dosyam tanınmıyor, ne yapmalıyım?', a: 'WhatsApp’ın “Sohbeti dışa aktar” seçeneğini kullandığınızdan emin olun ve .zip veya .txt dosyasını değiştirmeden bırakın. Yine olmazsa bize yazın.' },
+    { q: "Satın aldıktan sonra PDF’i yeniden oluşturabilir miyim?", a: "Satın alımınız bu tarayıcıda, yalnızca bu dosya için kaydedilir. PDF’i başka tarih veya seçeneklerle istediğiniz kadar yeniden oluşturabilirsiniz. Satın alım başka bir cihaza veya tarayıcıya geçmez; tarayıcı verilerini siler veya sohbeti yeniden dışa aktarırsanız kaybolur. PDF’inizi ve orijinal dosyayı saklayın. Bir sorun mu var? Bize yazın." },
     { q: 'İade alabilir miyim?', a: `Evet, 14 gün içinde ve nedeni ne olursa olsun: bize yazın, ücretinizi iade edelim.` },
   ],
   footer: {
@@ -136,7 +137,7 @@ export const pdfTr: PdfStrings = {
   generatedOn: 'Belgenin oluşturulma tarihi',
   proofTitle: 'Sohbet kaydı',
   proofNote: (a) =>
-    `Bu belge, ${a} uygulamasından dışa aktarılan dosyayı aslına uygun biçimde yeniden üretir. SHA-256 parmak izi, kaynak dosyanın değiştirilmediğini kontrol etmeyi sağlar: aynı dosya üzerinde yeniden hesaplandığında aynı sonucu verir. Bu belge ne bir tasdik ne de hukuki danışmanlıktır; delil olarak değerine mahkeme karar verir.`,
+    `Bu belge, ${a} uygulamasından dışa aktarılan dosyayı aslına uygun biçimde yeniden üretir. SHA-256 parmak izi, kaynak dosyanın bu belge oluşturulduktan sonra değiştirilmediğini kontrol etmeyi sağlar: aynı dosya üzerinde yeniden hesaplandığında aynı sonucu verir. Bu belge ne bir tasdik ne de hukuki danışmanlıktır; delil olarak değerine mahkeme karar verir.`,
   attachment: 'Ek',
   photoMissing: 'Fotoğraf dışa aktarıma dahil edilmemiş',
   mediaOmitted: 'Dosya dışa aktarıma dahil edilmemiş',
@@ -162,19 +163,21 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
   privacy: {
     title: 'Gizlilik politikası',
     sections: [
-      { h: 'Sohbetiniz cihazınızdan çıkmaz', p: ['WhatsApp’tan dışa aktardığınız dosya okunur ve PDF doğrudan tarayıcınızda oluşturulur. Sohbetlerinizi veya fotoğraflarınızı yüklemeyiz, saklamayız ve görmeyiz.'] },
-      { h: 'Ödemeler', p: ['Ödemeleri satıcı kuruluşumuz (Merchant of Record) olan Polar (polar.sh) yönetir. Polar, ödeme bilgilerinizi ve e-postanızı kendi gizlilik politikasına göre işler. Biz yalnızca ödeme onayını alırız.'] },
-      { h: 'Teknik veriler', p: ['Barındırma sağlayıcımız (Cloudflare), siteyi çalıştırmak ve güvenliğini sağlamak için IP adresleri gibi teknik verileri kaydeder. Ziyaretleri GoatCounter ile anonim ve çerezsiz ölçeriz.'] },
-      { h: 'Haklarınız', p: [`Erişim, düzeltme ve silme haklarınızı ${mail} adresine yazarak kullanabilirsiniz.`] },
+      { h: 'Sohbetiniz cihazınızdan çıkmaz', p: ["Seçtiğiniz dosya tarayıcınızda okunur ve PDF tarayıcınızda oluşturulur. Sohbetlerinizi veya fotoğraflarınızı yüklemeyiz, saklamayız ve görmeyiz."] },
+      { h: "Cihazınızda kalanlar", p: ["Tarayıcınız, ödemesini yaptığınız dosyaları içeriğiyle değil, dosyadan hesaplanan bir kodla hatırlar. Ödeme sırasında sayfanın yeniden yüklenmesi ihtimaline karşı sohbet de cihazınızda tutulur. Ödeme bitince, sayfayı daha önce kapatırsanız bir sonraki ziyaretinizde silinir. Tarayıcınızda bu sitenin verilerini silerek her şeyi temizleyebilirsiniz."] },
+      { h: 'Ödemeler', p: ["Ödemeleri satıcı kuruluşumuz (Merchant of Record) olan Polar (polar.sh) kendi gizlilik politikasına göre yönetir. Kartınızı hiçbir zaman görmeyiz. Polar’da siparişinizi ve e-posta adresinizi görürüz."] },
+      { h: 'Teknik veriler', p: ["Barındırma sağlayıcımız (Cloudflare), siteyi çalıştırmak ve güvenliğini sağlamak için IP adresi gibi teknik verileri kaydeder. Ödeme penceresini açan program jsDelivr’den yüklenir; bu nedenle jsDelivr de IP adresinizi alır. GoatCounter ziyaretleri ve bazı işlemleri (dosya eklendi, PDF oluşturuldu, satın almaya tıklandı) çerezsiz ve IP adresini saklamadan sayar. Sohbetlerinizin içeriği asla gönderilmez."], links: true },
+      { h: 'Haklarınız', p: [`Erişim, düzeltme ve silme haklarınızı ${mail} adresine yazarak kullanabilirsiniz.`, "Ülkenizdeki veri koruma kurumuna da başvurabilirsiniz."] },
     ],
   },
   terms: {
     title: 'Kullanım koşulları',
     sections: [
-      { h: 'Hizmet', p: ['ConversaPDF, WhatsApp’tan dışa aktarılan sohbetleri PDF’e dönüştürür. Metin PDF’i ücretsizdir; fotoğraflı PDF ve “Delil” sürümü sohbet başına tek seferlik ödemedir.'] },
+      { h: 'Hizmet', p: ["ConversaPDF; WhatsApp, Instagram, Messenger, LINE ve KakaoTalk’tan dışa aktarılan sohbetleri ve herhangi bir mesajlaşma uygulamasının ekran görüntülerini PDF’e dönüştürür. Metin PDF’i ücretsizdir. Fotoğraflı PDF 100 mesaja kadar ücretsiz, üzeri ücretlidir. “Delil” sürümü ücretlidir. Ekran görüntülerinde sade PDF 2 görsele kadar ücretsizdir. Bir satın alma bir sohbet için geçerlidir."] },
       { h: 'Sorumluluğunuz', p: ['Yalnızca katılımcısı olduğunuz veya kullanma hakkınız bulunan sohbetleri dönüştürün ve diğer katılımcıların gizliliğine saygı gösterin.'] },
       { h: 'Delil olarak kullanım', p: ['ConversaPDF ne bir tasdik hizmeti ne de bir hukuk bürosudur. Bir belgenin delil olarak değerine mahkeme karar verir.'] },
-      { h: 'Satın alma', p: ['Satın almalar, satıcı kuruluşumuz Polar (polar.sh) üzerinden yapılır ve Polar’ın satış koşulları da geçerlidir.'] },
+      { h: 'Satın alma', p: ['Satın almalar, satıcı kuruluşumuz Polar (polar.sh) üzerinden yapılır ve Polar’ın satış koşulları da geçerlidir.', "Fiyat satın almadan önce gösterilir. Ülkenize göre vergi eklenebilir: kesin toplam, ödemeden önce ödeme penceresinde görünür."] },
+      { h: "Satın alımınız", p: ["Satın alımınız bu tarayıcıda, yalnızca bu dosya için kaydedilir. PDF’i başka tarih veya seçeneklerle istediğiniz kadar yeniden oluşturabilirsiniz. Satın alım başka bir cihaza veya tarayıcıya geçmez; tarayıcı verilerini siler veya sohbeti yeniden dışa aktarırsanız kaybolur. PDF’inizi ve orijinal dosyayı saklayın. Bir sorun mu var? Bize yazın."] },
     ],
   },
   refund: {

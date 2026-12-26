@@ -179,7 +179,7 @@ export const guidesPt: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'O que é a impressão digital SHA-256?', a: 'É um código calculado a partir do arquivo exportado. Se alguém mudar uma única letra do arquivo, o código muda. Serve para mostrar que o original não foi alterado.' },
+      { q: 'O que é a impressão digital SHA-256?', a: 'É um código calculado a partir do arquivo exportado. Se alguém mudar uma única letra do arquivo, o código muda. Serve para verificar que um arquivo é o mesmo que gerou o PDF.' },
       { q: 'Posso escolher só um período?', a: 'Sim, dá para escolher a data de início e de fim. Para um processo, geralmente é melhor exportar tudo e destacar as partes importantes.' },
       { q: 'A outra pessoa vai saber que exportei a conversa?', a: 'Não, o WhatsApp não avisa os participantes.' },
     ],
