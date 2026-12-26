@@ -68,7 +68,7 @@ export const uiId: UiStrings = {
   },
   plans: {
     text: { name: 'Teks', desc: 'Seluruh chat, berurutan dan berhalaman.', features: ['Nama, tanggal, dan jam', 'Nomor halaman', 'Lampiran dicantumkan dengan namanya'] },
-    photos: { name: 'Dengan foto', desc: 'Foto muncul di tempatnya di dalam chat.', features: ['Semua yang ada di “Teks”', 'Foto di dalam chat', 'Cocok untuk menyimpan kenangan'] },
+    photos: { name: 'Dengan foto', desc: 'Foto muncul di tempatnya di dalam chat.', features: ['Semua yang ada di “Teks”', 'Foto di dalam chat', 'Cocok untuk menyimpan kenangan', 'Gratis hingga 100 pesan'] },
     proof: { name: 'Bukti', desc: 'Untuk pengacara, perkara hukum, atau klaim.', features: ['Semua yang ada di “Dengan foto”', 'Sampul berisi peserta dan periode', 'Sidik jari SHA-256 dari file asli', 'Jam sampai detik (jika ada di file asli)', 'Pesan bernomor, mudah dikutip'] },
   },
   oneTime: 'sekali bayar per chat',
@@ -101,7 +101,7 @@ export const uiId: UiStrings = {
   },
   faqTitle: 'Pertanyaan yang sering diajukan',
   faqs: [
-    { q: 'Apakah gratis?', a: `Ya: PDF teks gratis, tanpa batas pesan dan tanpa akun. PDF dengan foto dan edisi “Bukti” seharga Rp 80.000 (sekali bayar untuk keduanya). Untuk chat hingga 25 pesan, PDF dengan foto juga gratis.` },
+    { q: 'Apakah gratis?', a: `Ya: PDF teks gratis, tanpa batas pesan dan tanpa akun. PDF dengan foto dan edisi “Bukti” seharga Rp 80.000 (sekali bayar untuk keduanya). Untuk chat hingga 100 pesan, PDF dengan foto juga gratis.` },
     { q: 'Apakah bisa untuk Instagram atau Messenger?', a: 'Bisa. Unduh pesan Instagram atau Facebook Anda dalam format JSON lalu letakkan filenya: Anda memilih percakapan dan mendapat PDF yang sama. Panduan kami menjelaskan cara mengekspornya.' },
     { q: 'Apakah chat saya diunggah ke server?', a: 'Tidak. File dibaca dan PDF dibuat langsung di browser Anda. Chat dan foto tidak pernah meninggalkan perangkat Anda.' },
     { q: 'Bagaimana mengekspor chat WhatsApp di iPhone atau Android?', a: 'Di iPhone: buka chat, ketuk nama kontak, lalu “Ekspor Chat”. Di Android: ⋮ > Lainnya > “Ekspor chat”. Pilih sertakan media untuk menyimpan foto, lalu letakkan file di sini.' },
