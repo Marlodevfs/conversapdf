@@ -100,6 +100,15 @@ export const siteConfig = {
   /** The one price, shown on the site: it unlocks every version of the PDF. Must match the Polar product. */
   price: { amount: 4.99, currency: 'EUR' },
   /**
+   * How Polar treats taxes on that price (Settings > Payments > Default tax behavior, and the product's own setting).
+   * 'added': on top of it, as seen on 26 December 2026 (France: 4.99 + 1.00 = 5.99). Once Polar is set to
+   * « Inclusive », change `mode` to 'included': every price on the site then reads as the final one.
+   * The « Your purchase » section of the terms (lib/i18n/legal.ts) also mentions taxes.
+   */
+  tax: { mode: 'added' as 'added' | 'included', exampleTotal: 5.99 },
+  /** Polar's window follows the page's language: true once Polar has turned its translation (beta) on for this shop. */
+  checkoutTranslated: false as boolean,
+  /**
    * Free tier, no account: the text PDF of any chat is free. A chat with at most this
    * many messages gets the photos PDF for free too; a screenshot PDF is free up to this many
    * screenshots. The evidence edition is always paid.

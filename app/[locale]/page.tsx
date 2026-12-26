@@ -1,4 +1,5 @@
 import PriceText from '@/components/PriceText';
+import TaxNote from '@/components/TaxNote';
 import SampleProofLink from '@/components/SampleProofLink';
 import type { Metadata } from 'next';
 import Price from '@/components/Price';
@@ -7,7 +8,8 @@ import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-reac
 import SamplePage from '@/components/SamplePage';
 import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
-import { priceFor, priceValue } from '@/lib/pricing';
+import { priceFor, priceValue, quotePrice, taxExampleTotal } from '@/lib/pricing';
+import { checkoutStrings } from '@/lib/i18n/checkout-all';
 import { hreflangMap } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
@@ -70,6 +72,12 @@ export default async function Home({ params }: Props) {
   const t = ui(locale as Locale);
   const f = freeStrings(locale);
   const b = buy[locale];
+  const c = checkoutStrings[locale];
+  const euros = priceFor(locale).currency === 'EUR';
+  /** What the price becomes at the payment (siteConfig.tax). */
+  const taxes = siteConfig.tax.mode === 'included' ? c.taxIncluded : `${c.taxNote}${euros ? ` ${c.taxExample.replace('{t}', taxExampleTotal(locale))}` : ''}`;
+  // The question about the payment goes before the last two (what the purchase covers, refund).
+  const faqs = [...t.faqs.slice(0, -2), { q: c.faq, a: `${c.window} ${taxes} ${c.email} ${c.address}` }, ...t.faqs.slice(-2)];
   const homeEditions = (textOnlyHome.includes(locale) ? ['text', 'proof'] : ['text', 'photos', 'proof']) as ('text' | 'photos' | 'proof')[];
   const sc = hasFeature(locale, 'screens') ? screenStrings(locale) : null;
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
@@ -112,7 +120,7 @@ export default async function Home({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: quotePrice(locale, f.a) } })),
     },
   ];
 
@@ -262,8 +270,9 @@ export default async function Home({ params }: Props) {
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
               <p className="mt-1 text-sm text-ink/80">{t.oneTime}</p>
+              <p className="mt-1 max-w-[46ch] text-sm text-ink/80"><TaxNote locale={locale} /></p>
             </div>
-            <p className="text-5xl tabular-nums font-display font-extrabold tracking-display"><Price locale={locale} /></p>
+            <p className="text-5xl tabular-nums font-display font-extrabold tracking-display"><Price locale={locale} small="text-lg" /></p>
           </div>
           <div className={`mt-8 grid gap-8 ${homeEditions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             {homeEditions.map((e) => (
@@ -313,7 +322,7 @@ export default async function Home({ params }: Props) {
       <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.faqTitle}</h2>
         <div className="mt-8 max-w-3xl border-t border-sand">
-          {t.faqs.map((f) => (
+          {faqs.map((f) => (
             <details key={f.q} className="group border-b border-sand">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}

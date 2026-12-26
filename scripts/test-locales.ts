@@ -14,7 +14,8 @@ import { intlLocale, pdfStrings } from '../lib/i18n/pdf';
 import { legalPage, legalSlugs } from '../lib/i18n/legal';
 import { ui } from '../lib/i18n/ui';
 import { buy, importHelp, trust } from '../lib/i18n/trust';
-import { splitAtPrice } from '../lib/pricing';
+import { formatPrice, quotePrice, splitAtPrice, taxSuffix } from '../lib/pricing';
+import { checkoutStrings } from '../lib/i18n/checkout-all';
 import { analyzerPath, guidePath, screensPath } from '../lib/pages';
 import { freeStrings, screenStrings } from '../lib/screens/i18n';
 
@@ -46,6 +47,18 @@ test('every language has the core content: interface, PDF, legal pages, free tie
     assert.ok(freeStrings(l), `${l}: free strings`);
     assert.ok(intlLocale[l], `${l}: intl locale`);
     for (const s of legalSlugs) assert.ok(legalPage(l, s).sections.length > 0, `${l}: legal ${s}`);
+  }
+});
+
+test('every quoted price says whether taxes come on top, and the payment screen is complete', () => {
+  for (const l of locales) {
+    const quoted = ui(l).faqs.map((f) => quotePrice(l, f.a)).join(' ');
+    assert.ok(quoted.includes(formatPrice(l) + taxSuffix(l)), `${l}: home FAQ price with taxes`);
+    const { english, ...c } = checkoutStrings[l];
+    for (const [k, v] of Object.entries(c)) assert.ok(v.trim(), `${l}: checkout ${k}`);
+    assert.equal(Boolean(english), l !== 'en', `${l}: note about the window's language`);
+    assert.ok(c.taxExample.includes('{t}') && c.guarantee.includes('14') && c.apple.includes('Apple Pay'), `${l}: checkout facts`);
+    assert.ok(!/google pay/i.test(JSON.stringify([c, buy[l]])), `${l}: Google Pay is not offered by Polar's window`);
   }
 });
 
@@ -136,7 +149,7 @@ test('every language states the free limits, the timestamps and the free downloa
     assert.equal(importGuideSlug[l], g ? g.slug : null, `${l}: importGuideSlug matches the guides`);
     const h = importHelp[l];
     assert.ok(h.title && h.intro && h.link && h.steps.length === 3 && h.steps.every((x) => x.length > 20), `${l}: import help`);
-    assert.ok(b.guarantee.includes('14') && b.methods.includes('Apple Pay') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
+    assert.ok(b.guarantee.includes('14') && b.noPhotos && b.options && b.previewTitle, `${l}: buy strings`);
   }
 });
 

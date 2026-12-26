@@ -15,7 +15,8 @@
  *   lang_suggest_accepted  the visitor clicked the language banner (detail: target language)
  *   dates_swapped   the visitor swapped day and month on a chat whose date order was guessed
  *   preview_opened  the visitor opened the free preview of a paid PDF (detail: chat | screenshots)
- *   checkout_clicked   the visitor clicked the buy button, just before the checkout opens (detail: chat | analyzer | screenshots)
+ *   checkout_intro     the visitor clicked the buy button: the screen that explains the payment is shown (detail: chat | analyzer | screenshots)
+ *   checkout_clicked   the visitor went on from that screen (before 27 December 2026: clicked the buy button), just before the checkout opens (detail: chat | analyzer | screenshots)
  *   checkout_opened    the Polar checkout was shown (detail: chat | analyzer | screenshots)
  *   checkout_closed    the visitor closed the checkout without paying (detail: chat | analyzer | screenshots)
  *   checkout_completed Polar reported the payment as done (detail: chat | analyzer | screenshots)
@@ -50,6 +51,7 @@ export type TrackedEvent =
   | 'lang_suggest_accepted'
   | 'dates_swapped'
   | 'preview_opened'
+  | 'checkout_intro'
   | 'checkout_clicked'
   | 'checkout_opened'
   | 'checkout_closed'

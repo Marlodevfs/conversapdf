@@ -10,7 +10,7 @@ import { hreflangMap } from '@/lib/alternates';
 import { legalPage, legalSlugs, legalUpdated, privacyLinks, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
-import { priceValue } from '@/lib/pricing';
+import { priceValue, quotePrice } from '@/lib/pricing';
 import { buy } from '@/lib/i18n/trust';
 import { ui } from '@/lib/i18n/ui';
 import ConverterTool from '@/components/ConverterTool';
@@ -197,7 +197,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: quotePrice(locale, f.a) } })),
     },
   ];
   const related = guidesFor(locale).filter((x) => x.key !== g.key);
@@ -375,7 +375,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: quotePrice(locale, f.a) } })),
     },
   ];
   return (
@@ -472,7 +472,7 @@ function ScreenshotArticle({ locale }: { locale: Locale }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: quotePrice(locale, f.a) } })),
     },
   ];
   return (

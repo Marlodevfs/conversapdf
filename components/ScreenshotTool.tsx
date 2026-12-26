@@ -13,6 +13,8 @@ import { openCheckout } from '@/lib/pay-client';
 import { forgetCheckout, isUnlocked, markUnlocked, PENDING, rememberCheckout, settleCheckout, sha256Hex, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
+import Price from './Price';
+import { useCheckoutIntro } from './CheckoutIntro';
 import ReviewAsk from './ReviewAsk';
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
@@ -59,6 +61,7 @@ const shotImage = (file: File, blur: boolean) => ({ blob: file, maxSide: MAX_SID
 export default function ScreenshotTool({ locale, initialFiles, onReset }: { locale: Locale; initialFiles?: File[]; onReset?: () => void }) {
   const S = useStrings();
   const price = useDisplayPrice(locale);
+  const { ask, intro } = useCheckoutIntro(locale, 'screenshots');
   const t = S.screens;
   const u = S.ui;
   const f = S.free;
@@ -295,6 +298,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     setError(null);
     try {
       if (!owned(edition) && !isUnlocked(setSha)) {
+        if (!(await ask(b.shotsTitle(shots.length.toLocaleString(intlLocale[locale]))))) return;
         await savePending({ kind: 'shots', files: shots.map((x) => x.file), title });
         rememberCheckout(setSha);
         let ok: boolean;
@@ -359,6 +363,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         </p>
       )}
 
+      {intro}
       {paidNotice && shots.length === 0 && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {u.tool.paidReload}
@@ -529,9 +534,9 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                   const has = owned(e);
                   return (
                     <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
-                      <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                         <span className="font-semibold">{plan.name}</span>
-                        {!allUnlocked && <span className="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-tight">{has ? f.free : price}</span>}
+                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : <Price locale={locale} />}</span>}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
                       <button

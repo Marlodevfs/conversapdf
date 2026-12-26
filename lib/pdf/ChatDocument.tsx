@@ -3,6 +3,7 @@ import { Document, Image, Page, StyleSheet, Text, View } from '@react-pdf/render
 import { siteConfig, type Locale } from '@/config/site';
 import type { ChatMessage } from '@/lib/whatsapp/parse';
 import { appName, intlLocale, pdfStrings } from '@/lib/i18n/pdf';
+import { firstPhotoIndex } from '@/lib/preview-photo';
 import { isRtlText, shapeArabic } from './scripts';
 
 export type Edition = 'text' | 'photos' | 'proof';
@@ -194,7 +195,18 @@ export function ChatDocument(props: ChatDocumentProps) {
 
   const body: React.ReactNode[] = [];
   let lastDay = '';
-  shown.forEach((m, i) => {
+  // The preview also shows the visitor's first photo at its place when it comes after the first messages.
+  const photoAt = preview && showPhotos ? firstPhotoIndex(messages, (n) => !!images[n]) : -1;
+  const drawn = photoAt >= shown.length ? [...shown, messages[photoAt]] : shown;
+  drawn.forEach((m, n) => {
+    const i = n < shown.length ? n : photoAt;
+    if (n === shown.length && photoAt > shown.length) {
+      body.push(
+        <Text key="gap" style={s.system}>
+          …
+        </Text>
+      );
+    }
     const day = dayFmt.format(m.time);
     if (day !== lastDay) {
       lastDay = day;
@@ -331,6 +343,7 @@ export function ChatDocument(props: ChatDocumentProps) {
           <Text style={s.note}>
             {t.proofNote(app)} {props.phonesHidden ? `${t.phonesHidden} ` : ''}{t.notAffiliated}
           </Text>
+          {watermark}
         </Page>
       )}
       <Page size="A4" style={[s.page, pageFont]} wrap>

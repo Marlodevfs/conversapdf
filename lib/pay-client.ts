@@ -18,6 +18,16 @@ interface EmbedCheckout {
   close(): void;
 }
 
+/** The languages Polar can show its window in. Ignored by Polar while its translation is off for this shop. */
+const POLAR_LOCALES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'ko', 'ja', 'tr'];
+function inPageLanguage(link: string): string {
+  const lang = document.documentElement.lang;
+  if (!POLAR_LOCALES.includes(lang)) return link;
+  const url = new URL(link);
+  url.searchParams.set('locale', lang);
+  return url.toString();
+}
+
 /** Polar's embed script from <head> when it loaded; the same library bundled with the site otherwise (blocked CDN). */
 async function createCheckout(url: string): Promise<EmbedCheckout> {
   // The 0.1 script exposes window.Polar.EmbedCheckout; later builds window.PolarEmbedCheckout.
@@ -36,7 +46,7 @@ export async function openCheckout(kind: CheckoutKind): Promise<boolean> {
   // A visitor shown the regional price pays it: same unlock, separate Polar product.
   const regional = regionalPriceApplies();
   trackEvent('checkout_clicked', regional ? `${kind}-regional` : kind);
-  const checkout = await createCheckout(regional ? siteConfig.regional.checkoutUrl : siteConfig.checkoutUrl);
+  const checkout = await createCheckout(inPageLanguage(regional ? siteConfig.regional.checkoutUrl : siteConfig.checkoutUrl));
   trackEvent('checkout_opened', kind);
   return new Promise((resolve) => {
     let paid = false;
