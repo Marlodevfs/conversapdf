@@ -11,7 +11,7 @@ import type { LoadedChat } from '@/lib/whatsapp/load';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
 import { openCheckout } from '@/lib/pay-client';
-import { isUnlocked, markUnlocked, PENDING, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
+import { forgetCheckout, isUnlocked, markUnlocked, PENDING, rememberCheckout, settleCheckout, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { countPhotos, preparePhotos } from '@/lib/images';
 import { useDisplayPrice } from '@/lib/use-price';
 import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
@@ -19,6 +19,7 @@ import { estimatePages } from '@/lib/pdf/estimate';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
 import ImportHelp from './ImportHelp';
+import ReviewAsk from './ReviewAsk';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
 import TrustStrip from './TrustStrip';
@@ -141,10 +142,14 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       clearPending();
       return;
     }
-    setPaidNotice(true);
     // The payment page reloaded the tab: bring back the chat saved before the checkout opened.
+    const settled = settleCheckout();
+    setPaidNotice(settled);
     loadPending().then(async (saved) => {
-      if (!saved) return;
+      if (!saved) {
+        takePendingCheckout(); // already settled: the visitor selects the same file again, now unlocked
+        return;
+      }
       await clearPending();
       if (saved.kind === 'shots') {
         if (hasFeature(locale, 'screens')) setShots(saved.files); // the screenshot tool restores its own purchase
@@ -338,10 +343,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       if (!free && !isUnlocked(chat.sha256)) {
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
         await savePending({ kind: 'chat', chat, me, from, to, hidePhones });
+        rememberCheckout(chat.sha256);
         let ok: boolean;
         try {
           ok = await openCheckout(kind);
         } finally {
+          forgetCheckout();
           await clearPending();
         }
         if (!ok) return; // checkout closed
@@ -386,7 +393,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
       })
     : [];
   /** The first messages of the PDF, drawn in the page: what the visitor is about to buy, without opening anything. */
-  const teaser = inRange.slice(0, siteConfig.previewMessages);
+  const firstMessages = inRange.slice(0, siteConfig.previewMessages);
+  /** Phone numbers hidden here too when the option is on, exactly as in the PDF. */
+  const shown = chat && hidePhones
+    ? maskChat({ title: chat.title, authors: chat.authors, messages: firstMessages, me: me || null, sourceName: chat.sourceName })
+    : { title: chat?.title ?? null, authors: chat?.authors ?? [], messages: firstMessages, me: me || null };
+  const teaser = shown.messages;
   const rangeCount = inRange.filter((m) => m.author).length;
   const hiddenCount = rangeCount - teaser.filter((m) => m.author).length;
   const nf = new Intl.NumberFormat(intlLocale[locale]);
@@ -552,13 +564,13 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{f.freeNote(siteConfig.free.messages)}</p>
           )}
 
-          {!paid && !isFree && teaser.length > 0 && (
+          {!paid && teaser.length > 0 && (
             <section className="mb-4 rounded-xl border border-sand bg-paper/60 p-3 sm:p-4" aria-label={b.previewTitle}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
               {/* Page 1 of the visitor's own PDF, laid out as the PDF draws it: they see what they buy before the price. */}
               <div className="rounded-[6px] bg-sheet px-3 pb-3 pt-3 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)] sm:px-5">
                 <div className="flex items-center justify-between gap-3 border-b border-sheet-line pb-2 text-[11px] text-sheet-muted">
-                  <span className="min-w-0 truncate">{chat.title || chat.authors.join(', ')}</span>
+                  <span className="min-w-0 truncate">{shown.title || shown.authors.join(', ')}</span>
                   <span className="shrink-0 font-bold">ConversaPDF</span>
                 </div>
                 <div tabIndex={0} role="group" aria-label={b.previewTitle} className="mt-2 flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
@@ -572,9 +584,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                         )}
                         {m.author ? (
                           <div
-                            className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-[13.5px] leading-snug ${m.author === me ? 'self-end bg-sheet-tint' : 'self-start border border-sheet-line bg-sheet'}`}
+                            className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-[13.5px] leading-snug ${m.author === shown.me ? 'self-end bg-sheet-tint' : 'self-start border border-sheet-line bg-sheet'}`}
                           >
-                            {m.author !== me && <div className="mb-0.5 text-[11px] font-bold text-[#155741]">{m.author}</div>}
+                            {m.author !== shown.me && <div className="mb-0.5 text-[11px] font-bold text-[#155741]">{m.author}</div>}
                             {m.attachment && (
                               <div className="flex min-w-0 items-center gap-1.5 text-sheet-muted">
                                 <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -630,6 +642,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   {t.tool.another}
                 </button>
               </div>
+              {!isSample && <ReviewAsk />}
             </div>
           )}
 
@@ -745,7 +758,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && (
-                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : price}</span>
+                          <span className="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : price}</span>
                         )}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
@@ -768,7 +781,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   );
                 })}
               </div>
-              {!allUnlocked && (
+              {/* The sample is free in every version: say what a real chat costs instead of the payment terms. */}
+              {isSample && <p className="mt-3 text-sm text-ink/80">{S.trust.limits(siteConfig.free.screenshots, price, t.plans.proof.name)}</p>}
+              {!allUnlocked && !isSample && (
                 <p className="mt-3 flex items-start gap-2 text-sm text-ink/80">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-leaf" aria-hidden />
                   <span>

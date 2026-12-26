@@ -198,6 +198,9 @@ export interface BuyStrings {
   previewTitle: string;
   /** Under them. `count` is already formatted. */
   more: (count: string) => string;
+  /** After a download: asks for an honest word, by email. */
+  review: string;
+  reviewCta: string;
 }
 
 export const buyEs: BuyStrings = {
@@ -215,6 +218,8 @@ export const buyEs: BuyStrings = {
     hidePhones: 'Ocultar los números de teléfono en el PDF',
     previewTitle: 'Inicio de tu PDF',
     more: (n) => `+ ${n} mensajes más en el PDF completo`,
+    review: "¿Te ha servido este PDF? Tu opinión cuenta.",
+    reviewCta: "Dar mi opinión",
   };
 
 export const buyPt: BuyStrings = {
@@ -232,6 +237,8 @@ export const buyPt: BuyStrings = {
     hidePhones: 'Ocultar os números de telefone no PDF',
     previewTitle: 'Início do seu PDF',
     more: (n) => `+ ${n} mensagens no PDF completo`,
+    review: "Este PDF ajudou você? Sua opinião conta.",
+    reviewCta: "Dar minha opinião",
   };
 
 export const buyIt: BuyStrings = {
@@ -249,6 +256,8 @@ export const buyIt: BuyStrings = {
     hidePhones: 'Nascondi i numeri di telefono nel PDF',
     previewTitle: 'Inizio del tuo PDF',
     more: (n) => `+ altri ${n} messaggi nel PDF completo`,
+    review: "Questo PDF ti è stato utile? La tua opinione conta.",
+    reviewCta: "Lascia un’opinione",
   };
 
 export const buyFr: BuyStrings = {
@@ -266,6 +275,8 @@ export const buyFr: BuyStrings = {
     hidePhones: 'Masquer les numéros de téléphone dans le PDF',
     previewTitle: 'Début de votre PDF',
     more: (n) => `+ ${n} autres messages dans le PDF complet`,
+    review: "Ce PDF vous a aidé ? Votre avis compte.",
+    reviewCta: "Donner mon avis",
   };
 
 export const buyDe: BuyStrings = {
@@ -283,6 +294,8 @@ export const buyDe: BuyStrings = {
     hidePhones: 'Telefonnummern im PDF verbergen',
     previewTitle: 'Anfang deines PDFs',
     more: (n) => `+ ${n} weitere Nachrichten im vollständigen PDF`,
+    review: "Hat dir dieses PDF geholfen? Deine Meinung zählt.",
+    reviewCta: "Feedback geben",
   };
 
 export const buyEn: BuyStrings = {
@@ -300,6 +313,8 @@ export const buyEn: BuyStrings = {
     hidePhones: 'Hide phone numbers in the PDF',
     previewTitle: 'Start of your PDF',
     more: (n) => `+ ${n} more messages in the full PDF`,
+    review: "Did this PDF help? Your feedback matters.",
+    reviewCta: "Give feedback",
   };
 
 export const buyJa: BuyStrings = {
@@ -317,6 +332,8 @@ export const buyJa: BuyStrings = {
     hidePhones: 'PDFで電話番号を隠す',
     previewTitle: 'PDFの冒頭',
     more: (n) => `完全版PDFにはさらに${n}件のメッセージ`,
+    review: "このPDFはお役に立ちましたか？ご感想をお聞かせください。",
+    reviewCta: "感想を送る",
   };
 
 export const buyKo: BuyStrings = {
@@ -334,6 +351,8 @@ export const buyKo: BuyStrings = {
     hidePhones: 'PDF에서 전화번호 가리기',
     previewTitle: 'PDF 첫 부분',
     more: (n) => `전체 PDF에 메시지 ${n}개 더`,
+    review: "이 PDF가 도움이 되었나요? 의견을 들려주세요.",
+    reviewCta: "의견 보내기",
   };
 
 export const buyTh: BuyStrings = {
@@ -351,6 +370,8 @@ export const buyTh: BuyStrings = {
     hidePhones: 'ซ่อนหมายเลขโทรศัพท์ใน PDF',
     previewTitle: 'ส่วนต้นของ PDF',
     more: (n) => `อีก ${n} ข้อความใน PDF ฉบับเต็ม`,
+    review: "PDF นี้มีประโยชน์ไหม ความคิดเห็นของคุณมีความหมาย",
+    reviewCta: "ส่งความคิดเห็น",
   };
 
 export const buyZhTw: BuyStrings = {
@@ -368,6 +389,8 @@ export const buyZhTw: BuyStrings = {
     hidePhones: '在 PDF 中隱藏電話號碼',
     previewTitle: '您的 PDF 開頭',
     more: (n) => `完整 PDF 還有 ${n} 則訊息`,
+    review: "這份 PDF 對您有幫助嗎？歡迎告訴我們。",
+    reviewCta: "提供意見",
   };
 
 export const buyAr: BuyStrings = {
@@ -385,6 +408,8 @@ export const buyAr: BuyStrings = {
     hidePhones: 'إخفاء أرقام الهاتف في ملف PDF',
     previewTitle: 'بداية ملف PDF',
     more: (n) => `+ ${n} رسالة أخرى في الملف الكامل`,
+    review: "هل أفادك هذا الملف؟ رأيك يهمنا.",
+    reviewCta: "أرسل رأيك",
   };
 
 export const buyId: BuyStrings = {
@@ -402,6 +427,8 @@ export const buyId: BuyStrings = {
     hidePhones: 'Sembunyikan nomor telepon di PDF',
     previewTitle: 'Awal PDF Anda',
     more: (n) => `+ ${n} pesan lagi di PDF lengkap`,
+    review: "Apakah PDF ini membantu? Pendapat Anda berarti.",
+    reviewCta: "Beri masukan",
   };
 
 export const buyTr: BuyStrings = {
@@ -419,6 +446,8 @@ export const buyTr: BuyStrings = {
     hidePhones: 'PDF’te telefon numaralarını gizle',
     previewTitle: 'PDF’inizin başı',
     more: (n) => `Tam PDF’te ${n} mesaj daha`,
+    review: "Bu PDF işinize yaradı mı? Görüşünüz önemli.",
+    reviewCta: "Görüş bildir",
   };
 
 export const buy: Record<Locale, BuyStrings> = {

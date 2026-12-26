@@ -179,7 +179,7 @@ export const guidesFr: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'C’est quoi l’empreinte SHA-256 ?', a: 'Un code calculé à partir du fichier exporté. Si quelqu’un change une seule lettre du fichier, le code change. Ça permet de montrer que l’original n’a pas été modifié.' },
+      { q: 'C’est quoi l’empreinte SHA-256 ?', a: 'Un code calculé à partir du fichier exporté. Si quelqu’un change une seule lettre du fichier, le code change. Ça permet de vérifier qu’un fichier est bien celui qui a servi à créer le PDF.' },
       { q: 'Puis-je ne garder qu’une période ?', a: 'Oui, vous pouvez choisir une date de début et de fin. Pour une procédure, il vaut souvent mieux tout exporter et signaler les passages importants.' },
       { q: 'L’autre personne saura-t-elle que j’ai exporté la conversation ?', a: 'Non, WhatsApp ne prévient pas les participants.' },
     ],

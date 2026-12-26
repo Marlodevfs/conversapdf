@@ -179,7 +179,7 @@ export const guidesDe: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'Was ist der SHA-256-Fingerabdruck?', a: 'Ein Code, der aus der exportierten Datei berechnet wird. Ändert jemand auch nur einen Buchstaben der Datei, ändert sich der Code. So lässt sich zeigen, dass das Original nicht verändert wurde.' },
+      { q: 'Was ist der SHA-256-Fingerabdruck?', a: 'Ein Code, der aus der exportierten Datei berechnet wird. Ändert jemand auch nur einen Buchstaben der Datei, ändert sich der Code. So lässt sich prüfen, ob eine Datei dieselbe ist, aus der das PDF erstellt wurde.' },
       { q: 'Kann ich nur einen Zeitraum behalten?', a: 'Ja, du kannst ein Start- und Enddatum wählen. Für ein Verfahren ist es oft besser, alles zu exportieren und die wichtigen Stellen zu markieren.' },
       { q: 'Erfährt die andere Person, dass ich den Chat exportiert habe?', a: 'Nein, WhatsApp benachrichtigt die Teilnehmer nicht.' },
     ],

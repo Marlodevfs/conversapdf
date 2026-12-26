@@ -34,7 +34,7 @@ const fr: Guide[] = [
           'Ne recadrez pas et ne retouchez pas les images : elles restent plus crédibles telles quelles.',
         ],
       },
-      { h: 'Et pour une preuve ?', p: ['La version Preuve ajoute une page de garde et l’empreinte SHA-256 de chaque capture originale, pour montrer plus tard qu’elles n’ont pas été modifiées. Gardez aussi les SMS sur votre téléphone.'] },
+      { h: 'Et pour une preuve ?', p: ['La version Preuve ajoute une page de garde et l’empreinte SHA-256 de chaque capture originale, pour vérifier plus tard qu’elles n’ont pas été modifiées depuis la création du PDF. Gardez aussi les SMS sur votre téléphone.'] },
     ],
     faqs: [
       { q: 'Peut-on exporter les SMS sans captures ?', a: 'Pas directement depuis le téléphone. Des applis de sauvegarde existent sur Android, mais elles produisent des fichiers techniques peu lisibles. Les captures restent la méthode la plus simple et la plus parlante.' },
@@ -191,7 +191,7 @@ const en: Guide[] = [
           'Don’t crop or edit the images: they stay more credible as they are.',
         ],
       },
-      { h: 'Need it as evidence?', p: ['The Evidence edition adds a cover page and the SHA-256 fingerprint of each original screenshot, to show later that they weren’t altered. Keep the texts on your phone too.'] },
+      { h: 'Need it as evidence?', p: ['The Evidence edition adds a cover page and the SHA-256 fingerprint of each original screenshot, so anyone can check later that they haven’t been altered since the PDF was made. Keep the texts on your phone too.'] },
     ],
     faqs: [
       { q: 'Can I export texts without screenshots?', a: 'Not directly from the phone. Backup apps exist on Android, but they produce technical files that are hard to read. Screenshots remain the simplest, clearest method.' },
@@ -348,7 +348,7 @@ const es: Guide[] = [
           'No recortes ni retoques las imágenes: así son más creíbles.',
         ],
       },
-      { h: '¿Y como prueba?', p: ['La versión Prueba añade una portada y la huella SHA-256 de cada captura original, para demostrar después que no se modificaron. Conserva también los SMS en tu teléfono.'] },
+      { h: '¿Y como prueba?', p: ['La versión Prueba añade una portada y la huella SHA-256 de cada captura original, para comprobar después que no se han modificado desde que se creó el PDF. Conserva también los SMS en tu teléfono.'] },
     ],
     faqs: [
       { q: '¿Se pueden exportar los SMS sin capturas?', a: 'No directamente desde el teléfono. Hay apps de copia de seguridad en Android, pero generan archivos técnicos poco legibles. Las capturas siguen siendo lo más sencillo y claro.' },
@@ -505,7 +505,7 @@ const pt: Guide[] = [
           'Não corte nem edite as imagens: assim elas são mais confiáveis.',
         ],
       },
-      { h: 'E como prova?', p: ['A versão Prova acrescenta uma capa e a impressão digital SHA-256 de cada print original, para mostrar depois que não foram alterados. Guarde também os SMS no celular.'] },
+      { h: 'E como prova?', p: ['A versão Prova acrescenta uma capa e a impressão digital SHA-256 de cada print original, para verificar depois que não foram alterados desde a criação do PDF. Guarde também os SMS no celular.'] },
     ],
     faqs: [
       { q: 'Dá para exportar SMS sem prints?', a: 'Não direto do celular. Existem apps de backup no Android, mas geram arquivos técnicos difíceis de ler. Os prints continuam sendo o jeito mais simples e claro.' },
@@ -662,7 +662,7 @@ const it: Guide[] = [
           'Non ritagliare né ritoccare le immagini: così restano più credibili.',
         ],
       },
-      { h: 'E come prova?', p: ['La versione Prova aggiunge una copertina e l’impronta SHA-256 di ogni screenshot originale, per dimostrare in seguito che non sono stati modificati. Conserva anche gli SMS sul telefono.'] },
+      { h: 'E come prova?', p: ['La versione Prova aggiunge una copertina e l’impronta SHA-256 di ogni screenshot originale, per verificare in seguito che non siano stati modificati dopo la creazione del PDF. Conserva anche gli SMS sul telefono.'] },
     ],
     faqs: [
       { q: 'Si possono esportare gli SMS senza screenshot?', a: 'Non direttamente dal telefono. Su Android esistono app di backup, ma creano file tecnici poco leggibili. Gli screenshot restano il metodo più semplice e chiaro.' },
@@ -819,7 +819,7 @@ const de: Guide[] = [
           'Schneide die Bilder nicht zu und bearbeite sie nicht: So bleiben sie glaubwürdiger.',
         ],
       },
-      { h: 'Als Beweis?', p: ['Die Beweis-Version ergänzt ein Deckblatt und den SHA-256-Fingerabdruck jedes Original-Screenshots, um später zu zeigen, dass nichts verändert wurde. Behalte die SMS auch auf dem Handy.'] },
+      { h: 'Als Beweis?', p: ['Die Beweis-Version ergänzt ein Deckblatt und den SHA-256-Fingerabdruck jedes Original-Screenshots, mit dem sich später prüfen lässt, dass seit der Erstellung des PDFs nichts verändert wurde. Behalte die SMS auch auf dem Handy.'] },
     ],
     faqs: [
       { q: 'Kann man SMS ohne Screenshots exportieren?', a: 'Nicht direkt am Handy. Für Android gibt es Backup-Apps, die aber schwer lesbare technische Dateien erzeugen. Screenshots bleiben die einfachste und klarste Methode.' },

@@ -10,9 +10,10 @@ import { useDisplayPrice } from '@/lib/use-price';
 import type { Edition } from '@/lib/pdf/ChatDocument';
 import type { PdfShot, ShotEdition } from '@/lib/pdf/ScreenshotDocument';
 import { openCheckout } from '@/lib/pay-client';
-import { isUnlocked, markUnlocked, PENDING, sha256Hex, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
+import { forgetCheckout, isUnlocked, markUnlocked, PENDING, rememberCheckout, settleCheckout, sha256Hex, takePendingCheckout, useUnlocked } from '@/lib/unlocks';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import UnlockPanel from './UnlockPanel';
+import ReviewAsk from './ReviewAsk';
 
 type Phase = 'idle' | 'loading' | 'ready' | 'working' | 'done';
 
@@ -137,6 +138,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
 
   // Back from a payment page that reloaded the tab (standalone page: the chat converter is not there to catch it).
   const restoredRef = useRef(false);
+  const [paidNotice, setPaidNotice] = useState(false);
   useEffect(() => {
     if (initialFiles?.length) return;
     const params = new URLSearchParams(window.location.search);
@@ -157,8 +159,14 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
       clearPending();
       return;
     }
+    const settled = settleCheckout();
     loadPending().then(async (saved) => {
-      if (saved?.kind !== 'shots') return;
+      if (saved?.kind !== 'shots') {
+        // The screenshots could not be kept: choosing the same ones again is enough, they are unlocked.
+        takePendingCheckout();
+        setPaidNotice(settled);
+        return;
+      }
       await clearPending();
       restoredRef.current = true;
       setRestored(true);
@@ -288,10 +296,12 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
     try {
       if (!owned(edition) && !isUnlocked(setSha)) {
         await savePending({ kind: 'shots', files: shots.map((x) => x.file), title });
+        rememberCheckout(setSha);
         let ok: boolean;
         try {
           ok = await openCheckout('screenshots');
         } finally {
+          forgetCheckout();
           await clearPending();
         }
         if (!ok) return;
@@ -349,6 +359,11 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
         </p>
       )}
 
+      {paidNotice && shots.length === 0 && (
+        <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
+          {u.tool.paidReload}
+        </p>
+      )}
       <input
         ref={inputRef}
         type="file"
@@ -486,6 +501,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                   {t.another}
                 </button>
               </div>
+              <ReviewAsk />
             </div>
           )}
 
@@ -515,7 +531,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                     <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-semibold">{plan.name}</span>
-                        {!allUnlocked && <span className="text-lg font-extrabold leading-none tracking-tight">{has ? f.free : price}</span>}
+                        {!allUnlocked && <span className="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-tight">{has ? f.free : price}</span>}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
                       <button

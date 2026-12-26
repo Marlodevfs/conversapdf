@@ -179,7 +179,7 @@ export const guidesIt: Guide[] = [
       },
     ],
     faqs: [
-      { q: 'Cos’è l’impronta SHA-256?', a: 'È un codice calcolato a partire dal file esportato. Se qualcuno cambia anche una sola lettera del file, il codice cambia. Serve a dimostrare che l’originale non è stato modificato.' },
+      { q: 'Cos’è l’impronta SHA-256?', a: 'È un codice calcolato a partire dal file esportato. Se qualcuno cambia anche una sola lettera del file, il codice cambia. Serve a verificare che un file sia proprio quello usato per creare il PDF.' },
       { q: 'Posso scegliere solo un periodo?', a: 'Sì, puoi scegliere la data di inizio e di fine. Per una causa, di solito è meglio esportare tutto e segnalare le parti importanti.' },
       { q: 'L’altra persona saprà che ho esportato la chat?', a: 'No, WhatsApp non avvisa i partecipanti.' },
     ],

@@ -50,7 +50,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Registro de conversación',
     proofNote:
       (a) =>
-      `Este documento reproduce fielmente el archivo exportado desde ${a}. La huella SHA-256 permite comprobar que el archivo de origen no ha sido modificado: si se vuelve a calcular sobre el mismo archivo, el resultado es idéntico. Este documento no es una certificación ni un asesoramiento jurídico; su valor como prueba lo decide el tribunal.`,
+      `Este documento reproduce fielmente el archivo exportado desde ${a}. La huella SHA-256 permite comprobar que el archivo de origen no ha sido modificado desde la creación de este documento: si se vuelve a calcular sobre el mismo archivo, el resultado es idéntico. Este documento no es una certificación ni un asesoramiento jurídico; su valor como prueba lo decide el tribunal.`,
     attachment: 'Archivo adjunto',
     photoMissing: 'Foto no incluida en la exportación',
     mediaOmitted: 'Archivo no incluido en la exportación',
@@ -72,7 +72,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Registro de conversa',
     proofNote:
       (a) =>
-      `Este documento reproduz fielmente o arquivo exportado do ${a}. A impressão digital SHA-256 permite verificar que o arquivo de origem não foi alterado: se calculada novamente sobre o mesmo arquivo, o resultado é idêntico. Este documento não é uma certificação nem aconselhamento jurídico; o seu valor como prova é decidido pelo tribunal.`,
+      `Este documento reproduz fielmente o arquivo exportado do ${a}. A impressão digital SHA-256 permite verificar que o arquivo de origem não foi alterado desde a criação deste documento: se calculada novamente sobre o mesmo arquivo, o resultado é idêntico. Este documento não é uma certificação nem aconselhamento jurídico; o seu valor como prova é decidido pelo tribunal.`,
     attachment: 'Anexo',
     photoMissing: 'Foto não incluída na exportação',
     mediaOmitted: 'Arquivo não incluído na exportação',
@@ -94,7 +94,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Registro della conversazione',
     proofNote:
       (a) =>
-      `Questo documento riproduce fedelmente il file esportato da ${a}. L'impronta SHA-256 permette di verificare che il file di origine non sia stato modificato: ricalcolata sullo stesso file, dà lo stesso risultato. Questo documento non è una certificazione né una consulenza legale; il suo valore come prova è deciso dal giudice.`,
+      `Questo documento riproduce fedelmente il file esportato da ${a}. L'impronta SHA-256 permette di verificare che il file di origine non sia stato modificato dopo la creazione di questo documento: ricalcolata sullo stesso file, dà lo stesso risultato. Questo documento non è una certificazione né una consulenza legale; il suo valore come prova è deciso dal giudice.`,
     attachment: 'Allegato',
     photoMissing: "Foto non inclusa nell'esportazione",
     mediaOmitted: "File non incluso nell'esportazione",
@@ -116,7 +116,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Relevé de conversation',
     proofNote:
       (a) =>
-      `Ce document reproduit fidèlement le fichier exporté depuis ${a}. L'empreinte SHA-256 permet de vérifier que le fichier d'origine n'a pas été modifié : recalculée sur le même fichier, elle donne le même résultat. Ce document n'est ni une certification ni un conseil juridique ; sa valeur de preuve est appréciée par le juge.`,
+      `Ce document reproduit fidèlement le fichier exporté depuis ${a}. L'empreinte SHA-256 permet de vérifier que le fichier d'origine n'a pas été modifié depuis la création de ce document : recalculée sur le même fichier, elle donne le même résultat. Ce document n'est ni une certification ni un conseil juridique ; sa valeur de preuve est appréciée par le juge.`,
     attachment: 'Pièce jointe',
     photoMissing: "Photo non incluse dans l'export",
     mediaOmitted: "Fichier non inclus dans l'export",
@@ -138,7 +138,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Chatprotokoll',
     proofNote:
       (a) =>
-      `Dieses Dokument gibt die aus ${a} exportierte Datei originalgetreu wieder. Mit dem SHA-256-Fingerabdruck lässt sich prüfen, dass die Originaldatei nicht verändert wurde: Erneut über dieselbe Datei berechnet, ergibt er dasselbe Ergebnis. Dieses Dokument ist weder eine Beglaubigung noch eine Rechtsberatung; über seinen Beweiswert entscheidet das Gericht.`,
+      `Dieses Dokument gibt die aus ${a} exportierte Datei originalgetreu wieder. Mit dem SHA-256-Fingerabdruck lässt sich prüfen, dass die Originaldatei seit der Erstellung dieses Dokuments nicht verändert wurde: Erneut über dieselbe Datei berechnet, ergibt er dasselbe Ergebnis. Dieses Dokument ist weder eine Beglaubigung noch eine Rechtsberatung; über seinen Beweiswert entscheidet das Gericht.`,
     attachment: 'Anhang',
     photoMissing: 'Foto nicht im Export enthalten',
     mediaOmitted: 'Datei nicht im Export enthalten',
@@ -160,7 +160,7 @@ const strings: Record<Locale, PdfStrings> = {
     proofTitle: 'Conversation record',
     proofNote:
       (a) =>
-      `This document faithfully reproduces the file exported from ${a}. The SHA-256 fingerprint makes it possible to check that the source file was not modified: computed again on the same file, it gives the same result. This document is neither a certification nor legal advice; its weight as evidence is for the court to decide.`,
+      `This document faithfully reproduces the file exported from ${a}. The SHA-256 fingerprint makes it possible to check that the source file has not been modified since this document was created: computed again on the same file, it gives the same result. This document is neither a certification nor legal advice; its weight as evidence is for the court to decide.`,
     attachment: 'Attachment',
     photoMissing: 'Photo not included in the export',
     mediaOmitted: 'File not included in the export',

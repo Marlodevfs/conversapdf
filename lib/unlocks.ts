@@ -70,6 +70,39 @@ export function takePendingCheckout(): boolean {
   }
 }
 
+/**
+ * The file being paid for, written just before the checkout opens. If the payment page reloads
+ * the tab and the chat itself could not be kept (too big), the purchase still goes to that
+ * exact file: selecting it again is enough, nothing to pay twice.
+ */
+const CHECKOUT = 'cpdf-checkout';
+const CHECKOUT_MAX_AGE = 24 * 60 * 60 * 1000;
+
+export function rememberCheckout(sha: string) {
+  try {
+    localStorage.setItem(CHECKOUT, JSON.stringify({ sha, at: Date.now() }));
+  } catch {}
+}
+
+export function forgetCheckout() {
+  try {
+    localStorage.removeItem(CHECKOUT);
+  } catch {}
+}
+
+/** Back from Polar with ?checkout_id=: unlocks the file that was being paid for. False when none is known. */
+export function settleCheckout(): boolean {
+  try {
+    const { sha, at } = JSON.parse(localStorage.getItem(CHECKOUT) || '{}');
+    forgetCheckout();
+    if (typeof sha !== 'string' || !(Date.now() - at < CHECKOUT_MAX_AGE)) return false;
+    markUnlocked(sha);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function sha256Hex(data: BufferSource | string): Promise<string> {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
   const digest = await crypto.subtle.digest('SHA-256', bytes);

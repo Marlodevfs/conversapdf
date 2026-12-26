@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { hasFeature, isLocale, locales, noGoogle, siteConfig, type Locale } from '@/config/site';
 import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
 import { hreflangMap } from '@/lib/alternates';
-import { legalPage, legalSlugs, type LegalSlug } from '@/lib/i18n/legal';
+import { legalPage, legalSlugs, legalUpdated, privacyLinks, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
 import { priceValue } from '@/lib/pricing';
@@ -121,7 +121,11 @@ function LegalArticle({ locale, slug }: { locale: Locale; slug: LegalSlug }) {
   const page = legalPage(locale, slug);
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
-      <h1 className="mb-8 text-4xl font-display font-extrabold tracking-display">{page.title}</h1>
+      <h1 className="text-4xl font-display font-extrabold tracking-display">{page.title}</h1>
+      <p className="mb-8 mt-3 text-sm text-ink/70">
+        {updatedLabel[locale]}{' '}
+        <time dateTime={legalUpdated}>{new Intl.DateTimeFormat(intlLocale[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(legalUpdated))}</time>
+      </p>
       {page.sections.map((s) => (
         <section key={s.h} className="mb-6">
           <h2 className="mb-2 text-lg font-semibold">{s.h}</h2>
@@ -130,6 +134,17 @@ function LegalArticle({ locale, slug }: { locale: Locale; slug: LegalSlug }) {
               {p}
             </p>
           ))}
+          {s.links && (
+            <ul className="flex flex-wrap gap-x-5">
+              {privacyLinks.map((x) => (
+                <li key={x.href}>
+                  <a href={x.href} rel="noopener" className="inline-flex min-h-11 items-center font-semibold text-leaf underline underline-offset-4 hover:text-leaf-dark">
+                    {x.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
     </article>

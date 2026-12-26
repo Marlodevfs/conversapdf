@@ -179,7 +179,7 @@ export const guidesEs: Guide[] = [
       },
     ],
     faqs: [
-      { q: '¿Qué es la huella SHA-256?', a: 'Es un código calculado a partir del archivo exportado. Si alguien cambia aunque sea una letra del archivo, el código cambia. Sirve para demostrar que el archivo original no se ha modificado.' },
+      { q: '¿Qué es la huella SHA-256?', a: 'Es un código calculado a partir del archivo exportado. Si alguien cambia aunque sea una letra del archivo, el código cambia. Sirve para comprobar que un archivo es el mismo con el que se creó el PDF.' },
       { q: '¿Puedo elegir solo un periodo?', a: 'Sí, puedes elegir las fechas de inicio y fin. Para un juicio, suele ser mejor exportar todo y señalar las partes importantes.' },
       { q: '¿La otra persona sabrá que he exportado el chat?', a: 'No, WhatsApp no avisa a los participantes.' },
     ],
