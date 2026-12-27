@@ -147,41 +147,186 @@ export const guidesFr: Guide[] = [
     key: 'evidence',
     slug: 'conversation-whatsapp-preuve-justice',
     label: 'Utiliser une conversation WhatsApp comme preuve',
-    metaTitle: 'Conversation WhatsApp comme preuve en justice : le guide',
+    updated: '2026-12-27',
+    metaTitle: 'Conversation WhatsApp comme preuve : un PDF pour votre avocat',
     metaDescription:
-      'Préparer un PDF clair d’une conversation WhatsApp pour un avocat, une procédure ou une réclamation : export complet, dates, heures et empreinte du fichier.',
-    h1: 'Conversation WhatsApp comme preuve : comment la préparer',
+      'Transformez une conversation WhatsApp en PDF que votre avocat peut lire et citer : messages numérotés, dates, heures, photos et empreinte du fichier. Rien n’est envoyé.',
+    h1: 'Conversation WhatsApp comme preuve : un PDF que votre avocat peut lire et citer',
+    offer: {
+      lead: 'Chaque message reçoit un numéro, une date et une heure, dans un seul document. Le fichier est lu sur votre appareil : vos messages privés ne sont jamais envoyés en ligne.',
+      title: 'Ce que contient le PDF Preuve',
+      included: [
+        'Un numéro sur chaque message, pour que votre avocat puisse écrire « voir message 214 »',
+        'Une page de garde avec les participants, la période et le nombre de messages',
+        'Les dates et les heures, à la seconde quand votre export les contient',
+        'Vos photos, à l’endroit de la conversation où elles ont été envoyées',
+        'L’empreinte SHA-256 de votre fichier d’export d’origine',
+        'Une option pour masquer les numéros de téléphone',
+      ],
+      price: 'Le PDF Preuve coûte 4,99 € par conversation, en un seul paiement. Vous voyez le début de votre propre PDF avant de payer, et vous pouvez demander un remboursement sous 14 jours, quelle que soit la raison. Le PDF texte de toute la conversation est gratuit.',
+      cta: 'Choisir mon export',
+    },
     intro:
-      'Propriétaire, entreprise, ex-conjoint, assurance : beaucoup de litiges se jouent sur ce qui s’est dit sur WhatsApp. Une pile de captures d’écran est difficile à lire et facile à contester. Un document complet et ordonné aide bien plus votre avocat.',
+      'Propriétaire, employeur, ex-conjoint, assurance, acheteur sur Leboncoin ou Vinted : beaucoup de litiges se jouent sur ce qui s’est dit sur WhatsApp. Un avocat avance bien plus vite avec un document complet et numéroté qu’avec quarante captures d’écran envoyées en vrac.',
     sections: [
       {
-        h: 'Pourquoi les captures d’écran ne suffisent pas',
+        h: 'Pourquoi les captures d’écran posent problème',
         bullets: [
-          'Elles ne montrent pas tout le contexte et peuvent sembler choisies.',
-          'Les dates ne sont pas toujours visibles et l’ordre se perd facilement.',
-          'Elles sont pénibles à imprimer et à citer (« voir page 4, message de 19 h 20 »).',
+          'Elles coupent ce qui vient avant et après : l’autre partie peut dire que vous n’avez gardé que les passages qui vous arrangent.',
+          'La date manque souvent, et l’ordre des messages se perd vite.',
+          'Personne ne peut désigner un message précis dans une pile d’images.',
+          'Une capture se retouche facilement, ce qui la rend plus facile à contester.',
         ],
       },
       {
-        h: 'Préparer un document solide',
+        h: 'Comment préparer le document',
         steps: [
-          'Exportez toute la conversation depuis WhatsApp, avec médias si les photos comptent.',
-          'Gardez le fichier exporté tel quel, sans l’ouvrir ni le modifier, et conservez aussi le téléphone.',
-          'Sur ConversaPDF, choisissez la version « Preuve » : page de garde avec participants et période, messages numérotés, heures à la seconde et empreinte SHA-256 du fichier d’origine.',
-          'Remettez à votre avocat le PDF et le fichier d’origine : grâce à l’empreinte, on peut vérifier que le fichier n’a pas changé.',
+          'Exportez toute la conversation depuis WhatsApp, avec les médias si les photos comptent : « Exporter la discussion » dans le nom du contact (iPhone) ou dans ⋮ › « Plus » (Android).',
+          'Gardez le fichier exporté tel quel : ne le renommez pas, ne le décompressez pas, ne le modifiez pas. Gardez aussi le téléphone et la conversation.',
+          'Choisissez ce fichier sur cette page et prenez la version Preuve.',
+          'Remettez à votre avocat le PDF et le fichier d’export d’origine, et indiquez-lui les numéros des messages importants.',
         ],
       },
       {
-        h: 'Ce qu’un PDF ne remplace pas',
+        h: 'Ce que montre l’empreinte, et ce qu’elle ne montre pas',
         p: [
-          'C’est le juge qui apprécie la recevabilité et la valeur d’une preuve. Si l’autre partie conteste la conversation, on fait souvent appel en France à un constat de commissaire de justice (ex-huissier) sur le téléphone. ConversaPDF vous donne un document clair et vérifiable, mais ce n’est ni une certification ni un conseil juridique : parlez-en toujours à votre avocat.',
+          'L’empreinte SHA-256 est un code calculé à partir de votre fichier d’export. N’importe qui peut la recalculer : si le code correspond à celui de la page de garde, le fichier est bien celui qui a servi à faire le PDF. Changez une seule lettre du fichier, et le code change complètement.',
+          'Elle ne prouve pas qui a tapé un message, ni que rien n’a été modifié avant l’export. C’est pour cela que le téléphone compte : si la conversation est contestée, un expert ou un commissaire de justice pourra l’examiner.',
+        ],
+      },
+      {
+        h: 'En France : la preuve par tout moyen',
+        p: [
+          'En matière civile, l’article 1358 du Code civil pose qu’en dehors des cas où la loi en dispose autrement, la preuve peut être apportée par tout moyen. L’article 1366 donne à l’écrit électronique la même force que l’écrit sur papier, à condition que l’on puisse identifier son auteur et que son intégrité soit garantie. En matière pénale, l’article 427 du Code de procédure pénale prévoit aussi la liberté de la preuve, et le juge décide d’après son intime conviction.',
+          'Dans tous les cas, c’est le juge qui apprécie la valeur d’une conversation. Elle pèse plus lourd si elle est complète, datée et cohérente avec d’autres éléments (courriers, virements, témoignages). Certaines procédures, comme un contrat de plus de 1 500 €, demandent en principe un écrit signé : votre avocat vous dira si une conversation suffit.',
+        ],
+        links: [
+          { label: 'Articles 1358 à 1362 du Code civil, Légifrance', href: 'https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032035939/' },
+          { label: 'Article 1366 du Code civil, Légifrance', href: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042461' },
+        ],
+      },
+      {
+        h: 'Si l’autre partie conteste : le constat de commissaire de justice',
+        p: [
+          'Quand l’authenticité d’une conversation risque d’être discutée, beaucoup d’avocats conseillent de faire constater les messages sur le téléphone par un commissaire de justice (l’ancien huissier). Il décrit ce qu’il voit, avec la date, dans un procès-verbal de constat. Le PDF Preuve ne remplace pas ce constat, mais il le complète bien : le commissaire peut vérifier que l’empreinte du fichier exporté correspond à celle du PDF.',
+        ],
+      },
+      {
+        h: 'Quelques précautions',
+        bullets: [
+          'Ne supprimez aucun message, même gênant : un trou dans la conversation fragilise tout le reste.',
+          'Utilisez le filtre de dates pour imprimer seulement la période utile, mais gardez l’export complet pour le contexte.',
+          'Masquez les numéros de téléphone des tiers si le document circule.',
+          'Ne produisez que des conversations auxquelles vous avez participé : lire le téléphone de quelqu’un d’autre peut être une infraction.',
+        ],
+      },
+      {
+        h: 'Ce que ce PDF ne remplace pas',
+        p: [
+          'Le juge décide si une conversation est recevable et quel poids elle a. ConversaPDF n’est pas un cabinet d’avocats : le PDF n’est ni une certification ni un conseil juridique. Vérifiez avec votre avocat ce que votre tribunal attend.',
         ],
       },
     ],
     faqs: [
-      { q: 'C’est quoi l’empreinte SHA-256 ?', a: 'Un code calculé à partir du fichier exporté. Si quelqu’un change une seule lettre du fichier, le code change. Ça permet de vérifier qu’un fichier est bien celui qui a servi à créer le PDF.' },
-      { q: 'Puis-je ne garder qu’une période ?', a: 'Oui, vous pouvez choisir une date de début et de fin. Pour une procédure, il vaut souvent mieux tout exporter et signaler les passages importants.' },
+      { q: 'Un tribunal acceptera-t-il ce PDF ?', a: 'Aucun outil ne peut le promettre : c’est le juge qui décide, et les règles dépendent du pays et de la procédure. Le PDF donne à votre avocat un document complet et numéroté, avec une empreinte pour vérifier le fichier d’origine.' },
+      { q: 'Ma conversation est-elle envoyée sur un serveur ?', a: 'Non. Le fichier est lu et le PDF est fabriqué dans votre navigateur. Vos messages et vos photos ne quittent jamais votre appareil.' },
+      { q: 'C’est quoi l’empreinte SHA-256 ?', a: 'Un code calculé à partir du fichier exporté. Si l’on change une seule lettre du fichier, le code change : chacun peut ainsi vérifier qu’un fichier est bien celui qui a servi à créer le PDF.' },
+      { q: 'Puis-je ne garder qu’une période ?', a: 'Oui, vous pouvez choisir une date de début et de fin. Gardez aussi le fichier d’export complet, pour que votre avocat puisse vérifier le contexte.' },
       { q: 'L’autre personne saura-t-elle que j’ai exporté la conversation ?', a: 'Non, WhatsApp ne prévient pas les participants.' },
+      { q: 'Je n’ai que des captures d’écran. Puis-je les utiliser ?', a: 'Oui. Choisissez vos captures dans l’outil ci-dessus : elles sont mises dans l’ordre dans un seul PDF, et la version Preuve ajoute une page de garde et l’empreinte de chaque image.' },
+    ],
+  },
+  {
+    key: 'line',
+    slug: 'exporter-conversation-line-pdf',
+    label: 'Exporter une conversation LINE en PDF',
+    updated: '2026-12-27',
+    metaTitle: 'Exporter une conversation LINE en PDF (iPhone et Android)',
+    metaDescription:
+      'Exportez une conversation LINE en fichier texte et transformez-la en PDF clair, avec noms, dates et heures. Rien à installer, tout reste dans votre navigateur.',
+    h1: 'Comment exporter une conversation LINE en PDF',
+    intro:
+      'LINE n’a pas de bouton « Enregistrer en PDF », mais il peut exporter n’importe quelle conversation en fichier texte (.txt). ConversaPDF transforme ce fichier en PDF propre et paginé en quelques secondes, directement dans votre navigateur.',
+    sections: [
+      {
+        h: 'Exporter la conversation depuis LINE',
+        steps: [
+          'Ouvrez LINE et entrez dans la conversation à garder.',
+          'Touchez le menu ≡ en haut à droite.',
+          'Touchez « Autres paramètres », puis « Exporter l’historique de discussion ».',
+          'Choisissez l’envoi en texte.',
+          'Dans le menu de partage, enregistrez le fichier .txt : « Enregistrer dans Fichiers » sur iPhone, Google Drive ou e-mail sur Android.',
+        ],
+      },
+      {
+        h: 'Transformer le fichier en PDF',
+        steps: [
+          'Ouvrez conversapdf.com dans votre navigateur.',
+          'Touchez « Choisir un fichier » et sélectionnez le .txt enregistré.',
+          'Indiquez quel participant vous êtes pour que vos messages soient à droite, et choisissez des dates si vous n’avez besoin que d’une partie.',
+          'Regardez l’aperçu gratuit, puis téléchargez le PDF.',
+        ],
+      },
+      {
+        h: 'Bon à savoir',
+        bullets: [
+          'Le fichier s’appelle par exemple « [LINE] Discussion avec Nom.txt ».',
+          'LINE n’exporte que le texte : photos, vidéos et stickers apparaissent sous la forme « [Photo] », « [Sticker] », etc., et les images ne sont pas dans le PDF.',
+          'Ne renommez pas et ne modifiez pas le fichier : la version Preuve calcule l’empreinte du fichier d’origine.',
+          'Le format des dates dépend de la langue de LINE. ConversaPDF lit les plus courants ; si le vôtre n’est pas reconnu, écrivez-nous.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Où se trouve « Exporter l’historique » dans LINE ?', a: 'Dans la conversation, touchez ≡ en haut à droite, puis « Autres paramètres ». Le libellé peut changer un peu selon la version et la langue de LINE.' },
+      { q: 'Faut-il installer une application ?', a: 'Non. LINE et un navigateur suffisent. ConversaPDF fonctionne dans votre navigateur et n’envoie jamais votre conversation sur un serveur.' },
+      { q: 'L’autre personne est-elle prévenue ?', a: 'Non. Exporter une conversation n’envoie aucune notification aux autres participants.' },
+    ],
+  },
+  {
+    key: 'kakao',
+    slug: 'exporter-conversation-kakaotalk-pdf',
+    label: 'Exporter une conversation KakaoTalk en PDF',
+    updated: '2026-12-27',
+    metaTitle: 'Conversation KakaoTalk en PDF (iPhone et Android)',
+    metaDescription:
+      'Exportez une conversation KakaoTalk en fichier texte et transformez-la en PDF clair, avec noms, dates et heures. Rien à installer, tout reste dans votre navigateur.',
+    h1: 'Comment exporter une conversation KakaoTalk en PDF',
+    intro:
+      'KakaoTalk n’a pas de bouton « Enregistrer en PDF », mais il peut exporter n’importe quelle conversation en fichier texte (.txt). ConversaPDF transforme ce fichier en PDF propre et paginé en quelques secondes, directement dans votre navigateur.',
+    sections: [
+      {
+        h: 'Exporter la conversation depuis KakaoTalk',
+        steps: [
+          'Ouvrez KakaoTalk et entrez dans la conversation à garder.',
+          'Touchez le menu ≡ en haut à droite.',
+          'Touchez l’engrenage des réglages, puis « Exporter la discussion ».',
+          'Choisissez l’envoi des messages texte uniquement.',
+          'Dans le menu de partage, enregistrez le fichier .txt : « Enregistrer dans Fichiers » sur iPhone, Google Drive ou e-mail sur Android.',
+        ],
+      },
+      {
+        h: 'Transformer le fichier en PDF',
+        steps: [
+          'Ouvrez conversapdf.com dans votre navigateur.',
+          'Touchez « Choisir un fichier » et sélectionnez le .txt enregistré.',
+          'Indiquez quel participant vous êtes pour que vos messages soient à droite, et choisissez des dates si vous n’avez besoin que d’une partie.',
+          'Regardez l’aperçu gratuit, puis téléchargez le PDF.',
+        ],
+      },
+      {
+        h: 'Bon à savoir',
+        bullets: [
+          'Un export texte ne contient pas d’images : photos, vidéos et émoticônes apparaissent sous forme de courtes mentions et ne sont pas dans le PDF.',
+          'Ne renommez pas et ne modifiez pas le fichier : la version Preuve calcule l’empreinte du fichier d’origine.',
+          'Les fichiers exportés depuis l’application de bureau, ou enregistrés en .csv, sont lus aussi. Si le vôtre n’est pas reconnu, écrivez-nous.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Où se trouve « Exporter la discussion » dans KakaoTalk ?', a: 'Dans la conversation, touchez ≡ en haut à droite, puis l’engrenage des réglages. Le libellé peut changer un peu selon la version et la langue.' },
+      { q: 'Faut-il installer une application ?', a: 'Non. KakaoTalk et un navigateur suffisent. ConversaPDF fonctionne dans votre navigateur et n’envoie jamais votre conversation sur un serveur.' },
+      { q: 'L’autre personne est-elle prévenue ?', a: 'Non. Exporter une conversation n’envoie aucune notification aux autres participants.' },
     ],
   },
   {

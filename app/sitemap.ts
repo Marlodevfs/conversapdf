@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: updated,
         changeFrequency: 'yearly' as const,
         priority: 0.2,
+        alternates: alternates(`/${s}`),
       }))
     ),
   ];
