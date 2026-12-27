@@ -27,7 +27,7 @@ const exampleLabel: Record<Locale, string> = {
 export default function SamplePage({ locale, peek = false }: { locale: Locale; peek?: boolean }) {
   const s = samples[locale];
   return (
-    <div aria-hidden className={`relative mx-auto w-full max-w-[380px] select-none ${peek ? 'h-[146px] overflow-hidden px-4 pt-1' : ''}`}>
+    <div aria-hidden className={`relative mx-auto w-full max-w-[380px] select-none ${peek ? 'h-[146px] overflow-hidden px-4 pt-1 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]' : ''}`}>
       {!peek && <div className="room-halo " />}
       {/* sheet underneath, so it reads as a stack of printed pages */}
       {!peek && <div className="absolute inset-0 translate-x-3 translate-y-3 animate-settle rtl:-translate-x-3 rounded-[6px] bg-sheet shadow-[0_1px_0_rgba(15,23,42,.04),0_10px_30px_-10px_rgba(15,23,42,.12)]" />}

@@ -21,7 +21,7 @@ import ScreenshotTool from '@/components/ScreenshotTool';
 import OtherLanguages from '@/components/OtherLanguages';
 import { trust } from '@/lib/i18n/trust';
 import { screenStrings } from '@/lib/screens/i18n';
-import { contentUpdated, organization, sitePublished, updatedLabel } from '@/lib/seo';
+import { contentUpdated, organization, sitePublished, updatedLabel, stepName } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
-      twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
+      twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription },
     };
   }
   if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) {
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: a.metaDescription,
       alternates: { canonical: url, languages },
       openGraph: { title: a.metaTitle, description: a.metaDescription, url, siteName: siteConfig.name, locale: intlLocale[locale].replace('-', '_'), type: 'website', images: [{ url: image, width: 1200, height: 630 }] },
-      twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription, images: [image] },
+      twitter: { card: 'summary_large_image', title: a.metaTitle, description: a.metaDescription },
     };
   }
   const g = guideBySlug(locale, slug);
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       images: [{ url: `${siteConfig.url}/${locale}/opengraph-image`, width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title: g.metaTitle, description: g.metaDescription, images: [`${siteConfig.url}/${locale}/opengraph-image`] },
+    twitter: { card: 'summary_large_image', title: g.metaTitle, description: g.metaDescription },
   };
 }
 
@@ -159,6 +159,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   const answer = guideAnswer(locale, g.key);
   const updated = g.updated ?? contentUpdated;
   const jsonLd = [
+    { '@context': 'https://schema.org', ...organization },
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -172,7 +173,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       datePublished: sitePublished,
       dateModified: updated,
       author: { '@id': organization['@id'] },
-      publisher: organization,
+      publisher: { '@id': organization['@id'] },
     },
     {
       '@context': 'https://schema.org',
@@ -190,7 +191,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
             name: g.h1,
             description: g.metaDescription,
             inLanguage: locale,
-            step: howTo.steps!.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
+            step: howTo.steps!.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: stepName(s), text: s })),
           },
         ]
       : []),
