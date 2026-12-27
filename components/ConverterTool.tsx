@@ -390,6 +390,9 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   const freePlan = (e: Edition) => e === 'text' || (isFree && (e !== 'proof' || isSample));
   /** One payment unlocks every version. */
   const allUnlocked = paid;
+  /** The free text PDF, offered first under the summary (not for the sample, free in every version, nor once paid). */
+  const freeFirst = chat != null && !allUnlocked && !isSample;
+  const gridEditions = editions.filter((e) => !(freeFirst && e === 'text'));
   /** Built right after the payment: the photos version when there are photos, the evidence one otherwise (the text one is free). */
   const firstEdition: Edition = editions.includes('photos') ? 'photos' : 'proof';
   const inRange = chat
@@ -594,6 +597,22 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </div>
           )}
 
+          {/* The text PDF of any chat is free: offered right under the summary, before the preview and the paid versions. */}
+          {freeFirst && (
+            <div className="mb-4 rounded-xl border border-sand p-4 sm:p-5">
+              <p className="font-bold leading-snug">{S.trust.over(nf.format(rangeCount))}</p>
+              <button
+                type="button"
+                onClick={() => purchase('text')}
+                disabled={phase === 'working'}
+                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-2.5 text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
+              >
+                <FileText className="h-5 w-5 shrink-0" aria-hidden />
+                {f.download}
+              </button>
+            </div>
+          )}
+
           {/* The free preview is the first step after loading: it is what convinces people to buy. */}
           {isFree && (
             <p className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{f.freeNote(siteConfig.free.messages)}</p>
@@ -732,19 +751,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
 
           {!allUnlocked && !isFree ? (
             <>
-              {/* The text PDF of any chat is free: said and offered before the paid versions. */}
-              <div className="mb-4 rounded-xl border border-sand p-4 sm:p-5">
-                <p className="font-bold leading-snug">{S.trust.over(nf.format(rangeCount))}</p>
-                <button
-                  type="button"
-                  onClick={() => purchase('text')}
-                  disabled={phase === 'working'}
-                  className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-leaf bg-surface px-3 py-2.5 text-base font-bold text-leaf hover:bg-leaf-light disabled:opacity-50"
-                >
-                  <FileText className="h-5 w-5 shrink-0" aria-hidden />
-                  {f.download}
-                </button>
-              </div>
               {paidPreview}
               <UnlockPanel
                 locale={locale}
@@ -773,8 +779,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               )}
               <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
               {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
-              <div className={`grid gap-3 ${editions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                {editions.map((e) => {
+              <div className={`grid gap-3 ${gridEditions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+                {gridEditions.map((e) => {
                   const plan = t.plans[e];
                   const owned = allUnlocked || freePlan(e);
                   return (
