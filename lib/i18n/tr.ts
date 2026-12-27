@@ -69,7 +69,7 @@ export const uiTr: UiStrings = {
   plans: {
     text: { name: 'Metin', desc: 'Tüm sohbet, sıralı ve sayfalı.', features: ['İsimler, tarihler ve saatler', 'Sayfa numaraları', 'Ekler dosya adıyla belirtilir'] },
     photos: { name: 'Fotoğraflı', desc: 'Fotoğraflar sohbetin içinde yerinde görünür.', features: ['“Metin”deki her şey', 'Sohbetin içinde fotoğraflar', 'Anıları saklamak için ideal', '100 mesaja kadar ücretsiz'] },
-    proof: { name: 'Delil', desc: 'Avukat, dava veya talep için.', features: ['“Fotoğraflı”daki her şey', 'Katılımcıları ve dönemi gösteren kapak', 'Orijinal dosyanın SHA-256 parmak izi', 'Saniyeli saatler (orijinal dosyada varsa)', 'Numaralı mesajlar, atıf yapması kolay'] },
+    proof: { name: 'Delil', desc: 'Avukat veya dava için: kapak sayfası, numaralı mesajlar ve dosyanın değiştirilmediğini gösteren bir parmak izi.', features: ['“Fotoğraflı”daki her şey', 'Katılımcıları ve dönemi gösteren kapak', 'Orijinal dosyanın SHA-256 parmak izi', 'Saniyeli saatler (orijinal dosyada varsa)', 'Numaralı mesajlar, atıf yapması kolay'] },
   },
   oneTime: 'sohbet başına tek seferlik ödeme',
   howTitle: 'WhatsApp sohbetinizi nasıl dışa aktarırsınız',

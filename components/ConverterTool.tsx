@@ -411,7 +411,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   /** The evidence edition shows everything the payment adds. In Arabic its PDF still has drawing faults: the photos one, as before. */
   const previewEdition: Edition | null = locale !== 'ar' ? 'proof' : editions.includes('photos') ? 'photos' : null;
   const rangeCount = inRange.filter((m) => m.author).length;
-  const hiddenCount = rangeCount - teaser.filter((m) => m.author).length;
   const nf = new Intl.NumberFormat(intlLocale[locale]);
   /** The real figures of this file, for the offer and the banner over the blurred rest. */
   const pages = chat ? estimatePages(inRange, { photos: firstEdition === 'photos' }) : 0;
@@ -609,7 +608,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                   <span className="min-w-0 truncate">{shown.title || shown.authors.join(', ')}</span>
                   <span className="shrink-0 font-bold">ConversaPDF</span>
                 </div>
-                <div tabIndex={0} role="group" aria-label={b.previewTitle} className="mt-2 flex max-h-[26rem] w-full flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
+                <div tabIndex={0} role="group" aria-label={b.previewTitle} className="mt-2 flex max-h-[15rem] w-full sm:max-h-[26rem] flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
                   {teaser.map((m, i) => {
                     const day = dayKey(m.time);
                     const newDay = i === 0 || dayKey(teaser[i - 1].time) !== day;
@@ -644,7 +643,6 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 </div>
               </div>
               <p className="mt-3 text-center text-sm text-ink/80">
-                {hiddenCount > 0 && <span className="block font-semibold text-ink">{P.rest(nf.format(hiddenCount))}</span>}
                 {P.metrics(nf.format(rangeCount), nf.format(pages), range)}
               </p>
             </section>
