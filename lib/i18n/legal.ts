@@ -18,7 +18,7 @@ export interface LegalPage {
 }
 
 /** Date of the last change of the legal pages, shown under their title. Change it with their texts. */
-export const legalUpdated = '2026-12-26';
+export const legalUpdated = '2026-12-27';
 
 export const privacyLinks = [
   { label: 'Polar', href: 'https://polar.sh/legal/privacy' },
@@ -183,6 +183,7 @@ const fr: Pages = {
     sections: [
       { h: 'Éditeur', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Contact', p: [mail] },
+      { h: 'Vente et paiement', p: ["Les achats sont vendus et encaissés par Polar (polar.sh), revendeur officiel (« Merchant of Record ») : c’est Polar qui débite votre carte, émet le reçu et reverse la TVA ou les taxes de votre pays. Ses conditions d’achat s’appliquent aussi. ConversaPDF ne voit jamais vos données de carte."] },
       { h: 'Hébergement', p: [`${l.host.name}, ${l.host.address}`] },
       { h: 'Marques', p: ["WhatsApp est une marque de WhatsApp LLC. ConversaPDF n'est affilié ni à WhatsApp ni à Meta. LINE et KakaoTalk sont des marques de leurs détenteurs respectifs, auxquels ConversaPDF n'est pas non plus affilié."] },
     ],
@@ -260,6 +261,7 @@ const en: Pages = {
     title: 'Legal notice',
     sections: [
       { h: 'Publisher', p: publisher.length ? publisher : ['ConversaPDF'] },
+      { h: 'Sales and payment', p: ["Purchases are sold and processed by Polar (polar.sh), the official reseller (Merchant of Record): Polar charges your card, issues the receipt and pays the VAT or sales tax of your country. Its terms of purchase also apply. ConversaPDF never sees your card details."] },
       { h: 'Contact', p: [mail] },
       { h: 'Hosting', p: [`${l.host.name}, ${l.host.address}`] },
       { h: 'Trademarks', p: ['WhatsApp is a trademark of WhatsApp LLC. ConversaPDF is not affiliated with WhatsApp or Meta. LINE and KakaoTalk are trademarks of their respective owners, with which ConversaPDF is not affiliated either.'] },

@@ -27,5 +27,9 @@ export function handleRoot(request: Request): Response {
       })
       .filter((t) => t.lang && t.q > 0)
       .sort((a, b) => b.q - a.q)[0]?.lang || defaultLocale;
-  return Response.redirect(`${url.origin}/${lang}${url.search}`, 302);
+  // The answer depends on the browser language: caches must key on it, and never keep it.
+  return new Response(null, {
+    status: 302,
+    headers: { Location: `${url.origin}/${lang}${url.search}`, Vary: 'Accept-Language', 'Cache-Control': 'private, no-store' },
+  });
 }
