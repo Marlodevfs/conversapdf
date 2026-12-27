@@ -31,11 +31,11 @@ Evidence for lawyers and court cases, rental or insurance disputes, harassment r
 The file is read and the PDF is built locally in the browser. No messages or photos are stored. Payments handled by Polar. Not affiliated with WhatsApp, LINE, KakaoTalk, Instagram, Messenger or Meta.
 
 ## Languages
-English (/en), Español (/es), Português (/pt), Italiano (/it), Français (/fr), Deutsch (/de)`;
+`;
 
 export function GET() {
   const u = siteConfig.url;
-  const parts = [intro, ''];
+  const parts = [intro + locales.map((l) => `${ui(l).langName} (/${l})`).join(', '), ''];
   for (const l of locales) {
     parts.push(`## ${ui(l).langName}`);
     parts.push(`- [${siteConfig.name}](${u}/${l})`);

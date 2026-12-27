@@ -19,7 +19,7 @@ import GuideGroups from '@/components/GuideGroups';
 import { analyzer } from '@/lib/analyzer/i18n';
 import { freeStrings, screenStrings } from '@/lib/screens/i18n';
 import { ImageIcon } from 'lucide-react';
-import { organization } from '@/lib/seo';
+import { organization, stepName } from '@/lib/seo';
 import { buy } from '@/lib/i18n/trust';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: intlLocale[locale].replace('-', '_'),
       type: 'website',
     },
-    twitter: { card: 'summary_large_image', title: t.meta.title, description: t.meta.description, images: [`${siteConfig.url}/${locale}/opengraph-image`] },
+    twitter: { card: 'summary_large_image', title: t.meta.title, description: t.meta.description },
   };
 }
 
@@ -97,7 +97,7 @@ export default async function Home({ params }: Props) {
       inLanguage: locale,
       description: t.meta.description,
       browserRequirements: 'Requires JavaScript. Works in any modern browser on iPhone, Android, Windows and Mac.',
-      featureList: [...t.plans.proof.features, `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
+      featureList: [...t.plans.proof.features.slice(1), `${t.hero.also[0]}Instagram${t.hero.also[1]}Messenger`.trim()],
       publisher: { '@id': organization['@id'] },
       offers: [
         { '@type': 'Offer', name: f.badge, price: '0', priceCurrency: priceFor(locale).currency },
@@ -113,8 +113,12 @@ export default async function Home({ params }: Props) {
       totalTime: 'PT2M',
       tool: [{ '@type': 'HowToTool', name: 'WhatsApp' }],
       step: [
-        ...t.iphone.steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, name: `${t.iphone.title} ${i + 1}`, text })),
-        { '@type': 'HowToStep', position: t.iphone.steps.length + 1, name: siteConfig.name, text: t.howTip, url: `${siteConfig.url}/${locale}#tool` },
+        ...[t.iphone, t.android].map((os) => ({
+          '@type': 'HowToSection',
+          name: os.title,
+          itemListElement: os.steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, name: stepName(text), text })),
+        })),
+        { '@type': 'HowToStep', name: stepName(t.howTip), text: t.howTip, url: `${siteConfig.url}/${locale}#tool` },
       ],
     },
     {
@@ -138,8 +142,8 @@ export default async function Home({ params }: Props) {
           <div className="mt-4 lg:hidden">
             <SamplePage locale={locale} peek />
           </div>
-          {/* Phones and tablets: the tool overlaps the page it makes. */}
-          <div className="relative -mt-3 lg:mt-6">
+          {/* Phones and tablets: the example fades out just above the tool, without covering it. */}
+          <div className="relative lg:mt-6">
             <ConverterTool locale={locale} />
           </div>
           {(heroGuides.length > 0 || sc) && (

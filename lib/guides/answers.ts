@@ -56,6 +56,10 @@ const fr: Answers = {
     'Pour garder une preuve de messages de harcèlement, faites des captures de chaque message avec la date visible et ne supprimez rien. Sur ConversaPDF, choisissez la version Preuve : les captures sont triées par date, avec une page de garde et l’empreinte SHA-256 de chaque original. Gardez aussi les captures originales et le téléphone.',
   dispute:
     'En cas de litige entre particuliers (Vinted, Leboncoin, Marketplace…), faites des captures de toute la conversation et de l’annonce, ajoutez celles du paiement et du suivi de colis, puis réunissez-les dans un PDF sur ConversaPDF. Joignez ce PDF à votre réclamation, à votre banque ou à votre plainte.',
+  line:
+    'Pour mettre une conversation LINE en PDF, ouvrez-la, touchez ≡ › « Autres paramètres » › « Exporter l’historique de discussion » et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures. LINE n’exporte pas les photos.',
+  kakao:
+    'Pour mettre une conversation KakaoTalk en PDF, ouvrez-la, touchez ≡ › engrenage › « Exporter la discussion » en texte et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures, sans les photos.',
 };
 
 const en: Answers = {
