@@ -9,6 +9,8 @@ import type { Config } from 'tailwindcss';
 export default {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
+    // Square corners everywhere. Only the drawn PDF pages keep arbitrary radii: they copy the PDF.
+    borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0', full: '0' },
     extend: {
       colors: {
         ink: '#0b0b0b',

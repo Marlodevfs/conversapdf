@@ -76,7 +76,7 @@ export default async function LocaleLayout({
                 <a href={`/${locale}#pricing`} className="hover:text-ink">{t.nav.pricing}</a>
                 <a href={`/${locale}#faq`} className="hover:text-ink">{t.nav.faq}</a>
               </nav>
-              <a href={`/${locale}#tool`} className="hidden min-h-11 items-center whitespace-nowrap rounded-md border border-ink/25 px-4 text-[15px] font-semibold text-ink hover:border-ink sm:inline-flex">
+              <a href={`/${locale}#tool`} className="hidden min-h-11 items-center whitespace-nowrap rounded-md border border-ink px-4 text-[15px] font-semibold text-ink hover:border-ink sm:inline-flex">
                 {t.nav.convert}
               </a>
               <MobileMenu
