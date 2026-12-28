@@ -456,7 +456,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="min-w-0 scroll-mt-24 rounded-xl border border-sand bg-surface p-4 shadow-[0_1px_2px_rgba(17,24,39,.06)] sm:p-5">
+    <div id="tool" className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#14120b] sm:p-5">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -493,8 +493,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-8 transition-colors focus-within:border-leaf ${
-            dragging ? 'border-leaf bg-leaf-light' : 'border-ink/20 bg-paper/50 hover:border-ink'
+          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-8 transition-colors focus-within:border-leaf ${
+            dragging ? 'border-leaf bg-leaf-light' : 'border-ink/40 bg-surface hover:border-ink hover:bg-leaf-light'
           }`}
         >
           {phase === 'loading' ? (
@@ -511,7 +511,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               </span>
               {/* On phones the button comes right under the title, above the fold; the list of formats follows it. */}
               <span className="order-last mt-3 text-sm text-ink/80 sm:order-none sm:mt-1">{t.tool.dropHint}</span>
-              <span className="mt-3 rounded-md sm:mt-4 bg-leaf px-7 py-3 font-semibold text-white hover:bg-leaf-dark">{t.tool.choose}</span>
+              <span className="mt-3 sm:mt-4 bg-leaf px-8 py-4 text-lg font-extrabold text-white hover:bg-leaf-dark">{t.tool.choose}</span>
               <span className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold leading-snug text-ink">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden />
                 {S.trust.local}

@@ -1,4 +1,4 @@
-@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 
 @tailwind base;
@@ -38,6 +38,8 @@ h1, h2, h3 {
 /* Japanese breaks between phrases and Korean between words, not inside them. */
 h1:lang(ja) { word-break: auto-phrase; }
 h1:lang(ko) { word-break: keep-all; }
+.quote:lang(ja) { word-break: auto-phrase; }
+.quote:lang(ko) { word-break: keep-all; }
 
 ::selection {
   background: theme('colors.marker');
@@ -74,3 +76,6 @@ html.cpdf-seen .animate-sweep {
   animation: none;
 }
 
+
+/* French sets a thin no-break space inside its quotation marks. */
+.quote q:lang(fr) { quotes: '«\202F' '\202F»'; }
