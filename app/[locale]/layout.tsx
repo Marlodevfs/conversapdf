@@ -1,6 +1,7 @@
 import '../globals.css';
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { googleHiddenLocales, htmlDir, isHidden, isLocale, localeInfo, locales, noGoogle, publicLocales, siteConfig } from '@/config/site';
@@ -14,6 +15,17 @@ import LanguageSuggestion from '@/components/LanguageSuggestion';
 import { langSuggest } from '@/lib/i18n/suggest';
 import { guideChrome } from '@/lib/guides';
 import Strings from '@/components/strings';
+
+/**
+ * The Latin file of the page font, preloaded: arriving after the first paint it
+ * rewrapped the quote and pushed the page down. Other scripts: app/globals.css.
+ */
+const bricolage = localFont({
+  src: '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
+  weight: '200 800',
+  variable: '--font-bricolage',
+  adjustFontFallback: false,
+});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -47,14 +59,8 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = ui(locale);
   return (
-    <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)} suppressHydrationWarning>
+    <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)} className={bricolage.variable} suppressHydrationWarning>
       <head>
-        {/* Before the first paint: after the first page of a visit, skip the sample page's entrance animation. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "try{sessionStorage.getItem('cpdf-seen')?document.documentElement.classList.add('cpdf-seen'):sessionStorage.setItem('cpdf-seen','1')}catch(e){}",
-          }}
-        />
         {/* Polar's checkout overlay (lib/pay-client.ts), pinned with its SRI hash. */}
         <script src={siteConfig.polarEmbedScript.src} integrity={siteConfig.polarEmbedScript.integrity} crossOrigin="anonymous" defer data-auto-init />
       </head>
