@@ -21,11 +21,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  background-color: theme('colors.surface.DEFAULT');
+  background-color: theme('colors.paper');
 }
 
 body {
-  @apply bg-surface font-sans text-ink antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
   overflow-x: clip;
   /* A long link or name in a chat wraps instead of widening the page (iOS then zooms out). */
   overflow-wrap: anywhere;
@@ -42,8 +42,8 @@ h1:lang(ko) { word-break: keep-all; }
 .quote:lang(ko) { word-break: keep-all; }
 
 ::selection {
-  background: theme('colors.marker');
-  color: #09090b;
+  background: #ddd6c2;
+  color: theme('colors.ink');
 }
 
 :focus-visible {

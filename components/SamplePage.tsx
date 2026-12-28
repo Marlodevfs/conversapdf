@@ -5,23 +5,7 @@ import type { Locale } from '@/config/site';
  * tool makes faster than any sentence. Decorative, hidden from screen readers.
  */
 import { samples } from '@/lib/sample-chat';
-
-/** Says the page is an illustration: its page count and fingerprint are made up. */
-const exampleLabel: Record<Locale, string> = {
-  es: "Ejemplo",
-  pt: "Exemplo",
-  it: "Esempio",
-  fr: "Exemple",
-  de: "Beispiel",
-  en: "Example",
-  ja: "例",
-  ko: "예시",
-  th: "ตัวอย่าง",
-  "zh-tw": "範例",
-  ar: "مثال",
-  id: "Contoh",
-  tr: "Örnek",
-};
+import ExhibitTag from '@/components/ExhibitTag';
 
 /** The photo of the sample chat: a key and its tag left on a letterbox. */
 function KeysPhoto() {
@@ -47,9 +31,7 @@ export default function SamplePage({ locale }: { locale: Locale }) {
   const s = samples[locale];
   return (
     <div aria-hidden className="relative mx-auto w-full max-w-[520px] select-none pe-4">
-      <span className="mb-2 inline-block bg-ink px-2 py-0.5 text-xs font-semibold text-white">
-        {exampleLabel[locale]}
-      </span>
+      <ExhibitTag locale={locale} className="mb-2" />
       <div className="relative">
       {/* two sheets underneath: this is one page of several */}
       <div className="absolute inset-0 translate-x-4 translate-y-4 animate-settle border border-sand bg-paper rtl:-translate-x-4" />

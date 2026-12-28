@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * "The quote": the highlighter as a full surface, black ink, white paper.
+ * "The quote": warm paper and black ink; yellow only on the highlight and the exhibit tag.
  * Token names kept from earlier themes: paper = tinted band, ink = text,
  * sand = hairlines, leaf = action colour (ink), marker = highlighter yellow,
  * sheet = the printed PDF.
@@ -11,11 +11,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#14120b',
-        paper: '#f5f5f4',
+        ink: '#0b0b0b',
+        paper: '#f6f3eb',
         surface: { DEFAULT: '#ffffff', raised: '#ffffff' },
-        leaf: { DEFAULT: '#14120b', dark: '#000000', light: '#fdf6c3' },
-        sand: '#e4e4e7',
+        leaf: { DEFAULT: '#0b0b0b', dark: '#000000', light: '#ece8dc' },
+        sand: '#ded9cb',
         marker: '#ffe53b',
         sheet: { DEFAULT: '#ffffff', ink: '#1f2a24', line: '#e4ddd0', tint: '#e8f1ec', muted: '#5a605b' },
       },

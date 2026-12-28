@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import Price from '@/components/Price';
 import { notFound } from 'next/navigation';
 import { Check, MessageCircle } from 'lucide-react';
+import ExhibitTag from '@/components/ExhibitTag';
 import SamplePage from '@/components/SamplePage';
 import { samples } from '@/lib/sample-chat';
 import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
@@ -137,16 +138,17 @@ export default async function Home({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* The message someone will want to keep, at the size it matters; then the tool. */}
-      <section className="bg-marker">
+      <section>
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:pt-10">
           <figure>
+            <ExhibitTag locale={locale} className="mb-3" />
             <figcaption className="text-base font-semibold sm:text-xl">
               <bdi>{quoted.who}</bdi>, <bdi>{sample.day}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
             <blockquote className="quote mt-2 max-w-[17ch] text-[clamp(2.4rem,min(8.6vw,12.5vh),7rem)] font-extrabold leading-[1.08] tracking-display">
               <q>
                 {before}
-                <span className="box-decoration-clone whitespace-nowrap bg-ink px-[.1em] text-marker">{quoted.amount}</span>
+                <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>
                 {after}
               </q>
             </blockquote>
@@ -198,11 +200,11 @@ export default async function Home({ params }: Props) {
       </section>
 
       {/* What comes out: one page of the PDF, with the same message highlighted. */}
-      <section className="border-b-4 border-ink bg-paper px-5 py-14">
+      <section className="border-y-4 border-ink px-5 py-14">
         <SamplePage locale={locale} />
       </section>
 
-      <section id="how" className="scroll-mt-20 border-y border-sand bg-surface">
+      <section id="how" className="scroll-mt-20 border-b border-ink/20">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.howTitle}</h2>
           <p className="mt-3 max-w-[60ch] text-ink/80">{t.howIntro}</p>
@@ -262,14 +264,14 @@ export default async function Home({ params }: Props) {
         )}
       </section>
 
-      <section id="privacy" className="scroll-mt-20 bg-ink text-white">
+      <section id="privacy" className="scroll-mt-20 bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="max-w-[14ch] text-4xl font-display font-extrabold leading-[1.05] tracking-display text-marker sm:text-7xl">{t.privacySection.title}</h2>
+          <h2 className="max-w-[14ch] text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-7xl">{t.privacySection.title}</h2>
           <div className="mt-12">
             {t.privacySection.points.map((p) => (
               <div key={p.title} className="grid gap-2 border-t border-white/25 py-6 md:grid-cols-2 md:gap-12">
                 <h3 className="text-2xl font-bold">{p.title}</h3>
-                <p className="max-w-[52ch] text-lg leading-relaxed text-white/80">{p.text}</p>
+                <p className="max-w-[52ch] text-lg leading-relaxed text-paper/80">{p.text}</p>
               </div>
             ))}
           </div>
@@ -280,7 +282,7 @@ export default async function Home({ params }: Props) {
         <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
         {/* One price unlocks every version: the card lists what the payment includes. */}
-        <div className="mt-10 border-4 border-ink bg-surface p-7 shadow-[12px_12px_0_#14120b] sm:p-9">
+        <div className="mt-10 border-4 border-ink bg-surface p-7 shadow-[12px_12px_0_#0b0b0b] sm:p-9">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
@@ -346,7 +348,7 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
     
-      <section className="bg-marker">
+      <section className="border-t-4 border-ink">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[22ch] text-3xl font-extrabold leading-tight tracking-display sm:text-5xl">{t.hero.privacy}</p>
           <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
