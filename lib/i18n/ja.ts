@@ -20,7 +20,7 @@ export const uiJa: UiStrings = {
   hero: {
     also: ['', '、', 'にも対応しています。'],
     kicker: 'LINE・WhatsAppのトーク → PDF',
-    title: 'LINEやWhatsAppのトーク履歴を、見やすいPDFに',
+    title: 'LINEやWhatsAppのトーク履歴を、そのまま見せられるPDFに',
     subtitle: '名前・日付・時刻・写真を元の順序のまま。何もアップロードしません。弁護士への相談、裁判、賃貸のトラブル、思い出の保存に。',
     privacy: 'トークの内容は端末の外に出ません。すべてブラウザ内で処理されます。',
   },

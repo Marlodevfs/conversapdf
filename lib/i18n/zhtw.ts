@@ -20,7 +20,7 @@ export const uiZhTw: UiStrings = {
   hero: {
     also: ['也支援 ', '、', '。'],
     kicker: 'LINE・WhatsApp 聊天記錄 → PDF',
-    title: '把 LINE、WhatsApp 聊天記錄轉成清楚整齊的 PDF',
+    title: '把 LINE、WhatsApp 聊天記錄轉成可直接出示的 PDF',
     subtitle: '姓名、日期、時間和照片都在原本的位置，完全不必上傳。適合律師諮詢、訴訟、租屋糾紛，或單純留作紀念。',
     privacy: '您的聊天內容不會離開您的裝置：一切都在瀏覽器中處理。',
   },
