@@ -19,7 +19,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { themeColor: '#2554e8', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f6f3eb', width: 'device-width', initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -65,7 +65,7 @@ export default async function LocaleLayout({
         >
           {trust[locale].a11y.skip}
         </a>
-                <header className="sticky top-0 z-40 border-b border-sand/80 bg-paper/85 backdrop-blur-md">
+                <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
             <Link href={`/${locale}`} aria-label="ConversaPDF">
               <Logo className="text-lg sm:text-xl" />
@@ -76,7 +76,7 @@ export default async function LocaleLayout({
                 <a href={`/${locale}#pricing`} className="hover:text-ink">{t.nav.pricing}</a>
                 <a href={`/${locale}#faq`} className="hover:text-ink">{t.nav.faq}</a>
               </nav>
-              <a href={`/${locale}#tool`} className="hidden whitespace-nowrap rounded-full bg-leaf px-4 py-2 text-[15px] font-semibold text-white hover:bg-leaf-dark sm:inline-block">
+              <a href={`/${locale}#tool`} className="hidden min-h-11 items-center whitespace-nowrap rounded-md border border-ink/25 px-4 text-[15px] font-semibold text-ink hover:border-ink sm:inline-flex">
                 {t.nav.convert}
               </a>
               <MobileMenu

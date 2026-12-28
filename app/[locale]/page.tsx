@@ -4,8 +4,10 @@ import SampleProofLink from '@/components/SampleProofLink';
 import type { Metadata } from 'next';
 import Price from '@/components/Price';
 import { notFound } from 'next/navigation';
-import { Check, CreditCard, Lock, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
+import ExhibitTag from '@/components/ExhibitTag';
 import SamplePage from '@/components/SamplePage';
+import { samples } from '@/lib/sample-chat';
 import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { priceFor, priceValue, quotePrice, taxExampleTotal } from '@/lib/pricing';
@@ -70,6 +72,9 @@ export default async function Home({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = ui(locale as Locale);
+  const sample = samples[locale];
+  const quoted = sample.msgs.find((m) => m.mark)!;
+  const [before, after] = quoted.text.split(quoted.amount!);
   const f = freeStrings(locale);
   const b = buy[locale];
   const c = checkoutStrings[locale];
@@ -132,35 +137,44 @@ export default async function Home({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
-        <div>
-          <p className="mb-3 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm sm:mb-4 font-semibold text-ink/80">
-            {f.badge}
-          </p>
-          <h1 className="max-w-[18ch] text-[clamp(1.85rem,4.4vw,3.3rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
-          <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
-          <div className="mt-4 lg:hidden">
-            <SamplePage locale={locale} peek />
-          </div>
-          {/* Phones and tablets: the example fades out just above the tool, without covering it. */}
-          <div className="relative lg:mt-6">
-            <ConverterTool locale={locale} />
-          </div>
-          {(heroGuides.length > 0 || sc) && (
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
-            <span className="flex flex-wrap gap-2">
+      {/* What the site does in one line, the message someone will want to keep, then the tool. */}
+      <section>
+        <div className="mx-auto max-w-6xl px-5 pb-14 pt-5 sm:pt-7">
+          <h1 className="text-lg font-bold leading-snug sm:text-2xl">{t.hero.title}</h1>
+          <figure className="mt-5 sm:mt-6">
+            <ExhibitTag locale={locale} className="mb-2" />
+            <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
+              <bdi>{quoted.who}</bdi>, <bdi>{sample.day}</bdi>, <span className="tabular-nums">{quoted.time}</span>
+            </figcaption>
+            <blockquote className="quote mt-2 max-w-[24ch] text-balance text-[clamp(2rem,min(6vw,9vh),4.75rem)] font-extrabold leading-[1.1] tracking-display">
+              <q>
+                {before}
+                <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>
+                {after}
+              </q>
+            </blockquote>
+          </figure>
+          <div className="mt-6 grid items-start gap-x-12 gap-y-6 border-t-4 border-ink pt-6 sm:mt-8 sm:pt-7 lg:grid-cols-2">
+            {/* Phones: the tool comes first, the explanation and the other apps follow it. */}
+            <div className="min-w-0 lg:order-2">
+              <ConverterTool locale={locale} />
+            </div>
+            <div className="min-w-0 lg:order-1">
+              <p className="mb-6 max-w-[40ch] text-lg leading-relaxed sm:text-2xl sm:leading-snug">{t.hero.subtitle}</p>
+              {(heroGuides.length > 0 || sc) && (
+          <div className="flex flex-wrap items-center gap-1.5 text-sm">
+            <span className="me-1 text-ink/70">{t.hero.also[0].trim()}</span>
             {heroGuides.map((k) => {
               const g = guideByKey(locale, k);
               const label = (
                 <>
-                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden />
                   {k === 'instagram' ? 'Instagram' : 'Messenger'}
                 </>
               );
-              const chip = 'inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark';
+              const chip = 'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border border-ink/30 px-2.5 font-medium text-ink/80 lg:min-h-9';
               return g ? (
-                <a key={k} href={`/${locale}/${g.slug}`} className={`${chip} transition-colors hover:bg-leaf hover:text-white`}>
+                <a key={k} href={`/${locale}/${g.slug}`} className={`${chip} hover:border-ink hover:text-ink`}>
                   {label}
                 </a>
               ) : (
@@ -169,27 +183,30 @@ export default async function Home({ params }: Props) {
                 </span>
               );
             })}
-              {sc && (
+            {sc && (
               <a
                 href={`/${locale}/${sc.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border border-ink/30 px-2.5 font-medium text-ink/80 hover:border-ink hover:text-ink lg:min-h-9"
               >
-                <ImageIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
+                <ImageIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {sc.chip}
               </a>
-              )}
-            </span>
+            )}
           </div>
           )}
-        </div>
-        <div className="hidden lg:block lg:pt-24">
-          <SamplePage locale={locale} />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="how" className="scroll-mt-20 border-y border-sand bg-surface">
+      {/* What comes out: one page of the PDF, with the same message highlighted. */}
+      <section className="border-y-4 border-ink px-5 py-14">
+        <SamplePage locale={locale} />
+      </section>
+
+      <section id="how" className="scroll-mt-20 border-b border-ink/20">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.howTitle}</h2>
+          <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.howTitle}</h2>
           <p className="mt-3 max-w-[60ch] text-ink/80">{t.howIntro}</p>
           <div className="mt-10 grid gap-12 md:grid-cols-2">
             {[t.iphone, t.android].map((device) => (
@@ -221,12 +238,12 @@ export default async function Home({ params }: Props) {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.usesTitle}</h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-3">
+        <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.usesTitle}</h2>
+        <div className="mt-10 border-t-4 border-ink">
           {t.uses.map((u) => (
-            <div key={u.title}>
-              <h3 className="text-lg font-bold">{u.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink/80">{u.text}</p>
+            <div key={u.title} className="grid gap-2 border-b border-ink/25 py-7 md:grid-cols-2 md:gap-12">
+              <h3 className="text-2xl font-extrabold tracking-display sm:text-3xl">{u.title}</h3>
+              <p className="max-w-[52ch] text-lg leading-relaxed">{u.text}</p>
             </div>
           ))}
         </div>
@@ -247,29 +264,25 @@ export default async function Home({ params }: Props) {
         )}
       </section>
 
-      <section id="privacy" className="scroll-mt-20 border-y border-sand bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.privacySection.title}</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
-            {t.privacySection.points.map((p, i) => {
-              const Icon = [Lock, ShieldCheck, CreditCard][i] ?? Lock;
-              return (
-                <div key={p.title}>
-                  <Icon className="h-6 w-6 text-leaf" aria-hidden />
-                  <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink/80">{p.text}</p>
-                </div>
-              );
-            })}
+      <section id="privacy" className="scroll-mt-20 bg-ink text-paper">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <h2 className="max-w-[14ch] text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-7xl">{t.privacySection.title}</h2>
+          <div className="mt-12">
+            {t.privacySection.points.map((p) => (
+              <div key={p.title} className="grid gap-2 border-t border-white/25 py-6 md:grid-cols-2 md:gap-12">
+                <h3 className="text-2xl font-bold">{p.title}</h3>
+                <p className="max-w-[52ch] text-lg leading-relaxed text-paper/80">{p.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
-        <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.pricingTitle}</h2>
+        <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
         {/* One price unlocks every version: the card lists what the payment includes. */}
-        <div className="mt-10 rounded-2xl border-2 border-leaf bg-surface p-7 shadow-[0_24px_60px_-28px_rgba(37,84,232,.5)] sm:p-9">
+        <div className="mt-10 border-4 border-ink bg-surface p-7 shadow-[12px_12px_0_#0b0b0b] sm:p-9">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
@@ -303,19 +316,16 @@ export default async function Home({ params }: Props) {
           </div>
           <a
             href={`/${locale}#tool`}
-            className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-full bg-leaf px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-leaf-dark"
+            className="mt-8 inline-flex min-h-[44px] items-center justify-center bg-leaf px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-leaf-dark"
           >
             {t.nav.convert}
           </a>
         </div>
-        <p className="mt-6 flex items-center gap-2 text-sm text-ink/80">
-          <Lock className="h-4 w-4" aria-hidden /> {t.hero.privacy}
-        </p>
       </section>
 
       {guides.length > 0 && (
       <section id="guides" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
-        <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{guideChrome(locale).guidesTitle}</h2>
+        <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{guideChrome(locale).guidesTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{guideChrome(locale).guidesIntro}</p>
         <div className="mt-8">
           <GuideGroups locale={locale} />
@@ -324,7 +334,7 @@ export default async function Home({ params }: Props) {
       )}
 
       <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
-        <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.faqTitle}</h2>
+        <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.faqTitle}</h2>
         <div className="mt-8 max-w-3xl border-t border-sand">
           {faqs.map((f) => (
             <details key={f.q} className="group border-b border-sand">
@@ -338,10 +348,10 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
     
-      <section className="mx-auto max-w-6xl px-5 pb-16">
-        <div className="flex flex-col items-start gap-5 rounded-2xl border border-sand bg-surface p-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[40ch] text-lg font-semibold">{t.hero.privacy}</p>
-          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
+      <section className="border-t-4 border-ink">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[22ch] text-3xl font-extrabold leading-tight tracking-display sm:text-5xl">{t.hero.privacy}</p>
+          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
             {t.nav.convert}
           </a>
         </div>

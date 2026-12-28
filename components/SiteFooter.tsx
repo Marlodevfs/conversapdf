@@ -34,7 +34,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
           </div>
           <p className="text-base">
             <span className="text-ink/80">{contact[locale]} </span>
-            <a href={`mailto:${siteConfig.contact.email}`} className="inline-block py-1.5 font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4">
+            <a href={`mailto:${siteConfig.contact.email}`} className="inline-block py-1.5 font-semibold text-ink underline decoration-ink decoration-2 underline-offset-4">
               {siteConfig.contact.email}
             </a>
           </p>

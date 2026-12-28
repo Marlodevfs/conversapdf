@@ -73,7 +73,7 @@ const es: UiStrings = {
   hero: {
     also: ['También funciona con ', ' y ', '.'],
     kicker: 'Chat de WhatsApp → PDF',
-    title: 'Convierte tu chat de WhatsApp a PDF, claro y ordenado',
+    title: 'Tu chat de WhatsApp en PDF, listo para enseñarlo',
     subtitle:
       'Nombres, fechas, horas y fotos en su sitio, sin subir nada a internet. Para un abogado, un juicio, un propietario o simplemente para guardarla.',
     privacy: 'Tu conversación nunca sale de tu dispositivo: todo se procesa en tu navegador.',
@@ -192,7 +192,7 @@ const pt: UiStrings = {
   hero: {
     also: ['Também funciona com ', ' e ', '.'],
     kicker: 'Conversa do WhatsApp → PDF',
-    title: 'Converta sua conversa do WhatsApp em um PDF claro e organizado',
+    title: 'Sua conversa do WhatsApp em PDF, pronta para mostrar',
     subtitle:
       'Nomes, datas, horários e fotos no lugar certo, sem enviar nada para a internet. Para um advogado, um processo, um proprietário ou simplesmente para guardar.',
     privacy: 'Sua conversa nunca sai do seu aparelho: tudo é processado no seu navegador.',
@@ -311,7 +311,7 @@ const it: UiStrings = {
   hero: {
     also: ['Funziona anche con ', ' e ', '.'],
     kicker: 'Chat WhatsApp → PDF',
-    title: 'Converti la tua chat WhatsApp in un PDF chiaro e ordinato',
+    title: 'La tua chat WhatsApp in PDF, pronta da mostrare',
     subtitle:
       'Nomi, date, orari e foto al posto giusto, senza caricare nulla online. Per un avvocato, una causa, un proprietario o semplicemente per conservarla.',
     privacy: 'La tua chat non lascia mai il tuo dispositivo: tutto viene elaborato nel browser.',
@@ -430,7 +430,7 @@ const fr: UiStrings = {
   hero: {
     also: ['Marche aussi avec ', ' et ', '.'],
     kicker: 'Conversation WhatsApp → PDF',
-    title: 'Convertissez votre conversation WhatsApp en PDF clair et ordonné',
+    title: 'Votre conversation WhatsApp en PDF, prête à montrer',
     subtitle:
       'Noms, dates, heures et photos à leur place, sans rien envoyer en ligne. Pour un avocat, une procédure, un propriétaire ou simplement pour la garder.',
     privacy: 'Votre conversation ne quitte jamais votre appareil : tout est traité dans votre navigateur.',
@@ -549,7 +549,7 @@ const en: UiStrings = {
   hero: {
     also: ['Also works with ', ' and ', '.'],
     kicker: 'WhatsApp chat → PDF',
-    title: 'Convert your WhatsApp chat to a clear, tidy PDF',
+    title: 'Your WhatsApp chat as a PDF you can show',
     subtitle:
       'Names, dates, times and photos where they belong, without uploading anything. For a lawyer, a court case, a landlord, or just to keep it.',
     privacy: 'Your chat never leaves your device: everything runs in your browser.',
@@ -668,7 +668,7 @@ const de: UiStrings = {
   hero: {
     also: ['Funktioniert auch mit ', ' und ', '.'],
     kicker: 'WhatsApp-Chat → PDF',
-    title: 'Wandle deinen WhatsApp-Chat in ein übersichtliches PDF um',
+    title: 'Dein WhatsApp-Chat als PDF, bereit zum Vorlegen',
     subtitle:
       'Namen, Datum, Uhrzeit und Fotos bleiben an ihrem Platz, ohne dass etwas hochgeladen wird. Für den Anwalt, ein Verfahren, den Vermieter oder einfach zum Aufbewahren.',
     privacy: 'Dein Chat verlässt nie dein Gerät: Alles wird in deinem Browser verarbeitet.',
