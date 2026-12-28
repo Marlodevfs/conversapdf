@@ -18,6 +18,7 @@ import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
 import { estimatePages } from '@/lib/pdf/estimate';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import { firstPhotoIndex } from '@/lib/preview-photo';
+import { photoAlt } from '@/lib/sample-chat';
 import UnlockPanel from './UnlockPanel';
 import PaidPreview from './PaidPreview';
 import Price from './Price';
@@ -90,6 +91,17 @@ async function buildPdf(opts: {
     preview: opts.preview,
     branded: opts.branded,
   });
+}
+
+/** A photo of the export, shown in the preview as the paid PDF draws it. It never leaves the page. */
+function Thumb({ bytes, alt }: { bytes: Uint8Array; alt: string }) {
+  const [url, setUrl] = useState('');
+  useEffect(() => {
+    const u = URL.createObjectURL(new Blob([bytes as BlobPart]));
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [bytes]);
+  return url ? <img src={url} alt={alt} className="mb-1 block h-auto w-40 max-w-full" /> : null;
 }
 
 export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
@@ -456,7 +468,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#0b0b0b] sm:p-5">
+    <div id="tool" data-chat-ready={chat ? '' : undefined} className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#0b0b0b] sm:p-5">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -493,7 +505,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-3 py-3 text-center sm:px-6 sm:py-6 transition-colors focus-within:border-leaf ${
+          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-3 py-3 text-center sm:px-6 sm:py-6 lg:[@media(max-height:850px)]:py-2 transition-colors focus-within:border-leaf ${
             dragging ? 'border-leaf bg-leaf-light' : 'border-transparent bg-surface hover:bg-leaf-light'
           }`}
         >
@@ -504,7 +516,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </>
           ) : (
             <>
-              <Upload className="mb-3 hidden h-7 w-7 text-ink sm:block" aria-hidden />
+              <Upload className="mb-3 hidden h-7 w-7 text-ink sm:block lg:[@media(max-height:850px)]:hidden" aria-hidden />
               <span className="text-xl font-bold tracking-tight">
                 <span className="hidden sm:inline">{t.tool.drop}</span>
                 <span className="sm:hidden">{t.tool.dropMobile}</span>
@@ -562,21 +574,21 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             <p className="text-lg font-semibold text-ink">{t.tool.summary}</p>
           </div>
           <dl className="mb-6 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-            <div className="rounded-[10px] bg-paper p-3">
+            <div className="rounded-none bg-paper p-3">
               <dt className="text-ink/80">{t.tool.participants}</dt>
               <dd className="font-semibold">{chat.authors.length}</dd>
             </div>
-            <div className="rounded-[10px] bg-paper p-3">
+            <div className="rounded-none bg-paper p-3">
               <dt className="text-ink/80">{t.tool.messages}</dt>
               <dd className="font-semibold">{messageCount.toLocaleString(intlLocale[locale])}</dd>
             </div>
             {!textOnly && (
-              <div className="rounded-[10px] bg-paper p-3">
+              <div className="rounded-none bg-paper p-3">
                 <dt className="text-ink/80">{t.tool.photos}</dt>
                 <dd className="font-semibold">{photoCount}</dd>
               </div>
             )}
-            <div className="rounded-[10px] bg-paper p-3">
+            <div className="rounded-none bg-paper p-3">
               <dt className="text-ink/80">{t.tool.period}</dt>
               <dd className="font-semibold">
                 {dateFmt.format(chat.messages[0].time)} – {dateFmt.format(chat.messages[chat.messages.length - 1].time)}
@@ -585,12 +597,12 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           </dl>
 
           {chat.dateOrderGuessed && (
-            <div className="mb-6 flex flex-col gap-3 rounded-[10px] border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-6 flex flex-col gap-3 rounded-none border border-amber-300 bg-amber-50 p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
               <p>{S.dateCheck.note(longDateFmt.format(chat.messages[0].time))}</p>
               <button
                 type="button"
                 onClick={swapDates}
-                className="shrink-0 rounded-[10px] border border-ink/20 bg-white px-3 py-2 font-semibold hover:bg-paper"
+                className="shrink-0 rounded-none border border-ink/20 bg-white px-3 py-2 font-semibold hover:bg-paper"
               >
                 {S.dateCheck.swap}
               </button>
@@ -622,7 +634,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             <section className="mb-4 rounded-xl border border-sand bg-paper/60 p-3 sm:p-4" aria-label={b.previewTitle}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-ink/70">{b.previewTitle}</p>
               {/* Page 1 of the visitor's own PDF, laid out as the PDF draws it: they see what they buy before the price. */}
-              <div className="rounded-[6px] bg-sheet px-3 pb-3 pt-3 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)] sm:px-5">
+              <div className="rounded-[2px] bg-sheet px-3 pb-3 pt-3 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)] sm:px-5">
                 <div className="flex items-center justify-between gap-3 border-b border-sheet-line pb-2 text-[11px] text-sheet-muted">
                   <span className="min-w-0 truncate">{shown.title || shown.authors.join(', ')}</span>
                   <span className="shrink-0 font-bold">ConversaPDF</span>
@@ -634,14 +646,16 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                     return (
                       <Fragment key={i}>
                         {newDay && (
-                          <p className="my-1 self-center rounded-full bg-[#efe9de] px-3 py-0.5 text-[11px] text-sheet-muted">{longDateFmt.format(m.time)}</p>
+                          <p className="my-1 self-center rounded-[999px] bg-[#efe9de] px-3 py-0.5 text-[11px] text-sheet-muted">{longDateFmt.format(m.time)}</p>
                         )}
                         {m.author ? (
                           <div
                             className={`min-w-0 max-w-[85%] rounded-[10px] px-3 py-2 text-[13.5px] leading-snug ${m.author === shown.me ? 'self-end bg-sheet-tint' : 'self-start border border-sheet-line bg-sheet'}`}
                           >
                             {m.author !== shown.me && <div className="mb-0.5 text-[11px] font-bold text-[#155741]">{m.author}</div>}
-                            {m.attachment && (
+                            {m.attachment && (freePlan('photos') || paid) && chat.media[m.attachment] && /\.(jpe?g|png|webp)$/i.test(m.attachment) ? (
+                              <Thumb bytes={chat.media[m.attachment]} alt={isSample ? photoAlt[locale] : m.attachment} />
+                            ) : m.attachment && (
                               <div className="flex min-w-0 items-center gap-1.5 text-sheet-muted">
                                 <Paperclip className="h-3.5 w-3.5 shrink-0" aria-hidden />
                                 <span className="min-w-0 truncate">{m.attachment}</span>
@@ -651,7 +665,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                             <div className="mt-0.5 text-end text-[10.5px] text-sheet-muted">{hourFmt.format(m.time)}</div>
                           </div>
                         ) : (
-                          <p className="self-center rounded-full bg-[#efe9de] px-3 py-0.5 text-center text-[11px] text-sheet-muted">{m.text}</p>
+                          <p className="self-center rounded-[999px] bg-[#efe9de] px-3 py-0.5 text-center text-[11px] text-sheet-muted">{m.text}</p>
                         )}
                       </Fragment>
                     );
@@ -779,30 +793,32 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               )}
               <p className="mb-3 text-lg font-bold">{t.tool.choosePlan}</p>
               {allUnlocked && <p className="mb-3 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">{b.unlocked}</p>}
-              <div className={`grid gap-3 ${gridEditions.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+              <div className="grid gap-3">
                 {gridEditions.map((e) => {
                   const plan = t.plans[e];
                   const owned = allUnlocked || freePlan(e);
                   return (
-                    <div key={e} className="flex flex-col rounded-xl border border-sand p-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                    <div key={e} className="flex flex-col gap-3 border border-sand p-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && (
                           <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : <Price locale={locale} />}</span>
                         )}
                       </div>
-                      <p className="mt-1 flex-1 text-sm text-ink/80">{plan.desc}</p>
+                      <p className="mt-1 text-sm text-ink/80">{plan.desc}</p>
+                      </div>
                       <button
                         type="button"
                         onClick={() => purchase(e)}
                         disabled={phase === 'working'}
-                        className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
+                        className={`flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
                           owned ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
                       >
                         {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4 shrink-0" aria-hidden />}
                         {owned ? (
-                          freePlan(e) ? f.download : t.tool.buy
+                          freePlan(e) ? P.download : t.tool.buy
                         ) : (
                           <span>{b.unlock(price)}</span>
                         )}

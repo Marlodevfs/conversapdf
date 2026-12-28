@@ -182,3 +182,20 @@ export const sampleFollowUp: Record<Locale, [string, string, string, string, str
   de: ['Hallo, die Kaution ist noch nicht da.', 'Tut mir leid, ich kümmere mich diese Woche darum.', 'Immer noch nichts. Kannst du mir das Datum schriftlich bestätigen?', 'Bis zum 5. Oktober, der volle Betrag.', 'Danke, ich hebe diesen Chat auf.'],
   en: ['Hi, I still haven’t received the deposit.', 'Sorry, I’ll sort it out this week.', 'Still nothing. Can you confirm the date in writing?', 'By 5 October, the full amount.', 'Thanks, I’m keeping this chat.'],
 };
+
+/** What the sample photo (public/sample/keys.jpg) shows, for its alt text. */
+export const photoAlt: Record<Locale, string> = {
+  es: 'Llave de piso con etiqueta blanca en un buzón gris abierto',
+  pt: 'Chave de apartamento com etiqueta branca em uma caixa de correio cinza aberta',
+  it: 'Chiave di casa con etichetta bianca in una cassetta della posta grigia aperta',
+  fr: 'Clé d’appartement avec étiquette blanche dans une boîte aux lettres grise ouverte',
+  de: 'Wohnungsschlüssel mit weißem Anhänger in einem offenen grauen Briefkasten',
+  en: 'Flat key with a white tag in an open grey letterbox',
+  ja: '開いた灰色の郵便受けに入った、白いタグ付きの部屋の鍵',
+  ko: '열린 회색 우편함에 놓인 흰 태그가 달린 집 열쇠',
+  th: 'กุญแจห้องพร้อมป้ายสีขาวในตู้จดหมายสีเทาที่เปิดอยู่',
+  'zh-tw': '打開的灰色信箱裡有一把附白色吊牌的住家鑰匙',
+  ar: 'مفتاح شقة ببطاقة بيضاء داخل صندوق بريد رمادي مفتوح',
+  id: 'Kunci apartemen berlabel putih di kotak surat abu-abu yang terbuka',
+  tr: 'Açık gri posta kutusunda beyaz etiketli daire anahtarı',
+};

@@ -139,14 +139,14 @@ export default async function Home({ params }: Props) {
 
       {/* What the site does in one line, the message someone will want to keep, then the tool. */}
       <section>
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-5 sm:pt-7">
+        <div className="mx-auto max-w-6xl px-5 pb-14 pt-4 sm:pt-5">
           <h1 className="text-lg font-bold leading-snug sm:text-2xl">{t.hero.title}</h1>
-          <figure className="mt-5 sm:mt-6">
+          <figure className="mt-3 sm:mt-4">
             <ExhibitTag locale={locale} className="mb-2" />
             <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
               <bdi>{quoted.who}</bdi>, <bdi>{sample.day}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
-            <blockquote className="quote mt-2 max-w-[24ch] text-balance text-[clamp(2rem,min(6vw,9vh),4.75rem)] font-extrabold leading-[1.1] tracking-display">
+            <blockquote className="quote mt-2 max-w-[30ch] text-balance text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display [@media(max-height:850px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
               <q>
                 {before}
                 <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>
@@ -154,9 +154,9 @@ export default async function Home({ params }: Props) {
               </q>
             </blockquote>
           </figure>
-          <div className="mt-6 grid items-start gap-x-12 gap-y-6 border-t-4 border-ink pt-6 sm:mt-8 sm:pt-7 lg:grid-cols-2">
+          <div className="mt-5 grid items-start gap-x-12 gap-y-6 border-t-4 border-ink pt-5 lg:grid-cols-2 lg:[&:has([data-chat-ready])]:grid-cols-1">
             {/* Phones: the tool comes first, the explanation and the other apps follow it. */}
-            <div className="min-w-0 lg:order-2">
+            <div className="min-w-0 lg:order-2 lg:has-[[data-chat-ready]]:order-first lg:has-[[data-chat-ready]]:mx-auto lg:has-[[data-chat-ready]]:w-full lg:has-[[data-chat-ready]]:max-w-3xl">
               <ConverterTool locale={locale} />
             </div>
             <div className="min-w-0 lg:order-1">
@@ -286,7 +286,7 @@ export default async function Home({ params }: Props) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
-              <p className="mt-1 text-sm text-ink/80">{t.oneTime}</p>
+              <p className="mt-1 text-sm text-ink/80">{t.oneTime.charAt(0).toUpperCase() + t.oneTime.slice(1)}</p>
               <p className="mt-1 max-w-[46ch] text-sm text-ink/80"><TaxNote locale={locale} /></p>
             </div>
             <p className="text-5xl tabular-nums font-display font-extrabold tracking-display"><Price locale={locale} small="text-lg" /></p>

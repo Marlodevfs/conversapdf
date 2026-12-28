@@ -351,7 +351,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const allUnlocked = paid;
 
   return (
-    <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
+    <div className="rounded-none border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
       {error && (
         <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
@@ -394,7 +394,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
             setDragging(false);
             if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed px-6 py-9 text-center transition-colors sm:py-14 ${
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-none border-2 border-dashed px-6 py-9 text-center transition-colors sm:py-14 ${
             dragging ? 'border-leaf bg-leaf-light' : 'border-sand bg-paper/50 hover:border-leaf'
           }`}
         >

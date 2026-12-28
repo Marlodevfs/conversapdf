@@ -113,7 +113,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
   if (!chat || !basic) {
     return (
-      <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
+      <div className="rounded-none border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
         {error && IMPORT_ERRORS.includes(error) ? (
           <ImportHelp locale={locale} />
         ) : (
@@ -137,7 +137,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-14 transition-colors focus-within:border-leaf ${
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-none border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-14 transition-colors focus-within:border-leaf ${
             dragging ? 'border-leaf bg-leaf-light' : 'border-sand bg-paper/50 hover:border-leaf'
           }`}
         >
@@ -203,7 +203,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     const maxDay = Math.max(...stats.byWeekday, 1);
     return (
       <>
-      <section className="rounded-[20px] border border-sand bg-surface p-6">
+      <section className="rounded-none border border-sand bg-surface p-6">
         <h2 className="text-xl font-bold">{a.perPerson}</h2>
         <ul className="mt-5 space-y-5">
           {shown.map((p) => (
@@ -241,7 +241,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-[20px] border border-sand bg-surface p-6">
+        <section className="rounded-none border border-sand bg-surface p-6">
           <h2 className="text-xl font-bold">{a.hours}</h2>
           <div className="mt-6 flex h-36 items-end gap-[3px]" role="img" aria-label={`${a.hours}: ${peakHour}h`}>
             {stats.byHour.map((n, h) => (
@@ -262,7 +262,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-sand bg-surface p-6">
+        <section className="rounded-none border border-sand bg-surface p-6">
           <h2 className="text-xl font-bold">{a.weekdays}</h2>
           <ul className="mt-5 space-y-2.5">
             {stats.byWeekday.map((n, i) => (
@@ -281,7 +281,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         </section>
       </div>
 
-      <section className="rounded-[20px] border border-sand bg-surface p-6">
+      <section className="rounded-none border border-sand bg-surface p-6">
         <h2 className="text-xl font-bold">{a.emojis}</h2>
         {stats.topEmojis.length ? (
           <ul className="mt-5 flex flex-wrap gap-3">
@@ -298,7 +298,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
       </section>
 
       {stats.topWords.length > 0 && (
-        <section className="rounded-[20px] border border-sand bg-surface p-6">
+        <section className="rounded-none border border-sand bg-surface p-6">
           <h2 className="text-xl font-bold">{a.topWords}</h2>
           <ol className="mt-5 flex flex-wrap gap-2">
             {stats.topWords.map((w) => (
@@ -311,7 +311,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-none border border-sand bg-sand sm:grid-cols-2 lg:grid-cols-4">
         {[
           [a.busiestDay, stats.busiestDay ? df.format(stats.busiestDay.day) : '–', stats.busiestDay ? a.messagesOn(nf.format(stats.busiestDay.count)) : ''],
           [a.streak, a.inARow(nf.format(stats.longestStreak)), a.activeDays(nf.format(stats.activeDays), nf.format(stats.spanDays))],
@@ -331,7 +331,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
   return (
     <div ref={resultsRef} className="scroll-mt-24 space-y-5">
-      <div className="grid gap-px overflow-hidden rounded-[20px] border border-sand bg-sand sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-none border border-sand bg-sand sm:grid-cols-3">
         {[
           [a.messages, nf.format(basic.messages), null],
           [a.words, nf.format(basic.words), null],
@@ -347,7 +347,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
 
       {renderFull()}
 
-      <section className="rounded-[20px] border border-leaf/20 bg-leaf-light p-4 sm:p-6">
+      <section className="rounded-none border border-leaf/20 bg-leaf-light p-4 sm:p-6">
         <div className="px-2 pb-5 pt-2">
           <h2 className="text-2xl font-display font-extrabold tracking-display sm:text-3xl">{a.ctaTitle}</h2>
           <p className="mt-2 max-w-[60ch] text-ink/80">{a.ctaText}</p>
