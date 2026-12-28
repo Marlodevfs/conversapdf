@@ -132,35 +132,31 @@ export default async function Home({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-6 sm:pt-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-16">
-        <div>
-          <p className="mb-3 inline-flex rounded-full border border-sand bg-surface px-3.5 py-1.5 text-sm sm:mb-4 font-semibold text-ink/80">
-            {f.badge}
-          </p>
-          <h1 className="max-w-[18ch] text-[clamp(1.85rem,4.4vw,3.3rem)] leading-[1.05] font-display font-extrabold tracking-display">{t.hero.title}</h1>
-          <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">{t.hero.subtitle}</p>
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="min-w-0">
+          <h1 className="max-w-[20ch] text-[clamp(1.9rem,4vw,3rem)] font-display font-extrabold leading-[1.12] tracking-display">{t.hero.title}</h1>
+          <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink/75 sm:text-lg">{t.hero.subtitle}</p>
           <div className="mt-4 lg:hidden">
             <SamplePage locale={locale} peek />
           </div>
           {/* Phones and tablets: the example fades out just above the tool, without covering it. */}
-          <div className="relative lg:mt-6">
+          <div className="relative lg:mt-7">
             <ConverterTool locale={locale} />
           </div>
           {(heroGuides.length > 0 || sc) && (
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <span className="text-sm font-semibold text-ink/80 sm:text-base">{t.hero.also[0].trim()}</span>
-            <span className="flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-sm">
+            <span className="me-1 text-ink/70">{t.hero.also[0].trim()}</span>
             {heroGuides.map((k) => {
               const g = guideByKey(locale, k);
               const label = (
                 <>
-                  <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden />
                   {k === 'instagram' ? 'Instagram' : 'Messenger'}
                 </>
               );
-              const chip = 'inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark';
+              const chip = 'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md border border-sand px-2.5 font-medium text-ink/80 lg:min-h-9';
               return g ? (
-                <a key={k} href={`/${locale}/${g.slug}`} className={`${chip} transition-colors hover:bg-leaf hover:text-white`}>
+                <a key={k} href={`/${locale}/${g.slug}`} className={`${chip} hover:border-ink hover:text-ink`}>
                   {label}
                 </a>
               ) : (
@@ -169,20 +165,19 @@ export default async function Home({ params }: Props) {
                 </span>
               );
             })}
-              {sc && (
+            {sc && (
               <a
                 href={`/${locale}/${sc.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-leaf bg-leaf-light px-3 py-1 text-[15px] font-bold sm:px-4 sm:py-1.5 sm:text-base text-leaf-dark transition-colors hover:bg-leaf hover:text-white"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md border border-sand px-2.5 font-medium text-ink/80 hover:border-ink hover:text-ink lg:min-h-9"
               >
-                <ImageIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
+                <ImageIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {sc.chip}
               </a>
-              )}
-            </span>
+            )}
           </div>
           )}
         </div>
-        <div className="hidden lg:block lg:pt-24">
+        <div className="hidden lg:block lg:pt-2">
           <SamplePage locale={locale} />
         </div>
       </section>
@@ -269,7 +264,7 @@ export default async function Home({ params }: Props) {
         <h2 className="text-3xl font-display font-extrabold tracking-display sm:text-4xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
         {/* One price unlocks every version: the card lists what the payment includes. */}
-        <div className="mt-10 rounded-2xl border-2 border-leaf bg-surface p-7 shadow-[0_24px_60px_-28px_rgba(37,84,232,.5)] sm:p-9">
+        <div className="mt-10 rounded-2xl border-2 border-leaf bg-surface p-7 shadow-[0_24px_60px_-28px_rgba(17,24,39,.5)] sm:p-9">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
@@ -303,14 +298,11 @@ export default async function Home({ params }: Props) {
           </div>
           <a
             href={`/${locale}#tool`}
-            className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-full bg-leaf px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-leaf-dark"
+            className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-md bg-leaf px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-leaf-dark"
           >
             {t.nav.convert}
           </a>
         </div>
-        <p className="mt-6 flex items-center gap-2 text-sm text-ink/80">
-          <Lock className="h-4 w-4" aria-hidden /> {t.hero.privacy}
-        </p>
       </section>
 
       {guides.length > 0 && (
@@ -341,7 +333,7 @@ export default async function Home({ params }: Props) {
       <section className="mx-auto max-w-6xl px-5 pb-16">
         <div className="flex flex-col items-start gap-5 rounded-2xl border border-sand bg-surface p-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[40ch] text-lg font-semibold">{t.hero.privacy}</p>
-          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
+          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-md bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
             {t.nav.convert}
           </a>
         </div>

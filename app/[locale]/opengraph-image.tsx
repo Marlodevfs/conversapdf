@@ -33,11 +33,11 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 80, ...(file ? { fontFamily: 'OgFont' } : {}), background: '#f5f8ff', color: '#0f172a' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 44, fontWeight: 700 }}>
-          <svg width="76" height="76" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2554e8" /><path d="M44.5 22.5A14 14 0 1 0 44.5 39.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" /><path d="M19.5 40l-6 11 13-6.5z" fill="#fff" /><circle cx="47" cy="31" r="3.4" fill="#fff" /></svg>
+          <svg width="76" height="76" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#111827" /><path d="M44.5 22.5A14 14 0 1 0 44.5 39.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" /><path d="M19.5 40l-6 11 13-6.5z" fill="#fff" /><circle cx="47" cy="31" r="4.2" fill="#f5e14a" /></svg>
           ConversaPDF
         </div>
         <div style={{ marginTop: 50, fontSize: 64, fontWeight: 700, lineHeight: 1.15 }}>{t.hero.title}</div>
-        <div style={{ marginTop: 30, fontSize: 32, color: '#2554e8' }}>conversapdf.com</div>
+        <div style={{ marginTop: 30, fontSize: 32, color: '#111827' }}>conversapdf.com</div>
       </div>
     ),
     fonts ? { ...size, fonts } : size

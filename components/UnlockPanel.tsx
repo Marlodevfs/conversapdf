@@ -107,7 +107,7 @@ export default function UnlockPanel({
           type="button"
           onClick={onUnlock}
           disabled={disabled}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(17,24,39,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
         >
           <Download className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden />
           {cta}

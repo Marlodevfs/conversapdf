@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, ChevronDown, Download, FileText, Loader2, Lock, Paperclip, ShieldCheck, Sparkles, Upload } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Download, FileText, Loader2, Lock, Paperclip, ShieldCheck, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
 import type { UiStrings } from '@/lib/i18n/ui';
@@ -456,7 +456,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="min-w-0 scroll-mt-24 rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
+    <div id="tool" className="min-w-0 scroll-mt-24 rounded-xl border border-sand bg-surface p-4 shadow-[0_1px_2px_rgba(17,24,39,.06)] sm:p-5">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -493,8 +493,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-[14px] border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-8 transition-colors focus-within:border-leaf ${
-            dragging ? 'border-leaf bg-leaf-light' : 'border-sand bg-paper/50 hover:border-leaf'
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-8 transition-colors focus-within:border-leaf ${
+            dragging ? 'border-leaf bg-leaf-light' : 'border-ink/20 bg-paper/50 hover:border-ink'
           }`}
         >
           {phase === 'loading' ? (
@@ -504,15 +504,15 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             </>
           ) : (
             <>
-              <span className="mb-3 hidden h-12 w-12 items-center justify-center rounded-full bg-leaf-light sm:flex"><Upload className="h-6 w-6 text-leaf" aria-hidden /></span>
+              <Upload className="mb-3 hidden h-7 w-7 text-ink sm:block" aria-hidden />
               <span className="text-xl font-bold tracking-tight">
                 <span className="hidden sm:inline">{t.tool.drop}</span>
                 <span className="sm:hidden">{t.tool.dropMobile}</span>
               </span>
               {/* On phones the button comes right under the title, above the fold; the list of formats follows it. */}
               <span className="order-last mt-3 text-sm text-ink/80 sm:order-none sm:mt-1">{t.tool.dropHint}</span>
-              <span className="mt-3 rounded-full sm:mt-4 bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.tool.choose}</span>
-              <span className="mt-4 flex items-center justify-center gap-2 text-[15px] font-bold leading-snug text-leaf-dark">
+              <span className="mt-3 rounded-md sm:mt-4 bg-leaf px-7 py-3 font-semibold text-white hover:bg-leaf-dark">{t.tool.choose}</span>
+              <span className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold leading-snug text-ink">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden />
                 {S.trust.local}
               </span>
@@ -540,7 +540,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               }}
               className="mx-auto mt-3 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
             >
-              <Sparkles className="h-4 w-4" aria-hidden />
+              <FileText className="h-4 w-4" aria-hidden />
               {S.trust.sample}
             </button>
           )}

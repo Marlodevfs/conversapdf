@@ -20,7 +20,7 @@ export const uiKo: UiStrings = {
   hero: {
     also: ['', ', ', '도 지원합니다.'],
     kicker: '카카오톡·WhatsApp 대화 → PDF',
-    title: '카카오톡과 WhatsApp 대화를 보기 좋은 PDF로',
+    title: '카카오톡과 WhatsApp 대화를 바로 보여줄 수 있는 PDF로',
     subtitle: '이름, 날짜, 시간, 사진이 원래 순서 그대로. 아무것도 업로드하지 않습니다. 변호사 상담, 소송, 임대 분쟁, 추억 보관에 사용하세요.',
     privacy: '대화 내용은 기기 밖으로 나가지 않습니다. 모든 처리는 브라우저 안에서 이루어집니다.',
   },

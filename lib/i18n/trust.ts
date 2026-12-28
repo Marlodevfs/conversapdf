@@ -14,6 +14,8 @@ export interface TrustStrings {
   limits: (screenshots: number, price: string, proof: string) => string;
   /** Timestamps are kept on every message. */
   times: string;
+  /** Foot of the upload card. `messages` is the free photo limit, null without a photo edition. */
+  prices: (screenshots: number, messages: number | null, price: string, proof: string) => string;
   /** Over the free text download of a loaded chat. `count` is already formatted. */
   over: (count: string) => string;
   /** Label of the "same page in other languages" links. */
@@ -27,6 +29,7 @@ export const trustEs: TrustStrings = {
     sample: "Probar con un chat de ejemplo",
     limits: (s, p, e) => `El PDF de texto es gratis, sin límite de mensajes (capturas: gratis hasta ${s}). Con fotos y la versión ${e}: ${p}, pago único por chat.`,
     times: 'Cada mensaje conserva su fecha y hora.',
+    prices: (s, m, p, e) => `PDF de texto gratis.${m ? ` Con fotos: gratis hasta ${m} mensajes, después ${p}.` : ''} Versión ${e}: ${p}. Capturas de pantalla: gratis hasta ${s}.`,
     over: (n) => `Tus ${n} mensajes están listos. El PDF de texto completo es gratis.`,
     otherLanguages: 'Esta página en otros idiomas',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
@@ -37,6 +40,7 @@ export const trustPt: TrustStrings = {
     sample: "Testar com uma conversa de exemplo",
     limits: (s, p, e) => `O PDF de texto é grátis, sem limite de mensagens (capturas de tela: grátis até ${s}). Com fotos e a versão ${e}: ${p}, pagamento único por conversa.`,
     times: 'Cada mensagem mantém a data e a hora.',
+    prices: (s, m, p, e) => `PDF de texto grátis.${m ? ` Com fotos: grátis até ${m} mensagens, depois ${p}.` : ''} Versão ${e}: ${p}. Capturas de tela: grátis até ${s}.`,
     over: (n) => `Suas ${n} mensagens estão prontas. O PDF de texto completo é grátis.`,
     otherLanguages: 'Esta página em outros idiomas',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
@@ -47,6 +51,7 @@ export const trustIt: TrustStrings = {
     sample: "Prova con una chat di esempio",
     limits: (s, p, e) => `Il PDF di testo è gratis, senza limite di messaggi (screenshot: gratis fino a ${s}). Con le foto e la versione ${e}: ${p}, pagamento unico per chat.`,
     times: 'Ogni messaggio conserva data e ora.',
+    prices: (s, m, p, e) => `PDF di testo gratis.${m ? ` Con le foto: gratis fino a ${m} messaggi, poi ${p}.` : ''} Versione ${e}: ${p}. Screenshot: gratis fino a ${s}.`,
     over: (n) => `I tuoi ${n} messaggi sono pronti. Il PDF di testo completo è gratis.`,
     otherLanguages: 'Questa pagina in altre lingue',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
@@ -57,6 +62,7 @@ export const trustFr: TrustStrings = {
     sample: "Tester avec un exemple",
     limits: (s, p, e) => `Le PDF texte est gratuit, sans limite de messages (captures d’écran : gratuit jusqu’à ${s}). Avec les photos et la version ${e} : ${p}, paiement unique par conversation.`,
     times: 'Chaque message garde sa date et son heure.',
+    prices: (s, m, p, e) => `PDF texte gratuit.${m ? ` Avec photos : gratuit jusqu’à ${m} messages, puis ${p}.` : ''} Version ${e} : ${p}. Captures d’écran : gratuit jusqu’à ${s}.`,
     over: (n) => `Vos ${n} messages sont prêts. Le PDF texte complet est gratuit.`,
     otherLanguages: 'Cette page dans d’autres langues',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
@@ -67,6 +73,7 @@ export const trustDe: TrustStrings = {
     sample: "Mit einem Beispiel-Chat testen",
     limits: (s, p, e) => `Das Text-PDF ist kostenlos, ohne Nachrichtenlimit (Screenshots: kostenlos bis ${s}). Mit Fotos und der Version „${e}“: ${p}, einmalige Zahlung pro Chat.`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
+    prices: (s, m, p, e) => `Text-PDF kostenlos.${m ? ` Mit Fotos: kostenlos bis ${m} Nachrichten, danach ${p}.` : ''} Version „${e}“: ${p}. Screenshots: kostenlos bis ${s}.`,
     over: (n) => `Deine ${n} Nachrichten sind bereit. Das vollständige Text-PDF ist kostenlos.`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
@@ -77,6 +84,7 @@ export const trustEn: TrustStrings = {
     sample: "Try it with a sample chat",
     limits: (s, p, e) => `The text PDF is free, with no message limit (screenshots: free up to ${s}). With photos and the ${e} edition: ${p}, one-time payment per chat.`,
     times: 'Every message keeps its date and time.',
+    prices: (s, m, p, e) => `Text PDF free.${m ? ` With photos: free up to ${m} messages, then ${p}.` : ''} ${e} edition: ${p}. Screenshots: free up to ${s}.`,
     over: (n) => `Your ${n} messages are ready. The full text PDF is free.`,
     otherLanguages: 'This page in other languages',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
@@ -87,6 +95,7 @@ export const trustJa: TrustStrings = {
     sample: "サンプルのトークで試す",
     limits: (s, p, e) => `テキストPDFはメッセージ数の制限なしで無料（スクリーンショットは${s}枚まで無料）。写真つきと「${e}」版は${p}、トークごとに1回払いです。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
+    prices: (s, m, p, e) => `テキストPDFは無料。${m ? `写真つきは${m}件まで無料、それ以上は${p}。` : ''}「${e}」版は${p}。スクリーンショットは${s}枚まで無料。`,
     over: (n) => `${n}件のメッセージの準備ができました。全件のテキストPDFは無料です。`,
     otherLanguages: 'このページの他の言語',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
@@ -97,6 +106,7 @@ export const trustKo: TrustStrings = {
     sample: "예시 대화로 체험하기",
     limits: (s, p, e) => `텍스트 PDF는 메시지 수 제한 없이 무료입니다(스크린샷은 ${s}장까지 무료). 사진 포함 및 '${e}' 버전은 ${p}, 대화당 1회 결제입니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
+    prices: (s, m, p, e) => `텍스트 PDF는 무료입니다.${m ? ` 사진 포함은 메시지 ${m}개까지 무료, 이후 ${p}.` : ''} '${e}' 버전은 ${p}. 스크린샷은 ${s}장까지 무료입니다.`,
     over: (n) => `메시지 ${n}개가 준비되었습니다. 전체 텍스트 PDF는 무료입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
@@ -107,6 +117,7 @@ export const trustTh: TrustStrings = {
     sample: "ลองด้วยแชทตัวอย่าง",
     limits: (s, p, e) => `PDF แบบข้อความฟรี ไม่จำกัดจำนวนข้อความ (ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ) แบบพร้อมรูปภาพและฉบับ${e}ราคา ${p} จ่ายครั้งเดียวต่อแชท`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
+    prices: (s, m, p, e) => `PDF แบบข้อความฟรี${m ? ` แบบมีรูปภาพฟรีไม่เกิน ${m} ข้อความ หลังจากนั้น ${p}` : ''} ฉบับ${e} ${p} ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ`,
     over: (n) => `${n} ข้อความของคุณพร้อมแล้ว PDF แบบข้อความฉบับเต็มฟรี`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
@@ -117,6 +128,7 @@ export const trustZhTw: TrustStrings = {
     sample: "用範例聊天記錄試試看",
     limits: (s, p, e) => `文字版 PDF 免費，不限訊息數量（截圖 ${s} 張以內免費）。含照片版與「${e}」：${p}，每份聊天記錄一次付費。`,
     times: '每則訊息都保留日期與時間。',
+    prices: (s, m, p, e) => `文字版 PDF 免費。${m ? `含照片版：${m} 則訊息以內免費，超過為 ${p}。` : ''}「${e}」：${p}。截圖 ${s} 張以內免費。`,
     over: (n) => `你的 ${n} 則訊息已準備好。完整的文字版 PDF 免費。`,
     otherLanguages: '本頁的其他語言版本',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
@@ -127,6 +139,7 @@ export const trustAr: TrustStrings = {
     sample: "جرّب بمحادثة نموذجية",
     limits: (s, p, e) => `ملف PDF النصي مجاني بلا حد لعدد الرسائل (لقطات الشاشة: مجانًا حتى ${s}). مع الصور ونسخة «${e}»: ${p}، دفعة واحدة لكل محادثة.`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
+    prices: (s, m, p, e) => `ملف PDF النصي مجاني.${m ? ` مع الصور: مجانًا حتى ${m} رسالة، ثم ${p}.` : ''} نسخة «${e}»: ${p}. لقطات الشاشة: مجانًا حتى ${s}.`,
     over: (n) => `رسائلك البالغ عددها ${n} جاهزة. ملف PDF النصي الكامل مجاني.`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
@@ -137,6 +150,7 @@ export const trustId: TrustStrings = {
     sample: "Coba dengan obrolan contoh",
     limits: (s, p, e) => `PDF teks gratis, tanpa batas pesan (tangkapan layar: gratis hingga ${s}). Dengan foto dan edisi ${e}: ${p}, sekali bayar per obrolan.`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
+    prices: (s, m, p, e) => `PDF teks gratis.${m ? ` Dengan foto: gratis hingga ${m} pesan, lalu ${p}.` : ''} Edisi ${e}: ${p}. Tangkapan layar: gratis hingga ${s}.`,
     over: (n) => `${n} pesan Anda sudah siap. PDF teks lengkap gratis.`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
@@ -147,6 +161,7 @@ export const trustTr: TrustStrings = {
     sample: "Örnek bir sohbetle deneyin",
     limits: (s, p, e) => `Metin PDF’i ücretsizdir, mesaj sınırı yoktur (ekran görüntüleri: ${s} adede kadar ücretsiz). Fotoğraflı PDF ve ${e} sürümü: sohbet başına tek seferlik ${p}.`,
     times: 'Her mesaj tarih ve saatini korur.',
+    prices: (s, m, p, e) => `Metin PDF’i ücretsiz.${m ? ` Fotoğraflı: ${m} mesaja kadar ücretsiz, sonrası ${p}.` : ''} ${e} sürümü: ${p}. Ekran görüntüleri: ${s} adede kadar ücretsiz.`,
     over: (n) => `${n} mesajınız hazır. Metin PDF’inin tamamı ücretsiz.`,
     otherLanguages: 'Bu sayfa diğer dillerde',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
