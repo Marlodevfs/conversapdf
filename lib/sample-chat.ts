@@ -199,3 +199,20 @@ export const photoAlt: Record<Locale, string> = {
   id: 'Kunci apartemen berlabel putih di kotak surat abu-abu yang terbuka',
   tr: 'Açık gri posta kutusunda beyaz etiketli daire anahtarı',
 };
+
+/** Button that plays the sample page's animation again. */
+export const replayLabel: Record<Locale, string> = {
+  es: 'Repetir',
+  pt: 'Repetir',
+  it: 'Rivedi',
+  fr: 'Rejouer',
+  de: 'Nochmal abspielen',
+  en: 'Replay',
+  ja: 'もう一度見る',
+  ko: '다시 보기',
+  th: 'ดูอีกครั้ง',
+  'zh-tw': '重播',
+  ar: 'إعادة العرض',
+  id: 'Putar ulang',
+  tr: 'Tekrar oynat',
+};
