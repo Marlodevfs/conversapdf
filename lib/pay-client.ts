@@ -28,9 +28,29 @@ function inPageLanguage(link: string): string {
   return url.toString();
 }
 
-/** Polar's embed script from <head> when it loaded; the same library bundled with the site otherwise (blocked CDN). */
+/**
+ * Polar's pinned embed script, added on the click to pay: before that, the
+ * visitor's address is not sent to the CDN. Gives up after 8 seconds.
+ */
+function loadPolarScript(): Promise<void> {
+  return new Promise((done) => {
+    const { src, integrity } = siteConfig.polarEmbedScript;
+    if (document.querySelector(`script[src="${src}"]`)) return done();
+    const el = document.createElement('script');
+    const timer = setTimeout(done, 8000);
+    el.src = src;
+    el.integrity = integrity;
+    el.crossOrigin = 'anonymous';
+    el.onload = () => (clearTimeout(timer), done());
+    el.onerror = () => (clearTimeout(timer), el.remove(), done());
+    document.head.appendChild(el);
+  });
+}
+
+/** Polar's script from the CDN when it loads; the library bundled with the site otherwise (blocked CDN). */
 async function createCheckout(url: string): Promise<EmbedCheckout> {
   // The 0.1 script exposes window.Polar.EmbedCheckout; later builds window.PolarEmbedCheckout.
+  await loadPolarScript();
   const w = window as any;
   const global = w.Polar?.EmbedCheckout ?? w.PolarEmbedCheckout;
   if (global?.create) return global.create(url, 'dark');

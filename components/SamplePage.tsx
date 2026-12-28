@@ -5,7 +5,8 @@ import type { Locale } from '@/config/site';
  * A miniature of a real ConversaPDF page: it says what the tool makes faster
  * than any sentence. The sheet is decorative, hidden from screen readers.
  */
-import { photoAlt, replayLabel, samples } from '@/lib/sample-chat';
+import { photoAlt, replayLabel, sampleDay, sampleHash, sampleSecond, SAMPLE_PAGES, samples } from '@/lib/sample-chat';
+import { pdfStrings } from '@/lib/i18n/pdf';
 import ExhibitTag from '@/components/ExhibitTag';
 import SampleStage from '@/components/SampleStage';
 
@@ -26,7 +27,7 @@ export default function SamplePage({ locale }: { locale: Locale }) {
           <span className="truncate pe-3">{s.file}</span>
           <span className="whitespace-nowrap font-bold text-sheet-muted">ConversaPDF</span>
         </div>
-        <div className="my-3 self-center rounded-[999px] bg-[#efe9de] px-3 py-0.5 text-[10.5px] text-sheet-muted">{s.day}</div>
+        <div className="my-3 self-center rounded-[999px] bg-[#e9e3d3] px-3 py-0.5 text-[10.5px] text-sheet-muted">{sampleDay(locale)}</div>
         <div className="flex flex-1 flex-col gap-2">
           {s.msgs.map((m, i) => (
             <div key={m.time} className={`relative flex max-w-[78%] ${m.me ? 'self-end' : 'self-start'}`}>
@@ -42,14 +43,20 @@ export default function SamplePage({ locale }: { locale: Locale }) {
                 )}
                 {/* The highlighter starts 200 ms after its bubble has arrived. */}
                 <span className={m.mark ? 'marker stage-marker' : undefined} style={m.mark ? at(BUBBLE[i] + 0.5) : undefined}>{m.text}</span>
-                <div className="mt-0.5 text-end font-mono text-[10px] tabular-nums text-sheet-muted">{m.time}</div>
+                {/* Numbered, with seconds: what the evidence edition prints. */}
+                <div dir="ltr" className="mt-0.5 flex justify-between gap-4 font-mono text-[10px] tabular-nums text-sheet-muted">
+                  <span>#{i + 1}</span>
+                  <span>
+                    {m.time}:{String(sampleSecond[i]).padStart(2, '0')}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
         </div>
         <div className="stage-seal flex items-center justify-between border-t border-sheet-line pt-2 font-mono text-[10.5px] tabular-nums text-sheet-muted" style={at(3)}>
-          <span dir="ltr">SHA-256 7f3a…c91e</span>
-          <span>{s.page}</span>
+          <span dir="ltr">SHA-256 {sampleHash[locale]}</span>
+          <span>{pdfStrings(locale).page(2, SAMPLE_PAGES)}</span>
         </div>
       </div>
       </div>

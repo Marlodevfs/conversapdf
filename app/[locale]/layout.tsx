@@ -31,7 +31,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { themeColor: '#f6f3eb', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#e8e2d4', width: 'device-width', initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -61,13 +61,11 @@ export default async function LocaleLayout({
   return (
     <html lang={localeInfo[locale].hreflang} dir={htmlDir(locale)} className={bricolage.variable} suppressHydrationWarning>
       <head>
-        {/* Polar's checkout overlay (lib/pay-client.ts), pinned with its SRI hash. */}
-        <script src={siteConfig.polarEmbedScript.src} integrity={siteConfig.polarEmbedScript.integrity} crossOrigin="anonymous" defer data-auto-init />
       </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-leaf focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-leaf focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-surface"
         >
           {trust[locale].a11y.skip}
         </a>

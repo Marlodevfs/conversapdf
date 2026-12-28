@@ -9,7 +9,7 @@ const contact: Record<Locale, string> = {
   es: '¿Una pregunta? Escríbenos:',
   pt: 'Alguma dúvida? Escreva para:',
   it: 'Una domanda? Scrivici:',
-  fr: 'Une question ? Écrivez-nous :',
+  fr: 'Une question ? Écrivez-nous :',
   de: 'Fragen? Schreib uns:',
   en: 'Questions? Email us:',
   ja: 'ご質問はこちらへ：',
@@ -28,7 +28,7 @@ export default function SiteFooter({ locale, t }: { locale: Locale; t: UiStrings
         <div className="mb-10 flex flex-col gap-4 border-b border-sand pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col items-start gap-4">
             <Logo className="text-xl text-ink" />
-            <Link href={`/${locale}#tool`} className="rounded-full bg-leaf px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-leaf-dark">
+            <Link href={`/${locale}#tool`} className="rounded-full bg-leaf px-5 py-2.5 text-[15px] font-semibold text-surface hover:bg-leaf-dark">
               {t.nav.convert}
             </Link>
           </div>

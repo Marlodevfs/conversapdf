@@ -120,7 +120,7 @@ export const uiJa: UiStrings = {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     refund: '返金ポリシー',
-    notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
+    notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
     twemoji: '絵文字：Twemoji（CC-BY 4.0）',
     languages: '言語',
   },
@@ -145,7 +145,7 @@ export const pdfJa: PdfStrings = {
   previewWatermark: 'プレビュー',
   previewEnd: 'プレビューはここまでです。完全なPDFは conversapdf.com でダウンロードできます。',
   phonesHidden: 'この文書の作成者の希望により、電話番号の一部を伏せています。元のファイルは変更されていません。',
-  notAffiliated: 'ConversaPDFは、LINE、WhatsApp、Instagram、Messenger、Metaとは提携していません。',
+  notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Instagram、Messenger、Metaとは提携していません。',
 };
 
 export const freeJa: FreeStrings = {
@@ -166,7 +166,7 @@ export const legalJa: Record<LegalSlug, LegalPage> = {
       { h: 'トークは端末の外に出ません', p: ["選択したファイルの読み込みも、PDFの作成も、お使いのブラウザの中で行われます。当社がトークや写真をアップロード、保管、閲覧することはありません。"] },
       { h: "端末に残るデータ", p: ["お支払い済みのファイルは、ファイルから計算したコードとしてブラウザに記録されます。内容は記録されません。お支払い中は、ページの再読み込みに備えてトークもお使いの端末に一時保存されます。お支払いが終わると削除され、その前にページを閉じた場合は次回の訪問時に削除されます。ブラウザでこのサイトのデータを削除すれば、すべて消去できます。"] },
       { h: 'お支払い', p: ["お支払いは、正規販売代理店（Merchant of Record）であるPolar（polar.sh）が、Polar自身のプライバシーポリシーに従って処理します。当社がカード情報を見ることはありません。当社はPolar上で、ご注文内容とメールアドレスを確認できます。"] },
-      { h: '技術的なデータ', p: ["当社のホスティング事業者（Cloudflare）は、サイトの運営と安全確保のために、IPアドレスなどの技術的なデータを記録します。決済画面を開くプログラムはjsDelivrから読み込まれるため、jsDelivrにもIPアドレスが送られます。GoatCounterは、訪問数と一部の操作（ファイルの追加、PDFの作成、購入ボタンのクリック）を、Cookieを使わず、IPアドレスを保存せずに集計します。トークの内容が送信されることはありません。"], links: true },
+      { h: '技術的なデータ', p: ["当社のホスティング事業者（Cloudflare）は、サイトの運営と安全確保のために、IPアドレスなどの技術的なデータを記録します。お支払いボタンを押すと、決済画面を開くプログラムがjsDelivrから読み込まれるため、jsDelivrにもIPアドレスが送られます。GoatCounterは、訪問数と一部の操作（ファイルの追加、PDFの作成、購入ボタンのクリック）を、Cookieを使わず、IPアドレスを保存せずに集計します。トークの内容が送信されることはありません。"], links: true },
       { h: 'お客様の権利', p: [`開示、訂正、削除などのご請求は、${mail} までご連絡ください。`, "お住まいの国のデータ保護機関に相談することもできます。"] },
     ],
   },
@@ -193,7 +193,7 @@ export const legalJa: Record<LegalSlug, LegalPage> = {
       { h: '運営者', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'お問い合わせ', p: [mail] },
       { h: 'ホスティング', p: [`${l.host.name}、${l.host.address}`] },
-      { h: '商標について', p: ['LINE、WhatsApp、Instagram、Messenger、Metaは、それぞれの権利者の商標です。ConversaPDFは、これらの企業とは提携していません。'] },
+      { h: '商標について', p: ["WhatsApp、Instagram、Messenger、Meta、LINE、KakaoTalkは、それぞれの権利者の商標です。ConversaPDFは、これらの企業とは提携していません。"] },
     ],
   },
 };

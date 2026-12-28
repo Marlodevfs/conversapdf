@@ -120,7 +120,7 @@ export const uiId: UiStrings = {
     privacy: 'Privasi',
     terms: 'Ketentuan',
     refund: 'Pengembalian dana',
-    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta. Semuanya adalah merek dagang Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, Meta, LINE, atau KakaoTalk. Semuanya adalah merek dagang Meta Platforms, Inc.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Bahasa',
   },
@@ -145,7 +145,7 @@ export const pdfId: PdfStrings = {
   previewWatermark: 'PRATINJAU',
   previewEnd: 'Akhir pratinjau. Unduh PDF lengkap di conversapdf.com',
   phonesHidden: 'Nomor telepon disembunyikan sebagian atas permintaan pembuat dokumen ini. File asli tidak diubah.',
-  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, atau Meta.',
+  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, Meta, LINE, atau KakaoTalk.',
 };
 
 export const freeId: FreeStrings = {
@@ -166,7 +166,7 @@ export const legalId: Record<LegalSlug, LegalPage> = {
       { h: 'Chat Anda tidak pernah keluar dari perangkat', p: ["File yang Anda pilih dibaca dan PDF dibuat di browser Anda. Kami tidak mengunggah, menyimpan, atau melihat chat maupun foto Anda."] },
       { h: "Yang tersimpan di perangkat Anda", p: ["Browser Anda mengingat file yang sudah dibayar sebagai kode yang dihitung dari file, bukan isinya. Selama pembayaran, chat juga disimpan di perangkat Anda untuk berjaga-jaga jika halaman dimuat ulang. Chat dihapus saat pembayaran selesai atau, jika Anda menutup halaman sebelumnya, pada kunjungan berikutnya. Anda bisa menghapus semuanya dengan menghapus data situs ini di browser."] },
       { h: 'Pembayaran', p: ["Pembayaran ditangani oleh Polar (polar.sh), Merchant of Record kami, sesuai kebijakan privasinya sendiri. Kami tidak pernah melihat kartu Anda. Di Polar, kami dapat melihat pesanan dan alamat email Anda."] },
-      { h: 'Data teknis', p: ["Penyedia hosting kami (Cloudflare) mencatat data teknis seperti alamat IP untuk menjalankan dan mengamankan situs. Program yang membuka jendela pembayaran dimuat dari jsDelivr, yang karena itu juga menerima alamat IP Anda. GoatCounter menghitung kunjungan dan beberapa tindakan (file ditambahkan, PDF dibuat, klik beli), tanpa cookie dan tanpa menyimpan alamat IP. Isi chat Anda tidak pernah dikirim."], links: true },
+      { h: 'Data teknis', p: ["Penyedia hosting kami (Cloudflare) mencatat data teknis seperti alamat IP untuk menjalankan dan mengamankan situs. Saat Anda menekan bayar, program yang membuka jendela pembayaran dimuat dari jsDelivr, yang karena itu juga menerima alamat IP Anda. GoatCounter menghitung kunjungan dan beberapa tindakan (file ditambahkan, PDF dibuat, klik beli), tanpa cookie dan tanpa menyimpan alamat IP. Isi chat Anda tidak pernah dikirim."], links: true },
       { h: 'Hak Anda', p: [`Anda dapat menggunakan hak akses, koreksi, dan penghapusan dengan menulis ke ${mail}.`, "Anda juga dapat menghubungi otoritas perlindungan data di negara Anda."] },
     ],
   },
@@ -193,7 +193,7 @@ export const legalId: Record<LegalSlug, LegalPage> = {
       { h: 'Penerbit', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'Kontak', p: [mail] },
       { h: 'Hosting', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Merek dagang', p: ['WhatsApp adalah merek dagang WhatsApp LLC. ConversaPDF tidak berafiliasi dengan WhatsApp atau Meta.'] },
+      { h: 'Merek dagang', p: ["ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, Meta, LINE, atau KakaoTalk. Semuanya adalah merek dagang pemiliknya masing-masing."] },
     ],
   },
 };

@@ -120,7 +120,7 @@ export const uiZhTw: UiStrings = {
     privacy: '隱私權政策',
     terms: '使用條款',
     refund: '退款政策',
-    notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
+    notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
     twemoji: '表情符號：Twemoji（CC-BY 4.0）。',
     languages: '語言',
   },
@@ -145,7 +145,7 @@ export const pdfZhTw: PdfStrings = {
   previewWatermark: '預覽',
   previewEnd: '預覽結束。請至 conversapdf.com 下載完整 PDF。',
   phonesHidden: '應文件產生者的要求，電話號碼已部分隱藏。原始檔案並未變更。',
-  notAffiliated: 'ConversaPDF 與 LINE、WhatsApp、Instagram、Messenger 或 Meta 無關聯。',
+  notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Instagram、Messenger 或 Meta 無關聯。',
 };
 
 export const freeZhTw: FreeStrings = {
@@ -166,7 +166,7 @@ export const legalZhTw: Record<LegalSlug, LegalPage> = {
       { h: '您的聊天記錄不會離開裝置', p: ["您選擇的檔案會在瀏覽器中讀取，PDF 也在瀏覽器中建立。我們不會上傳、保存或查看您的聊天記錄或照片。"] },
       { h: "留在您裝置上的資料", p: ["瀏覽器會以檔案計算出的代碼記住您已付款的檔案，不會記錄內容。付款期間，聊天記錄也會暫存在您的裝置上，以防頁面重新載入。付款結束後即刪除；若您在此之前關閉頁面，則會在下次造訪時刪除。您可以在瀏覽器中刪除本網站的資料，將其全部清除。"] },
       { h: '付款', p: ["付款由我們的銷售代理商（Merchant of Record）Polar（polar.sh）依其自身的隱私權政策處理。我們看不到您的信用卡資料。在 Polar 中，我們可以看到您的訂單與電子郵件地址。"] },
-      { h: '技術資料', p: ["我們的主機供應商（Cloudflare）為了網站運作與安全，會記錄 IP 位址等技術資料。開啟付款視窗的程式從 jsDelivr 載入，因此 jsDelivr 也會收到您的 IP 位址。GoatCounter 會統計造訪次數與部分操作（加入檔案、建立 PDF、點擊購買），不使用 Cookie，也不保存 IP 位址。您的聊天內容絕不會被傳送。"], links: true },
+      { h: '技術資料', p: ["我們的主機供應商（Cloudflare）為了網站運作與安全，會記錄 IP 位址等技術資料。點擊付款時，開啟付款視窗的程式會從 jsDelivr 載入，因此 jsDelivr 也會收到您的 IP 位址。GoatCounter 會統計造訪次數與部分操作（加入檔案、建立 PDF、點擊購買），不使用 Cookie，也不保存 IP 位址。您的聊天內容絕不會被傳送。"], links: true },
       { h: '您的權利', p: [`您可寫信至 ${mail} 行使查詢、更正與刪除的權利。`, "您也可以聯絡所在國家的資料保護主管機關。"] },
     ],
   },
@@ -193,7 +193,7 @@ export const legalZhTw: Record<LegalSlug, LegalPage> = {
       { h: '營運者', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: '聯絡方式', p: [mail] },
       { h: '主機服務', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: '商標', p: ['LINE、WhatsApp、Instagram、Messenger 與 Meta 為各權利人的商標。ConversaPDF 與這些公司無關聯。'] },
+      { h: '商標', p: ["WhatsApp、Instagram、Messenger、Meta、LINE 與 KakaoTalk 為各權利人的商標。ConversaPDF 與這些公司無關聯。"] },
     ],
   },
 };

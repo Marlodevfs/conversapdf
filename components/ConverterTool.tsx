@@ -18,7 +18,7 @@ import { maskChat, maskPhones } from '@/lib/pdf/mask-phones';
 import { estimatePages } from '@/lib/pdf/estimate';
 import { clearPending, loadPending, savePending } from '@/lib/pending-store';
 import { firstPhotoIndex } from '@/lib/preview-photo';
-import { photoAlt } from '@/lib/sample-chat';
+import { photoAlt, SAMPLE_PAGES, samples } from '@/lib/sample-chat';
 import UnlockPanel from './UnlockPanel';
 import PaidPreview from './PaidPreview';
 import Price from './Price';
@@ -104,7 +104,7 @@ function Thumb({ bytes, alt }: { bytes: Uint8Array; alt: string }) {
   return url ? <img src={url} alt={alt} className="mb-1 block h-auto w-40 max-w-full" /> : null;
 }
 
-export default function ConverterTool({ locale, preloaded }: { locale: Locale; preloaded?: LoadedChat }) {
+export default function ConverterTool({ locale, preloaded, help = `/${locale}#how` }: { locale: Locale; preloaded?: LoadedChat; help?: string }) {
   const S = useStrings();
   const price = useDisplayPrice(locale);
   const t = S.ui;
@@ -468,7 +468,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" data-chat-ready={chat ? '' : undefined} className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#0b0b0b] sm:p-5">
+    <div id="tool" data-chat-ready={chat ? '' : undefined} className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#161614] sm:p-5">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
@@ -523,7 +523,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               </span>
               {/* On phones the button comes right under the title, above the fold; the list of formats follows it. */}
               <span className="order-last mt-3 text-sm text-ink/80 sm:order-none sm:mt-1">{t.tool.dropHint}</span>
-              <span className="mt-3 sm:mt-4 bg-leaf px-8 py-4 text-lg font-extrabold text-white hover:bg-leaf-dark">{t.tool.choose}</span>
+              <span className="mt-3 sm:mt-4 bg-leaf px-8 py-4 text-lg font-extrabold text-surface hover:bg-leaf-dark">{t.tool.choose}</span>
               <span className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold leading-snug text-ink">
                 <Lock className="h-4 w-4 shrink-0" aria-hidden />
                 {S.trust.local}
@@ -559,7 +559,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
           {/* Arrived without an export: straight to the steps for the phone. */}
           {phase === 'idle' && (
             <p className="mt-1 text-center text-sm">
-              <a href={`/${locale}#how`} className="inline-flex min-h-11 items-center px-2 text-ink/80 underline underline-offset-4 hover:text-ink">
+              <a href={help} className="inline-flex min-h-11 items-center px-2 text-ink/80 underline underline-offset-4 hover:text-ink">
                 {t.tool.noExport}
               </a>
             </p>
@@ -602,7 +602,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               <button
                 type="button"
                 onClick={swapDates}
-                className="shrink-0 rounded-none border border-ink/20 bg-white px-3 py-2 font-semibold hover:bg-paper"
+                className="shrink-0 rounded-none border border-ink/20 bg-surface px-3 py-2 font-semibold hover:bg-paper"
               >
                 {S.dateCheck.swap}
               </button>
@@ -617,7 +617,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 type="button"
                 onClick={() => purchase('text')}
                 disabled={phase === 'working'}
-                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-2.5 text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
+                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-2.5 text-base font-bold text-surface hover:bg-leaf-dark disabled:opacity-50"
               >
                 <FileText className="h-5 w-5 shrink-0" aria-hidden />
                 {f.download}
@@ -636,7 +636,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
               {/* Page 1 of the visitor's own PDF, laid out as the PDF draws it: they see what they buy before the price. */}
               <div className="rounded-[2px] bg-sheet px-3 pb-3 pt-3 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)] sm:px-5">
                 <div className="flex items-center justify-between gap-3 border-b border-sheet-line pb-2 text-[11px] text-sheet-muted">
-                  <span className="min-w-0 truncate">{shown.title || shown.authors.join(', ')}</span>
+                  <span className="min-w-0 truncate">{isSample ? samples[locale].file : shown.title || shown.authors.join(', ')}</span>
                   <span className="shrink-0 font-bold">ConversaPDF</span>
                 </div>
                 <div tabIndex={0} role="group" aria-label={b.previewTitle} className="mt-2 flex max-h-[15rem] w-full sm:max-h-[26rem] flex-col gap-2 overflow-y-auto overscroll-contain pe-1 [contain:inline-size]">
@@ -646,7 +646,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                     return (
                       <Fragment key={i}>
                         {newDay && (
-                          <p className="my-1 self-center rounded-[999px] bg-[#efe9de] px-3 py-0.5 text-[11px] text-sheet-muted">{longDateFmt.format(m.time)}</p>
+                          <p className="my-1 self-center rounded-[999px] bg-[#e9e3d3] px-3 py-0.5 text-[11px] text-sheet-muted">{longDateFmt.format(m.time)}</p>
                         )}
                         {m.author ? (
                           <div
@@ -665,18 +665,18 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                             <div className="mt-0.5 text-end text-[10.5px] text-sheet-muted">{hourFmt.format(m.time)}</div>
                           </div>
                         ) : (
-                          <p className="self-center rounded-[999px] bg-[#efe9de] px-3 py-0.5 text-center text-[11px] text-sheet-muted">{m.text}</p>
+                          <p className="self-center rounded-[999px] bg-[#e9e3d3] px-3 py-0.5 text-center text-[11px] text-sheet-muted">{m.text}</p>
                         )}
                       </Fragment>
                     );
                   })}
                 </div>
                 <div className="mt-2 flex justify-end border-t border-sheet-line pt-2 text-[11px] text-sheet-muted">
-                  <span dir="ltr">1 / {nf.format(Math.max(pages, 1))}</span>
+                  <span dir="ltr">{isSample ? `2 / ${SAMPLE_PAGES}` : `1 / ${nf.format(Math.max(pages, 1))}`}</span>
                 </div>
               </div>
               <p className="mt-3 text-center text-sm text-ink/80">
-                {P.metrics(nf.format(rangeCount), nf.format(pages), range)}
+                {P.metrics(nf.format(rangeCount), nf.format(isSample ? SAMPLE_PAGES : pages), range)}
               </p>
             </section>
           )}
@@ -785,7 +785,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                 <button
                   type="button"
                   onClick={() => purchase(firstEdition)}
-                  className="mb-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-3 text-base font-bold text-white hover:bg-leaf-dark"
+                  className="mb-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf px-4 py-3 text-base font-bold text-surface hover:bg-leaf-dark"
                 >
                   <Download className="h-5 w-5 shrink-0" aria-hidden />
                   {P.downloadFull}
@@ -803,17 +803,18 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="font-semibold">{plan.name}</span>
                         {!allUnlocked && (
-                          <span className="text-lg font-extrabold leading-none tracking-tight">{owned ? f.free : <Price locale={locale} />}</span>
+                          <span className="text-lg font-extrabold leading-none tracking-tight">{isSample && e === 'proof' ? S.trust.sampleFree : owned ? f.free : <Price locale={locale} />}</span>
                         )}
                       </div>
                       <p className="mt-1 text-sm text-ink/80">{plan.desc}</p>
+                        {isSample && e === 'proof' && <p className="mt-1 text-sm font-semibold">{S.trust.yourFiles(price)}</p>}
                       </div>
                       <button
                         type="button"
                         onClick={() => purchase(e)}
                         disabled={phase === 'working'}
                         className={`flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${
-                          owned ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
+                          owned ? 'bg-leaf text-surface hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
                       >
                         {owned ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4 shrink-0" aria-hidden />}
