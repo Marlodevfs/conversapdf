@@ -7,26 +7,6 @@ import type { Locale } from '@/config/site';
 import { samples } from '@/lib/sample-chat';
 import ExhibitTag from '@/components/ExhibitTag';
 
-/** The photo of the sample chat: a key and its tag left on a letterbox. */
-function KeysPhoto() {
-  return (
-    <svg viewBox="0 0 160 100" className="mb-1.5 block w-[170px] rounded-[4px]">
-      <rect width="160" height="100" fill="#8b9094" />
-      <rect x="10" y="12" width="140" height="76" rx="3" fill="#b9bec2" />
-      <rect x="34" y="24" width="92" height="7" rx="3.5" fill="#3f4448" />
-      <g transform="translate(5 6)" fill="#000" opacity=".18">
-        <circle cx="62" cy="62" r="13" />
-        <rect x="72" y="59" width="46" height="7" rx="2" />
-      </g>
-      <circle cx="62" cy="62" r="13" fill="#c9a24a" />
-      <circle cx="58" cy="62" r="4" fill="#b9bec2" />
-      <path d="M72 58.500h46l4 3.500-4 3.500h-6v5h-6v-5h-4v4h-6v-4H72z" fill="#c9a24a" />
-      <path d="M55 52c-8-9-14-6-17 0" fill="none" stroke="#565b5f" strokeWidth="2" />
-      <rect x="23" y="50" width="20" height="30" rx="3" fill="#f4f1e8" transform="rotate(14 33 65)" />
-    </svg>
-  );
-}
-
 export default function SamplePage({ locale }: { locale: Locale }) {
   const s = samples[locale];
   return (
@@ -46,7 +26,9 @@ export default function SamplePage({ locale }: { locale: Locale }) {
           {s.msgs.map((m) => (
             <div key={m.time} className={`max-w-[78%] rounded-[10px] px-3 py-2 ${m.me ? 'self-end bg-sheet-tint' : 'self-start border border-sheet-line bg-sheet'}`}>
               {!m.me && <div className="mb-0.5 text-[10.5px] font-bold text-[#155741]">{m.who}</div>}
-              {m.photo && <KeysPhoto />}
+              {m.photo && (
+                <img src="/sample/keys.jpg" alt="" width={520} height={390} loading="lazy" className="mb-1.5 block h-auto w-[190px] rounded-[4px]" />
+              )}
               <span className={m.mark ? 'marker animate-sweep' : undefined}>{m.text}</span>
               <div className="mt-0.5 text-end font-mono text-[10px] tabular-nums text-sheet-muted">{m.time}</div>
             </div>

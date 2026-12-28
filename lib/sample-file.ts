@@ -2,30 +2,11 @@ import { zipSync, strToU8 } from 'fflate';
 import type { Locale } from '@/config/site';
 import { sampleFollowUp, samples } from '@/lib/sample-chat';
 
-/** The drawing of the hero's sample page (front door), as a JPEG. Null when the browser cannot draw it. */
+/** The photo of the hero's sample page (a key in a letterbox). Null when it cannot be fetched. */
 async function samplePhoto(): Promise<Uint8Array | null> {
   try {
-    const c = document.createElement('canvas');
-    c.width = 1120;
-    c.height = 672;
-    const g = c.getContext('2d')!;
-    g.scale(8, 8);
-    const rect = (color: string, x: number, y: number, w: number, h: number) => {
-      g.fillStyle = color;
-      g.fillRect(x, y, w, h);
-    };
-    rect('#dcebe3', 0, 0, 140, 84);
-    rect('#c9d8cf', 0, 58, 140, 26);
-    rect('#b7c7bd', 53, 13, 36, 52);
-    rect('#f0f3ee', 54, 14, 34, 50);
-    rect('#f6faf7', 18, 20, 22, 18);
-    rect('#f1f7f3', 100, 22, 24, 30);
-    g.fillStyle = '#155741';
-    g.beginPath();
-    g.arc(81, 40, 2, 0, 7);
-    g.fill();
-    const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
-    return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+    const res = await fetch('/sample/keys.jpg');
+    return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
   } catch {
     return null;
   }
