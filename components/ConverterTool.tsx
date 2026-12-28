@@ -505,7 +505,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-3 py-3 text-center sm:px-6 sm:py-6 lg:[@media(max-height:850px)]:py-2 transition-colors focus-within:border-leaf ${
+          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-3 py-3 text-center sm:px-6 sm:py-6 lg:[@media(max-height:950px)]:py-2 transition-colors focus-within:border-leaf ${
             dragging ? 'border-leaf bg-leaf-light' : 'border-transparent bg-surface hover:bg-leaf-light'
           }`}
         >
@@ -516,7 +516,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
             </>
           ) : (
             <>
-              <Upload className="mb-3 hidden h-7 w-7 text-ink sm:block lg:[@media(max-height:850px)]:hidden" aria-hidden />
+              <Upload className="mb-3 hidden h-7 w-7 text-ink sm:block lg:[@media(max-height:950px)]:hidden" aria-hidden />
               <span className="text-xl font-bold tracking-tight">
                 <span className="hidden sm:inline">{t.tool.drop}</span>
                 <span className="sm:hidden">{t.tool.dropMobile}</span>
