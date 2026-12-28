@@ -19,7 +19,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f6f3eb', width: 'device-width', initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -65,7 +65,7 @@ export default async function LocaleLayout({
         >
           {trust[locale].a11y.skip}
         </a>
-                <header className="sticky top-0 z-40 border-b border-ink/15 bg-marker">
+                <header className="sticky top-0 z-40 border-b border-ink/15 bg-paper">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
             <Link href={`/${locale}`} aria-label="ConversaPDF">
               <Logo className="text-lg sm:text-xl" />

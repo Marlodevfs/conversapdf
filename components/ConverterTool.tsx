@@ -456,7 +456,7 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
   }
 
   return (
-    <div id="tool" className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#14120b] sm:p-5">
+    <div id="tool" className="min-w-0 scroll-mt-24 border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#0b0b0b] sm:p-5">
       {paidNotice && !chat && (
         <p role="status" className="mb-4 rounded-lg bg-leaf-light px-4 py-3 text-sm font-medium text-leaf-dark">
           {t.tool.paidReload}
