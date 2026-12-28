@@ -1,4 +1,5 @@
-@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource/ibm-plex-mono/400.css';
 
 @tailwind base;
 @tailwind components;
@@ -34,9 +35,15 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+/* Japanese breaks between phrases and Korean between words, not inside them. */
+h1:lang(ja) { word-break: auto-phrase; }
+h1:lang(ko) { word-break: keep-all; }
+.quote:lang(ja) { word-break: auto-phrase; }
+.quote:lang(ko) { word-break: keep-all; }
+
 ::selection {
-  background: theme('colors.marker');
-  color: #09090b;
+  background: #ddd6c2;
+  color: theme('colors.ink');
 }
 
 :focus-visible {
@@ -48,19 +55,6 @@ h1, h2, h3 {
 label:has(> input.sr-only:focus-visible) {
   outline: 2px solid theme('colors.leaf.DEFAULT');
   outline-offset: 3px;
-}
-
-/* A soft blue glow behind the sample document. */
-.room-halo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(760px, 150vw);
-  height: min(760px, 150vw);
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(37 84 232 / 0.13), rgb(37 84 232 / 0.04) 55%, transparent 72%);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 /* Highlighter stroke used on the sample page. */
@@ -82,3 +76,6 @@ html.cpdf-seen .animate-sweep {
   animation: none;
 }
 
+
+/* French sets a thin no-break space inside its quotation marks. */
+.quote q:lang(fr) { quotes: '«\202F' '\202F»'; }

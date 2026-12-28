@@ -351,7 +351,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const allUnlocked = paid;
 
   return (
-    <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(37,84,232,.35)] sm:p-6">
+    <div className="rounded-[20px] border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
       {error && (
         <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
@@ -414,7 +414,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
               </span>
               <span className="mt-1 text-sm text-ink/80">{t.dropHint}</span>
               <span className="mt-1 text-sm font-semibold text-leaf-dark">{t.freeNote(siteConfig.free.screenshots)}</span>
-              <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(37,84,232,.7)] hover:bg-leaf-dark">{t.choose}</span>
+              <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(17,24,39,.7)] hover:bg-leaf-dark">{t.choose}</span>
             </>
           )}
         </label>

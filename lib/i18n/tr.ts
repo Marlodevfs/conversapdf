@@ -20,7 +20,7 @@ export const uiTr: UiStrings = {
   hero: {
     also: ['Şunlarla da çalışır: ', ' ve ', '.'],
     kicker: 'WhatsApp sohbeti → PDF',
-    title: 'WhatsApp sohbetinizi net ve düzenli bir PDF’e dönüştürün',
+    title: 'WhatsApp sohbetiniz, göstermeye hazır bir PDF’te',
     subtitle: 'İsimler, tarihler, saatler ve fotoğraflar yerinde, hiçbir şey yüklemeden. Avukat, dava, ev sahibi için ya da sadece saklamak için.',
     privacy: 'Sohbetiniz cihazınızdan asla çıkmaz: her şey tarayıcınızda işlenir.',
   },

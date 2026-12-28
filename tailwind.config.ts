@@ -1,30 +1,31 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * "Bleu confiance": a bright, airy tool. Token names kept from earlier themes:
- * paper = page background, ink = text, sand = hairlines, leaf = the blue accent,
- * marker = highlighter yellow (the brand's small signature), sheet = the printed PDF.
+ * "The quote": warm paper and black ink; yellow only on the highlight and the exhibit tag.
+ * Token names kept from earlier themes: paper = tinted band, ink = text,
+ * sand = hairlines, leaf = action colour (ink), marker = highlighter yellow,
+ * sheet = the printed PDF.
  */
 export default {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: '#0f172a',
-        paper: '#f7f9fe',
+        ink: '#0b0b0b',
+        paper: '#f6f3eb',
         surface: { DEFAULT: '#ffffff', raised: '#ffffff' },
-        leaf: { DEFAULT: '#2554e8', dark: '#1b3fbf', light: '#e8eeff' },
-        sand: '#e2e8f3',
-        marker: '#f5e14a',
+        leaf: { DEFAULT: '#0b0b0b', dark: '#000000', light: '#ece8dc' },
+        sand: '#ded9cb',
+        marker: '#ffe53b',
         sheet: { DEFAULT: '#ffffff', ink: '#1f2a24', line: '#e4ddd0', tint: '#e8f1ec', muted: '#5a605b' },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
         doc: ['"Noto Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      letterSpacing: { display: '-0.035em' },
+      letterSpacing: { display: '-0.02em' },
       keyframes: {
         settle: {
           '0%': { opacity: '0', transform: 'translateY(24px)' },

@@ -20,7 +20,7 @@ export const uiId: UiStrings = {
   hero: {
     also: ['Juga bisa untuk ', ' dan ', '.'],
     kicker: 'Chat WhatsApp → PDF',
-    title: 'Ubah chat WhatsApp Anda menjadi PDF yang jelas dan rapi',
+    title: 'Chat WhatsApp Anda dalam PDF, siap ditunjukkan',
     subtitle: 'Nama, tanggal, jam, dan foto tetap di tempatnya, tanpa mengunggah apa pun. Untuk pengacara, perkara hukum, pemilik kos, atau sekadar disimpan.',
     privacy: 'Chat Anda tidak pernah keluar dari perangkat: semuanya diproses di browser.',
   },
