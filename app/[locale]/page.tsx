@@ -137,15 +137,16 @@ export default async function Home({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* The message someone will want to keep, at the size it matters; then the tool. */}
+      {/* What the site does in one line, the message someone will want to keep, then the tool. */}
       <section>
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:pt-10">
-          <figure>
-            <ExhibitTag locale={locale} className="mb-3" />
-            <figcaption className="text-base font-semibold sm:text-xl">
+        <div className="mx-auto max-w-6xl px-5 pb-14 pt-5 sm:pt-7">
+          <h1 className="text-lg font-bold leading-snug sm:text-2xl">{t.hero.title}</h1>
+          <figure className="mt-5 sm:mt-6">
+            <ExhibitTag locale={locale} className="mb-2" />
+            <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
               <bdi>{quoted.who}</bdi>, <bdi>{sample.day}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
-            <blockquote className="quote mt-2 max-w-[17ch] text-[clamp(2.4rem,min(8.6vw,12.5vh),7rem)] font-extrabold leading-[1.08] tracking-display">
+            <blockquote className="quote mt-2 max-w-[24ch] text-balance text-[clamp(2rem,min(6vw,9vh),4.75rem)] font-extrabold leading-[1.1] tracking-display">
               <q>
                 {before}
                 <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>
@@ -153,12 +154,15 @@ export default async function Home({ params }: Props) {
               </q>
             </blockquote>
           </figure>
-          <div className="mt-8 grid items-start gap-x-12 gap-y-6 border-t-4 border-ink pt-7 lg:grid-cols-2">
-            <div className="min-w-0">
-              <h1 className="max-w-[18ch] text-[clamp(1.75rem,3.4vw,2.9rem)] font-extrabold leading-[1.1] tracking-display">{t.hero.title}</h1>
-              <p className="mt-4 hidden max-w-[46ch] text-lg leading-relaxed lg:block">{t.hero.subtitle}</p>
+          <div className="mt-6 grid items-start gap-x-12 gap-y-6 border-t-4 border-ink pt-6 sm:mt-8 sm:pt-7 lg:grid-cols-2">
+            {/* Phones: the tool comes first, the explanation and the other apps follow it. */}
+            <div className="min-w-0 lg:order-2">
+              <ConverterTool locale={locale} />
+            </div>
+            <div className="min-w-0 lg:order-1">
+              <p className="mb-6 max-w-[40ch] text-lg leading-relaxed sm:text-2xl sm:leading-snug">{t.hero.subtitle}</p>
               {(heroGuides.length > 0 || sc) && (
-          <div className="mt-6 flex flex-wrap items-center gap-1.5 text-sm">
+          <div className="flex flex-wrap items-center gap-1.5 text-sm">
             <span className="me-1 text-ink/70">{t.hero.also[0].trim()}</span>
             {heroGuides.map((k) => {
               const g = guideByKey(locale, k);
@@ -190,10 +194,6 @@ export default async function Home({ params }: Props) {
             )}
           </div>
           )}
-            </div>
-            <div className="min-w-0">
-              <ConverterTool locale={locale} />
-              <p className="mt-6 max-w-[46ch] text-base leading-relaxed lg:hidden">{t.hero.subtitle}</p>
             </div>
           </div>
         </div>
