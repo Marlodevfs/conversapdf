@@ -65,7 +65,7 @@ export default function LanguageSuggestion({ current, options }: { current: stri
         href={href}
         hrefLang={opt.hreflang}
         onClick={() => trackEvent('lang_suggest_accepted', opt.code)}
-        className="flex min-h-11 items-center whitespace-nowrap rounded-full bg-leaf px-4 font-semibold text-white hover:bg-leaf-dark"
+        className="flex min-h-11 items-center whitespace-nowrap rounded-full bg-leaf px-4 font-semibold text-surface hover:bg-leaf-dark"
       >
         {opt.go}
       </a>

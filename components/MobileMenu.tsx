@@ -54,7 +54,7 @@ export default function MobileMenu({ label, items }: { label: string; items: Ite
               }}
               className={
                 i.primary
-                  ? 'mx-2 my-1 flex min-h-[44px] items-center justify-center rounded-full bg-leaf px-4 text-[15px] font-semibold text-white hover:bg-leaf-dark'
+                  ? 'mx-2 my-1 flex min-h-[44px] items-center justify-center rounded-full bg-leaf px-4 text-[15px] font-semibold text-surface hover:bg-leaf-dark'
                   : 'flex min-h-[44px] items-center px-4 text-[15px] font-medium text-ink hover:bg-paper'
               }
             >

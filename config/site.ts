@@ -160,7 +160,7 @@ export const siteConfig = {
       'America/Indianapolis', 'America/Louisville', 'America/Indiana/', 'America/Kentucky/', 'America/North_Dakota/',
     ],
   },
-  /** Polar's embed script, loaded in <head>. Pinned (with its SRI hash) so a new release cannot change what runs on the payment step. */
+  /** Polar's embed script, loaded on the click to pay. Pinned (with its SRI hash) so a new release cannot change what runs on the payment step. */
   polarEmbedScript: {
     src: 'https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js',
     integrity: 'sha384-cahoDBb6jqcy/nI95rzv3Y/qHhTMk6K/P23HB8wK8Exw/CWv659cFJycoxNkEjEs',

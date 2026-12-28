@@ -50,8 +50,8 @@ export const paywallEn: PaywallStrings = {
 
 export const paywallFr: PaywallStrings = {
   chat: {
-    evidence: 'Version Preuve comprise : page de garde avec participants et période, et empreinte SHA-256 de votre fichier original',
-    clean: 'Pages neutres : pas de mention ConversaPDF en pied de page',
+    evidence: 'Version Preuve comprise : page de garde avec participants et période, et empreinte SHA-256 de votre fichier original',
+    clean: 'Pages neutres : pas de mention ConversaPDF en pied de page',
     cta: 'Débloquer et télécharger le PDF',
     reassure: ['Paiement unique (sans abonnement)', 'Traitement 100 % local dans votre navigateur (aucun envoi sur serveur)', 'Téléchargement immédiat'],
   },
@@ -60,7 +60,7 @@ export const paywallFr: PaywallStrings = {
   metrics: (m, p, r) => `${m} messages · ≈ ${p} pages · ${r}`,
   proofSample: 'Voir un exemple de PDF Preuve',
   download: 'Télécharger',
-  proofReady: 'Votre exemple de PDF est prêt. Rien ne s’affiche ? Ouvrez cette page dans Safari ou Chrome.',
+  proofReady: 'Votre exemple de PDF est prêt. Rien ne s’affiche ? Ouvrez cette page dans Safari ou Chrome.',
   proofOpen: 'Ouvrir dans un onglet',
   proofError: 'L’exemple n’a pas pu être créé. Réessayez, ou ouvrez cette page dans Safari ou Chrome.',
 };

@@ -27,7 +27,7 @@ export const uiKo: UiStrings = {
   tool: {
     drop: '대화 내보내기 파일을 여기에 놓으세요',
     dropMobile: '대화 내보내기 파일을 선택하세요',
-    dropHint: '카카오톡 .txt 또는 .csv, LINE .txt, WhatsApp .zip, Instagram·Messenger 내보내기(JSON)',
+    dropHint: '카카오톡 (.txt/.csv) .txt 또는 .csv, LINE .txt, WhatsApp .zip, Instagram·Messenger 내보내기(JSON)',
     choose: '파일 선택',
     noExport: '아직 파일이 없나요? 내보내는 방법 보기',
     loading: '대화를 읽는 중…',
@@ -166,7 +166,7 @@ export const legalKo: Record<LegalSlug, LegalPage> = {
       { h: '대화는 기기 밖으로 나가지 않습니다', p: ["선택한 파일을 읽고 PDF를 만드는 과정은 브라우저에서 이루어집니다. 저희는 고객님의 대화나 사진을 업로드, 저장, 열람하지 않습니다."] },
       { h: "기기에 남는 정보", p: ["결제한 파일은 파일에서 계산한 코드로 브라우저에 기록되며, 내용은 기록되지 않습니다. 결제 중에는 페이지가 새로고침될 경우에 대비해 대화도 기기에 임시로 저장됩니다. 결제가 끝나면 삭제되고, 그 전에 페이지를 닫으면 다음 방문 때 삭제됩니다. 브라우저에서 이 사이트의 데이터를 삭제하면 모두 지울 수 있습니다."] },
       { h: '결제', p: ["결제는 공식 판매 대행사(Merchant of Record)인 Polar(polar.sh)가 자체 개인정보 처리방침에 따라 처리합니다. 저희는 카드 정보를 볼 수 없습니다. Polar에서 주문 내역과 이메일 주소는 볼 수 있습니다."] },
-      { h: '기술 데이터', p: ["호스팅 업체(Cloudflare)는 사이트 운영과 보안을 위해 IP 주소 등 기술 데이터를 기록합니다. 결제 창을 여는 프로그램은 jsDelivr에서 불러오므로 jsDelivr에도 IP 주소가 전달됩니다. GoatCounter는 방문 수와 일부 동작(파일 추가, PDF 생성, 구매 클릭)을 쿠키 없이, IP 주소를 저장하지 않고 집계합니다. 대화 내용은 절대 전송되지 않습니다."], links: true },
+      { h: '기술 데이터', p: ["호스팅 업체(Cloudflare)는 사이트 운영과 보안을 위해 IP 주소 등 기술 데이터를 기록합니다. 결제 버튼을 누르면 결제 창을 여는 프로그램은 jsDelivr에서 불러오므로 jsDelivr에도 IP 주소가 전달됩니다. GoatCounter는 방문 수와 일부 동작(파일 추가, PDF 생성, 구매 클릭)을 쿠키 없이, IP 주소를 저장하지 않고 집계합니다. 대화 내용은 절대 전송되지 않습니다."], links: true },
       { h: '고객님의 권리', p: [`열람, 정정, 삭제 요청은 ${mail}(으)로 보내 주세요.`, "거주 국가의 개인정보 보호 기관에 문의하실 수도 있습니다."] },
     ],
   },
@@ -193,7 +193,7 @@ export const legalKo: Record<LegalSlug, LegalPage> = {
       { h: '운영자', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: '문의', p: [mail] },
       { h: '호스팅', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: '상표', p: ['카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta는 각 권리자의 상표입니다. ConversaPDF는 이들 회사와 제휴 관계가 아닙니다.'] },
+      { h: '상표', p: ['카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta, KakaoTalk은 각 권리자의 상표입니다. ConversaPDF는 이들 회사와 제휴 관계가 아닙니다.'] },
     ],
   },
 };
