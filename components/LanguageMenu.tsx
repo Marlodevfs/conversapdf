@@ -40,7 +40,7 @@ export default function LanguageMenu({ current, langs, label }: { current: strin
     <details ref={ref} className="relative">
       <summary
         aria-label={`${label}: ${current}`}
-        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-sand bg-surface px-3 text-sm font-semibold uppercase text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
+        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1.5 border border-ink bg-surface px-3 text-sm font-semibold uppercase text-ink/80 hover:border-leaf hover:text-ink [&::-webkit-details-marker]:hidden"
       >
         <Globe className="h-4 w-4 shrink-0" aria-hidden />
         {current}

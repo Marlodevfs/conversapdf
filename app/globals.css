@@ -64,18 +64,28 @@ label:has(> input.sr-only:focus-visible) {
   background-size: 100% 100%;
 }
 
+/* The sample page (components/SampleStage.tsx): once on screen, the bubbles come
+   in, the highlighter passes, then the footer seals the page. Only opacity,
+   transform and background-size move: every box keeps its place. */
+[dir='rtl'] .stage-marker { background-position: right; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-stage='wait'] :is(.stage-bubble, .stage-seal) { opacity: 0; }
+  [data-stage='wait'] .stage-marker { background-size: 0% 100%; }
+  [data-stage='play'] .stage-bubble { animation: stage-bubble 300ms ease-out var(--at) both; }
+  [data-stage='play'] .stage-typing { animation: stage-typing 350ms linear var(--at); }
+  [data-stage='play'] .stage-marker { animation: stage-marker 600ms cubic-bezier(.45, .05, .35, 1) var(--at) both; }
+  [data-stage='play'] .stage-seal { animation: stage-seal 300ms linear var(--at) both; }
+}
+
+@keyframes stage-bubble { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes stage-typing { 0%, 100% { opacity: 0; } 15%, 85% { opacity: 1; } }
+@keyframes stage-marker { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes stage-seal { from { opacity: 0; } to { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-settle, .animate-sweep, .animate-breathe { animation: none !important; }
 }
-
-/* The sample page settles in on the first page of a visit only: replayed on every
-   page (a language change reloads it), the sheet showed blank for a moment. */
-html.cpdf-seen .animate-settle,
-html.cpdf-seen .animate-sweep {
-  animation: none;
-}
-
 
 /* French sets a thin no-break space inside its quotation marks. */
 .quote q:lang(fr) { quotes: '«\202F' '\202F»'; }

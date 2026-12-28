@@ -76,7 +76,7 @@ export default function PaidPreview({
       <span className="-rotate-[24deg] whitespace-nowrap text-4xl font-bold text-[#155741] opacity-[.14]">{p.previewWatermark}</span>
     </span>
   );
-  const sheet = 'relative min-w-0 overflow-hidden rounded-[6px] bg-sheet p-4 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)]';
+  const sheet = 'relative min-w-0 overflow-hidden rounded-[2px] bg-sheet p-4 font-doc text-sheet-ink shadow-[0_1px_0_rgba(15,23,42,.04),0_18px_40px_-22px_rgba(15,23,42,.35)]';
   const rows: [string, string, string][] = [
     [p.participants, authors.join(', '), 'line-clamp-3'],
     [p.period, range, ''],

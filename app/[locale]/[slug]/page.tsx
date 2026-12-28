@@ -204,7 +204,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
   const related = guidesFor(locale).filter((x) => x.key !== g.key);
 
   const answerBox = (
-    <p className="mt-4 rounded-[14px] border-s-4 border-leaf bg-leaf-light/60 px-4 py-3 text-[15px] leading-relaxed text-ink sm:mt-5 sm:px-5 sm:py-4 sm:text-base">
+    <p className="mt-4 rounded-none border-s-4 border-leaf bg-leaf-light/60 px-4 py-3 text-[15px] leading-relaxed text-ink sm:mt-5 sm:px-5 sm:py-4 sm:text-base">
       <strong className="font-bold text-leaf-dark">{answerLabel[locale]}{locale === 'fr' ? '\u00a0: ' : locale === 'ja' || locale === 'zh-tw' ? '：' : ': '}</strong>
       {answer}
     </p>
@@ -250,7 +250,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
 
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
         {g.offer && (
-          <section className="mt-4 rounded-[20px] border border-leaf/20 bg-leaf-light p-5 sm:p-7">
+          <section className="mt-4 rounded-none border border-leaf/20 bg-leaf-light p-5 sm:p-7">
             <h2 className="text-2xl font-bold tracking-tight">{g.offer.title}</h2>
             <ul className="mt-4 space-y-2.5">
               {g.offer.included.map((x) => (
@@ -329,7 +329,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
 function ExportHelp({ locale, help }: { locale: Locale; help: NonNullable<AnalyzerStrings['exportHelp']> }) {
   const guide = guidePath(locale, help.guideKey);
   return (
-    <div className="mt-6 rounded-[16px] border border-sand bg-paper/60 p-5 sm:p-6">
+    <div className="mt-6 rounded-none border border-sand bg-paper/60 p-5 sm:p-6">
       <h2 className="text-lg font-bold">{help.title}</h2>
       <ol className="mt-3 list-decimal space-y-2 ps-5 text-ink/80">
         {help.steps.map((s) => (
