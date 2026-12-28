@@ -81,7 +81,7 @@ const es: UiStrings = {
   tool: {
     drop: 'Suelta aquí la exportación de tu chat',
     dropMobile: 'Elige la exportación de tu chat',
-    dropHint: 'El .zip de WhatsApp, el .txt de LINE o KakaoTalk (.txt/.csv), la exportación de Instagram o Messenger (JSON), o capturas de pantalla',
+    dropHint: 'El .zip de WhatsApp, el .txt de LINE, el .txt o .csv de KakaoTalk, la exportación de Instagram o Messenger (JSON), o capturas de pantalla',
     choose: 'Elegir archivo',
     noExport: '¿Aún no tienes el archivo? Cómo exportar el chat',
     loading: 'Leyendo la conversación…',
@@ -200,7 +200,7 @@ const pt: UiStrings = {
   tool: {
     drop: 'Solte aqui a exportação da sua conversa',
     dropMobile: 'Escolha a exportação da sua conversa',
-    dropHint: 'O .zip do WhatsApp, o .txt do LINE ou KakaoTalk (.txt/.csv), a exportação do Instagram ou Messenger (JSON), ou prints de tela',
+    dropHint: 'O .zip do WhatsApp, o .txt do LINE, o .txt ou .csv do KakaoTalk, a exportação do Instagram ou Messenger (JSON), ou prints de tela',
     choose: 'Escolher arquivo',
     noExport: 'Ainda não tem o arquivo? Como exportar a conversa',
     loading: 'Lendo a conversa…',
@@ -319,7 +319,7 @@ const it: UiStrings = {
   tool: {
     drop: 'Trascina qui l’esportazione della chat',
     dropMobile: 'Scegli l’esportazione della chat',
-    dropHint: 'Lo .zip di WhatsApp, il .txt di LINE o KakaoTalk (.txt/.csv), l’esportazione di Instagram o Messenger (JSON), oppure degli screenshot',
+    dropHint: 'Lo .zip di WhatsApp, il .txt di LINE, il .txt o .csv di KakaoTalk, l’esportazione di Instagram o Messenger (JSON), oppure degli screenshot',
     choose: 'Scegli file',
     noExport: 'Non hai ancora il file? Come esportare la chat',
     loading: 'Lettura della chat…',
@@ -438,7 +438,7 @@ const fr: UiStrings = {
   tool: {
     drop: "Déposez ici l’export de votre conversation",
     dropMobile: "Choisissez l’export de votre conversation",
-    dropHint: "Le .zip de WhatsApp, le .txt de LINE ou KakaoTalk (.txt/.csv), l’export Instagram ou Messenger (JSON), ou des captures d’écran",
+    dropHint: "Le .zip de WhatsApp, le .txt de LINE, le .txt ou .csv de KakaoTalk, l’export Instagram ou Messenger (JSON), ou des captures d’écran",
     choose: 'Choisir un fichier',
     noExport: 'Pas encore d’export ? Voir comment l’obtenir',
     loading: 'Lecture de la conversation…',
@@ -557,7 +557,7 @@ const en: UiStrings = {
   tool: {
     drop: 'Drop your chat export here',
     dropMobile: 'Choose your chat export',
-    dropHint: 'The WhatsApp .zip, the LINE or KakaoTalk (.txt/.csv) .txt, your Instagram or Messenger export (JSON), or screenshots',
+    dropHint: 'The WhatsApp .zip, the LINE .txt, the KakaoTalk .txt or .csv, your Instagram or Messenger export (JSON), or screenshots',
     choose: 'Choose file',
     noExport: 'No export yet? See how to get it',
     loading: 'Reading the chat…',
@@ -676,7 +676,7 @@ const de: UiStrings = {
   tool: {
     drop: 'Zieh den Export deines Chats hierher',
     dropMobile: 'Wähle den Export deines Chats',
-    dropHint: 'Die .zip-Datei von WhatsApp, die .txt-Datei von LINE oder KakaoTalk (.txt/.csv), der Instagram- bzw. Messenger-Export (JSON) oder Screenshots',
+    dropHint: 'Die .zip-Datei von WhatsApp, die .txt-Datei von LINE, die .txt- oder .csv-Datei von KakaoTalk, der Instagram- bzw. Messenger-Export (JSON) oder Screenshots',
     choose: 'Datei auswählen',
     noExport: 'Noch kein Export? So bekommst du ihn',
     loading: 'Chat wird gelesen…',
