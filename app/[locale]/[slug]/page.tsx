@@ -245,7 +245,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       {/* The drop zone comes right after the intro: the long explanation follows it. */}
       <section className="mx-auto max-w-6xl px-5 pb-6 pt-2">
         <h2 className="sr-only">{c.toolTitle}</h2>
-        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} />}
+        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} help={howTo ? '#steps' : undefined} />}
       </section>
 
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
@@ -261,7 +261,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
               ))}
             </ul>
             <p className="mt-5 text-ink/80"><PriceText locale={locale} text={g.offer.price} /></p>
-            <a href="#tool" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-leaf px-6 py-3 font-semibold text-white hover:bg-leaf-dark">
+            <a href="#tool" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-leaf px-6 py-3 font-semibold text-surface hover:bg-leaf-dark">
               {g.offer.cta}
             </a>
           </section>
@@ -269,7 +269,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
         {g.offer && answer && <div className="mt-8">{answerBox}</div>}
         {answer && <p className="mt-8 text-lg leading-relaxed text-ink/80">{g.intro}</p>}
         {g.sections.map((s) => (
-          <section key={s.h} className="mt-8">
+          <section key={s.h} id={s === howTo ? 'steps' : undefined} className="mt-8 scroll-mt-20">
             <h2 className="mb-3 text-2xl font-bold tracking-tight">{s.h}</h2>
             {s.p?.map((p) => (
               <p key={p} className="mb-3 text-ink/80">{p}</p>
@@ -392,7 +392,7 @@ function AnalyzerArticle({ locale }: { locale: Locale }) {
         <div className="flex flex-col">
           <p className="order-2 mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-ink/80 sm:order-1">
             {t.nav.toPdf}
-            <Link href={`/${locale}#tool`} className="rounded-full border-2 border-leaf bg-leaf-light px-4 py-1 font-bold text-leaf-dark hover:bg-leaf hover:text-white">
+            <Link href={`/${locale}#tool`} className="rounded-full border-2 border-leaf bg-leaf-light px-4 py-1 font-bold text-leaf-dark hover:bg-leaf hover:text-surface">
               {t.nav.convert}
             </Link>
           </p>

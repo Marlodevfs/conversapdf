@@ -13,13 +13,13 @@ export default {
     borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0', full: '0' },
     extend: {
       colors: {
-        ink: '#0b0b0b',
-        paper: '#f6f3eb',
-        surface: { DEFAULT: '#ffffff', raised: '#ffffff' },
-        leaf: { DEFAULT: '#0b0b0b', dark: '#000000', light: '#ece8dc' },
-        sand: '#ded9cb',
-        marker: '#ffe53b',
-        sheet: { DEFAULT: '#ffffff', ink: '#1f2a24', line: '#e4ddd0', tint: '#e8f1ec', muted: '#5a605b' },
+        ink: '#161614',
+        paper: '#e8e2d4',
+        surface: { DEFAULT: '#f2ede0', raised: '#f2ede0' },
+        leaf: { DEFAULT: '#161614', dark: '#000000', light: '#e3dccb' },
+        sand: '#cec6b3',
+        marker: '#f3dc4b',
+        sheet: { DEFAULT: '#f7f4ec', ink: '#1f2a24', line: '#ddd6c6', tint: '#e2ebe3', muted: '#555b56' },
       },
       fontFamily: {
         sans: ['var(--font-bricolage, "Bricolage Grotesque Variable")', '"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],

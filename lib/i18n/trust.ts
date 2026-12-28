@@ -1,4 +1,4 @@
-import type { Locale } from '@/config/site';
+import { siteConfig, type Locale } from '@/config/site';
 
 /**
  * Short, plain statements shown around the file drop zone, before anything is
@@ -20,6 +20,13 @@ export interface TrustStrings {
   over: (count: string) => string;
   /** Label of the "same page in other languages" links. */
   otherLanguages: string;
+  /** On the sample chat, where the evidence edition is free: said so, with the price of a real file. */
+  sampleFree: string;
+  yourFiles: (price: string) => string;
+  /** What one payment covers, on the pricing card. */
+  scope: string;
+  /** Drop zone of the WhatsApp analyzer. */
+  whatsappHint: string;
   /** Accessibility labels: skip link, breadcrumb and main navigation landmarks. */
   a11y: { skip: string; breadcrumb: string; mainNav: string; menu: string };
 }
@@ -29,9 +36,13 @@ export const trustEs: TrustStrings = {
     sample: "Probar con un chat de ejemplo",
     limits: (s, p, e) => `El PDF de texto es gratis, sin límite de mensajes (capturas: gratis hasta ${s}). Con fotos y la versión ${e}: ${p}, pago único por chat.`,
     times: 'Cada mensaje conserva su fecha y hora.',
-    prices: (s, m, p, e) => `PDF de texto gratis.${m ? ` Fotos (más de ${m} mensajes) y versión ${e}: ${p} en un solo pago.` : ` Versión ${e}: ${p}.`} Capturas de pantalla: gratis hasta ${s}.`,
+    prices: (s, m, p, e) => `PDF de texto gratis.${m ? ` Fotos (más de ${m} mensajes) y versión ${e}: ${p} en un solo pago.` : ` Versión ${e}: ${p}.`} Capturas de pantalla: gratis hasta ${s} (máx. ${siteConfig.maxScreenshots}).`,
     over: (n) => `Tus ${n} mensajes están listos. El PDF de texto completo es gratis.`,
     otherLanguages: 'Esta página en otros idiomas',
+    sampleFree: 'Gratis en el ejemplo',
+    yourFiles: (p) => `${p} en tus archivos`,
+    scope: 'Pago único para esta conversación, en este navegador.',
+    whatsappHint: 'El .zip o .txt exportado desde WhatsApp',
     a11y: { skip: 'Saltar al contenido', breadcrumb: 'Ruta de navegación', mainNav: 'Navegación principal', menu: 'Menú' },
   };
 
@@ -40,9 +51,13 @@ export const trustPt: TrustStrings = {
     sample: "Testar com uma conversa de exemplo",
     limits: (s, p, e) => `O PDF de texto é grátis, sem limite de mensagens (capturas de tela: grátis até ${s}). Com fotos e a versão ${e}: ${p}, pagamento único por conversa.`,
     times: 'Cada mensagem mantém a data e a hora.',
-    prices: (s, m, p, e) => `PDF de texto grátis.${m ? ` Fotos (acima de ${m} mensagens) e versão ${e}: ${p} em um único pagamento.` : ` Versão ${e}: ${p}.`} Capturas de tela: grátis até ${s}.`,
+    prices: (s, m, p, e) => `PDF de texto grátis.${m ? ` Fotos (acima de ${m} mensagens) e versão ${e}: ${p} em um único pagamento.` : ` Versão ${e}: ${p}.`} Capturas de tela: grátis até ${s} (máx. ${siteConfig.maxScreenshots}).`,
     over: (n) => `Suas ${n} mensagens estão prontas. O PDF de texto completo é grátis.`,
     otherLanguages: 'Esta página em outros idiomas',
+    sampleFree: 'Grátis no exemplo',
+    yourFiles: (p) => `${p} nos seus arquivos`,
+    scope: 'Pagamento único para esta conversa, neste navegador.',
+    whatsappHint: 'O .zip ou .txt exportado do WhatsApp',
     a11y: { skip: 'Ir para o conteúdo', breadcrumb: 'Trilha de navegação', mainNav: 'Navegação principal', menu: 'Menu' },
   };
 
@@ -51,20 +66,28 @@ export const trustIt: TrustStrings = {
     sample: "Prova con una chat di esempio",
     limits: (s, p, e) => `Il PDF di testo è gratis, senza limite di messaggi (screenshot: gratis fino a ${s}). Con le foto e la versione ${e}: ${p}, pagamento unico per chat.`,
     times: 'Ogni messaggio conserva data e ora.',
-    prices: (s, m, p, e) => `PDF di testo gratis.${m ? ` Foto (oltre ${m} messaggi) e versione ${e}: ${p} con un solo pagamento.` : ` Versione ${e}: ${p}.`} Screenshot: gratis fino a ${s}.`,
+    prices: (s, m, p, e) => `PDF di testo gratis.${m ? ` Foto (oltre ${m} messaggi) e versione ${e}: ${p} con un solo pagamento.` : ` Versione ${e}: ${p}.`} Screenshot: gratis fino a ${s} (max ${siteConfig.maxScreenshots}).`,
     over: (n) => `I tuoi ${n} messaggi sono pronti. Il PDF di testo completo è gratis.`,
     otherLanguages: 'Questa pagina in altre lingue',
+    sampleFree: 'Gratis sull’esempio',
+    yourFiles: (p) => `${p} sui tuoi file`,
+    scope: 'Pagamento unico per questa chat, in questo browser.',
+    whatsappHint: 'Il .zip o .txt esportato da WhatsApp',
     a11y: { skip: 'Vai al contenuto', breadcrumb: 'Percorso di navigazione', mainNav: 'Navigazione principale', menu: 'Menu' },
   };
 
 export const trustFr: TrustStrings = {
     local: 'Vos messages ne quittent jamais votre appareil',
     sample: "Tester avec un exemple",
-    limits: (s, p, e) => `Le PDF texte est gratuit, sans limite de messages (captures d’écran : gratuit jusqu’à ${s}). Avec les photos et la version ${e} : ${p}, paiement unique par conversation.`,
+    limits: (s, p, e) => `Le PDF texte est gratuit, sans limite de messages (captures d’écran : gratuit jusqu’à ${s}). Avec les photos et la version ${e} : ${p}, paiement unique par conversation.`,
     times: 'Chaque message garde sa date et son heure.',
-    prices: (s, m, p, e) => `PDF texte gratuit.${m ? ` Photos (au-delà de ${m} messages) et version ${e} : ${p} en un seul paiement.` : ` Version ${e} : ${p}.`} Captures d’écran : gratuit jusqu’à ${s}.`,
+    prices: (s, m, p, e) => `PDF texte gratuit.${m ? ` Photos (au-delà de ${m} messages) et version ${e} : ${p} en un seul paiement.` : ` Version ${e} : ${p}.`} Captures d’écran : gratuit jusqu’à ${s} (max ${siteConfig.maxScreenshots}).`,
     over: (n) => `Vos ${n} messages sont prêts. Le PDF texte complet est gratuit.`,
     otherLanguages: 'Cette page dans d’autres langues',
+    sampleFree: 'Gratuit sur l’exemple',
+    yourFiles: (p) => `${p} sur vos fichiers`,
+    scope: 'Paiement unique pour cette conversation, dans ce navigateur.',
+    whatsappHint: 'Le .zip ou .txt exporté depuis WhatsApp',
     a11y: { skip: 'Aller au contenu', breadcrumb: 'Fil d’Ariane', mainNav: 'Navigation principale', menu: 'Menu' },
   };
 
@@ -73,9 +96,13 @@ export const trustDe: TrustStrings = {
     sample: "Mit einem Beispiel-Chat testen",
     limits: (s, p, e) => `Das Text-PDF ist kostenlos, ohne Nachrichtenlimit (Screenshots: kostenlos bis ${s}). Mit Fotos und der Version „${e}“: ${p}, einmalige Zahlung pro Chat.`,
     times: 'Jede Nachricht behält Datum und Uhrzeit.',
-    prices: (s, m, p, e) => `Text-PDF kostenlos.${m ? ` Fotos (ab mehr als ${m} Nachrichten) und Version „${e}“: ${p} in einer einzigen Zahlung.` : ` Version „${e}“: ${p}.`} Screenshots: kostenlos bis ${s}.`,
+    prices: (s, m, p, e) => `Text-PDF kostenlos.${m ? ` Fotos (ab mehr als ${m} Nachrichten) und Version „${e}“: ${p} in einer einzigen Zahlung.` : ` Version „${e}“: ${p}.`} Screenshots: kostenlos bis ${s} (max. ${siteConfig.maxScreenshots}).`,
     over: (n) => `Deine ${n} Nachrichten sind bereit. Das vollständige Text-PDF ist kostenlos.`,
     otherLanguages: 'Diese Seite in anderen Sprachen',
+    sampleFree: 'Beim Beispiel kostenlos',
+    yourFiles: (p) => `${p} für deine Dateien`,
+    scope: 'Einmalige Zahlung für diesen Chat, in diesem Browser.',
+    whatsappHint: 'Die aus WhatsApp exportierte .zip- oder .txt-Datei',
     a11y: { skip: 'Zum Inhalt springen', breadcrumb: 'Brotkrümelnavigation', mainNav: 'Hauptnavigation', menu: 'Menü' },
   };
 
@@ -84,9 +111,13 @@ export const trustEn: TrustStrings = {
     sample: "Try it with a sample chat",
     limits: (s, p, e) => `The text PDF is free, with no message limit (screenshots: free up to ${s}). With photos and the ${e} edition: ${p}, one-time payment per chat.`,
     times: 'Every message keeps its date and time.',
-    prices: (s, m, p, e) => `Text PDF free.${m ? ` Photos (over ${m} messages) and the ${e} edition: ${p}, in one single payment.` : ` ${e} edition: ${p}.`} Screenshots: free up to ${s}.`,
+    prices: (s, m, p, e) => `Text PDF free.${m ? ` Photos (over ${m} messages) and the ${e} edition: ${p}, in one single payment.` : ` ${e} edition: ${p}.`} Screenshots: free up to ${s} (max ${siteConfig.maxScreenshots}).`,
     over: (n) => `Your ${n} messages are ready. The full text PDF is free.`,
     otherLanguages: 'This page in other languages',
+    sampleFree: 'Free on the sample',
+    yourFiles: (p) => `${p} on your files`,
+    scope: 'One payment for this chat, in this browser.',
+    whatsappHint: 'The .zip or .txt exported from WhatsApp',
     a11y: { skip: 'Skip to content', breadcrumb: 'Breadcrumb', mainNav: 'Main navigation', menu: 'Menu' },
   };
 
@@ -95,9 +126,13 @@ export const trustJa: TrustStrings = {
     sample: "サンプルのトークで試す",
     limits: (s, p, e) => `テキストPDFはメッセージ数の制限なしで無料（スクリーンショットは${s}枚まで無料）。写真つきと「${e}」版は${p}、トークごとに1回払いです。`,
     times: 'すべてのメッセージの日付と時刻はそのまま残ります。',
-    prices: (s, m, p, e) => `テキストPDFは無料。${m ? `写真（${m}件を超える場合）と「${e}」版は、まとめて1回の支払い${p}。` : `「${e}」版は${p}。`}スクリーンショットは${s}枚まで無料。`,
+    prices: (s, m, p, e) => `テキストPDFは無料。${m ? `写真（${m}件を超える場合）と「${e}」版は、まとめて1回の支払い${p}。` : `「${e}」版は${p}。`}スクリーンショットは${s}枚まで無料（最大${siteConfig.maxScreenshots}枚）。`,
     over: (n) => `${n}件のメッセージの準備ができました。全件のテキストPDFは無料です。`,
     otherLanguages: 'このページの他の言語',
+    sampleFree: '見本は無料',
+    yourFiles: (p) => `ご自身のファイルは${p}`,
+    scope: 'このトークにつき1回払い。このブラウザで有効です。',
+    whatsappHint: 'WhatsAppから書き出した.zipまたは.txt',
     a11y: { skip: '本文へスキップ', breadcrumb: 'パンくずリスト', mainNav: 'メインナビゲーション', menu: 'メニュー' },
   };
 
@@ -106,9 +141,13 @@ export const trustKo: TrustStrings = {
     sample: "예시 대화로 체험하기",
     limits: (s, p, e) => `텍스트 PDF는 메시지 수 제한 없이 무료입니다(스크린샷은 ${s}장까지 무료). 사진 포함 및 '${e}' 버전은 ${p}, 대화당 1회 결제입니다.`,
     times: '모든 메시지의 날짜와 시간이 그대로 유지됩니다.',
-    prices: (s, m, p, e) => `텍스트 PDF는 무료입니다.${m ? ` 사진(메시지 ${m}개 초과)과 '${e}' 버전은 한 번의 결제 ${p}.` : ` '${e}' 버전은 ${p}.`} 스크린샷은 ${s}장까지 무료입니다.`,
+    prices: (s, m, p, e) => `텍스트 PDF는 무료입니다.${m ? ` 사진(메시지 ${m}개 초과)과 '${e}' 버전은 한 번의 결제 ${p}.` : ` '${e}' 버전은 ${p}.`} 스크린샷은 ${s}장까지 무료(최대 ${siteConfig.maxScreenshots}장)입니다.`,
     over: (n) => `메시지 ${n}개가 준비되었습니다. 전체 텍스트 PDF는 무료입니다.`,
     otherLanguages: '이 페이지의 다른 언어',
+    sampleFree: '예시는 무료',
+    yourFiles: (p) => `내 파일은 ${p}`,
+    scope: '이 대화에 대한 1회 결제이며, 이 브라우저에 적용됩니다.',
+    whatsappHint: 'WhatsApp에서 내보낸 .zip 또는 .txt',
     a11y: { skip: '본문으로 건너뛰기', breadcrumb: '현재 위치 경로', mainNav: '주 메뉴', menu: '메뉴' },
   };
 
@@ -117,9 +156,13 @@ export const trustTh: TrustStrings = {
     sample: "ลองด้วยแชทตัวอย่าง",
     limits: (s, p, e) => `PDF แบบข้อความฟรี ไม่จำกัดจำนวนข้อความ (ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ) แบบพร้อมรูปภาพและฉบับ${e}ราคา ${p} จ่ายครั้งเดียวต่อแชท`,
     times: 'ทุกข้อความคงวันที่และเวลาไว้ครบ',
-    prices: (s, m, p, e) => `PDF แบบข้อความฟรี${m ? ` รูปภาพ (เกิน ${m} ข้อความ) และฉบับ${e} จ่ายครั้งเดียว ${p}` : ` ฉบับ${e} ${p}`} ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ`,
+    prices: (s, m, p, e) => `PDF แบบข้อความฟรี${m ? ` รูปภาพ (เกิน ${m} ข้อความ) และฉบับ${e} จ่ายครั้งเดียว ${p}` : ` ฉบับ${e} ${p}`} ภาพหน้าจอฟรีไม่เกิน ${s} ภาพ (สูงสุด ${siteConfig.maxScreenshots})`,
     over: (n) => `${n} ข้อความของคุณพร้อมแล้ว PDF แบบข้อความฉบับเต็มฟรี`,
     otherLanguages: 'หน้านี้ในภาษาอื่น',
+    sampleFree: 'ตัวอย่างฟรี',
+    yourFiles: (p) => `ไฟล์ของคุณ ${p}`,
+    scope: 'จ่ายครั้งเดียวสำหรับแชทนี้ ในเบราว์เซอร์นี้',
+    whatsappHint: 'ไฟล์ .zip หรือ .txt ที่ส่งออกจาก WhatsApp',
     a11y: { skip: 'ข้ามไปยังเนื้อหา', breadcrumb: 'เส้นทางนำทาง', mainNav: 'เมนูหลัก', menu: 'เมนู' },
   };
 
@@ -128,9 +171,13 @@ export const trustZhTw: TrustStrings = {
     sample: "用範例聊天記錄試試看",
     limits: (s, p, e) => `文字版 PDF 免費，不限訊息數量（截圖 ${s} 張以內免費）。含照片版與「${e}」：${p}，每份聊天記錄一次付費。`,
     times: '每則訊息都保留日期與時間。',
-    prices: (s, m, p, e) => `文字版 PDF 免費。${m ? `照片（超過 ${m} 則訊息）與「${e}」：一次付費 ${p}。` : `「${e}」：${p}。`}截圖 ${s} 張以內免費。`,
+    prices: (s, m, p, e) => `文字版 PDF 免費。${m ? `照片（超過 ${m} 則訊息）與「${e}」：一次付費 ${p}。` : `「${e}」：${p}。`}截圖 ${s} 張以內免費（最多 ${siteConfig.maxScreenshots} 張）。`,
     over: (n) => `你的 ${n} 則訊息已準備好。完整的文字版 PDF 免費。`,
     otherLanguages: '本頁的其他語言版本',
+    sampleFree: '範例免費',
+    yourFiles: (p) => `您的檔案 ${p}`,
+    scope: '此聊天記錄一次付費，於此瀏覽器有效。',
+    whatsappHint: '從 WhatsApp 匯出的 .zip 或 .txt',
     a11y: { skip: '跳到主要內容', breadcrumb: '導覽路徑', mainNav: '主選單', menu: '選單' },
   };
 
@@ -139,9 +186,13 @@ export const trustAr: TrustStrings = {
     sample: "جرّب بمحادثة نموذجية",
     limits: (s, p, e) => `ملف PDF النصي مجاني بلا حد لعدد الرسائل (لقطات الشاشة: مجانًا حتى ${s}). مع الصور ونسخة «${e}»: ${p}، دفعة واحدة لكل محادثة.`,
     times: 'تحتفظ كل رسالة بتاريخها ووقتها.',
-    prices: (s, m, p, e) => `ملف PDF النصي مجاني.${m ? ` الصور (أكثر من ${m} رسالة) ونسخة «${e}»: ${p} بدفعة واحدة.` : ` نسخة «${e}»: ${p}.`} لقطات الشاشة: مجانًا حتى ${s}.`,
+    prices: (s, m, p, e) => `ملف PDF النصي مجاني.${m ? ` الصور (أكثر من ${m} رسالة) ونسخة «${e}»: ${p} بدفعة واحدة.` : ` نسخة «${e}»: ${p}.`} لقطات الشاشة: مجانًا حتى ${s} (بحد أقصى ${siteConfig.maxScreenshots}).`,
     over: (n) => `رسائلك البالغ عددها ${n} جاهزة. ملف PDF النصي الكامل مجاني.`,
     otherLanguages: 'هذه الصفحة بلغات أخرى',
+    sampleFree: 'مجاني على المثال',
+    yourFiles: (p) => `${p} على ملفاتك`,
+    scope: 'دفعة واحدة لهذه المحادثة، في هذا المتصفح.',
+    whatsappHint: 'ملف ‎.zip أو ‎.txt المُصدَّر من واتساب',
     a11y: { skip: 'انتقل إلى المحتوى', breadcrumb: 'مسار التنقل', mainNav: 'التنقل الرئيسي', menu: 'القائمة' },
   };
 
@@ -150,9 +201,13 @@ export const trustId: TrustStrings = {
     sample: "Coba dengan obrolan contoh",
     limits: (s, p, e) => `PDF teks gratis, tanpa batas pesan (tangkapan layar: gratis hingga ${s}). Dengan foto dan edisi ${e}: ${p}, sekali bayar per obrolan.`,
     times: 'Setiap pesan mempertahankan tanggal dan jamnya.',
-    prices: (s, m, p, e) => `PDF teks gratis.${m ? ` Foto (lebih dari ${m} pesan) dan edisi ${e}: ${p}, sekali bayar.` : ` Edisi ${e}: ${p}.`} Tangkapan layar: gratis hingga ${s}.`,
+    prices: (s, m, p, e) => `PDF teks gratis.${m ? ` Foto (lebih dari ${m} pesan) dan edisi ${e}: ${p}, sekali bayar.` : ` Edisi ${e}: ${p}.`} Tangkapan layar: gratis hingga ${s} (maks. ${siteConfig.maxScreenshots}).`,
     over: (n) => `${n} pesan Anda sudah siap. PDF teks lengkap gratis.`,
     otherLanguages: 'Halaman ini dalam bahasa lain',
+    sampleFree: 'Gratis untuk contoh',
+    yourFiles: (p) => `${p} untuk file Anda`,
+    scope: 'Sekali bayar untuk obrolan ini, di browser ini.',
+    whatsappHint: 'File .zip atau .txt yang diekspor dari WhatsApp',
     a11y: { skip: 'Lewati ke konten', breadcrumb: 'Navigasi remah roti', mainNav: 'Navigasi utama', menu: 'Menu' },
   };
 
@@ -161,9 +216,13 @@ export const trustTr: TrustStrings = {
     sample: "Örnek bir sohbetle deneyin",
     limits: (s, p, e) => `Metin PDF’i ücretsizdir, mesaj sınırı yoktur (ekran görüntüleri: ${s} adede kadar ücretsiz). Fotoğraflı PDF ve ${e} sürümü: sohbet başına tek seferlik ${p}.`,
     times: 'Her mesaj tarih ve saatini korur.',
-    prices: (s, m, p, e) => `Metin PDF’i ücretsiz.${m ? ` Fotoğraflar (${m} mesajdan fazlası) ve ${e} sürümü: tek ödemeyle ${p}.` : ` ${e} sürümü: ${p}.`} Ekran görüntüleri: ${s} adede kadar ücretsiz.`,
+    prices: (s, m, p, e) => `Metin PDF’i ücretsiz.${m ? ` Fotoğraflar (${m} mesajdan fazlası) ve ${e} sürümü: tek ödemeyle ${p}.` : ` ${e} sürümü: ${p}.`} Ekran görüntüleri: ${s} adede kadar ücretsiz (en fazla ${siteConfig.maxScreenshots}).`,
     over: (n) => `${n} mesajınız hazır. Metin PDF’inin tamamı ücretsiz.`,
     otherLanguages: 'Bu sayfa diğer dillerde',
+    sampleFree: 'Örnekte ücretsiz',
+    yourFiles: (p) => `Kendi dosyalarınızda ${p}`,
+    scope: 'Bu sohbet için tek ödeme, bu tarayıcıda.',
+    whatsappHint: 'WhatsApp’tan dışa aktarılan .zip veya .txt',
     a11y: { skip: 'İçeriğe geç', breadcrumb: 'Sayfa yolu', mainNav: 'Ana gezinme', menu: 'Menü' },
   };
 
@@ -272,19 +331,19 @@ export const buyIt: BuyStrings = {
 
 export const buyFr: BuyStrings = {
     bundle: "Un seul paiement, toutes les versions",
-    unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
+    unlocked: "Tout est débloqué : téléchargez la version que vous voulez, autant de fois que vous voulez.",
     unlock: (p) => `Télécharger mon PDF — ${p}`,
-    title: (n) => `Votre PDF complet : ${n} messages`,
-    shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
-    reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
-    restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
+    title: (n) => `Votre PDF complet : ${n} messages`,
+    shotsTitle: (n) => `Votre PDF : ${n} captures d’écran`,
+    reassure: ["Paiement unique, sans abonnement", "Traitement local dans votre navigateur : aucun fichier envoyé sur un serveur", "Téléchargement immédiat après le paiement"],
+    restored: "Paiement reçu. Votre conversation a été récupérée : le PDF est en cours de création.",
     guarantee: `Remboursé sous 14 jours, quelle que soit la raison.`,
-    noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
-    options: 'Options : vos messages à droite, période, numéros de téléphone',
+    noPhotos: 'Cet export ne contient pas de photos : la version avec photos est masquée. Pour les inclure, exportez à nouveau la conversation avec les médias.',
+    options: 'Options : vos messages à droite, période, numéros de téléphone',
     hidePhones: 'Masquer les numéros de téléphone dans le PDF',
     previewTitle: 'Début de votre PDF',
     more: (n) => `+ ${n} autres messages dans le PDF complet`,
-    review: "Ce PDF vous a aidé ? Votre avis compte.",
+    review: "Ce PDF vous a aidé ? Votre avis compte.",
     reviewCta: "Donner mon avis",
   };
 
@@ -502,10 +561,10 @@ export const importHelpIt: ImportHelp = {
 
 export const importHelpFr: ImportHelp = {
     title: "Ce fichier n’est pas un export de conversation",
-    intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
-    steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
+    intro: "Le plus souvent, il suffit de réexporter la conversation depuis WhatsApp :",
+    steps: ["Dans WhatsApp, ouvrez la conversation, touchez son nom (iPhone) ou ⋮ > Plus (Android), puis « Exporter la discussion ».", "Choisissez « Joindre les médias » pour un .zip avec les photos, ou « Sans médias » pour un .txt plus léger.", "Enregistrez le fichier tel quel (sans le décompresser ni le renommer) et déposez-le ici."],
     link: "Guide pas à pas",
-    shots: "Impossible d’exporter la conversation ? Convertissez des captures d’écran en PDF",
+    shots: "Impossible d’exporter la conversation ? Convertissez des captures d’écran en PDF",
   };
 
 export const importHelpDe: ImportHelp = {

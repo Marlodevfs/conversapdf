@@ -184,7 +184,7 @@ const fr: AnalyzerStrings = {
   slug: 'analyse-conversation-whatsapp',
   label: 'Analyser une conversation WhatsApp (gratuit)',
   metaTitle: 'Analyse de conversation WhatsApp gratuite | ConversaPDF',
-  metaDescription: 'Qui écrit le plus, emojis préférés, heures d’activité, temps de réponse : les stats de votre conversation WhatsApp. Gratuit et privé.',
+  metaDescription: 'Qui écrit le plus, emojis préférés, heures d’activité, temps de réponse : les stats de votre conversation WhatsApp. Gratuit et privé.',
   h1: 'Analysez votre conversation WhatsApp',
   intro: 'Déposez l’export de votre conversation et découvrez qui écrit le plus, vos emojis préférés, à quelle heure vous parlez et à quelle vitesse vous répondez. Gratuit, et la conversation ne quitte pas votre appareil.',
   messages: 'Messages',
@@ -219,9 +219,9 @@ const fr: AnalyzerStrings = {
     'Vos emojis préférés, le jour le plus bavard et la plus longue série de jours.',
   ],
   faqs: [
-    { q: 'Ma conversation est-elle envoyée quelque part ?', a: 'Non. L’analyse se fait entièrement dans votre navigateur : vos messages ne quittent pas votre appareil et rien n’est enregistré.' },
-    { q: 'Ça marche avec les groupes ?', a: 'Oui. Chaque participant a ses propres stats : messages, mots par message, conversations lancées et temps de réponse.' },
-    { q: 'Comment est calculé le temps de réponse ?', a: 'Pour chaque personne, on mesure le temps entre le message de quelqu’un d’autre et sa réponse, sans compter les pauses de plus de 12 heures, et on affiche la médiane pour qu’une réponse lente ne fausse pas tout.' },
+    { q: 'Ma conversation est-elle envoyée quelque part ?', a: 'Non. L’analyse se fait entièrement dans votre navigateur : vos messages ne quittent pas votre appareil et rien n’est enregistré.' },
+    { q: 'Ça marche avec les groupes ?', a: 'Oui. Chaque participant a ses propres stats : messages, mots par message, conversations lancées et temps de réponse.' },
+    { q: 'Comment est calculé le temps de réponse ?', a: 'Pour chaque personne, on mesure le temps entre le message de quelqu’un d’autre et sa réponse, sans compter les pauses de plus de 12 heures, et on affiche la médiane pour qu’une réponse lente ne fausse pas tout.' },
   ],
 };
 

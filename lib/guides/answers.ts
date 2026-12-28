@@ -27,39 +27,39 @@ type Answers = Partial<Record<GuideKey, string>>;
 
 const fr: Answers = {
   iphone:
-    'Pour mettre une conversation WhatsApp en PDF sur iPhone, ouvrez la conversation, touchez le nom du contact en haut, puis « Exporter la discussion » et « Enregistrer dans Fichiers ». Sélectionnez ensuite le .zip sur conversapdf.com dans Safari : le PDF est créé dans le navigateur, avec les dates, les heures et les photos, sans que le fichier soit envoyé.',
+    'Pour mettre une conversation WhatsApp en PDF sur iPhone, ouvrez la conversation, touchez le nom du contact en haut, puis « Exporter la discussion » et « Enregistrer dans Fichiers ». Sélectionnez ensuite le .zip sur conversapdf.com dans Safari : le PDF est créé dans le navigateur, avec les dates, les heures et les photos, sans que le fichier soit envoyé.',
   android:
-    'Sur Android, ouvrez la conversation WhatsApp, touchez ⋮ › « Plus » › « Exporter la discussion », puis enregistrez le fichier dans Drive, dans Fichiers ou par e-mail. Ouvrez conversapdf.com dans Chrome et sélectionnez le .zip, ou le .txt et les photos ensemble : le PDF, avec les dates et les heures, est créé dans le navigateur.',
+    'Sur Android, ouvrez la conversation WhatsApp, touchez ⋮ › « Plus » › « Exporter la discussion », puis enregistrez le fichier dans Drive, dans Fichiers ou par e-mail. Ouvrez conversapdf.com dans Chrome et sélectionnez le .zip, ou le .txt et les photos ensemble : le PDF, avec les dates et les heures, est créé dans le navigateur.',
   photos:
-    'Pour avoir les photos dans le PDF, exportez la conversation WhatsApp avec « Joindre les médias » (iPhone) ou « Inclure les médias » (Android), puis sélectionnez le .zip entier sur conversapdf.com. Les photos apparaissent à leur place dans la conversation ; téléchargez la version « Avec photos » ou « Preuve ».',
+    'Pour avoir les photos dans le PDF, exportez la conversation WhatsApp avec « Joindre les médias » (iPhone) ou « Inclure les médias » (Android), puis sélectionnez le .zip entier sur conversapdf.com. Les photos apparaissent à leur place dans la conversation ; téléchargez la version « Avec photos » ou « Preuve ».',
   evidence:
-    'Pour utiliser une conversation WhatsApp comme preuve, exportez-la en entier, gardez le fichier d’origine sans le modifier ainsi que le téléphone, puis créez la version « Preuve » sur ConversaPDF : page de garde avec participants et période, heures à la seconde et empreinte SHA-256 du fichier d’origine. Remettez le PDF et le fichier d’origine à votre avocat.',
+    'Pour utiliser une conversation WhatsApp comme preuve, exportez-la en entier, gardez le fichier d’origine sans le modifier ainsi que le téléphone, puis créez la version « Preuve » sur ConversaPDF : page de garde avec participants et période, heures à la seconde et empreinte SHA-256 du fichier d’origine. Remettez le PDF et le fichier d’origine à votre avocat.',
   group:
-    'Un groupe WhatsApp s’exporte comme une conversation : ouvrez le groupe, touchez son nom (iPhone) ou ⋮ › « Plus » (Android), puis « Exporter la discussion ». Sélectionnez le fichier sur conversapdf.com : le PDF garde le nom de chaque participant avec la date et l’heure de chaque message.',
+    'Un groupe WhatsApp s’exporte comme une conversation : ouvrez le groupe, touchez son nom (iPhone) ou ⋮ › « Plus » (Android), puis « Exporter la discussion ». Sélectionnez le fichier sur conversapdf.com : le PDF garde le nom de chaque participant avec la date et l’heure de chaque message.',
   print:
-    'WhatsApp ne permet pas d’imprimer une conversation directement. Exportez-la avec « Exporter la discussion », ouvrez le fichier sur conversapdf.com, choisissez la période, téléchargez le PDF, puis imprimez-le depuis votre ordinateur, votre téléphone ou un point d’impression.',
+    'WhatsApp ne permet pas d’imprimer une conversation directement. Exportez-la avec « Exporter la discussion », ouvrez le fichier sur conversapdf.com, choisissez la période, téléchargez le PDF, puis imprimez-le depuis votre ordinateur, votre téléphone ou un point d’impression.',
   txt:
-    'Le fichier _chat.txt est l’export texte d’une conversation WhatsApp. Pour le lire comme une vraie conversation, sélectionnez-le sur conversapdf.com, ou le .zip qui le contient sans le décompresser : les formats iPhone et Android sont reconnus dans toutes les langues, et vous pouvez télécharger le résultat en PDF.',
+    'Le fichier _chat.txt est l’export texte d’une conversation WhatsApp. Pour le lire comme une vraie conversation, sélectionnez-le sur conversapdf.com, ou le .zip qui le contient sans le décompresser : les formats iPhone et Android sont reconnus dans toutes les langues, et vous pouvez télécharger le résultat en PDF.',
   save:
-    'Pour garder une conversation WhatsApp pour toujours, exportez-la avec les médias, transformez-la en PDF sur conversapdf.com avec la version « Avec photos », puis gardez le PDF et le .zip d’origine à deux endroits, par exemple l’ordinateur et un cloud. Refaites l’export de temps en temps si la conversation continue.',
+    'Pour garder une conversation WhatsApp pour toujours, exportez-la avec les médias, transformez-la en PDF sur conversapdf.com avec la version « Avec photos », puis gardez le PDF et le .zip d’origine à deux endroits, par exemple l’ordinateur et un cloud. Refaites l’export de temps en temps si la conversation continue.',
   instagram:
-    'Instagram n’exporte pas une conversation seule : demandez vos données dans l’Espace Comptes › « Vos informations et autorisations » › « Exporter vos informations », en cochant seulement « Messages », au format JSON. Déposez le .zip reçu sur ConversaPDF sans le décompresser, puis choisissez la conversation à mettre en PDF.',
+    'Instagram n’exporte pas une conversation seule : demandez vos données dans l’Espace Comptes › « Vos informations et autorisations » › « Exporter vos informations », en cochant seulement « Messages », au format JSON. Déposez le .zip reçu sur ConversaPDF sans le décompresser, puis choisissez la conversation à mettre en PDF.',
   messenger:
-    'Pour mettre une conversation Messenger en PDF, téléchargez d’abord vos messages : sur messenger.com, « Confidentialité et sécurité » › « Stockage des messages » pour les discussions chiffrées, ou l’Espace Comptes Facebook › « Exporter vos informations » (Messages, format JSON). Déposez le fichier sur ConversaPDF et choisissez la conversation.',
+    'Pour mettre une conversation Messenger en PDF, téléchargez d’abord vos messages : sur messenger.com, « Confidentialité et sécurité » › « Stockage des messages » pour les discussions chiffrées, ou l’Espace Comptes Facebook › « Exporter vos informations » (Messages, format JSON). Déposez le fichier sur ConversaPDF et choisissez la conversation.',
   sms:
-    'Le téléphone ne permet pas d’exporter des SMS en fichier. Le plus simple : faites des captures d’écran de toute la conversation, puis choisissez-les toutes d’un coup sur ConversaPDF. Elles sont triées par date et réunies dans un seul PDF, avec le titre de votre choix.',
+    'Le téléphone ne permet pas d’exporter des SMS en fichier. Le plus simple : faites des captures d’écran de toute la conversation, puis choisissez-les toutes d’un coup sur ConversaPDF. Elles sont triées par date et réunies dans un seul PDF, avec le titre de votre choix.',
   imessage:
-    'L’iPhone ne permet pas d’exporter une conversation iMessage en fichier. Faites des captures (bouton latéral + volume haut) en faisant défiler la conversation, puis choisissez-les depuis Photos sur ConversaPDF : elles sont mises dans l’ordre et réunies dans un PDF enregistré dans Fichiers.',
+    'L’iPhone ne permet pas d’exporter une conversation iMessage en fichier. Faites des captures (bouton latéral + volume haut) en faisant défiler la conversation, puis choisissez-les depuis Photos sur ConversaPDF : elles sont mises dans l’ordre et réunies dans un PDF enregistré dans Fichiers.',
   telegram:
-    'Pour mettre une conversation Telegram en PDF depuis le téléphone, faites des captures d’écran en descendant écran par écran, puis choisissez-les sur ConversaPDF : vérifiez l’ordre, ajoutez un titre et téléchargez un seul PDF.',
+    'Pour mettre une conversation Telegram en PDF depuis le téléphone, faites des captures d’écran en descendant écran par écran, puis choisissez-les sur ConversaPDF : vérifiez l’ordre, ajoutez un titre et téléchargez un seul PDF.',
   harassment:
-    'Pour garder une preuve de messages de harcèlement, faites des captures de chaque message avec la date visible et ne supprimez rien. Sur ConversaPDF, choisissez la version Preuve : les captures sont triées par date, avec une page de garde et l’empreinte SHA-256 de chaque original. Gardez aussi les captures originales et le téléphone.',
+    'Pour garder une preuve de messages de harcèlement, faites des captures de chaque message avec la date visible et ne supprimez rien. Sur ConversaPDF, choisissez la version Preuve : les captures sont triées par date, avec une page de garde et l’empreinte SHA-256 de chaque original. Gardez aussi les captures originales et le téléphone.',
   dispute:
     'En cas de litige entre particuliers (Vinted, Leboncoin, Marketplace…), faites des captures de toute la conversation et de l’annonce, ajoutez celles du paiement et du suivi de colis, puis réunissez-les dans un PDF sur ConversaPDF. Joignez ce PDF à votre réclamation, à votre banque ou à votre plainte.',
   line:
-    'Pour mettre une conversation LINE en PDF, ouvrez-la, touchez ≡ › « Autres paramètres » › « Exporter l’historique de discussion » et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures. LINE n’exporte pas les photos.',
+    'Pour mettre une conversation LINE en PDF, ouvrez-la, touchez ≡ › « Autres paramètres » › « Exporter l’historique de discussion » et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures. LINE n’exporte pas les photos.',
   kakao:
-    'Pour mettre une conversation KakaoTalk en PDF, ouvrez-la, touchez ≡ › engrenage › « Exporter la discussion » en texte et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures, sans les photos.',
+    'Pour mettre une conversation KakaoTalk en PDF, ouvrez-la, touchez ≡ › engrenage › « Exporter la discussion » en texte et enregistrez le .txt. Choisissez ce fichier sur conversapdf.com : le PDF garde les noms, les dates et les heures, sans les photos.',
 };
 
 const en: Answers = {

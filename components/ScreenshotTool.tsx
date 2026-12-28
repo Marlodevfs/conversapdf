@@ -351,7 +351,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
   const allUnlocked = paid;
 
   return (
-    <div className="rounded-none border border-sand bg-surface p-4 shadow-[0_24px_60px_-28px_rgba(17,24,39,.35)] sm:p-6">
+    <div className="border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#161614] sm:p-5">
       {error && (
         <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
@@ -395,7 +395,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
             if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
           }}
           className={`flex cursor-pointer flex-col items-center justify-center rounded-none border-2 border-dashed px-6 py-9 text-center transition-colors sm:py-14 ${
-            dragging ? 'border-leaf bg-leaf-light' : 'border-sand bg-paper/50 hover:border-leaf'
+            dragging ? 'border-leaf bg-leaf-light' : 'border-transparent bg-surface hover:bg-leaf-light'
           }`}
         >
           {phase === 'loading' ? (
@@ -405,16 +405,14 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
             </>
           ) : (
             <>
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-leaf-light">
-                <Upload className="h-6 w-6 text-leaf" aria-hidden />
-              </span>
+              <Upload className="mb-3 h-7 w-7 text-ink" aria-hidden />
               <span className="text-xl font-bold tracking-tight">
                 <span className="hidden sm:inline">{t.drop}</span>
                 <span className="sm:hidden">{t.dropMobile}</span>
               </span>
               <span className="mt-1 text-sm text-ink/80">{t.dropHint}</span>
               <span className="mt-1 text-sm font-semibold text-leaf-dark">{t.freeNote(siteConfig.free.screenshots)}</span>
-              <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-white shadow-[0_12px_24px_-10px_rgba(17,24,39,.7)] hover:bg-leaf-dark">{t.choose}</span>
+              <span className="mt-6 rounded-full bg-leaf px-6 py-3 font-semibold text-surface hover:bg-leaf-dark">{t.choose}</span>
             </>
           )}
         </label>
@@ -437,7 +435,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
           <ol className="mb-4 grid max-h-[460px] grid-cols-3 gap-3 overflow-y-auto rounded-xl bg-paper p-3 sm:grid-cols-4 md:grid-cols-5">
             {shots.map((x, i) => (
               <li key={x.id} className="relative flex flex-col rounded-lg border border-sand bg-surface p-1.5">
-                <span className="absolute start-2.5 top-2.5 rounded-full bg-ink/80 px-1.5 text-xs font-bold text-white">{i + 1}</span>
+                <span className="absolute start-2.5 top-2.5 rounded-full bg-ink/80 px-1.5 text-xs font-bold text-surface">{i + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={x.url} alt={x.file.name} className="aspect-[9/16] w-full rounded object-cover object-top" />
                 <div className="mt-1.5 flex justify-between">
@@ -544,7 +542,7 @@ export default function ScreenshotTool({ locale, initialFiles, onReset }: { loca
                         onClick={() => download(e)}
                         disabled={busy || !setSha}
                         className={`mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
-                          has ? 'bg-leaf text-white hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
+                          has ? 'bg-leaf text-surface hover:bg-leaf-dark' : 'border border-leaf bg-surface text-leaf hover:bg-leaf-light'
                         }`}
                       >
                         {has ? <FileText className="h-4 w-4" aria-hidden /> : <Lock className="h-4 w-4 shrink-0" aria-hidden />}
