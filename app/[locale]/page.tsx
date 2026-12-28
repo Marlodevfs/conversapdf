@@ -147,7 +147,7 @@ export default async function Home({ params }: Props) {
             <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
               <bdi>{quoted.who}</bdi>, <bdi>{sampleDay(locale)}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
-            <blockquote className="quote mt-2 max-w-[30ch] text-balance text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display [@media(max-height:850px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
+            <blockquote className="quote mt-2 max-w-[30ch] text-balance text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display [@media(max-height:950px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
               <q>
                 {before}
                 <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>
@@ -164,7 +164,7 @@ export default async function Home({ params }: Props) {
               <p className="mb-6 max-w-[40ch] text-lg leading-relaxed sm:text-2xl sm:leading-snug">{t.hero.subtitle}</p>
               {(heroGuides.length > 0 || sc) && (
           <div className="flex flex-wrap items-center gap-1.5 text-sm">
-            <span className="me-1 text-ink/70">{t.hero.also[0].trim()}</span>
+            <span className="w-full text-ink/70">{t.hero.also[0].trim()}</span>
             {heroGuides.map((k) => {
               const g = guideByKey(locale, k);
               const label = (

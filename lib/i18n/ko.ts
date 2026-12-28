@@ -27,7 +27,7 @@ export const uiKo: UiStrings = {
   tool: {
     drop: '대화 내보내기 파일을 여기에 놓으세요',
     dropMobile: '대화 내보내기 파일을 선택하세요',
-    dropHint: '카카오톡 (.txt/.csv) .txt 또는 .csv, LINE .txt, WhatsApp .zip, Instagram·Messenger 내보내기(JSON)',
+    dropHint: '카카오톡 .txt 또는 .csv, LINE .txt, WhatsApp .zip, Instagram·Messenger 내보내기(JSON)',
     choose: '파일 선택',
     noExport: '아직 파일이 없나요? 내보내는 방법 보기',
     loading: '대화를 읽는 중…',
