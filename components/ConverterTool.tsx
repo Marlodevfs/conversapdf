@@ -493,8 +493,8 @@ export default function ConverterTool({ locale, preloaded }: { locale: Locale; p
             setDragging(false);
             if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-5 py-5 text-center sm:px-6 sm:py-8 transition-colors focus-within:border-leaf ${
-            dragging ? 'border-leaf bg-leaf-light' : 'border-ink/40 bg-surface hover:border-ink hover:bg-leaf-light'
+          className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed px-3 py-3 text-center sm:px-6 sm:py-6 transition-colors focus-within:border-leaf ${
+            dragging ? 'border-leaf bg-leaf-light' : 'border-transparent bg-surface hover:bg-leaf-light'
           }`}
         >
           {phase === 'loading' ? (
