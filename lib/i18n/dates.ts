@@ -26,7 +26,7 @@ export const dateCheckIt: DateCheckStrings = {
   };
 
 export const dateCheckFr: DateCheckStrings = {
-    note: (d) => `Vérifiez les dates : le fichier n’indique pas si le jour ou le mois vient en premier. Le premier message est daté du ${d}.`,
+    note: (d) => `Vérifiez les dates : le fichier n’indique pas si le jour ou le mois vient en premier. Le premier message est daté du ${d}.`,
     swap: 'Inverser jour et mois',
   };
 

@@ -156,10 +156,13 @@ const s = StyleSheet.create({
   },
 });
 
-function formatBytes(n: number): string {
+function formatBytes(n: number, locale: string): string {
+  // French counts in octets.
+  const [kilo, mega] = locale === 'fr' ? ['Ko', 'Mo'] : ['KB', 'MB'];
+  if (locale === 'fr' && n < 1024) return `${n} o`;
   if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} ${kilo}`;
+  return `${(n / 1024 / 1024).toFixed(1)} ${mega}`;
 }
 
 function fitImage(img: PdfImage, maxW = 230, maxH = 260) {
@@ -329,7 +332,7 @@ export function ChatDocument(props: ChatDocumentProps) {
           <View style={s.row}>
             <Text style={s.label}>{t.sourceFile}</Text>
             <Text style={s.value}>
-              {props.sourceName} ({formatBytes(props.sourceSize)})
+              {props.sourceName} ({formatBytes(props.sourceSize, locale)})
             </Text>
           </View>
           <View style={s.row}>

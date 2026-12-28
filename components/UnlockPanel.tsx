@@ -107,7 +107,7 @@ export default function UnlockPanel({
           type="button"
           onClick={onUnlock}
           disabled={disabled}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-white shadow-[0_12px_24px_-10px_rgba(17,24,39,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-leaf px-3 py-4 text-base font-bold text-surface shadow-[0_12px_24px_-10px_rgba(17,24,39,.7)] hover:bg-leaf-dark disabled:opacity-50 sm:text-lg"
         >
           <Download className="hidden h-5 w-5 shrink-0 sm:block" aria-hidden />
           {cta}
@@ -124,7 +124,7 @@ export default function UnlockPanel({
             type="button"
             onClick={onUnlock}
             disabled={disabled}
-            className="flex w-full flex-col items-center justify-center rounded-xl bg-leaf px-3 py-2.5 text-center text-base font-bold text-white hover:bg-leaf-dark disabled:opacity-50"
+            className="flex w-full flex-col items-center justify-center rounded-xl bg-leaf px-3 py-2.5 text-center text-base font-bold text-surface hover:bg-leaf-dark disabled:opacity-50"
           >
             <span className="max-w-full truncate">{S.paywall.chat.cta}</span>
             <span className="text-[13px] font-semibold leading-tight">

@@ -19,7 +19,7 @@ export default function ImportHelp({ locale }: { locale: Locale }) {
         {h.steps.map((step, i) => {
           const Icon = [MessageCircle, FileArchive, Upload][i];
           return (
-            <li key={step} className="flex gap-3 rounded-lg bg-white p-3 sm:flex-col sm:gap-2">
+            <li key={step} className="flex gap-3 rounded-lg bg-surface p-3 sm:flex-col sm:gap-2">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-leaf-light text-leaf">
                 <Icon className="h-4 w-4" aria-hidden />
               </span>

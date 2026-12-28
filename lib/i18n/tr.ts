@@ -120,7 +120,7 @@ export const uiTr: UiStrings = {
     privacy: 'Gizlilik',
     terms: 'Koşullar',
     refund: 'İadeler',
-    notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır.',
+    notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Diller',
   },
@@ -145,7 +145,7 @@ export const pdfTr: PdfStrings = {
   previewWatermark: 'ÖNİZLEME',
   previewEnd: 'Önizleme sonu. PDF’in tamamını conversapdf.com adresinden indirin',
   phonesHidden: 'Telefon numaraları, bu belgeyi oluşturan kişinin isteğiyle kısmen gizlendi. Orijinal dosya değiştirilmedi.',
-  notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger veya Meta ile bağlantılı değildir.',
+  notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir.',
 };
 
 export const freeTr: FreeStrings = {
@@ -166,7 +166,7 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
       { h: 'Sohbetiniz cihazınızdan çıkmaz', p: ["Seçtiğiniz dosya tarayıcınızda okunur ve PDF tarayıcınızda oluşturulur. Sohbetlerinizi veya fotoğraflarınızı yüklemeyiz, saklamayız ve görmeyiz."] },
       { h: "Cihazınızda kalanlar", p: ["Tarayıcınız, ödemesini yaptığınız dosyaları içeriğiyle değil, dosyadan hesaplanan bir kodla hatırlar. Ödeme sırasında sayfanın yeniden yüklenmesi ihtimaline karşı sohbet de cihazınızda tutulur. Ödeme bitince, sayfayı daha önce kapatırsanız bir sonraki ziyaretinizde silinir. Tarayıcınızda bu sitenin verilerini silerek her şeyi temizleyebilirsiniz."] },
       { h: 'Ödemeler', p: ["Ödemeleri satıcı kuruluşumuz (Merchant of Record) olan Polar (polar.sh) kendi gizlilik politikasına göre yönetir. Kartınızı hiçbir zaman görmeyiz. Polar’da siparişinizi ve e-posta adresinizi görürüz."] },
-      { h: 'Teknik veriler', p: ["Barındırma sağlayıcımız (Cloudflare), siteyi çalıştırmak ve güvenliğini sağlamak için IP adresi gibi teknik verileri kaydeder. Ödeme penceresini açan program jsDelivr’den yüklenir; bu nedenle jsDelivr de IP adresinizi alır. GoatCounter ziyaretleri ve bazı işlemleri (dosya eklendi, PDF oluşturuldu, satın almaya tıklandı) çerezsiz ve IP adresini saklamadan sayar. Sohbetlerinizin içeriği asla gönderilmez."], links: true },
+      { h: 'Teknik veriler', p: ["Barındırma sağlayıcımız (Cloudflare), siteyi çalıştırmak ve güvenliğini sağlamak için IP adresi gibi teknik verileri kaydeder. Ödemeye tıkladığınızda, ödeme penceresini açan program jsDelivr’den yüklenir; bu nedenle jsDelivr de IP adresinizi alır. GoatCounter ziyaretleri ve bazı işlemleri (dosya eklendi, PDF oluşturuldu, satın almaya tıklandı) çerezsiz ve IP adresini saklamadan sayar. Sohbetlerinizin içeriği asla gönderilmez."], links: true },
       { h: 'Haklarınız', p: [`Erişim, düzeltme ve silme haklarınızı ${mail} adresine yazarak kullanabilirsiniz.`, "Ülkenizdeki veri koruma kurumuna da başvurabilirsiniz."] },
     ],
   },
@@ -193,7 +193,7 @@ export const legalTr: Record<LegalSlug, LegalPage> = {
       { h: 'Yayıncı', p: publisher.length ? publisher : ['ConversaPDF'] },
       { h: 'İletişim', p: [mail] },
       { h: 'Barındırma', p: [`${l.host.name}, ${l.host.address}`] },
-      { h: 'Ticari markalar', p: ['WhatsApp, WhatsApp LLC’nin ticari markasıdır. ConversaPDF, WhatsApp veya Meta ile bağlantılı değildir.'] },
+      { h: 'Ticari markalar', p: ["ConversaPDF; WhatsApp, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir. Bunlar ilgili sahiplerinin ticari markalarıdır."] },
     ],
   },
 };

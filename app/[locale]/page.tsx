@@ -3,11 +3,12 @@ import TaxNote from '@/components/TaxNote';
 import SampleProofLink from '@/components/SampleProofLink';
 import type { Metadata } from 'next';
 import Price from '@/components/Price';
+import { trust } from '@/lib/i18n/trust';
 import { notFound } from 'next/navigation';
 import { Check, MessageCircle } from 'lucide-react';
 import ExhibitTag from '@/components/ExhibitTag';
 import SamplePage from '@/components/SamplePage';
-import { samples } from '@/lib/sample-chat';
+import { sampleDay, samples } from '@/lib/sample-chat';
 import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } from '@/config/site';
 import { ui } from '@/lib/i18n/ui';
 import { priceFor, priceValue, quotePrice, taxExampleTotal } from '@/lib/pricing';
@@ -31,7 +32,7 @@ const officialHelp: Record<Locale, string> = {
   es: 'Guía oficial de WhatsApp: cómo exportar el historial de chat (en inglés)',
   pt: 'Guia oficial do WhatsApp: como exportar o histórico de conversas (em inglês)',
   it: 'Guida ufficiale di WhatsApp: come esportare la cronologia chat (in inglese)',
-  fr: 'Aide officielle de WhatsApp : exporter l’historique d’une discussion (en anglais)',
+  fr: 'Aide officielle de WhatsApp : exporter l’historique d’une discussion (en anglais)',
   de: 'Offizielle WhatsApp-Hilfe: Chatverlauf exportieren (auf Englisch)',
   en: 'Official WhatsApp help: how to export your chat history',
   ja: 'WhatsApp公式ヘルプ：トーク履歴のエクスポート（英語）',
@@ -88,7 +89,7 @@ export default async function Home({ params }: Props) {
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
   const guides = guidesFor(locale);
   // The tool reads Instagram and Messenger exports in every language; the chip links to a guide where one exists.
-  const heroGuides = ['instagram', 'messenger'] as const;
+  const heroGuides = ['instagram', 'messenger', 'line', 'kakao'] as const;
 
   const jsonLd = [
     { '@context': 'https://schema.org', ...organization },
@@ -144,7 +145,7 @@ export default async function Home({ params }: Props) {
           <figure className="mt-3 sm:mt-4">
             <ExhibitTag locale={locale} className="mb-2" />
             <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
-              <bdi>{quoted.who}</bdi>, <bdi>{sample.day}</bdi>, <span className="tabular-nums">{quoted.time}</span>
+              <bdi>{quoted.who}</bdi>, <bdi>{sampleDay(locale)}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
             <blockquote className="quote mt-2 max-w-[30ch] text-balance text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display [@media(max-height:850px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
               <q>
@@ -169,7 +170,7 @@ export default async function Home({ params }: Props) {
               const label = (
                 <>
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-                  {k === 'instagram' ? 'Instagram' : 'Messenger'}
+                  {{ instagram: 'Instagram', messenger: 'Messenger', line: 'LINE', kakao: 'KakaoTalk' }[k]}
                 </>
               );
               const chip = 'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border border-ink/30 px-2.5 font-medium text-ink/80 lg:min-h-9';
@@ -254,7 +255,7 @@ export default async function Home({ params }: Props) {
             {an.label}
           </Link>
           )}
-          {an && sc && <span className="mx-3 text-ink/40" aria-hidden>·</span>}
+          {an && sc && <span className="mx-3 text-ink/70" aria-hidden>·</span>}
           {sc && (
           <Link href={`/${locale}/${sc.slug}`} className="inline-block py-2.5 font-semibold text-leaf underline decoration-2 underline-offset-4 hover:text-leaf-dark">
             {sc.label}
@@ -282,11 +283,11 @@ export default async function Home({ params }: Props) {
         <h2 className="text-4xl font-display font-extrabold leading-[1.05] tracking-display sm:text-6xl">{t.pricingTitle}</h2>
         <p className="mt-3 max-w-[60ch] text-ink/80">{t.pricingIntro}</p>
         {/* One price unlocks every version: the card lists what the payment includes. */}
-        <div className="mt-10 border-4 border-ink bg-surface p-7 shadow-[12px_12px_0_#0b0b0b] sm:p-9">
+        <div className="mt-10 border-4 border-ink bg-surface p-7 shadow-[10px_10px_0_#161614] sm:p-9">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-xl font-bold">{b.bundle}</h3>
-              <p className="mt-1 text-sm text-ink/80">{t.oneTime.charAt(0).toUpperCase() + t.oneTime.slice(1)}</p>
+              <p className="mt-1 text-sm text-ink/80">{trust[locale].scope}</p>
               <p className="mt-1 max-w-[46ch] text-sm text-ink/80"><TaxNote locale={locale} /></p>
             </div>
             <p className="text-5xl tabular-nums font-display font-extrabold tracking-display"><Price locale={locale} small="text-lg" /></p>
@@ -316,7 +317,7 @@ export default async function Home({ params }: Props) {
           </div>
           <a
             href={`/${locale}#tool`}
-            className="mt-8 inline-flex min-h-[44px] items-center justify-center bg-leaf px-6 py-2.5 text-base font-semibold text-white transition-colors hover:bg-leaf-dark"
+            className="mt-8 inline-flex min-h-[44px] items-center justify-center bg-leaf px-6 py-2.5 text-base font-semibold text-surface transition-colors hover:bg-leaf-dark"
           >
             {t.nav.convert}
           </a>
@@ -351,7 +352,7 @@ export default async function Home({ params }: Props) {
       <section className="border-t-4 border-ink">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[22ch] text-3xl font-extrabold leading-tight tracking-display sm:text-5xl">{t.hero.privacy}</p>
-          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-leaf px-6 py-2.5 text-base font-semibold text-white hover:bg-leaf-dark">
+          <a href={`/${locale}#tool`} className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-leaf px-6 py-2.5 text-base font-semibold text-surface hover:bg-leaf-dark">
             {t.nav.convert}
           </a>
         </div>

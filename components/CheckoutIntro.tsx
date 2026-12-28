@@ -74,7 +74,7 @@ function CheckoutIntro({ locale, product, onAnswer }: { locale: Locale; product:
           type="button"
           autoFocus
           onClick={() => onAnswer(true)}
-          className="mb-2 flex w-full items-center justify-center rounded-xl bg-leaf px-3 py-3.5 text-base font-bold text-white hover:bg-leaf-dark"
+          className="mb-2 flex w-full items-center justify-center rounded-xl bg-leaf px-3 py-3.5 text-base font-bold text-surface hover:bg-leaf-dark"
         >
           {c.go}
         </button>
