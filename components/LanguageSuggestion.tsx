@@ -57,8 +57,8 @@ export default function LanguageSuggestion({ current, options }: { current: stri
     <div
       role="region"
       lang={opt.hreflang}
-      // Phones: under the header, so it never covers the file picker or the buy bar at the bottom.
-      className="fixed inset-x-3 top-[76px] z-50 mx-auto flex max-w-xl items-center gap-2 rounded-2xl border border-sand bg-surface py-1.5 pe-1.5 ps-4 text-sm shadow-[0_16px_32px_-12px_rgba(15,23,42,.3)] sm:bottom-3 sm:top-auto sm:gap-3 sm:py-2"
+      // At the bottom, clear of the title. On phones it goes away once an offer (#unlock) is on the page: the buy bar sits there.
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-xl items-center gap-2 rounded-2xl border border-sand bg-surface py-1.5 pe-1.5 ps-4 text-sm shadow-[0_16px_32px_-12px_rgba(15,23,42,.3)] sm:gap-3 sm:py-2 max-sm:[body:has(#unlock)_&]:hidden"
     >
       <p className="min-w-0 flex-1 font-medium text-ink">{opt.msg}</p>
       <a

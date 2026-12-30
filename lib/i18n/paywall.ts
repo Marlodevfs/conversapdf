@@ -10,7 +10,6 @@
 export interface PaywallStrings {
   /** The converter: the text PDF is free, this is about the photos and the evidence edition. */
   chat: {
-    evidence: string;
     clean: string;
     cta: string;
     reassure: [string, string, string];
@@ -33,7 +32,6 @@ export interface PaywallStrings {
 
 export const paywallEn: PaywallStrings = {
   chat: {
-    evidence: 'Evidence edition included: cover page with participants and dates, plus the SHA-256 fingerprint of your original file',
     clean: 'Clean pages: no ConversaPDF name in the footer',
     cta: 'Unlock & Download PDF',
     reassure: ['One-time payment (no subscription)', 'Processed locally in your browser (never uploaded)', 'Instant download'],
@@ -50,7 +48,6 @@ export const paywallEn: PaywallStrings = {
 
 export const paywallFr: PaywallStrings = {
   chat: {
-    evidence: 'Version Preuve comprise : page de garde avec participants et période, et empreinte SHA-256 de votre fichier original',
     clean: 'Pages neutres : pas de mention ConversaPDF en pied de page',
     cta: 'Débloquer et télécharger le PDF',
     reassure: ['Paiement unique (sans abonnement)', 'Traitement 100 % local dans votre navigateur (aucun envoi sur serveur)', 'Téléchargement immédiat'],
@@ -67,7 +64,6 @@ export const paywallFr: PaywallStrings = {
 
 export const paywallEs: PaywallStrings = {
   chat: {
-    evidence: 'Versión Prueba incluida: portada con participantes y periodo, y huella SHA-256 de tu archivo original',
     clean: 'Páginas limpias: sin el nombre de ConversaPDF en el pie de página',
     cta: 'Desbloquear y descargar el PDF',
     reassure: ['Pago único (sin suscripción)', 'Procesado en tu navegador (nunca se sube)', 'Descarga inmediata'],
@@ -84,7 +80,6 @@ export const paywallEs: PaywallStrings = {
 
 export const paywallPt: PaywallStrings = {
   chat: {
-    evidence: 'Versão Prova incluída: capa com participantes e período, e impressão digital SHA-256 do seu arquivo original',
     clean: 'Páginas limpas: sem o nome do ConversaPDF no rodapé',
     cta: 'Desbloquear e baixar o PDF',
     reassure: ['Pagamento único (sem assinatura)', 'Processado no seu navegador (nunca enviado)', 'Download imediato'],
@@ -101,7 +96,6 @@ export const paywallPt: PaywallStrings = {
 
 export const paywallIt: PaywallStrings = {
   chat: {
-    evidence: 'Versione Prova inclusa: copertina con partecipanti e periodo, e impronta SHA-256 del tuo file originale',
     clean: 'Pagine pulite: senza il nome ConversaPDF a piè di pagina',
     cta: 'Sblocca e scarica il PDF',
     reassure: ['Pagamento unico (nessun abbonamento)', 'Elaborato nel tuo browser (mai caricato)', 'Download immediato'],
@@ -118,7 +112,6 @@ export const paywallIt: PaywallStrings = {
 
 export const paywallDe: PaywallStrings = {
   chat: {
-    evidence: 'Beweis-Version inklusive: Deckblatt mit Teilnehmern und Zeitraum sowie SHA-256-Fingerabdruck deiner Originaldatei',
     clean: 'Neutrale Seiten: kein ConversaPDF-Name in der Fußzeile',
     cta: 'Freischalten und PDF herunterladen',
     reassure: ['Einmalzahlung (kein Abo)', 'Verarbeitung lokal im Browser (kein Upload)', 'Sofortiger Download'],
@@ -135,7 +128,6 @@ export const paywallDe: PaywallStrings = {
 
 export const paywallJa: PaywallStrings = {
   chat: {
-    evidence: '「証拠用」も込み：参加者と期間を記した表紙と、元ファイルのSHA-256ハッシュ値つき',
     clean: 'すっきりしたページ：フッターにConversaPDFの名前が入りません',
     cta: 'ロックを解除してPDFをダウンロード',
     reassure: ['1回払い（サブスクなし）', 'ブラウザ内で処理（アップロードなし）', 'すぐにダウンロード'],
@@ -152,7 +144,6 @@ export const paywallJa: PaywallStrings = {
 
 export const paywallKo: PaywallStrings = {
   chat: {
-    evidence: '‘증거용’ 버전 포함: 참여자와 기간이 적힌 표지, 원본 파일의 SHA-256 해시값',
     clean: '깔끔한 페이지: 바닥글에 ConversaPDF 이름이 표시되지 않음',
     cta: '잠금 해제하고 PDF 다운로드',
     reassure: ['1회 결제 (구독 아님)', '브라우저에서 처리 (업로드 없음)', '즉시 다운로드'],
@@ -169,7 +160,6 @@ export const paywallKo: PaywallStrings = {
 
 export const paywallTh: PaywallStrings = {
   chat: {
-    evidence: 'รวมฉบับ “หลักฐาน”: หน้าปกแสดงผู้เข้าร่วมและช่วงเวลา พร้อมค่าแฮช SHA-256 ของไฟล์ต้นฉบับ',
     clean: 'หน้าเอกสารสะอาดตา: ไม่มีชื่อ ConversaPDF ที่ท้ายกระดาษ',
     cta: 'ปลดล็อกและดาวน์โหลด PDF',
     reassure: ['จ่ายครั้งเดียว (ไม่ใช่สมาชิกรายเดือน)', 'ประมวลผลในเบราว์เซอร์ (ไม่อัปโหลด)', 'ดาวน์โหลดได้ทันที'],
@@ -186,7 +176,6 @@ export const paywallTh: PaywallStrings = {
 
 export const paywallZhTw: PaywallStrings = {
   chat: {
-    evidence: '含「證據版」：列出參與者與期間的封面，以及原始檔案的 SHA-256 雜湊值',
     clean: '頁面乾淨：頁尾不會出現 ConversaPDF 名稱',
     cta: '解鎖並下載 PDF',
     reassure: ['一次性付費，非訂閱制', '僅在瀏覽器本機處理，不上傳伺服器', '立即下載'],
@@ -203,7 +192,6 @@ export const paywallZhTw: PaywallStrings = {
 
 export const paywallAr: PaywallStrings = {
   chat: {
-    evidence: 'تشمل نسخة «دليل»: غلاف بالمشاركين والفترة، وبصمة SHA-256 لملفك الأصلي',
     clean: 'صفحات نظيفة: دون اسم ConversaPDF في التذييل',
     cta: 'افتح ونزّل ملف PDF',
     reassure: ['دفعة واحدة (بلا اشتراك)', 'المعالجة داخل متصفحك (لا رفع لأي ملف)', 'تنزيل فوري'],
@@ -220,7 +208,6 @@ export const paywallAr: PaywallStrings = {
 
 export const paywallId: PaywallStrings = {
   chat: {
-    evidence: 'Termasuk edisi “Bukti”: sampul berisi peserta dan periode, serta sidik jari SHA-256 file asli Anda',
     clean: 'Halaman bersih: tanpa nama ConversaPDF di footer',
     cta: 'Buka dan unduh PDF',
     reassure: ['Bayar sekali (tanpa langganan)', 'Diproses di browser Anda (tidak diunggah)', 'Unduh langsung'],
@@ -237,7 +224,6 @@ export const paywallId: PaywallStrings = {
 
 export const paywallTr: PaywallStrings = {
   chat: {
-    evidence: '“Delil” sürümü dahil: katılımcıları ve dönemi gösteren kapak ile orijinal dosyanın SHA-256 parmak izi',
     clean: 'Temiz sayfalar: alt bilgide ConversaPDF adı yer almaz',
     cta: 'Kilidi aç ve PDF’i indir',
     reassure: ['Tek seferlik ödeme (abonelik yok)', 'Tarayıcında işlenir (yüklenmez)', 'Anında indirme'],
