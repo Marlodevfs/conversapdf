@@ -4,7 +4,7 @@
  * complete. Run: npm run test:locales
  */
 import assert from 'node:assert/strict';
-import { defaultLocale, hasFeature, hiddenLocales, localeFeatures, localeInfo, locales, publicLocales, type Feature } from '../config/site';
+import { googleHiddenLocales, defaultLocale, hasFeature, hiddenLocales, localeFeatures, localeInfo, locales, publicLocales, type Feature } from '../config/site';
 import sitemap from '../app/sitemap';
 import { hreflangMap } from '../lib/alternates';
 import { analyzer } from '../lib/analyzer/i18n';
@@ -115,22 +115,24 @@ test('URLs do not collide inside a language', () => {
   }
 });
 
+const inGoogle = publicLocales.filter((l) => !googleHiddenLocales.includes(l));
+
 test('a page lists only the languages that have it, includes itself, and x-default', () => {
   for (const key of guideKeys) {
     for (const l of locales) {
       const here = guidePath(l, key);
-      if (!here || hiddenLocales.includes(l)) continue;
+      if (!here || hiddenLocales.includes(l) || googleHiddenLocales.includes(l)) continue;
       const map = hreflangMap((x) => guidePath(x, key));
       assert.equal(map[localeInfo[l].hreflang].endsWith(here), true, `${l}/${key}: not in its own set`);
       assert.ok(map['x-default'], `${key}: no x-default`);
       for (const [tag, url] of Object.entries(map)) assert.ok(url.startsWith('https://'), `${tag}: ${url}`);
-      assert.equal(Object.keys(map).length, publicLocales.filter((x) => guidePath(x, key)).length + 1);
+      assert.equal(Object.keys(map).length, inGoogle.filter((x) => guidePath(x, key)).length + 1);
     }
   }
   const only = hreflangMap((l) => (l === 'fr' ? '/fr/x' : null));
   assert.deepEqual(Object.keys(only), ['fr'], 'a page that exists only in French has no x-default');
-  assert.equal(Object.keys(hreflangMap(analyzerPath)).length, publicLocales.filter(analyzerPath).length + 1);
-  assert.equal(Object.keys(hreflangMap(screensPath)).length, publicLocales.filter(screensPath).length + 1);
+  assert.equal(Object.keys(hreflangMap(analyzerPath)).length, inGoogle.filter(analyzerPath).length + 1);
+  assert.equal(Object.keys(hreflangMap(screensPath)).length, inGoogle.filter(screensPath).length + 1);
 });
 
 test('every language states the free limits, the timestamps and the free download notice with real numbers', () => {
