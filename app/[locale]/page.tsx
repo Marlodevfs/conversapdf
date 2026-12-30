@@ -13,7 +13,7 @@ import { hasFeature, isLocale, locales, siteConfig, textOnlyHome, type Locale } 
 import { ui } from '@/lib/i18n/ui';
 import { priceFor, priceValue, quotePrice, taxExampleTotal } from '@/lib/pricing';
 import { checkoutStrings } from '@/lib/i18n/checkout-all';
-import { hreflangMap } from '@/lib/alternates';
+import { pageAlternates } from '@/lib/alternates';
 import { intlLocale } from '@/lib/i18n/pdf';
 import ConverterTool from '@/components/ConverterTool';
 import Link from 'next/link';
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = ui(locale);
-  const languages = hreflangMap((l) => `/${l}`);
+  const languages = pageAlternates(locale, (l) => `/${l}`);
   return {
     title: t.meta.title,
     description: t.meta.description,
