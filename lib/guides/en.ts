@@ -482,12 +482,13 @@ export const guidesEn: Guide[] = [
     key: 'line',
     slug: 'export-line-chat-pdf',
     label: 'Export a LINE chat to PDF',
+    updated: '2026-12-30',
     metaTitle: 'Export a LINE Chat to PDF (iPhone and Android) | ConversaPDF',
     metaDescription:
       'Save a LINE chat history as a text file and turn it into a clean PDF with names, dates and times. Step-by-step, nothing to install, your chat stays in your browser.',
     h1: 'How to export a LINE chat to PDF',
     intro:
-      'LINE has no “Save as PDF” button, but it can export any chat as a text file (.txt). ConversaPDF turns that file into a tidy, paginated PDF in seconds, right in your browser.',
+      'LINE can save a chat history as a text file, one line per message with its time and sender. ConversaPDF sorts those lines into pages with a heading for each day, so months of conversation stay easy to follow.',
     sections: [
       {
         h: 'Export the chat from LINE',
@@ -500,40 +501,42 @@ export const guidesEn: Guide[] = [
         ],
       },
       {
-        h: 'Turn the file into a PDF',
+        h: 'From the LINE history to the PDF',
         steps: [
-          'Open conversapdf.com in your browser.',
-          'Tap “Choose file” and select the .txt you saved.',
-          'Pick which participant is you so your messages appear on the right, and set dates if you only need part of it.',
-          'Check the free preview, then download the full PDF.',
+          'Go to conversapdf.com on the phone or computer that holds the file.',
+          'Load the file whose name starts with “[LINE]”.',
+          'Select your own LINE display name: your bubbles move to the right side.',
+          'Narrow the period if you need only some weeks, preview the pages, then save the PDF.',
         ],
       },
       {
-        h: 'Tips',
+        h: 'What is specific to LINE files',
         bullets: [
-          'The file is named like “[LINE] Chat history with Name.txt”.',
-          'LINE exports text only: photos, videos and stickers appear as “[Photo]”, “[Sticker]” and so on, and the images themselves are not in the PDF.',
-          'Don’t rename or edit the file: the Evidence edition fingerprints the original.',
-          'The date format inside the file depends on the language LINE is set to. ConversaPDF reads the common ones; if yours is not recognised, write to us.',
+          'A title line names the chat and a second one gives the date you saved it.',
+          'Messages that run over several lines arrive wrapped in quotation marks; they are put back together as one bubble.',
+          'Thai exports count years in the Buddhist era (2569 for 2026). They are converted, so the PDF shows the usual year.',
+          'Histories saved from LINE for PC or Mac use spaces where the phone app uses tabs; that layout is read too.',
+          '“[Photo]” and “[Sticker]” mark where a picture was. LINE leaves the picture itself out of the file.',
         ],
       },
     ],
     faqs: [
-      { q: 'Where is “Export chat history” in LINE?', a: 'In the chat, tap ≡ at the top right, then “Other settings”. The wording can differ slightly between LINE versions and languages.' },
-      { q: 'Do I need to install an app?', a: 'No. LINE and a browser are all you need. ConversaPDF runs in your browser and never uploads your chat to a server.' },
-      { q: 'Does the other person get notified?', a: 'No. Exporting a chat sends no notification to the other participants.' },
+      { q: 'Where is “Export chat history” in LINE?', a: 'Open the conversation, tap ≡, then “Other settings”. LINE moves and renames this entry from time to time.' },
+      { q: 'Why does the date in my file look different from a friend’s?', a: 'LINE writes each day heading in its own display language, for example year first in Japanese and weekday first in English. The common layouts are recognised.' },
+      { q: 'What happens to unsent messages?', a: 'LINE only keeps a note saying a message was unsent. The PDF cannot bring the original text back.' },
     ],
   },
   {
     key: 'kakao',
     slug: 'export-kakaotalk-chat-pdf',
     label: 'Export a KakaoTalk chat to PDF',
+    updated: '2026-12-30',
     metaTitle: 'KakaoTalk Chat to PDF (iPhone & Android) | ConversaPDF',
     metaDescription:
       'Export a KakaoTalk chat as a text file and turn it into a clean PDF with names, dates and times. Step-by-step, nothing to install, your chat stays in your browser.',
     h1: 'How to export a KakaoTalk chat to PDF',
     intro:
-      'KakaoTalk has no “Save as PDF” button, but it can export any chat as a text file (.txt). ConversaPDF turns that file into a tidy, paginated PDF in seconds, right in your browser.',
+      'KakaoTalk writes its export as plain text in which names and times sit in square brackets, with a dated divider between days. That is hard to read as it is: ConversaPDF turns it into chat bubbles on numbered pages.',
     sections: [
       {
         h: 'Export the chat from KakaoTalk',
@@ -546,27 +549,29 @@ export const guidesEn: Guide[] = [
         ],
       },
       {
-        h: 'Turn the file into a PDF',
+        h: 'Make the KakaoTalk file readable',
         steps: [
-          'Open conversapdf.com in your browser.',
-          'Tap “Choose file” and select the .txt you saved.',
-          'Pick which participant is you so your messages appear on the right, and set dates if you only need part of it.',
-          'Check the free preview, then download the full PDF.',
+          'On conversapdf.com, choose the KakaoTalk export (.txt or .csv).',
+          'Tell the tool which nickname is yours.',
+          'Keep the whole history or set a first and last day.',
+          'Look over the sample pages before you download.',
         ],
       },
       {
-        h: 'Tips',
+        h: 'Inside a KakaoTalk export',
         bullets: [
-          'A text export holds no images: photos, videos and emoticons appear as short labels and are not in the PDF.',
-          'Don’t rename or edit the file: the Evidence edition fingerprints the original.',
-          'Files exported from the desktop app, or saved as .csv, can be read too. If yours is not recognised, write to us.',
+          'A phone export looks like “[Minsu] [오후 3:10] 안녕”. 오전 means morning and 오후 afternoon.',
+          'The PC app and the iPhone app may put the full date in front of every message instead; both layouts work.',
+          'A .csv file with Date, User and Message columns is accepted as well.',
+          'Notices about someone joining or leaving a group chat stay apart from what people wrote.',
+          'Korean nicknames and messages are printed as written. Nothing is translated.',
         ],
       },
     ],
     faqs: [
-      { q: 'Where is “Export chat” in KakaoTalk?', a: 'In the chat, tap ≡ at the top right, then the settings gear. The wording can differ slightly between versions and languages.' },
-      { q: 'Do I need to install an app?', a: 'No. KakaoTalk and a browser are all you need. ConversaPDF runs in your browser and never uploads your chat to a server.' },
-      { q: 'Does the other person get notified?', a: 'No. Exporting a chat sends no notification to the other participants.' },
+      { q: 'Where is “Export chat” in KakaoTalk?', a: 'Inside the chat room, open ≡ and then the gear icon. Korean phones label the option 대화 내용 내보내기.' },
+      { q: 'Can I send KakaoTalk photos into the PDF?', a: 'Not from a text export: it only holds the word 사진 where a photo was. Screenshots are the way to keep the pictures, with the screenshot tool on this site.' },
+      { q: 'Do deleted messages come back?', a: 'No. The export keeps the line 삭제된 메시지입니다 (deleted message) and nothing else.' },
     ],
   },
 ];

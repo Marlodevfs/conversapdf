@@ -240,13 +240,13 @@ export const guidesFr: Guide[] = [
     key: 'line',
     slug: 'exporter-conversation-line-pdf',
     label: 'Exporter une conversation LINE en PDF',
-    updated: '2026-12-27',
+    updated: '2026-12-30',
     metaTitle: 'Exporter une conversation LINE en PDF (iPhone et Android)',
     metaDescription:
       'Exportez une conversation LINE en fichier texte et transformez-la en PDF clair, avec noms, dates et heures. Rien à installer, tout reste dans votre navigateur.',
     h1: 'Comment exporter une conversation LINE en PDF',
     intro:
-      'LINE n’a pas de bouton « Enregistrer en PDF », mais il peut exporter n’importe quelle conversation en fichier texte (.txt). ConversaPDF transforme ce fichier en PDF propre et paginé en quelques secondes, directement dans votre navigateur.',
+      'LINE sait enregistrer l’historique d’une discussion dans un fichier texte, une ligne par message avec l’heure et l’auteur. ConversaPDF range ces lignes en pages avec un titre par jour : des mois d’échanges restent faciles à suivre.',
     sections: [
       {
         h: 'Exporter la conversation depuis LINE',
@@ -259,41 +259,42 @@ export const guidesFr: Guide[] = [
         ],
       },
       {
-        h: 'Transformer le fichier en PDF',
+        h: 'De l’historique LINE au PDF',
         steps: [
-          'Ouvrez conversapdf.com dans votre navigateur.',
-          'Touchez « Choisir un fichier » et sélectionnez le .txt enregistré.',
-          'Indiquez quel participant vous êtes pour que vos messages soient à droite, et choisissez des dates si vous n’avez besoin que d’une partie.',
-          'Regardez l’aperçu gratuit, puis téléchargez le PDF.',
+          'Allez sur conversapdf.com depuis le téléphone ou l’ordinateur qui contient le fichier.',
+          'Chargez le fichier dont le nom commence par « [LINE] ».',
+          'Sélectionnez votre pseudo LINE : vos bulles passent à droite.',
+          'Réduisez la période si quelques semaines suffisent, parcourez les pages, puis enregistrez le PDF.',
         ],
       },
       {
-        h: 'Bon à savoir',
+        h: 'Les particularités d’un fichier LINE',
         bullets: [
-          'Le fichier s’appelle par exemple « [LINE] Discussion avec Nom.txt ».',
-          'LINE n’exporte que le texte : photos, vidéos et stickers apparaissent sous la forme « [Photo] », « [Sticker] », etc., et les images ne sont pas dans le PDF.',
-          'Ne renommez pas et ne modifiez pas le fichier : la version Preuve calcule l’empreinte du fichier d’origine.',
-          'Le format des dates dépend de la langue de LINE. ConversaPDF lit les plus courants ; si le vôtre n’est pas reconnu, écrivez-nous.',
+          'Une ligne de titre nomme la discussion et une seconde indique le jour de la sauvegarde.',
+          'Un message sur plusieurs lignes arrive entre guillemets : il est recollé dans une seule bulle.',
+          'Les exports en thaï comptent en ère bouddhique (2569 pour 2026). L’année est convertie dans le PDF.',
+          'LINE pour PC ou Mac sépare les champs par des espaces, là où le téléphone met des tabulations. Ce format est lu aussi.',
+          '« [Photo] » et « [Sticker] » signalent l’emplacement d’une image, que LINE ne met pas dans le fichier.',
         ],
       },
     ],
     faqs: [
-      { q: 'Où se trouve « Exporter l’historique » dans LINE ?', a: 'Dans la conversation, touchez ≡ en haut à droite, puis « Autres paramètres ». Le libellé peut changer un peu selon la version et la langue de LINE.' },
-      { q: 'Faut-il installer une application ?', a: 'Non. LINE et un navigateur suffisent. ConversaPDF fonctionne dans votre navigateur et n’envoie jamais votre conversation sur un serveur.' },
-      { q: 'L’autre personne est-elle prévenue ?', a: 'Non. Exporter une conversation n’envoie aucune notification aux autres participants.' },
+      { q: 'Comment trouver l’export dans les menus de LINE ?', a: 'Ouvrez la discussion, touchez ≡ puis « Autres paramètres ». LINE déplace et renomme parfois cette entrée.' },
+      { q: 'Pourquoi mes dates diffèrent-elles de celles d’un ami ?', a: 'LINE écrit chaque jour dans sa langue d’affichage : année en tête en japonais, jour de la semaine en tête en anglais. Les formats courants sont reconnus.' },
+      { q: 'Que deviennent les messages annulés ?', a: 'LINE garde seulement la mention d’un envoi annulé. Le PDF ne peut pas retrouver le texte d’origine.' },
     ],
   },
   {
     key: 'kakao',
     slug: 'exporter-conversation-kakaotalk-pdf',
     label: 'Exporter une conversation KakaoTalk en PDF',
-    updated: '2026-12-27',
+    updated: '2026-12-30',
     metaTitle: 'Conversation KakaoTalk en PDF (iPhone et Android)',
     metaDescription:
       'Exportez une conversation KakaoTalk en fichier texte et transformez-la en PDF clair, avec noms, dates et heures. Rien à installer, tout reste dans votre navigateur.',
     h1: 'Comment exporter une conversation KakaoTalk en PDF',
     intro:
-      'KakaoTalk n’a pas de bouton « Enregistrer en PDF », mais il peut exporter n’importe quelle conversation en fichier texte (.txt). ConversaPDF transforme ce fichier en PDF propre et paginé en quelques secondes, directement dans votre navigateur.',
+      'KakaoTalk exporte du texte brut où le pseudo et l’heure sont entre crochets, avec un séparateur daté entre deux journées. C’est pénible à relire tel quel : ConversaPDF en fait des bulles de discussion sur des pages numérotées.',
     sections: [
       {
         h: 'Exporter la conversation depuis KakaoTalk',
@@ -306,27 +307,29 @@ export const guidesFr: Guide[] = [
         ],
       },
       {
-        h: 'Transformer le fichier en PDF',
+        h: 'Rendre lisible le fichier KakaoTalk',
         steps: [
-          'Ouvrez conversapdf.com dans votre navigateur.',
-          'Touchez « Choisir un fichier » et sélectionnez le .txt enregistré.',
-          'Indiquez quel participant vous êtes pour que vos messages soient à droite, et choisissez des dates si vous n’avez besoin que d’une partie.',
-          'Regardez l’aperçu gratuit, puis téléchargez le PDF.',
+          'Sur conversapdf.com, choisissez l’export KakaoTalk (.txt ou .csv).',
+          'Indiquez quel surnom est le vôtre.',
+          'Gardez tout l’historique ou fixez un premier et un dernier jour.',
+          'Vérifiez l’échantillon de pages avant de télécharger.',
         ],
       },
       {
-        h: 'Bon à savoir',
+        h: 'Ce que contient un export KakaoTalk',
         bullets: [
-          'Un export texte ne contient pas d’images : photos, vidéos et émoticônes apparaissent sous forme de courtes mentions et ne sont pas dans le PDF.',
-          'Ne renommez pas et ne modifiez pas le fichier : la version Preuve calcule l’empreinte du fichier d’origine.',
-          'Les fichiers exportés depuis l’application de bureau, ou enregistrés en .csv, sont lus aussi. Si le vôtre n’est pas reconnu, écrivez-nous.',
+          'Depuis un téléphone, une ligne ressemble à « [Minsu] [오후 3:10] 안녕 ». 오전 désigne le matin, 오후 l’après-midi.',
+          'L’application PC et l’iPhone répètent parfois la date complète devant chaque message : les deux présentations fonctionnent.',
+          'Un fichier .csv avec les colonnes Date, User et Message est également accepté.',
+          'Les avis d’arrivée ou de départ d’un groupe restent séparés de ce que les gens ont écrit.',
+          'Les surnoms et messages en coréen sont imprimés tels quels, sans traduction.',
         ],
       },
     ],
     faqs: [
-      { q: 'Où se trouve « Exporter la discussion » dans KakaoTalk ?', a: 'Dans la conversation, touchez ≡ en haut à droite, puis l’engrenage des réglages. Le libellé peut changer un peu selon la version et la langue.' },
-      { q: 'Faut-il installer une application ?', a: 'Non. KakaoTalk et un navigateur suffisent. ConversaPDF fonctionne dans votre navigateur et n’envoie jamais votre conversation sur un serveur.' },
-      { q: 'L’autre personne est-elle prévenue ?', a: 'Non. Exporter une conversation n’envoie aucune notification aux autres participants.' },
+      { q: 'Sous quel nom chercher l’export sur un KakaoTalk en coréen ?', a: 'Dans le salon, ouvrez ≡ puis la roue dentée : l’option s’appelle 대화 내용 내보내기.' },
+      { q: 'Peut-on avoir les photos KakaoTalk dans le PDF ?', a: 'Pas avec un export texte, qui écrit seulement 사진 à la place. Pour garder les images, faites des captures et utilisez l’outil de captures du site.' },
+      { q: 'Les messages supprimés réapparaissent-ils ?', a: 'Non. L’export conserve la ligne 삭제된 메시지입니다 (message supprimé) et rien d’autre.' },
     ],
   },
   {
