@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { hasFeature, isLocale, locales, noGoogle, siteConfig, type Locale } from '@/config/site';
 import { analyzerPath, guidePath, screensPath } from '@/lib/pages';
-import { hreflangMap } from '@/lib/alternates';
+import { pageAlternates } from '@/lib/alternates';
 import { legalPage, legalSlugs, legalUpdated, privacyLinks, type LegalSlug } from '@/lib/i18n/legal';
 import { guideBySlug, guideChrome, guidesFor, type Guide } from '@/lib/guides';
 import { intlLocale } from '@/lib/i18n/pdf';
@@ -53,15 +53,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${page.title} | ConversaPDF`,
       robots: noGoogle,
       description: first.length > 155 ? `${first.slice(0, 152).replace(/\s+\S*$/, '')}…` : first,
-      alternates: {
-        canonical: `${siteConfig.url}/${locale}/${slug}`,
-        languages: hreflangMap((l) => `/${l}/${slug}`),
-      },
+      // Legal pages are kept out of Google in every language, so they carry no hreflang.
+      alternates: { canonical: `${siteConfig.url}/${locale}/${slug}` },
     };
   }
   if (hasFeature(locale, 'analyzer') && slug === analyzer(locale).slug) {
     const a = analyzer(locale);
-    const languages = hreflangMap(analyzerPath);
+    const languages = pageAlternates(locale, analyzerPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -74,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   if (hasFeature(locale, 'screens') && slug === screenStrings(locale).slug) {
     const a = screenStrings(locale);
-    const languages = hreflangMap(screensPath);
+    const languages = pageAlternates(locale, screensPath);
     const url = `${siteConfig.url}/${locale}/${a.slug}`;
     const image = `${siteConfig.url}/${locale}/opengraph-image`;
     return {
@@ -87,7 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const g = guideBySlug(locale, slug);
   if (!g) return {};
-  const languages = hreflangMap((l) => guidePath(l, g.key));
+  const languages = pageAlternates(locale, (l) => guidePath(l, g.key));
   const url = `${siteConfig.url}/${locale}/${g.slug}`;
   return {
     title: { absolute: withBrand(g.metaTitle) },
