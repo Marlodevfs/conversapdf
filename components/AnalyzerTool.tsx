@@ -115,7 +115,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
     return (
       <div className="border-4 border-ink bg-surface p-4 shadow-[10px_10px_0_#161614] sm:p-5">
         {error && IMPORT_ERRORS.includes(error) ? (
-          <ImportHelp locale={locale} />
+          <ImportHelp locale={locale} error={error} />
         ) : (
           error && (
             <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">

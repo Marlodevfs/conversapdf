@@ -29,6 +29,7 @@ export default function UnlockPanel({
   reassure,
   onUnlock,
   disabled,
+  pinned = true,
 }: {
   locale: Locale;
   title: string;
@@ -43,6 +44,8 @@ export default function UnlockPanel({
   reassure: string[];
   onUnlock: () => void;
   disabled?: boolean;
+  /** The bar at the bottom of a phone while the offer is further down. */
+  pinned?: boolean;
 }) {
   const S = useStrings();
   const t = S.ui;
@@ -118,7 +121,7 @@ export default function UnlockPanel({
         </div>
       </div>
 
-      {below && kind !== 'analyzer' && (
+      {below && pinned && kind !== 'analyzer' && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-surface/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-16px_rgba(15,23,42,.35)] backdrop-blur sm:hidden">
           <button
             type="button"
