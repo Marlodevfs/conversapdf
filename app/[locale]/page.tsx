@@ -141,13 +141,13 @@ export default async function Home({ params }: Props) {
       {/* What the site does in one line, the message someone will want to keep, then the tool. */}
       <section>
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-4 sm:pt-5">
-          <h1 className="text-lg font-bold leading-snug sm:text-2xl">{t.hero.title}</h1>
+          <h1 className="text-balance text-[2rem] font-extrabold leading-[1.1] tracking-display sm:text-2xl sm:font-bold sm:leading-snug sm:tracking-normal">{t.hero.title}</h1>
           <figure className="mt-3 sm:mt-4">
             <ExhibitTag locale={locale} className="mb-2" />
             <figcaption className="text-sm font-semibold text-ink/75 sm:text-base">
               <bdi>{quoted.who}</bdi>, <bdi>{sampleDay(locale)}</bdi>, <span className="tabular-nums">{quoted.time}</span>
             </figcaption>
-            <blockquote className="quote mt-2 max-w-[30ch] text-balance text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display [@media(max-height:950px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
+            <blockquote className="quote mt-2 max-w-[30ch] text-balance text-xl sm:text-[clamp(2rem,min(5.4vw,7.2vh),4.25rem)] font-extrabold leading-[1.1] tracking-display sm:[@media(max-height:950px)]:text-[clamp(2rem,min(5vw,6.2vh),3.5rem)]">
               <q>
                 {before}
                 <span className="marker whitespace-nowrap px-[.08em]">{quoted.amount}</span>

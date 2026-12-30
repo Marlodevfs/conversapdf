@@ -480,7 +480,7 @@ const fr: UiStrings = {
   plans: {
     text: { name: 'Texte', desc: 'Toute la conversation, ordonnée et paginée.', features: ['Noms, dates et heures', 'Numéros de page', 'Pièces jointes indiquées par leur nom'] },
     photos: { name: 'Avec photos', desc: 'Les photos apparaissent à leur place dans la conversation.', features: ['Tout le contenu de « Texte »', 'Photos dans la conversation', 'Idéal pour garder des souvenirs', 'Gratuit jusqu’à 100 messages'] },
-    proof: { name: 'Preuve', desc: 'Pour un avocat ou une procédure : page de garde, messages numérotés et une empreinte qui prouve que le fichier n’a pas été modifié.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes', 'Messages numérotés, faciles à citer'] },
+    proof: { name: 'Preuve', desc: 'Pour un avocat ou une procédure : page de garde, messages numérotés et une empreinte qui permet de vérifier que le fichier n’a pas été modifié.', features: ['Tout le contenu de « Avec photos »', 'Page de garde avec participants et période', 'Empreinte SHA-256 du fichier original', 'Heures avec les secondes', 'Messages numérotés, faciles à citer'] },
   },
   oneTime: 'paiement unique par conversation',
   howTitle: 'Comment exporter votre conversation WhatsApp',
