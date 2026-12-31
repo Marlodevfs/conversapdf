@@ -13,6 +13,8 @@ export const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1.15/dist/embed.global.js https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  // Voice notes and videos of an opened export, played from memory in the chat viewer.
+  "media-src 'self' blob:",
   "font-src 'self' data:",
   "connect-src 'self' data: blob: https://conversapdf.goatcounter.com https://cloudflareinsights.com",
   "worker-src 'self' blob:",

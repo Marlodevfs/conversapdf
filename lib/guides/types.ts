@@ -23,8 +23,8 @@ export interface Guide {
   intro: string;
   sections: GuideSection[];
   faqs: Faq[];
-  /** Which tool the guide shows: the chat converter (default) or the screenshot tool. */
-  tool?: 'screens';
+  /** Which tool the guide shows: the chat converter (default), the same with the chat shown in the page, or the screenshot tool. */
+  tool?: 'viewer' | 'screens';
   /** Date of the last real change of this guide, when it is later than the site's. */
   updated?: string;
   /** A guide that also sells the Evidence edition: a sample to open above the tool, what is included and the price under it. */

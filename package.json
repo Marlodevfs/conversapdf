@@ -11,7 +11,7 @@
     "test:pdf": "tsx --require ./scripts/react-pdf-cjs-compat.cjs scripts/test-pdf.tsx",
     "test:fonts": "tsx scripts/test-fonts.ts",
     "test:locales": "tsx scripts/test-locales.ts",
-    "test": "npm run test:parser && npm run test:line && npm run test:import && npm run test:kakao && npm run test:locales && npm run test:root && npm run test:estimate && npm run test:headers && npm run test:answers && npm run test:stats && npm run test:fonts && npm run test:mask && npm run test:unlocks && npm run test:sample && npm run test:pdf && npm run test:guides",
+    "test": "npm run test:parser && npm run test:line && npm run test:import && npm run test:kakao && npm run test:locales && npm run test:root && npm run test:estimate && npm run test:headers && npm run test:answers && npm run test:stats && npm run test:fonts && npm run test:mask && npm run test:unlocks && npm run test:sample && npm run test:pdf && npm run test:guides && npm run test:viewer",
     "audit:seo": "tsx scripts/audit-seo.ts",
     "test:stats": "tsx scripts/test-stats.ts",
     "test:unlocks": "tsx scripts/test-unlocks.ts",
@@ -24,7 +24,8 @@
     "test:import": "tsx scripts/test-import.ts",
     "test:headers": "tsx scripts/test-headers.ts",
     "test:answers": "tsx scripts/test-answers.ts",
-    "test:guides": "tsx scripts/test-guides.ts"
+    "test:guides": "tsx scripts/test-guides.ts",
+    "test:viewer": "tsx scripts/test-viewer.ts"
   },
   "engines": {
     "node": ">=20.19"
