@@ -34,6 +34,8 @@ export const uiTh: UiStrings = {
     errors: {
       'no-chat-file': 'ไม่พบแชทในไฟล์ .zip โปรดส่งออกแชทอีกครั้ง',
       'bad-zip': 'ไม่สามารถเปิดไฟล์ .zip นี้ได้ ลองส่งออกแชทอีกครั้ง',
+      'snap-no-json': 'ไฟล์ส่งออก Snapchat นี้ไม่มีแชทในรูปแบบ JSON กรุณาขอข้อมูลใหม่ที่ การตั้งค่า › ข้อมูลของฉัน โดยเปิดประวัติแชทและไฟล์ JSON',
+      'snap-empty': 'ไฟล์ส่งออก Snapchat นี้ไม่มีข้อความที่บันทึกไว้ Snapchat ส่งออกเฉพาะข้อความที่บันทึกไว้ในแชทเท่านั้น',
       empty: 'ไฟล์ว่างเปล่า',
       'not-whatsapp': 'ไฟล์นี้ดูไม่เหมือนไฟล์ส่งออกของ LINE, WhatsApp, Instagram หรือ Messenger ดูวิธีส่งออกแชทได้ในคู่มือของเรา',
       'not-text': 'ไฟล์นี้เป็นรูปภาพ, PDF หรือเอกสารอื่น ไม่ใช่ไฟล์ส่งออกแชท ให้ส่งออกแชทเป็นข้อความจากแอป (LINE: "ส่งประวัติแชท" → "ส่งเป็นข้อความ", WhatsApp: "ส่งออกแชท") แล้วเลือกไฟล์ .txt หรือ .zip นั้น',
@@ -120,7 +122,7 @@ export const uiTh: UiStrings = {
     privacy: 'นโยบายความเป็นส่วนตัว',
     terms: 'ข้อกำหนดการใช้งาน',
     refund: 'นโยบายการคืนเงิน',
-    notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, KakaoTalk, WhatsApp, Instagram, Messenger หรือ Meta ชื่อเหล่านี้เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย',
+    notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, KakaoTalk, WhatsApp, Snapchat, Instagram, Messenger หรือ Meta ชื่อเหล่านี้เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย',
     twemoji: 'อีโมจิ: Twemoji (CC-BY 4.0)',
     languages: 'ภาษา',
   },
@@ -145,7 +147,7 @@ export const pdfTh: PdfStrings = {
   previewWatermark: 'ตัวอย่าง',
   previewEnd: 'จบตัวอย่าง ดาวน์โหลด PDF ฉบับเต็มได้ที่ conversapdf.com',
   phonesHidden: 'หมายเลขโทรศัพท์ถูกซ่อนบางส่วนตามคำขอของผู้สร้างเอกสารนี้ ไฟล์ต้นฉบับไม่ได้ถูกแก้ไข',
-  notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, KakaoTalk, WhatsApp, Instagram, Messenger หรือ Meta',
+  notAffiliated: 'ConversaPDF ไม่มีส่วนเกี่ยวข้องกับ LINE, KakaoTalk, WhatsApp, Snapchat, Instagram, Messenger หรือ Meta',
 };
 
 export const freeTh: FreeStrings = {

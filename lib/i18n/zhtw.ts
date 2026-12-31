@@ -34,6 +34,8 @@ export const uiZhTw: UiStrings = {
     errors: {
       'no-chat-file': '在 .zip 中找不到聊天記錄。請重新匯出聊天記錄。',
       'bad-zip': '無法開啟這個 .zip 檔。請試著重新匯出聊天記錄。',
+      'snap-no-json': '這個 Snapchat 匯出檔不含 JSON 格式的聊天記錄。請到「設定」›「我的資料」重新申請，並開啟聊天記錄和 JSON 檔案。',
+      'snap-empty': '這個 Snapchat 匯出檔沒有任何已儲存的訊息。Snapchat 只會匯出儲存在聊天中的訊息。',
       empty: '檔案是空的。',
       'not-whatsapp': '這個檔案看起來不是 LINE、WhatsApp、Instagram 或 Messenger 的匯出檔。請參考我們的教學匯出聊天記錄。',
       'not-text': '這是圖片、PDF 或其他文件，不是聊天記錄的匯出檔。請不要用截圖，改用 LINE 聊天室的「≡」→「其他設定」→「傳送聊天記錄」→「以文字檔傳送」儲存 .txt 檔後再選擇（WhatsApp 請用「匯出對話」的 .zip 或 .txt）。',
@@ -120,7 +122,7 @@ export const uiZhTw: UiStrings = {
     privacy: '隱私權政策',
     terms: '使用條款',
     refund: '退款政策',
-    notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
+    notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Snapchat、Instagram、Messenger 或 Meta 無關聯。上述名稱皆為各權利人的商標。',
     twemoji: '表情符號：Twemoji（CC-BY 4.0）。',
     languages: '語言',
   },
@@ -145,7 +147,7 @@ export const pdfZhTw: PdfStrings = {
   previewWatermark: '預覽',
   previewEnd: '預覽結束。請至 conversapdf.com 下載完整 PDF。',
   phonesHidden: '應文件產生者的要求，電話號碼已部分隱藏。原始檔案並未變更。',
-  notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Instagram、Messenger 或 Meta 無關聯。',
+  notAffiliated: 'ConversaPDF 與 LINE、KakaoTalk、WhatsApp、Snapchat、Instagram、Messenger 或 Meta 無關聯。',
 };
 
 export const freeZhTw: FreeStrings = {
