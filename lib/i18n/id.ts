@@ -34,6 +34,8 @@ export const uiId: UiStrings = {
     errors: {
       'no-chat-file': 'Kami tidak menemukan chat di dalam file .zip. Ekspor ulang chat dari WhatsApp.',
       'bad-zip': 'File .zip ini tidak bisa dibuka. Coba ekspor ulang chat.',
+      'snap-no-json': 'Ekspor Snapchat ini tidak berisi chat dalam format JSON. Minta data Anda lagi di Pengaturan › Data Saya, dengan riwayat chat dan file JSON diaktifkan.',
+      'snap-empty': 'Ekspor Snapchat ini tidak berisi pesan tersimpan. Snapchat hanya mengekspor pesan yang disimpan di chat.',
       empty: 'File kosong.',
       'not-whatsapp': 'File ini tidak tampak seperti ekspor WhatsApp, LINE, Instagram, atau Messenger. Lihat panduan kami untuk mengekspor chat sebagai file teks (.txt atau .zip).',
       'not-text': 'Ini foto, PDF, atau dokumen lain, bukan ekspor chat. Ekspor chat sebagai teks dari aplikasinya (WhatsApp: "Ekspor chat"; LINE: "Kirim riwayat obrolan" → "Kirim sebagai teks") lalu pilih file .txt atau .zip tersebut.',
@@ -120,7 +122,7 @@ export const uiId: UiStrings = {
     privacy: 'Privasi',
     terms: 'Ketentuan',
     refund: 'Pengembalian dana',
-    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, Meta, LINE, atau KakaoTalk. Semuanya adalah merek dagang Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Snapchat, Instagram, Messenger, Meta, LINE, atau KakaoTalk. Semuanya adalah merek dagang Meta Platforms, Inc.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Bahasa',
   },
@@ -145,7 +147,7 @@ export const pdfId: PdfStrings = {
   previewWatermark: 'PRATINJAU',
   previewEnd: 'Akhir pratinjau. Unduh PDF lengkap di conversapdf.com',
   phonesHidden: 'Nomor telepon disembunyikan sebagian atas permintaan pembuat dokumen ini. File asli tidak diubah.',
-  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Instagram, Messenger, Meta, LINE, atau KakaoTalk.',
+  notAffiliated: 'ConversaPDF tidak berafiliasi dengan WhatsApp, Snapchat, Instagram, Messenger, Meta, LINE, atau KakaoTalk.',
 };
 
 export const freeId: FreeStrings = {

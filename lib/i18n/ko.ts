@@ -34,6 +34,8 @@ export const uiKo: UiStrings = {
     errors: {
       'no-chat-file': 'zip 파일에서 대화를 찾지 못했습니다. 대화를 다시 내보내 주세요.',
       'bad-zip': '이 zip 파일을 열 수 없습니다. 대화를 다시 내보내 보세요.',
+      'snap-no-json': '이 Snapchat 내보내기에는 JSON 형식의 대화가 없습니다. 설정 › 내 데이터에서 채팅 기록과 JSON 파일을 켜고 다시 요청해 주세요.',
+      'snap-empty': '이 Snapchat 내보내기에는 저장된 메시지가 없습니다. Snapchat은 채팅에 저장된 메시지만 내보냅니다.',
       empty: '파일이 비어 있습니다.',
       'not-whatsapp': '이 파일은 카카오톡, LINE, WhatsApp, Instagram, Messenger의 대화 내보내기 파일로 인식되지 않습니다. 내보내는 방법은 가이드를 참고하세요.',
       'not-text': '사진, PDF 같은 문서이며 대화 내보내기 파일이 아닙니다. 앱에서 대화를 텍스트로 내보낸 뒤(카카오톡: 채팅방 설정 → 대화 내용 내보내기, LINE: 대화 내용 보내기 → 텍스트로 보내기) 그 .txt 또는 .zip 파일을 선택하세요.',
@@ -120,7 +122,7 @@ export const uiKo: UiStrings = {
     privacy: '개인정보 처리방침',
     terms: '이용약관',
     refund: '환불 정책',
-    notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta와 제휴 관계가 아닙니다. 각 명칭은 해당 권리자의 상표입니다.',
+    notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Snapchat, Instagram, Messenger, Meta와 제휴 관계가 아닙니다. 각 명칭은 해당 권리자의 상표입니다.',
     twemoji: '이모지: Twemoji (CC-BY 4.0)',
     languages: '언어',
   },
@@ -145,7 +147,7 @@ export const pdfKo: PdfStrings = {
   previewWatermark: '미리보기',
   previewEnd: '미리보기가 끝났습니다. 전체 PDF는 conversapdf.com에서 다운로드하세요.',
   phonesHidden: '문서를 생성한 사람의 요청에 따라 전화번호 일부를 가렸습니다. 원본 파일은 변경되지 않았습니다.',
-  notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Instagram, Messenger, Meta와 제휴 관계가 아닙니다.',
+  notAffiliated: 'ConversaPDF는 카카오톡, LINE, WhatsApp, Snapchat, Instagram, Messenger, Meta와 제휴 관계가 아닙니다.',
 };
 
 export const freeKo: FreeStrings = {

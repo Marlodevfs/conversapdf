@@ -8,6 +8,7 @@ import type { UiStrings } from '@/lib/i18n/ui';
 import { useStrings } from '@/components/strings/context';
 import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
+import { unlockKey } from '@/lib/unlock-key';
 import { useThreadPicker } from './ThreadPicker';
 import { basicStats, computeStats } from '@/lib/whatsapp/stats';
 import ConverterTool, { IMPORT_ERRORS } from '@/components/ConverterTool';
@@ -351,7 +352,7 @@ export default function AnalyzerTool({ locale }: { locale: Locale }) {
           <p className="mt-2 max-w-[60ch] text-ink/80">{a.ctaText}</p>
         </div>
         <div className="text-ink">
-          <ConverterTool key={chat.sha256} locale={locale} preloaded={chat} />
+          <ConverterTool key={unlockKey(chat)} locale={locale} preloaded={chat} />
         </div>
       </section>
 

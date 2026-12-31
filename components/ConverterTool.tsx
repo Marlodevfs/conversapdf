@@ -8,6 +8,7 @@ import type { UiStrings } from '@/lib/i18n/ui';
 import { useStrings } from '@/components/strings/context';
 import { intlLocale } from '@/lib/i18n/intl';
 import type { LoadedChat } from '@/lib/whatsapp/load';
+import { unlockKey } from '@/lib/unlock-key';
 import type { Edition, PdfImage } from '@/lib/pdf/ChatDocument';
 import { useThreadPicker } from './ThreadPicker';
 import { openCheckout } from '@/lib/pay-client';
@@ -119,10 +120,10 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
   const [chat, setChat] = useState<LoadedChat | null>(preloaded ?? null);
   /** The made-up sample chat: every version is free, evidence included. */
   const [isSample, setIsSample] = useState(false);
-  const [me, setMe] = useState<string>('');
+  const [me, setMe] = useState<string>(preloaded?.me ?? '');
   const [hidePhones, setHidePhones] = useState(false);
   /** Paid for on this device (by the export's SHA-256), here or on the analyzer above. */
-  const paid = useUnlocked(chat?.sha256);
+  const paid = useUnlocked(unlockKey(chat));
   const [from, setFrom] = useState(preloaded ? dayKey(preloaded.messages[0].time) : '');
   const [to, setTo] = useState(preloaded ? dayKey(preloaded.messages[preloaded.messages.length - 1].time) : '');
   const [status, setStatus] = useState('');
@@ -183,7 +184,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
       trackEvent('checkout_restored', 'chat');
       // Polar sent the visitor back with ?checkout_id=: the payment went through.
       if (takePendingCheckout()) {
-        markUnlocked(saved.chat.sha256);
+        markUnlocked(unlockKey(saved.chat)!);
         setPaidNotice(false);
         setAutoBuild(true);
       }
@@ -254,7 +255,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
       );
       setChat(loaded);
       setIsSample(sampleSide != null);
-      setMe(sampleSide ?? '');
+      setMe(sampleSide ?? loaded.me ?? '');
       setHidePhones(false);
       setFrom(dayKey(loaded.messages[0].time));
       setTo(dayKey(loaded.messages[loaded.messages.length - 1].time));
@@ -333,7 +334,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
   const exportPdf = async (edition: Edition) => {
     if (!chat) return;
     const free = edition === 'text' || (chat.messages.filter((m) => m.author).length <= siteConfig.free.messages && (edition !== 'proof' || isSample));
-    const paid = isUnlocked(chat.sha256);
+    const paid = isUnlocked(unlockKey(chat));
     if (!free && !paid) {
       trackEvent('export_blocked', 'payment');
       setError('payment');
@@ -355,11 +356,11 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
     setError(null);
     try {
       const free = freePlan(edition);
-      if (!free && !isUnlocked(chat.sha256)) {
+      if (!free && !isUnlocked(unlockKey(chat))) {
         if (!(await ask(offer))) return;
         // Kept on this device while paying, in case the payment page reloads the tab (see lib/pending-store).
         await savePending({ kind: 'chat', chat, me, from, to, hidePhones });
-        rememberCheckout(chat.sha256);
+        rememberCheckout(unlockKey(chat)!);
         let ok: boolean;
         try {
           ok = await openCheckout(kind);
@@ -368,7 +369,7 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
           await clearPending();
         }
         if (!ok) return; // checkout closed
-        markUnlocked(chat.sha256);
+        markUnlocked(unlockKey(chat)!);
       }
       await exportPdf(edition);
     } catch (e) {

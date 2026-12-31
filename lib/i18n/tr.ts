@@ -34,6 +34,8 @@ export const uiTr: UiStrings = {
     errors: {
       'no-chat-file': '.zip içinde sohbet bulunamadı. Sohbeti WhatsApp’tan yeniden dışa aktarın.',
       'bad-zip': 'Bu .zip dosyası açılamıyor. Sohbeti yeniden dışa aktarmayı deneyin.',
+      'snap-no-json': 'Bu Snapchat dışa aktarımında sohbet JSON olarak yok. Ayarlar › Verilerim bölümünden, sohbet geçmişi ve JSON dosyaları açık şekilde verilerinizi yeniden isteyin.',
+      'snap-empty': 'Bu Snapchat dışa aktarımında kayıtlı mesaj yok. Snapchat yalnızca sohbette kaydedilen mesajları dışa aktarır.',
       empty: 'Dosya boş.',
       'not-whatsapp': 'Bu dosya bir WhatsApp, LINE, Instagram veya Messenger dışa aktarımına benzemiyor. Sohbeti metin dosyası (.txt veya .zip) olarak dışa aktarmak için rehberlerimize bakın.',
       'not-text': 'Bu bir fotoğraf, PDF veya başka bir belge; sohbet dışa aktarımı değil. Sohbeti uygulamadan metin olarak dışa aktarın (WhatsApp: "Sohbeti dışa aktar"; LINE: "Sohbet geçmişini gönder" → "Metin olarak gönder") ve o .txt veya .zip dosyasını seçin.',
@@ -120,7 +122,7 @@ export const uiTr: UiStrings = {
     privacy: 'Gizlilik',
     terms: 'Koşullar',
     refund: 'İadeler',
-    notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır.',
+    notAffiliated: 'ConversaPDF; WhatsApp, Snapchat, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir. Bunlar Meta Platforms, Inc.’in ticari markalarıdır.',
     twemoji: 'Emoji: Twemoji (CC-BY 4.0).',
     languages: 'Diller',
   },
@@ -145,7 +147,7 @@ export const pdfTr: PdfStrings = {
   previewWatermark: 'ÖNİZLEME',
   previewEnd: 'Önizleme sonu. PDF’in tamamını conversapdf.com adresinden indirin',
   phonesHidden: 'Telefon numaraları, bu belgeyi oluşturan kişinin isteğiyle kısmen gizlendi. Orijinal dosya değiştirilmedi.',
-  notAffiliated: 'ConversaPDF; WhatsApp, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir.',
+  notAffiliated: 'ConversaPDF; WhatsApp, Snapchat, Instagram, Messenger, Meta, LINE veya KakaoTalk ile bağlantılı değildir.',
 };
 
 export const freeTr: FreeStrings = {

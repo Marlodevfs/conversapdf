@@ -34,6 +34,8 @@ export const uiJa: UiStrings = {
     errors: {
       'no-chat-file': 'zipファイルの中にトークが見つかりませんでした。もう一度トークをエクスポートしてください。',
       'bad-zip': 'このzipファイルは開けません。もう一度トークをエクスポートしてみてください。',
+      'snap-no-json': 'このSnapchatのデータには、JSON形式のチャットが含まれていません。「設定」›「マイデータ」で、チャット履歴とJSONファイルをオンにして、もう一度リクエストしてください。',
+      'snap-empty': 'このSnapchatのデータには、保存されたメッセージがありません。Snapchatが書き出すのは、チャットに保存されたメッセージだけです。',
       empty: 'ファイルが空です。',
       'not-whatsapp': 'このファイルはトーク履歴として読み取れませんでした。LINEの場合は、トークを開いて「≡」→「その他」→「トーク履歴を送信」→「テキストで送信」を選び、保存した.txtファイルをそのまま選んでください（iPhoneは「“ファイル”に保存」、AndroidはGoogleドライブなどに保存）。WhatsApp、Instagram、Messengerのエクスポートにも対応しています。',
       'not-text': 'これは画像やPDFなどで、トーク履歴のファイルではありません。スクリーンショットではなく、LINEのトークで「≡」→「その他」→「トーク履歴を送信」→「テキストで送信」で保存した.txtファイルを選んでください（WhatsAppは「チャットをエクスポート」の.zipまたは.txt）。',
@@ -120,7 +122,7 @@ export const uiJa: UiStrings = {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     refund: '返金ポリシー',
-    notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
+    notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Snapchat、Instagram、Messenger、Metaとは提携していません。各名称は、それぞれの権利者の商標です。',
     twemoji: '絵文字：Twemoji（CC-BY 4.0）',
     languages: '言語',
   },
@@ -145,7 +147,7 @@ export const pdfJa: PdfStrings = {
   previewWatermark: 'プレビュー',
   previewEnd: 'プレビューはここまでです。完全なPDFは conversapdf.com でダウンロードできます。',
   phonesHidden: 'この文書の作成者の希望により、電話番号の一部を伏せています。元のファイルは変更されていません。',
-  notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Instagram、Messenger、Metaとは提携していません。',
+  notAffiliated: 'ConversaPDFは、LINE、KakaoTalk、WhatsApp、Snapchat、Instagram、Messenger、Metaとは提携していません。',
 };
 
 export const freeJa: FreeStrings = {

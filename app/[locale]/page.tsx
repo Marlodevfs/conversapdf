@@ -89,7 +89,7 @@ export default async function Home({ params }: Props) {
   const an = hasFeature(locale, 'analyzer') ? analyzer(locale) : null;
   const guides = guidesFor(locale);
   // The tool reads Instagram and Messenger exports in every language; the chip links to a guide where one exists.
-  const heroGuides = ['instagram', 'messenger', 'line', 'kakao'] as const;
+  const heroGuides = ['instagram', 'messenger', 'line', 'kakao', 'snapchat'] as const;
 
   const jsonLd = [
     { '@context': 'https://schema.org', ...organization },
@@ -170,7 +170,7 @@ export default async function Home({ params }: Props) {
               const label = (
                 <>
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden />
-                  {{ instagram: 'Instagram', messenger: 'Messenger', line: 'LINE', kakao: 'KakaoTalk' }[k]}
+                  {{ instagram: 'Instagram', messenger: 'Messenger', line: 'LINE', kakao: 'KakaoTalk', snapchat: 'Snapchat' }[k]}
                 </>
               );
               const chip = 'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border border-ink/30 px-2.5 font-medium text-ink/80 lg:min-h-9';

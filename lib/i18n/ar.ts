@@ -34,6 +34,8 @@ export const uiAr: UiStrings = {
     errors: {
       'no-chat-file': 'لم نجد المحادثة داخل ملف .zip. صدِّر المحادثة من واتساب مرة أخرى.',
       'bad-zip': 'تعذّر فتح ملف .zip هذا. جرّب تصدير المحادثة مرة أخرى.',
+      'snap-no-json': 'لا يتضمن ملف Snapchat هذا المحادثة بصيغة JSON. اطلب بياناتك مرة أخرى من الإعدادات › بياناتي، مع تفعيل سجل الدردشة وملفات JSON.',
+      'snap-empty': 'لا يحتوي ملف Snapchat هذا على أي رسالة محفوظة. لا يصدّر Snapchat إلا الرسائل المحفوظة في الدردشة.',
       empty: 'الملف فارغ.',
       'not-whatsapp': 'لا يبدو هذا الملف تصديراً من واتساب أو LINE أو إنستغرام أو ماسنجر. راجع أدلتنا لتصدير المحادثة كملف نصي (.txt أو .zip).',
       'not-text': 'هذا الملف صورة أو PDF أو مستند آخر، وليس تصديراً للمحادثة. صدّر المحادثة كنص من التطبيق (واتساب: «تصدير الدردشة»، LINE: «إرسال سجل الدردشة» ← «إرسال كنص») ثم اختر ملف .txt أو .zip الناتج.',
@@ -120,7 +122,7 @@ export const uiAr: UiStrings = {
     privacy: 'الخصوصية',
     terms: 'الشروط',
     refund: 'الاسترداد',
-    notAffiliated: 'ConversaPDF غير تابع لواتساب أو إنستغرام أو ماسنجر أو Meta أو LINE أو KakaoTalk. وهي علامات تجارية لشركة Meta Platforms, Inc.',
+    notAffiliated: 'ConversaPDF غير تابع لواتساب أو Snapchat أو إنستغرام أو ماسنجر أو Meta أو LINE أو KakaoTalk. وهي علامات تجارية لشركة Meta Platforms, Inc.',
     twemoji: 'الرموز التعبيرية: Twemoji (CC-BY 4.0).',
     languages: 'اللغات',
   },
@@ -145,7 +147,7 @@ export const pdfAr: PdfStrings = {
   previewWatermark: 'معاينة',
   previewEnd: 'نهاية المعاينة. نزّل ملف PDF الكامل من conversapdf.com',
   phonesHidden: 'أُخفيت أرقام الهاتف جزئيًا بناءً على طلب من أنشأ هذا المستند. لم يُعدَّل الملف الأصلي.',
-  notAffiliated: 'ConversaPDF غير تابع لواتساب أو إنستغرام أو ماسنجر أو Meta أو LINE أو KakaoTalk.',
+  notAffiliated: 'ConversaPDF غير تابع لواتساب أو Snapchat أو إنستغرام أو ماسنجر أو Meta أو LINE أو KakaoTalk.',
 };
 
 export const freeAr: FreeStrings = {
