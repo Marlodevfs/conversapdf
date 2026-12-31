@@ -264,12 +264,14 @@ export const guidesPt: Guide[] = [
   },
   {
     key: 'txt',
+    tool: 'viewer',
+    updated: '2026-12-31',
     slug: 'abrir-arquivo-chat-txt-whatsapp',
     label: 'Abrir o arquivo _chat.txt do WhatsApp',
-    metaTitle: 'Abrir o arquivo _chat.txt do WhatsApp | ConversaPDF',
+    metaTitle: 'Ler conversa exportada do WhatsApp (.txt ou .zip) | ConversaPDF',
     metaDescription:
-      'Exportou uma conversa do WhatsApp e ficou com um _chat.txt difícil de ler? Veja como abrir e transformar em um PDF claro, com datas, nomes e fotos.',
-    h1: 'Como abrir o arquivo _chat.txt do WhatsApp',
+      'Abra uma conversa exportada do WhatsApp no navegador e leia como um chat: fotos, áudios, busca por palavra ou data. Grátis e sem enviar nada.',
+    h1: 'Abrir e ler o arquivo _chat.txt do WhatsApp',
     intro:
       'Quando você exporta uma conversa, o WhatsApp cria um arquivo de texto: _chat.txt no iPhone ou «Conversa do WhatsApp com Nome.txt» no Android. Ele abre em qualquer editor de texto, mas vira uma lista enorme de linhas difícil de ler.',
     sections: [
@@ -287,7 +289,8 @@ export const guidesPt: Guide[] = [
           'Se você tem um .zip, não precisa descompactar: selecione direto em conversapdf.com.',
           'Se só tem o .txt, selecione do jeito que está (e as fotos junto, se estiverem separadas).',
           'O ConversaPDF reconhece o formato do iPhone e do Android em qualquer idioma e mostra como uma conversa.',
-          'Baixe o resultado em PDF.',
+          'Leia como um chat: fotos e áudios no lugar certo se estiverem na exportação, busca por palavra e acesso direto a uma data.',
+          'Para guardar, imprimir ou enviar, baixe em PDF.',
         ],
       },
       {
@@ -298,6 +301,7 @@ export const guidesPt: Guide[] = [
       },
     ],
     faqs: [
+      { q: 'Dá para ler a conversa sem fazer um PDF?', a: 'Sim. A conversa abre na página, de graça e com qualquer tamanho, sem ser enviada a um servidor. O PDF está ali se você quiser guardar.' },
       { q: 'O arquivo mostra caracteres estranhos, é normal?', a: 'Editores antigos às vezes leem mal acentos e emojis. O ConversaPDF lê o arquivo corretamente em UTF-8.' },
       { q: 'Dá para converter um .txt sem as fotos?', a: 'Sim. O PDF indica onde havia uma foto, com o nome do arquivo.' },
       { q: 'Funciona com exportações antigas?', a: 'Sim, desde que seja o arquivo original exportado pelo WhatsApp.' },

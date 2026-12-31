@@ -264,12 +264,14 @@ export const guidesEs: Guide[] = [
   },
   {
     key: 'txt',
+    tool: 'viewer',
+    updated: '2026-12-31',
     slug: 'abrir-archivo-chat-txt-whatsapp',
     label: 'Abrir el archivo _chat.txt de WhatsApp',
-    metaTitle: 'Abrir el archivo _chat.txt de WhatsApp | ConversaPDF',
+    metaTitle: 'Leer un chat de WhatsApp exportado (.txt o .zip) | ConversaPDF',
     metaDescription:
-      '¿Has exportado un chat de WhatsApp y tienes un archivo _chat.txt ilegible? Así se abre y se convierte en un PDF claro con fechas, nombres y fotos.',
-    h1: 'Cómo abrir el archivo _chat.txt de WhatsApp',
+      'Abre un chat de WhatsApp exportado en tu navegador y léelo como una conversación: fotos, audios, búsqueda por palabra o fecha. Gratis y sin subir nada.',
+    h1: 'Abrir y leer el archivo _chat.txt de WhatsApp',
     intro:
       'Cuando exportas un chat, WhatsApp crea un archivo de texto: _chat.txt en iPhone o «Chat de WhatsApp con Nombre.txt» en Android. Se puede abrir con cualquier editor de texto, pero es una lista interminable de líneas difícil de leer.',
     sections: [
@@ -287,7 +289,8 @@ export const guidesEs: Guide[] = [
           'Si tienes un .zip, no hace falta descomprimirlo: selecciónalo directamente en conversapdf.com.',
           'Si solo tienes el .txt, selecciónalo tal cual (y las fotos a la vez, si las tienes por separado).',
           'ConversaPDF reconoce el formato de iPhone y de Android en cualquier idioma y lo muestra como un chat.',
-          'Descarga el resultado en PDF.',
+          'Léelo como un chat: fotos y audios en su sitio si están en la exportación, búsqueda por palabra y salto a una fecha.',
+          'Para guardarlo, imprimirlo o enviarlo, descárgalo en PDF.',
         ],
       },
       {
@@ -298,6 +301,7 @@ export const guidesEs: Guide[] = [
       },
     ],
     faqs: [
+      { q: '¿Puedo leer el chat sin hacer un PDF?', a: 'Sí. El chat se abre en la página, gratis y sea cual sea su longitud, sin subirse a ningún servidor. El PDF está ahí si quieres guardarlo.' },
       { q: 'El archivo muestra caracteres raros, ¿es normal?', a: 'Los editores antiguos a veces leen mal los acentos y emojis. ConversaPDF lee el archivo correctamente en UTF-8.' },
       { q: '¿Puedo convertir un .txt sin las fotos?', a: 'Sí. El PDF indicará en qué lugar había una foto, con el nombre del archivo.' },
       { q: '¿Funciona con exportaciones antiguas?', a: 'Sí, siempre que sea el archivo original exportado por WhatsApp.' },

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Download, FileText, Loader2, Lock, Paperclip, Upload } from 'lucide-react';
 import type { Locale } from '@/config/site';
 import { hasFeature, siteConfig } from '@/config/site';
@@ -29,6 +29,10 @@ import ReviewAsk from './ReviewAsk';
 import { trackEvent } from '@/lib/track';
 import ScreenshotTool from './ScreenshotTool';
 import TrustStrip from './TrustStrip';
+import type { ViewerStrings } from '@/lib/i18n/viewer';
+
+/** Downloaded only on the page that shows it, once a chat is open. */
+const ChatViewer = lazy(() => import('./ChatViewer'));
 
 const isImage = (f: File) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
 
@@ -105,7 +109,7 @@ function Thumb({ bytes, alt }: { bytes: Uint8Array; alt: string }) {
   return url ? <img src={url} alt={alt} className="mb-1 block h-auto w-40 max-w-full" /> : null;
 }
 
-export default function ConverterTool({ locale, preloaded, help = `/${locale}#how` }: { locale: Locale; preloaded?: LoadedChat; help?: string }) {
+export default function ConverterTool({ locale, preloaded, help = `/${locale}#how`, viewer }: { locale: Locale; preloaded?: LoadedChat; help?: string; /** Also shows the chat itself, to read it in the page. */ viewer?: ViewerStrings }) {
   const S = useStrings();
   const price = useDisplayPrice(locale);
   const t = S.ui;
@@ -471,8 +475,8 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
       reassure={P.chat.reassure}
       onUnlock={() => purchase(firstEdition)}
       disabled={phase === 'working'}
-      // A short chat can leave with its free PDFs: no buy bar over them.
-      pinned={!isFree}
+      // A short chat can leave with its free PDFs, and reading a chat is free: no buy bar over them.
+      pinned={!isFree && !viewer}
     />
   );
 
@@ -627,6 +631,12 @@ export default function ConverterTool({ locale, preloaded, help = `/${locale}#ho
                 {S.dateCheck.swap}
               </button>
             </div>
+          )}
+
+          {viewer && (
+            <Suspense fallback={<div className="mb-5 h-[70vh] max-h-[720px] border-2 border-ink bg-sheet" />}>
+              <ChatViewer key={unlockKey(chat)} locale={locale} chat={chat} me={me} onMe={setMe} strings={viewer} />
+            </Suspense>
           )}
 
           {/* The text PDF of any chat is free: offered right under the summary, before the preview and the paid versions. */}

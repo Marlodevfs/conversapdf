@@ -21,6 +21,7 @@ import ScreenshotTool from '@/components/ScreenshotTool';
 import OtherLanguages from '@/components/OtherLanguages';
 import { trust } from '@/lib/i18n/trust';
 import { screenStrings } from '@/lib/screens/i18n';
+import { viewerStrings } from '@/lib/i18n/viewer';
 import { contentUpdated, organization, sitePublished, updatedLabel, stepName } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -243,7 +244,7 @@ function GuideArticle({ locale, guide: g }: { locale: Locale; guide: Guide }) {
       {/* The drop zone comes right after the intro: the long explanation follows it. */}
       <section className="mx-auto max-w-6xl px-5 pb-6 pt-2">
         <h2 className="sr-only">{c.toolTitle}</h2>
-        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} help={howTo ? '#steps' : undefined} />}
+        {g.tool === 'screens' ? <ScreenshotTool locale={locale} /> : <ConverterTool locale={locale} help={howTo ? '#steps' : undefined} viewer={g.tool === 'viewer' ? viewerStrings[locale] : undefined} />}
       </section>
 
       <article className="mx-auto max-w-3xl px-5 pb-6 pt-2">
