@@ -1,0 +1,137 @@
+{
+  "name": {
+    "message": "ConversaPDF : export de discussion WA en PDF"
+  },
+  "description": {
+    "message": "Transforme la discussion ouverte dans WhatsApp Web en PDF, avec les photos. Vos messages restent sur votre ordinateur."
+  },
+  "withPhotos": {
+    "message": "Avec les photos"
+  },
+  "privacy": {
+    "message": "Tout se passe sur votre ordinateur."
+  },
+  "openTitle": {
+    "message": "Ouvrez WhatsApp Web"
+  },
+  "openText": {
+    "message": "L’extension lit la discussion que vous avez ouverte dans WhatsApp Web."
+  },
+  "openButton": {
+    "message": "Ouvrir WhatsApp Web"
+  },
+  "reloadTitle": {
+    "message": "Rechargez WhatsApp Web"
+  },
+  "reloadText": {
+    "message": "La page était déjà ouverte avant l’extension. Rechargez-la, puis revenez ici."
+  },
+  "reloadButton": {
+    "message": "Recharger la page"
+  },
+  "notReadyTitle": {
+    "message": "WhatsApp n’est pas prêt"
+  },
+  "notReadyText": {
+    "message": "Attendez que vos discussions s’affichent. Si elles sont déjà là, WhatsApp a peut-être changé : exportez la discussion depuis votre téléphone et ouvrez le fichier sur conversapdf.com."
+  },
+  "noChatTitle": {
+    "message": "Ouvrez une discussion"
+  },
+  "noChatText": {
+    "message": "Cliquez sur la discussion que vous voulez dans WhatsApp Web."
+  },
+  "readyText": {
+    "message": "L’extension remonte jusqu’au premier message disponible, puis ouvre la discussion sur ConversaPDF pour en faire un PDF."
+  },
+  "start": {
+    "message": "Faire le PDF"
+  },
+  "cancel": {
+    "message": "Arrêter"
+  },
+  "readingTitle": {
+    "message": "Lecture des messages"
+  },
+  "readingText": {
+    "message": "$1 messages lus, jusqu’au $2. Gardez l’onglet WhatsApp ouvert."
+  },
+  "photosTitle": {
+    "message": "Récupération des photos"
+  },
+  "photosText": {
+    "message": "$1 sur $2"
+  },
+  "packingTitle": {
+    "message": "Presque fini"
+  },
+  "errorText": {
+    "message": "Ça n’a pas marché ($1). Vous pouvez réessayer."
+  },
+  "errorEmpty": {
+    "message": "aucun message lisible"
+  },
+  "text_me": {
+    "message": "Moi"
+  },
+  "text_call": {
+    "message": "Appel vocal"
+  },
+  "text_videoCall": {
+    "message": "Appel vidéo"
+  },
+  "text_contact": {
+    "message": "Contact"
+  },
+  "text_location": {
+    "message": "Position"
+  },
+  "text_poll": {
+    "message": "Sondage"
+  },
+  "text_unsupported": {
+    "message": "Message non pris en charge"
+  },
+  "gotMessages": {
+    "message": "$1 messages récupérés, du $2 au $3."
+  },
+  "isComplete": {
+    "message": "WhatsApp Web n’a rien de plus ancien. S’il manque le début, exportez la discussion depuis votre téléphone : il garde un historique plus long."
+  },
+  "isPartial": {
+    "message": "Attention : WhatsApp a arrêté de donner les messages avant le début. Il en manque peut-être. Réessayez, ou exportez la discussion depuis votre téléphone."
+  },
+  "photosMissing": {
+    "message": "Photos non récupérées : $1 sur $2. Leur nom apparaît à leur place."
+  },
+  "photosSkipped": {
+    "message": "Les photos n’ont pas été prises : seul leur nom apparaît."
+  },
+  "someUnsupported": {
+    "message": "Messages d’un type que l’extension ne sait pas lire : $1."
+  },
+  "saveFile": {
+    "message": "Garder une copie du fichier"
+  },
+  "byHand": {
+    "message": "Enregistrez le fichier, puis choisissez-le dans la page."
+  },
+  "notAffiliated": {
+    "message": "ConversaPDF n’est pas lié à WhatsApp."
+  },
+  "startFile": {
+    "message": "Enregistrer seulement le fichier (.zip)"
+  },
+  "savedText": {
+    "message": "Fichier enregistré : $1 messages."
+  },
+  "agreeTitle": {
+    "message": "Ce que lit l’extension"
+  },
+  "agreeText": {
+    "message": "Quand vous cliquez sur « Faire le PDF », elle lit la discussion ouverte : noms, numéros, messages, dates et photos. Elle s’en sert seulement pour créer votre fichier.\n\nRien n’est envoyé à un serveur : la discussion passe de l’onglet WhatsApp à l’onglet conversapdf.com, dans votre navigateur.\n\nLe PDF texte est gratuit. La version Preuve et les photos des longues discussions sont payantes, avec le prix affiché avant."
+  },
+  "agreeButton": {
+    "message": "D’accord"
+  }
+}
