@@ -1,0 +1,137 @@
+{
+  "name": {
+    "message": "ConversaPDF: Export WA Chat to PDF"
+  },
+  "description": {
+    "message": "Turns the chat open in WhatsApp Web into a PDF, photos included. Your messages stay on your computer."
+  },
+  "withPhotos": {
+    "message": "Include photos"
+  },
+  "privacy": {
+    "message": "Everything happens on your computer."
+  },
+  "openTitle": {
+    "message": "Open WhatsApp Web"
+  },
+  "openText": {
+    "message": "The extension reads the chat you have open in WhatsApp Web."
+  },
+  "openButton": {
+    "message": "Open WhatsApp Web"
+  },
+  "reloadTitle": {
+    "message": "Reload WhatsApp Web"
+  },
+  "reloadText": {
+    "message": "The page was open before the extension was added. Reload it, then come back here."
+  },
+  "reloadButton": {
+    "message": "Reload the page"
+  },
+  "notReadyTitle": {
+    "message": "WhatsApp is not ready"
+  },
+  "notReadyText": {
+    "message": "Wait until your chats show. If they already do, WhatsApp may have changed: export the chat from your phone and open the file on conversapdf.com."
+  },
+  "noChatTitle": {
+    "message": "Open a chat"
+  },
+  "noChatText": {
+    "message": "Click the chat you want in WhatsApp Web."
+  },
+  "readyText": {
+    "message": "The extension goes back to the first message available, then opens the chat on ConversaPDF to make the PDF."
+  },
+  "start": {
+    "message": "Make the PDF"
+  },
+  "cancel": {
+    "message": "Stop"
+  },
+  "readingTitle": {
+    "message": "Reading messages"
+  },
+  "readingText": {
+    "message": "$1 messages read, back to $2. Keep the WhatsApp tab open."
+  },
+  "photosTitle": {
+    "message": "Getting the photos"
+  },
+  "photosText": {
+    "message": "$1 of $2"
+  },
+  "packingTitle": {
+    "message": "Almost done"
+  },
+  "errorText": {
+    "message": "That did not work ($1). You can try again."
+  },
+  "errorEmpty": {
+    "message": "no readable message"
+  },
+  "text_me": {
+    "message": "Me"
+  },
+  "text_call": {
+    "message": "Voice call"
+  },
+  "text_videoCall": {
+    "message": "Video call"
+  },
+  "text_contact": {
+    "message": "Contact"
+  },
+  "text_location": {
+    "message": "Location"
+  },
+  "text_poll": {
+    "message": "Poll"
+  },
+  "text_unsupported": {
+    "message": "Unsupported message"
+  },
+  "gotMessages": {
+    "message": "$1 messages read, from $2 to $3."
+  },
+  "isComplete": {
+    "message": "WhatsApp Web has nothing older. If the beginning is missing, export the chat from your phone: it keeps a longer history."
+  },
+  "isPartial": {
+    "message": "Careful: WhatsApp stopped giving messages before the beginning. Some may be missing. Try again, or export the chat from your phone."
+  },
+  "photosMissing": {
+    "message": "Photos that could not be fetched: $1 of $2. Their name shows instead."
+  },
+  "photosSkipped": {
+    "message": "Photos were left out: only their name shows."
+  },
+  "someUnsupported": {
+    "message": "Messages of a kind the extension cannot read: $1."
+  },
+  "saveFile": {
+    "message": "Keep a copy of the file"
+  },
+  "byHand": {
+    "message": "Save the file, then choose it in the page."
+  },
+  "notAffiliated": {
+    "message": "ConversaPDF is not affiliated with WhatsApp."
+  },
+  "startFile": {
+    "message": "Only save the file (.zip)"
+  },
+  "savedText": {
+    "message": "File saved: $1 messages."
+  },
+  "agreeTitle": {
+    "message": "What the extension reads"
+  },
+  "agreeText": {
+    "message": "When you click “Make the PDF”, it reads the open chat: names, numbers, messages, dates and photos. It only uses them to make your file.\n\nNothing is sent to a server: the chat goes from the WhatsApp tab to the conversapdf.com tab, inside your browser.\n\nThe text PDF is free. The Evidence edition and the photos of long chats are paid, with the price shown first."
+  },
+  "agreeButton": {
+    "message": "I agree"
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header><img src="icons/48.png" alt="" width="28" height="28" /><strong>ConversaPDF</strong></header>
+    <main aria-live="polite">
+      <h1 id="title"></h1>
+      <p id="text"></p>
+      <progress id="bar" hidden></progress>
+      <label id="photos" hidden><input type="checkbox" id="withPhotos" checked /> <span data-i18n="withPhotos"></span></label>
+      <button id="main" hidden></button>
+      <button id="second" class="link" hidden></button>
+    </main>
+    <footer><span data-i18n="privacy"></span> <span data-i18n="notAffiliated"></span></footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
