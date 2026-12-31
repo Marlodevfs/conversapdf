@@ -56,7 +56,7 @@ export const screensTh: ScreenStrings = {
   slug: 'screenshot-pdf',
   label: 'แปลงภาพหน้าจอแชทเป็น PDF',
   chip: 'ภาพหน้าจอ',
-  metaTitle: 'แปลงภาพหน้าจอแชทเป็น PDF ฟรี | ConversaPDF',
+  metaTitle: 'แปลงภาพหน้าจอแชทเป็น PDF | ConversaPDF',
   metaDescription: `รวมภาพหน้าจอจาก SMS, iMessage, LINE หรือแอปแชทใดก็ได้ ให้เป็น PDF เดียวที่เรียบร้อยและมีเลขหน้า ฟรีสูงสุด ${shots} ภาพ ไม่ต้องสมัคร ประมวลผลในเบราว์เซอร์`,
   h1: 'แปลงภาพหน้าจอแชทเป็น PDF',
   intro: `เลือกภาพหน้าจอจาก SMS, iMessage, LINE, Instagram หรือแอปอื่น เรียงลำดับ แล้วดาวน์โหลด PDF ที่เรียบร้อยและมีเลขกำกับ ฟรีสูงสุด ${shots} ภาพ รูปภาพไม่ออกจากอุปกรณ์ของคุณ`,

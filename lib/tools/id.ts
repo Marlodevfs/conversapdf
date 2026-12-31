@@ -55,7 +55,7 @@ export const screensId: ScreenStrings = {
   slug: 'screenshot-chat-ke-pdf',
   label: 'Screenshot chat ke PDF',
   chip: 'Screenshot',
-  metaTitle: 'Screenshot Chat ke PDF, Gratis | ConversaPDF',
+  metaTitle: 'Screenshot Chat ke PDF | ConversaPDF',
   metaDescription: `Gabungkan screenshot SMS, iMessage, Telegram, atau chat apa pun menjadi satu PDF yang rapi dan bernomor. Gratis hingga ${shots} screenshot, tanpa akun, semua di browser.`,
   h1: 'Ubah screenshot chat menjadi PDF',
   intro: `Pilih screenshot pesan teks, iMessage, Telegram, Signal, atau aplikasi lain, atur urutannya, lalu unduh PDF yang rapi dan bernomor. Gratis hingga ${shots} screenshot. Gambar Anda tidak keluar dari perangkat.`,

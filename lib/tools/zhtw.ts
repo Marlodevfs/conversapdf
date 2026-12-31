@@ -67,7 +67,7 @@ export const screensZhTw: ScreenStrings = {
   slug: 'screenshots-to-pdf',
   label: '把聊天截圖轉成 PDF',
   chip: '截圖',
-  metaTitle: '聊天截圖轉 PDF（免費） | ConversaPDF',
+  metaTitle: '聊天截圖轉 PDF | ConversaPDF',
   metaDescription: `把簡訊、iMessage、LINE 或任何聊天 App 的截圖，整理成一份編號清楚的 PDF。最多 ${shots} 張免費，不用註冊，全程在瀏覽器內處理。`,
   h1: '把聊天截圖轉成 PDF',
   intro: `選好簡訊、iMessage、LINE、Instagram 或任何 App 的截圖，排好順序，就能下載整齊且有編號的 PDF。最多 ${shots} 張免費。圖片不會離開你的裝置。`,

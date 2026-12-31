@@ -55,7 +55,7 @@ export const screensKo: ScreenStrings = {
   slug: 'seukeurinsyat-pdf-jeojang',
   label: '대화 스크린샷을 PDF로',
   chip: '스크린샷',
-  metaTitle: '대화 스크린샷을 PDF로 만들기 (무료) | ConversaPDF',
+  metaTitle: '대화 스크린샷을 PDF로 만들기 | ConversaPDF',
   metaDescription: `문자, iMessage, 카카오톡, Instagram 등 어떤 앱의 스크린샷이든 번호가 매겨진 PDF 한 개로. ${shots}장까지 무료, 가입 불필요, 모든 처리는 브라우저 안에서.`,
   h1: '대화 스크린샷을 PDF로 만들기',
   intro: `문자, iMessage, 카카오톡, Instagram, 그 밖의 어떤 앱이든 스크린샷을 골라 순서를 정리하고, 번호가 매겨진 깔끔한 PDF로 내려받으세요. ${shots}장까지 무료입니다. 이미지는 기기 밖으로 나가지 않습니다.`,
