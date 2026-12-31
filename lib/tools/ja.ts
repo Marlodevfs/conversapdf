@@ -67,7 +67,7 @@ export const screensJa: ScreenStrings = {
   slug: 'sukurinshotto-pdf-hozon',
   label: 'トークのスクリーンショットをPDFに',
   chip: 'スクリーンショット',
-  metaTitle: 'トークのスクリーンショットをPDFにまとめる（無料） | ConversaPDF',
+  metaTitle: 'トークのスクリーンショットをPDFにまとめる | ConversaPDF',
   metaDescription: `SMS、iMessage、LINE、Instagramなど、どのアプリのスクリーンショットも、番号つきの1つのPDFに。${shots}枚まで無料、登録不要、すべてブラウザ内で処理。`,
   h1: 'トークのスクリーンショットをPDFにする',
   intro: `SMS、iMessage、LINE、Instagram、そのほかどのアプリのスクリーンショットでも、順番を整えて、番号つきの読みやすいPDFとしてダウンロードできます。${shots}枚まで無料。画像は端末の外に出ません。`,

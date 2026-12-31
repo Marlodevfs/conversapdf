@@ -111,7 +111,7 @@ const es: ScreenStrings = {
   slug: 'capturas-de-pantalla-a-pdf',
   label: 'Capturas de pantalla de una conversación a PDF',
   chip: 'Capturas de pantalla',
-  metaTitle: 'Capturas de pantalla de chat a PDF, gratis | ConversaPDF',
+  metaTitle: 'Capturas de pantalla de chat a PDF | ConversaPDF',
   metaDescription:
     'Junta tus capturas de SMS, iMessage, Telegram o cualquier chat en un PDF ordenado y paginado. Gratis hasta 2 capturas, sin cuenta, todo en tu navegador.',
   h1: 'Convierte capturas de pantalla de una conversación en PDF',
@@ -194,7 +194,7 @@ const pt: ScreenStrings = {
   slug: 'prints-de-conversa-em-pdf',
   label: 'Prints de conversa em PDF',
   chip: 'Prints de tela',
-  metaTitle: 'Prints de conversa em PDF, grátis | ConversaPDF',
+  metaTitle: 'Prints de conversa em PDF | ConversaPDF',
   metaDescription:
     'Junte seus prints de SMS, iMessage, Telegram ou qualquer chat num PDF organizado e paginado. Grátis até 2 prints, sem conta, tudo no seu navegador.',
   h1: 'Transforme prints de uma conversa em PDF',
@@ -277,7 +277,7 @@ const it: ScreenStrings = {
   slug: 'screenshot-chat-in-pdf',
   label: 'Screenshot di una chat in PDF',
   chip: 'Screenshot',
-  metaTitle: 'Screenshot di chat in PDF, gratis | ConversaPDF',
+  metaTitle: 'Screenshot di chat in PDF | ConversaPDF',
   metaDescription:
     'Raccogli gli screenshot di SMS, iMessage, Telegram o qualsiasi chat in un PDF ordinato e impaginato. Gratis fino a 2 screenshot, senza account, nel browser.',
   h1: 'Trasforma gli screenshot di una chat in PDF',
@@ -443,7 +443,7 @@ const de: ScreenStrings = {
   slug: 'screenshots-in-pdf',
   label: 'Chat-Screenshots in PDF umwandeln',
   chip: 'Screenshots',
-  metaTitle: 'Chat-Screenshots in PDF umwandeln, kostenlos | ConversaPDF',
+  metaTitle: 'Chat-Screenshots in PDF umwandeln | ConversaPDF',
   metaDescription:
     'Füge Screenshots von SMS, iMessage, Telegram oder jedem Chat zu einem geordneten PDF mit Seitenzahlen zusammen. Kostenlos bis 2 Screenshots, ohne Konto, im Browser.',
   h1: 'Chat-Screenshots in ein PDF umwandeln',
@@ -526,7 +526,7 @@ const en: ScreenStrings = {
   slug: 'screenshots-to-pdf',
   label: 'Chat screenshots to PDF',
   chip: 'Screenshots',
-  metaTitle: 'Chat Screenshots to PDF, Free | ConversaPDF',
+  metaTitle: 'Chat Screenshots to PDF | ConversaPDF',
   metaDescription:
     'Combine screenshots of texts, iMessage, Telegram or any chat into one clean, numbered PDF. Free up to 2 screenshots, no account, all in your browser.',
   h1: 'Turn chat screenshots into a PDF',
